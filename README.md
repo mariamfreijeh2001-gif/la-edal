@@ -120,6 +120,12 @@ public/
   products/<slug>/       sample product photography (01 front, 02–03 details)
 ```
 
+## Homepage hero and Italian design touches
+
+The hero shows the gown itself, floating in a sunlit Italian loggia, as a slow cross-fade between front, profile and back views (Roman numerals I · II · III on desktop; phones keep the portrait frame). Cursor movement separates the photograph, the warm light, the gold hairline frame, the wax-seal monogram and the headline into depth planes. Frames are configured on the hero banner in `src/lib/data/settings.ts` (`frames`), and the admin Content module edits the banner text and main images.
+
+Italian editorial cues: Cormorant Garamond italic for whispered phrases and numerals (`.accent`, `.numeral`), a marble texture for editorial sections (`.texture-marble`), travertine neutrals, and arched image frames (`.arch`, `.arch-sm`) on the collection and occasion cards. A draggable 3D "collection ring" presents the newest dresses in the round.
+
 ## Brand system
 
 Tokens live in `src/app/globals.css` (`@theme`): `green #1F3F34`, `bordeaux #6B2131`, `gold #C2A062`, warm ivory canvas, plus display/body/arabic font variables. Reusable classes: `display-xl/lg/md`, `eyebrow`, `lede`, `btn-primary/gold/bordeaux/outline/outline-light`, `field`, `gold-rule`, `texture-linen`, `wordmark`, `monogram`.

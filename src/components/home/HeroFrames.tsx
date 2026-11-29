@@ -16,7 +16,8 @@ export function HeroFrames({ frames }: { frames: Frame[] }) {
   const [active, setActive] = useState(0);
   const [manual, setManual] = useState(false);
   useEffect(() => {
-    if (manual || frames.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Phones keep the portrait frame (the other views only have landscape crops).
+    if (manual || frames.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(min-width: 768px)").matches) return;
     const id = setInterval(() => setActive((a) => (a + 1) % frames.length), 6500);
     return () => clearInterval(id);
   }, [manual, frames.length]);
