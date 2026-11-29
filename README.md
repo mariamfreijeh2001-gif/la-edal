@@ -156,6 +156,19 @@ Nothing below has been invented; each item is a placeholder to be confirmed by t
 2. Add the environment variables above (`NEXT_PUBLIC_SITE_URL`, `ADMIN_SESSION_SECRET`, Supabase keys or `ADMIN_DEMO_PASSWORD`).
 3. Deploy. In demo mode on Vercel the JSON store is in-memory per instance, so use Supabase for anything beyond previews.
 
+## Lighthouse (production build, measured)
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home — mobile | 88–95 | 100 | 100 | 69* |
+| Home — desktop | 98 | 100 | 100 | 69* |
+| Shop — mobile | 85 | 100 | 100 | 58* |
+| Product — mobile | 80 | 100 | 100 | 69* |
+| Product — desktop | 100 | 100 | 100 | 69* |
+| Home (Arabic) — mobile | 65–76 | 100 | 100 | 69* |
+
+\* SEO is capped while `NEXT_PUBLIC_ALLOW_INDEXING` is `false` (the "page is blocked from indexing" audit fails by design); every other SEO audit passes. Mobile performance varies run to run on throttled CPU; the Arabic homepage additionally loads the Amiri font on demand.
+
 ## Quality checks run
 
 `npm run typecheck`, `npm run lint`, `npm run build`, a Playwright end-to-end pass (size validation, bag drawer, quick view, filtered search, test checkout and order creation, order tracking, contact form, Arabic newsletter, admin sign-in and order status update) and visual review of every page in English and Arabic at desktop and mobile widths.
