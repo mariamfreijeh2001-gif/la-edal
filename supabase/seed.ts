@@ -33,13 +33,13 @@ async function main() {
   fail("products", (await db.from("products").upsert(products.map((p) => ({
     id: p.id, sku: p.sku, slug: p.slug, name: p.name, description: p.description, details: p.details,
     category_id: p.categoryId, price: p.price, compare_at_price: p.compareAtPrice ?? null, currency: p.currency,
-    color_slug: p.color.slug, color_name: p.color.name, color_hex: p.color.hex,
+    color_slug: p.color.slug, color_name: p.color.name, color_hex: p.color.hex, colorways: p.colorways,
     featured: p.featured, new_arrival: p.newArrival, status: p.status,
     seo_title: p.seo.title, seo_description: p.seo.description, created_at: p.createdAt, updated_at: p.updatedAt,
   })))).error);
 
   fail("variants", (await db.from("product_variants").upsert(products.flatMap((p) => p.variants.map((v) => ({
-    id: v.id, product_id: p.id, sku: v.sku, size: v.size, stock: v.stock,
+    id: v.id, product_id: p.id, sku: v.sku, color_slug: v.colorSlug, size: v.size, stock: v.stock,
   }))))).error);
 
   fail("images", (await db.from("product_images").upsert(products.flatMap((p) => p.images.map((i) => ({

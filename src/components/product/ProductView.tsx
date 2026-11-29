@@ -1,0 +1,21 @@
+"use client";
+import { useState, type ReactNode } from "react";
+import { getColorway } from "@/lib/catalogue";
+import type { Product } from "@/lib/types";
+import { Gallery } from "./Gallery";
+import { PurchasePanel } from "./PurchasePanel";
+
+/** Product page body: the gallery follows the selected colourway. */
+export function ProductView({ product, sampleNote, children }: { product: Product; sampleNote: string; children?: ReactNode }) {
+  const [colorSlug, setColorSlug] = useState(product.colorways[0]?.slug ?? product.color.slug);
+  const colorway = getColorway(product, colorSlug);
+  return (
+    <section className="container-edel grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12 xl:gap-24">
+      <Gallery key={colorway.slug} images={colorway.images} sampleNote={sampleNote} />
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <PurchasePanel product={product} colorSlug={colorSlug} onColorChange={setColorSlug} />
+        {children}
+      </div>
+    </section>
+  );
+}

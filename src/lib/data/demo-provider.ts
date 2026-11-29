@@ -64,10 +64,18 @@ function save() {
   }
 }
 
+/** Upgrade records saved before colourways existed (single colour, variants without colorSlug). */
+function normalise(p: Product): Product {
+  if (Array.isArray(p.colorways) && p.colorways.length) return p;
+  const colorways = [{ slug: p.color.slug, name: p.color.name, hex: p.color.hex, images: p.images ?? [] }];
+  return { ...p, colorways, variants: (p.variants ?? []).map((v) => ({ ...v, colorSlug: v.colorSlug || p.color.slug })) };
+}
+
 function withStock(p: Product, store: StoreShape): Product {
+  const n = normalise(p);
   return {
-    ...p,
-    variants: p.variants.map((v) => ({ ...v, stock: store.stock[v.id] ?? v.stock })),
+    ...n,
+    variants: n.variants.map((v) => ({ ...v, stock: store.stock[v.id] ?? v.stock })),
   };
 }
 

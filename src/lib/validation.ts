@@ -12,6 +12,7 @@ export const cartLineSchema = z.object({
   productId: z.string().min(1),
   variantId: z.string().min(1),
   slug: z.string().min(1),
+  colorSlug: z.string().min(1).max(60),
   size: z.enum(SIZES),
   quantity: z.number().int().min(1).max(10),
 });

@@ -54,10 +54,10 @@ const productSchema = z.object({
   description_en: z.string().trim().min(1), description_ar: z.string().trim().min(1),
   categorySlug: z.string().min(1),
   price: z.coerce.number().min(0),
-  colorName_en: z.string().trim().min(1), colorName_ar: z.string().trim().min(1),
-  colorHex: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   status: z.enum(["active", "draft", "archived"]),
 });
+
+const colorCode = (slug: string) => slug.split("-").map((w) => w[0]).join("").toUpperCase().padEnd(2, "X");
 
 export async function saveProduct(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
@@ -72,25 +72,38 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
   const existing = d.id ? await provider.getProductById(d.id) : null;
   const id = existing?.id ?? `prod_${slugify(d.sku)}`;
   const now = new Date().toISOString();
+  const str = (k: string) => String(formData.get(k) ?? "").trim();
 
   const details = [0, 1, 2, 3]
-    .map((i) => ({ en: String(formData.get(`detail_${i}_en`) ?? "").trim(), ar: String(formData.get(`detail_${i}_ar`) ?? "").trim() }))
+    .map((i) => ({ en: str(`detail_${i}_en`), ar: str(`detail_${i}_ar`) }))
     .filter((x) => x.en || x.ar);
-  const images = String(formData.get("images") ?? "")
-    .split("\n").map((l) => l.trim()).filter(Boolean)
-    .map((url, i) => ({ id: `${id}-img-${i + 1}`, url, kind: (i === 0 ? "front" : "detail") as "front" | "detail", sortOrder: i + 1, alt: { en: `${d.name_en} — view ${i + 1}`, ar: `${d.name_ar} — صورة ${i + 1}` } }));
-  const variants = SIZES.map((size: Size) => {
-    const prev = existing?.variants.find((v) => v.size === size);
-    return { id: prev?.id ?? `${id}-${size.toLowerCase()}`, sku: `${d.sku}-${size}`, size, stock: Math.max(0, Number(formData.get(`stock_${size}`) ?? prev?.stock ?? 0) || 0) };
-  });
+
+  // Up to four colourways, each with its own photography and per-size stock.
+  const colorways = [0, 1, 2, 3]
+    .map((i) => {
+      const nameEn = str(`cw_${i}_name_en`);
+      if (!nameEn) return null;
+      const slug = slugify(str(`cw_${i}_slug`) || nameEn);
+      const hex = /^#[0-9a-fA-F]{6}$/.test(str(`cw_${i}_hex`)) ? str(`cw_${i}_hex`) : "#1F3F34";
+      const images = str(`cw_${i}_images`).split("\n").map((l) => l.trim()).filter(Boolean)
+        .map((url, k) => ({ id: `${id}-${slug}-img-${k + 1}`, url, kind: (k === 0 ? "front" : "detail") as "front" | "detail", sortOrder: k + 1, alt: { en: `${d.name_en} in ${nameEn} — view ${k + 1}`, ar: `${d.name_ar} بلون ${str(`cw_${i}_name_ar`) || nameEn} — صورة ${k + 1}` } }));
+      return { slug, name: { en: nameEn, ar: str(`cw_${i}_name_ar`) || nameEn }, hex, images, stock: SIZES.map((size) => Math.max(0, Number(formData.get(`cw_${i}_stock_${size}`) ?? 0) || 0)) };
+    })
+    .filter((c): c is NonNullable<typeof c> => c !== null);
+  if (colorways.length === 0) return { status: "error", message: "Add at least one colourway." };
+
+  const variants = colorways.flatMap((c) => SIZES.map((size: Size, i) => ({
+    id: `${slugify(d.slug)}-${c.slug}-${size.toLowerCase()}`, sku: `${d.sku}-${colorCode(c.slug)}-${size}`, colorSlug: c.slug, size, stock: c.stock[i] ?? 0,
+  })));
 
   const product: Product = {
     id, sku: d.sku, slug: slugify(d.slug),
     name: localized(formData, "name"), description: localized(formData, "description"), details,
     categoryId: category.id, categorySlug: category.slug,
     price: d.price, compareAtPrice: null, currency: "QAR",
-    color: { slug: slugify(d.colorName_en), name: localized(formData, "colorName"), hex: d.colorHex },
-    sizes: [...SIZES], images, variants,
+    color: { slug: colorways[0].slug, name: colorways[0].name, hex: colorways[0].hex },
+    colorways: colorways.map(({ slug, name, hex, images }) => ({ slug, name, hex, images })),
+    sizes: [...SIZES], images: colorways[0].images, variants,
     featured: formData.get("featured") === "on", newArrival: formData.get("newArrival") === "on",
     status: d.status,
     seo: { title: localized(formData, "seoTitle"), description: localized(formData, "seoDescription") },

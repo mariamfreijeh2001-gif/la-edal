@@ -26,7 +26,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
               <Td className="font-latin text-xs">{p.sku}</Td>
               <Td className="text-xs">{p.categorySlug}</Td>
               <Td className="font-latin">{money(p.price)}</Td>
-              <Td><span className="font-latin">{stock}</span> <span className="text-xs text-stone">({p.variants.map((v) => `${v.size} ${v.stock}`).join(" · ")})</span></Td>
+              <Td><span className="font-latin">{stock}</span> <span className="text-xs text-stone">({p.colorways.map((c) => `${c.name.en}: ${p.variants.filter((v) => v.colorSlug === c.slug).map((v) => `${v.size} ${v.stock}`).join("/")}`).join(" · ")})</span></Td>
               <Td className="space-x-1">{p.featured && <Badge tone="gold">featured</Badge>}{p.newArrival && <Badge tone="green">new</Badge>}</Td>
               <Td><Badge tone={p.status === "active" ? "green" : p.status === "archived" ? "bordeaux" : "neutral"}>{p.status}</Badge></Td>
               <Td>

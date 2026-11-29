@@ -1,4 +1,4 @@
-import type { Localized, Product, ProductImage, ProductVariant, Size } from "@/lib/types";
+import type { Colorway, Localized, Product, ProductImage, ProductVariant, Size } from "@/lib/types";
 import { SIZES } from "@/lib/types";
 
 /**
@@ -25,8 +25,10 @@ type Seed = {
   details: Localized[];
   featured?: boolean;
   newArrival?: boolean;
-  /** Demo units per size, in SIZES order. */
+  /** Demo units per size, in SIZES order (default colourway). */
   stock?: number[];
+  /** Additional colourways; images live in /public/products/<base>/<slug>/. Demo stock per size in SIZES order. */
+  extraColorways?: Array<{ slug: string; name: Localized; hex: string; stock?: number[] }>;
 };
 
 const categoryIds: Record<Seed["category"], string> = {
@@ -49,6 +51,10 @@ const seeds: Seed[] = [
       { en: "Softly flowing skirt", ar: "تنّورة انسيابية ناعمة" },
     ],
     featured: true, newArrival: true,
+    extraColorways: [
+      { slug: "midnight-blue", name: { en: "Midnight Blue", ar: "أزرق ليلي" }, hex: "#1E2A4A", stock: [4, 5, 0] },
+      { slug: "bordeaux", name: { en: "Bordeaux", ar: "بوردو" }, hex: "#6B2131", stock: [0, 3, 4] },
+    ],
   },
   {
     n: 2, slug: "amelie-dress", name: { en: "The Amélie Dress", ar: "فستان أميلي" }, category: "occasion-dresses",
@@ -105,6 +111,10 @@ const seeds: Seed[] = [
       { en: "Subtle satin sheen", ar: "لمعة ساتان خفيفة" },
     ],
     featured: true, newArrival: true,
+    extraColorways: [
+      { slug: "emerald-green", name: { en: "Emerald Green", ar: "أخضر زمرّدي" }, hex: "#1E5A44", stock: [2, 6, 5] },
+      { slug: "bordeaux", name: { en: "Bordeaux", ar: "بوردو" }, hex: "#6B2131", stock: [5, 0, 2] },
+    ],
   },
   {
     n: 6, slug: "isabelle-dress", name: { en: "The Isabelle Dress", ar: "فستان إيزابيل" }, category: "everyday-elegance",
@@ -133,6 +143,10 @@ const seeds: Seed[] = [
       { en: "Silk-satin drape", ar: "انسدال ساتان حريري" },
     ],
     featured: true, newArrival: true,
+    extraColorways: [
+      { slug: "emerald-green", name: { en: "Emerald Green", ar: "أخضر زمرّدي" }, hex: "#1E5A44", stock: [3, 4, 3] },
+      { slug: "midnight-blue", name: { en: "Midnight Blue", ar: "أزرق ليلي" }, hex: "#1E2A4A", stock: [0, 0, 2] },
+    ],
   },
   {
     n: 8, slug: "sofia-dress", name: { en: "The Sofia Dress", ar: "فستان صوفيا" }, category: "everyday-elegance",
@@ -206,28 +220,39 @@ const seeds: Seed[] = [
   },
 ];
 
-function buildImages(seed: Seed): ProductImage[] {
-  const base = `/products/${seed.slug.replace(/-dress$/, "")}`;
+function imagesFor(seed: Seed, colorSlug: string, colorName: Localized, sub = ""): ProductImage[] {
+  const base = `/products/${seed.slug.replace(/-dress$/, "")}${sub}`;
   const n = seed.name;
-  const c = seed.color.name;
+  const key = sub ? `${seed.slug}-${colorSlug}` : seed.slug;
   return [
-    { id: `${seed.slug}-img-1`, url: `${base}/01.webp`, kind: "front", sortOrder: 1,
-      alt: { en: `${n.en} in ${c.en}, full-length front view (sample imagery)`, ar: `${n.ar} بلون ${c.ar}، إطلالة أمامية كاملة (صورة تجريبية)` } },
-    { id: `${seed.slug}-img-2`, url: `${base}/02.webp`, kind: "detail", sortOrder: 2,
-      alt: { en: `${n.en} — bodice and neckline detail`, ar: `${n.ar} — تفاصيل الصدر وفتحة العنق` } },
-    { id: `${seed.slug}-img-3`, url: `${base}/03.webp`, kind: "detail", sortOrder: 3,
-      alt: { en: `${n.en} — skirt and fabric detail`, ar: `${n.ar} — تفاصيل التنّورة والقماش` } },
+    { id: `${key}-img-1`, url: `${base}/01.webp`, kind: "front", sortOrder: 1,
+      alt: { en: `${n.en} in ${colorName.en}, full-length front view (sample imagery)`, ar: `${n.ar} بلون ${colorName.ar}، إطلالة أمامية كاملة (صورة تجريبية)` } },
+    { id: `${key}-img-2`, url: `${base}/02.webp`, kind: "detail", sortOrder: 2,
+      alt: { en: `${n.en} in ${colorName.en} — bodice and neckline detail`, ar: `${n.ar} بلون ${colorName.ar} — تفاصيل الصدر وفتحة العنق` } },
+    { id: `${key}-img-3`, url: `${base}/03.webp`, kind: "detail", sortOrder: 3,
+      alt: { en: `${n.en} in ${colorName.en} — skirt and fabric detail`, ar: `${n.ar} بلون ${colorName.ar} — تفاصيل التنّورة والقماش` } },
   ];
 }
 
+function buildColorways(seed: Seed): Colorway[] {
+  const first: Colorway = { slug: seed.color.slug, name: seed.color.name, hex: seed.color.hex, images: imagesFor(seed, seed.color.slug, seed.color.name) };
+  const extras = (seed.extraColorways ?? []).map((c) => ({ slug: c.slug, name: c.name, hex: c.hex, images: imagesFor(seed, c.slug, c.name, `/${c.slug}`) }));
+  return [first, ...extras];
+}
+
+const colorCode = (slug: string) => slug.split("-").map((w) => w[0]).join("").toUpperCase().padEnd(2, "X");
+
 function buildVariants(seed: Seed, sku: string): ProductVariant[] {
-  const stock = seed.stock ?? [6, 8, 6];
-  return SIZES.map((size: Size, i) => ({
-    id: `${seed.slug}-${size.toLowerCase()}`,
-    sku: `${sku}-${size}`,
-    size,
-    stock: stock[i] ?? 0,
-  }));
+  const sets = [{ slug: seed.color.slug, stock: seed.stock ?? [6, 8, 6] }, ...(seed.extraColorways ?? []).map((c) => ({ slug: c.slug, stock: c.stock ?? [3, 4, 3] }))];
+  return sets.flatMap((set) =>
+    SIZES.map((size: Size, i) => ({
+      id: `${seed.slug}-${set.slug}-${size.toLowerCase()}`,
+      sku: `${sku}-${colorCode(set.slug)}-${size}`,
+      colorSlug: set.slug,
+      size,
+      stock: set.stock[i] ?? 0,
+    })),
+  );
 }
 
 export const products: Product[] = seeds.map((s) => {
@@ -246,8 +271,9 @@ export const products: Product[] = seeds.map((s) => {
     compareAtPrice: null,
     currency: "QAR",
     color: s.color,
+    colorways: buildColorways(s),
     sizes: [...SIZES],
-    images: buildImages(s),
+    images: buildColorways(s)[0].images,
     variants: buildVariants(s, sku),
     featured: Boolean(s.featured),
     newArrival: Boolean(s.newArrival),
@@ -261,4 +287,4 @@ export const products: Product[] = seeds.map((s) => {
   };
 });
 
-export const colorOptions = Array.from(new Map(products.map((p) => [p.color.slug, p.color])).values());
+export const colorOptions = Array.from(new Map(products.flatMap((p) => p.colorways.map((c) => [c.slug, { slug: c.slug, name: c.name, hex: c.hex }] as const))).values());

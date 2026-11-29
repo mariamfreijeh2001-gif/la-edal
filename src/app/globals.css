@@ -151,3 +151,13 @@
 .group:hover .gold-line-draw::after { transform: scaleX(1); }
 .float-stamp { animation: drift 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee-track, .float-stamp { animation: none; } .word-rise > span { animation: none; } }
+
+/* ── 3D hero planes (driven by --mx/--my from HeroDepth) ─────────────────── */
+.hero-3d { perspective: 1400px; }
+.hero-plane { will-change: transform; transition: transform 0.12s linear; }
+.hero-plane-photo { transform: scale(1.04) translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px), 0) rotateY(calc(var(--mx) * 1.2deg)) rotateX(calc(var(--my) * -1.2deg)); }
+.hero-plane-frame { transform: translate3d(calc(var(--mx) * 8px), calc(var(--my) * 8px), 0); }
+.hero-plane-seal { transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 22px), 60px) rotate(calc(var(--mx) * 6deg)); }
+.hero-plane-text { transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0); }
+.hero-light { background: radial-gradient(600px circle at calc(50% + var(--mx) * 30%) calc(50% + var(--my) * 30%), rgb(194 160 98 / 0.18), transparent 60%); mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) { .hero-plane { transform: none !important; transition: none; } .hero-light { display: none; } }

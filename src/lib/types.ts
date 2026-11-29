@@ -40,9 +40,19 @@ export interface ProductImage {
 export interface ProductVariant {
   id: string;
   sku: string;
+  /** Colourway this variant belongs to (matches Colorway.slug). */
+  colorSlug: string;
   size: Size;
   /** Units available. Demo stock — not a verified inventory figure. */
   stock: number;
+}
+
+/** A colour option of a product, with its own photography; stock is held per colour × size in variants. */
+export interface Colorway {
+  slug: string;
+  name: Localized;
+  hex: string;
+  images: ProductImage[];
 }
 
 export interface ProductColor {
@@ -66,8 +76,12 @@ export interface Product {
   price: number;
   compareAtPrice?: number | null;
   currency: "QAR";
+  /** Default colourway summary (equals colorways[0]); kept for cards, search and SEO. */
   color: ProductColor;
+  /** All colour options. */
+  colorways: Colorway[];
   sizes: Size[];
+  /** Default colourway images (equals colorways[0].images). */
   images: ProductImage[];
   variants: ProductVariant[];
   featured: boolean;
@@ -253,6 +267,7 @@ export interface CartLine {
   productId: string;
   variantId: string;
   slug: string;
+  colorSlug: string;
   size: Size;
   quantity: number;
 }

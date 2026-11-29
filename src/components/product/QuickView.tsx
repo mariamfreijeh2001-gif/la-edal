@@ -10,6 +10,8 @@ import { useQuickView } from "@/lib/store/quick-view";
 import { formatPrice } from "@/lib/utils";
 import type { Size } from "@/lib/types";
 import { SizeSelector } from "./SizeSelector";
+import { ColorSelector } from "./ColorSelector";
+import { getColorway, stockFor } from "@/lib/catalogue";
 import { WishlistButton } from "./WishlistButton";
 import { useAddToBag } from "./useAddToBag";
 
@@ -18,9 +20,10 @@ export function QuickView() {
   const { product, close } = useQuickView();
   const addToBag = useAddToBag();
   const [size, setSize] = useState<Size | null>(null);
+  const [color, setColor] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { setSize(null); setError(null); document.body.style.overflow = product ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [product]);
+  useEffect(() => { setSize(null); setError(null); setColor(product?.colorways[0]?.slug ?? ""); document.body.style.overflow = product ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [product]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("keydown", onKey);
@@ -30,7 +33,7 @@ export function QuickView() {
   const submit = () => {
     if (!product) return;
     if (!size) { setError(dict.product.selectSize); return; }
-    if (addToBag(product, size)) close();
+    if (addToBag(product, color || product.colorways[0].slug, size)) close();
   };
 
   return (
@@ -45,20 +48,26 @@ export function QuickView() {
           >
             <button type="button" aria-label={dict.nav.close} onClick={close} className="absolute end-3 top-3 z-10 rounded-full bg-ivory/80 p-2 text-green"><CloseIcon className="h-5 w-5" /></button>
             <div className="relative aspect-[3/4] max-h-[45vh] bg-ivory-deep sm:max-h-none">
-              <Image src={product.images[0]?.url ?? ""} alt={product.images[0]?.alt[locale] ?? ""} fill sizes="(max-width: 640px) 100vw, 448px" className="object-cover" />
+              <Image key={color} src={getColorway(product, color).images[0]?.url ?? ""} alt={getColorway(product, color).images[0]?.alt[locale] ?? ""} fill sizes="(max-width: 640px) 100vw, 448px" className="animate-fade-in object-cover" />
             </div>
             <div className="flex flex-col p-6 sm:p-10">
               <p className="eyebrow">{dict.common.quickView}</p>
               <h2 className="mt-2 font-display text-2xl text-green">{product.name[locale]}</h2>
-              <p className="mt-1 text-sm text-stone">{product.color.name[locale]}</p>
+              <p className="mt-1 text-sm text-stone">{getColorway(product, color).name[locale]}</p>
               <p className="mt-3 font-latin text-lg text-green">{formatPrice(product.price, locale)}</p>
               <p className="mt-5 text-sm leading-relaxed text-stone">{product.description[locale]}</p>
+              {product.colorways.length > 1 && (
+                <div className="mt-6">
+                  <span className="field-label">{dict.common.colour}</span>
+                  <ColorSelector compact product={product} value={color || product.colorways[0].slug} size={size} onChange={(slug) => { setColor(slug); if (size && stockFor(product, slug, size) <= 0) { setSize(null); setError(dict.product.notInSizeHint.replace("{size}", size)); } else setError(null); }} />
+                </div>
+              )}
               <div className="mt-6">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="field-label mb-0">{dict.common.size}</span>
                   <Link href={href(locale, "/size-guide")} onClick={close} className="text-xs text-stone underline underline-offset-4 hover:text-bordeaux">{dict.product.sizeGuide}</Link>
                 </div>
-                <SizeSelector product={product} value={size} onChange={(s) => { setSize(s); setError(null); }} error={error} />
+                <SizeSelector product={product} colorSlug={color || product.colorways[0].slug} value={size} onChange={(s) => { setSize(s); setError(null); }} error={error} />
               </div>
               <div className="mt-auto flex flex-col gap-3 pt-8">
                 <button type="button" onClick={submit} className="btn-primary w-full">{dict.common.addToBag}</button>

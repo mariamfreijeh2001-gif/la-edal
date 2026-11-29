@@ -36,7 +36,7 @@ export function SortSelect() {
   return (
     <label className="flex items-center gap-3 whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
       <span className="hidden sm:inline">{dict.shop.sort}</span>
-      <select aria-label={dict.shop.sort} value={sp.get("sort") ?? "featured"} onChange={(e) => set("sort", e.target.value === "featured" ? null : e.target.value)} className="cursor-pointer border-b border-line bg-transparent py-1 pe-6 font-body text-[11px] uppercase tracking-[0.18em] text-green focus:outline-none [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
+      <select aria-label={dict.shop.sort} value={sp.get("sort") ?? "featured"} onChange={(e) => set("sort", e.target.value === "featured" ? null : e.target.value)} className="max-w-[150px] cursor-pointer truncate border-b border-line bg-transparent py-1 pe-5 font-body text-[11px] uppercase tracking-[0.14em] text-green focus:outline-none sm:max-w-none sm:tracking-[0.18em] [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
     </label>

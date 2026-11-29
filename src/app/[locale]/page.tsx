@@ -7,6 +7,7 @@ import { Hero } from "@/components/home/Hero";
 import { Newsletter } from "@/components/home/Newsletter";
 import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee, SignaturePackaging } from "@/components/home/HomeSections";
 import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
+import { CollectionRing } from "@/components/home/CollectionRing";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -34,6 +35,7 @@ export default async function HomePage({ params }: Params) {
       <Hero banner={banner} locale={locale} />
       <SignatureMarquee locale={locale} />
       <BrandIntro locale={locale} />
+      <CollectionRing products={newArrivals} />
       <ShopByCollection locale={locale} categories={dressCategories} />
       <DressForTheMoment locale={locale} />
       <NewArrivals locale={locale} products={newArrivals.slice(0, 5)} />

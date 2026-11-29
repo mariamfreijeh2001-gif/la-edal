@@ -30,7 +30,8 @@ export function buildOrderItems(
     const product = products.get(line.productId);
     if (!product || product.status !== "active") return { ok: false, code: "PRODUCT", detail: line.productId };
     const variant = product.variants.find((v) => v.id === line.variantId);
-    if (!variant || variant.size !== line.size) return { ok: false, code: "PRODUCT", detail: line.variantId };
+    if (!variant || variant.size !== line.size || variant.colorSlug !== line.colorSlug) return { ok: false, code: "PRODUCT", detail: line.variantId };
+    const colorway = product.colorways.find((c) => c.slug === variant.colorSlug) ?? product.colorways[0];
     const qty = Math.max(1, Math.min(10, Math.floor(line.quantity)));
     if (variant.stock < qty) return { ok: false, code: "STOCK", detail: `${product.name.en} ${variant.size}` };
     items.push({
@@ -40,12 +41,12 @@ export function buildOrderItems(
       sku: variant.sku,
       slug: product.slug,
       name: product.name,
-      colorName: product.color.name,
+      colorName: colorway.name,
       size: variant.size,
       quantity: qty,
       unitPrice: product.price,
       lineTotal: product.price * qty,
-      image: product.images[0]?.url ?? "",
+      image: colorway.images[0]?.url ?? product.images[0]?.url ?? "",
     });
   }
   return { ok: true, items };

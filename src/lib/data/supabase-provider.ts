@@ -1,6 +1,6 @@
 import "server-only";
 import type {
-  AdminStats, ContactEnquiry, Customer, NewsletterSubscriber, Order, OrderStatus, Product, ProductImage,
+  AdminStats, Colorway, ContactEnquiry, Customer, NewsletterSubscriber, Order, OrderStatus, Product, ProductImage,
   ProductVariant, SiteContent, SiteSettings, Category, Collection,
 } from "@/lib/types";
 import { ALL_SIZES } from "@/lib/types";
@@ -15,11 +15,14 @@ type Row = Record<string, any>;
 
 function toProduct(row: Row): Product {
   const variants: ProductVariant[] = (row.product_variants ?? [])
-    .map((v: Row) => ({ id: v.id, sku: v.sku, size: v.size, stock: v.stock }))
+    .map((v: Row) => ({ id: v.id, sku: v.sku, colorSlug: v.color_slug || row.color_slug, size: v.size, stock: v.stock }))
     .sort((a: ProductVariant, b: ProductVariant) => ALL_SIZES.indexOf(a.size) - ALL_SIZES.indexOf(b.size));
   const images: ProductImage[] = (row.product_images ?? [])
     .map((i: Row) => ({ id: i.id, url: i.url, alt: i.alt ?? { en: "", ar: "" }, kind: i.kind, sortOrder: i.sort_order }))
     .sort((a: ProductImage, b: ProductImage) => a.sortOrder - b.sortOrder);
+  const colorways: Colorway[] = Array.isArray(row.colorways) && row.colorways.length
+    ? row.colorways
+    : [{ slug: row.color_slug, name: row.color_name, hex: row.color_hex, images }];
   return {
     id: row.id,
     sku: row.sku,
@@ -32,9 +35,10 @@ function toProduct(row: Row): Product {
     price: Number(row.price),
     compareAtPrice: row.compare_at_price === null ? null : Number(row.compare_at_price),
     currency: "QAR",
-    color: { slug: row.color_slug, name: row.color_name, hex: row.color_hex },
-    sizes: variants.map((v) => v.size),
-    images,
+    color: { slug: colorways[0].slug, name: colorways[0].name, hex: colorways[0].hex },
+    colorways,
+    sizes: Array.from(new Set(variants.map((v) => v.size))),
+    images: colorways[0].images ?? images,
     variants,
     featured: row.featured,
     newArrival: row.new_arrival,
@@ -109,12 +113,13 @@ export function createSupabaseProvider(): DataProvider {
       const { error } = await db().from("products").upsert({
         id: p.id, sku: p.sku, slug: p.slug, name: p.name, description: p.description, details: p.details,
         category_id: p.categoryId, price: p.price, compare_at_price: p.compareAtPrice ?? null,
-        color_slug: p.color.slug, color_name: p.color.name, color_hex: p.color.hex,
+        color_slug: p.color.slug, color_name: p.color.name, color_hex: p.color.hex, colorways: p.colorways,
         featured: p.featured, new_arrival: p.newArrival, status: p.status,
         seo_title: p.seo.title, seo_description: p.seo.description,
       });
       if (error) throw error;
-      await db().from("product_variants").upsert(p.variants.map((v) => ({ id: v.id, product_id: p.id, sku: v.sku, size: v.size, stock: v.stock })));
+      await db().from("product_variants").delete().eq("product_id", p.id).not("id", "in", `(${p.variants.map((v) => `"${v.id}"`).join(",")})`);
+      await db().from("product_variants").upsert(p.variants.map((v) => ({ id: v.id, product_id: p.id, sku: v.sku, color_slug: v.colorSlug, size: v.size, stock: v.stock })));
       await db().from("product_images").delete().eq("product_id", p.id);
       if (p.images.length) await db().from("product_images").insert(p.images.map((i) => ({ id: i.id, product_id: p.id, url: i.url, alt: i.alt, kind: i.kind, sort_order: i.sortOrder })));
       return (await this.getProductById(p.id))!;

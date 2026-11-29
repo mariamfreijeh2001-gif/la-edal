@@ -6,14 +6,17 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { useQuickView } from "@/lib/store/quick-view";
 import { formatPrice, cn } from "@/lib/utils";
-import { isInStock, isLowStock } from "@/lib/catalogue";
+import { isInStock, isLowStock, colorwayInStock } from "@/lib/catalogue";
+import { useState } from "react";
 import type { Product } from "@/lib/types";
 import { WishlistButton } from "./WishlistButton";
 
 export function ProductCard({ product, index = 0, priority = false }: { product: Product; index?: number; priority?: boolean }) {
   const { locale, dict } = useI18n();
   const openQuickView = useQuickView((s) => s.open);
-  const [front, second] = product.images;
+  const [preview, setPreview] = useState(product.colorways[0]?.slug);
+  const colorway = product.colorways.find((c) => c.slug === preview) ?? product.colorways[0];
+  const [front, second] = colorway?.images ?? product.images;
   const inStock = isInStock(product);
   const low = isLowStock(product);
   const to = href(locale, `/products/${product.slug}`);
@@ -52,15 +55,25 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           </button>
         </div>
         <div className="mt-4 flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <h3 className="font-display text-[15px] leading-snug text-green">{product.name[locale]}</h3>
-            <p className="mt-1 flex items-center gap-2 text-xs text-stone">
-              <span className="inline-block h-2.5 w-2.5 rounded-full border border-line" style={{ backgroundColor: product.color.hex }} aria-hidden />
-              {product.color.name[locale]}
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone">
+              <span className="flex items-center gap-1.5" role="group" aria-label={dict.common.colour}>
+                {product.colorways.slice(0, 5).map((c) => (
+                  <button
+                    key={c.slug} type="button" aria-label={c.name[locale]} aria-pressed={c.slug === colorway.slug}
+                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPreview(c.slug); }}
+                    className={cn("h-3.5 w-3.5 rounded-full border-2 transition-transform hover:scale-110", c.slug === colorway.slug ? "border-green" : "border-ivory shadow-[0_0_0_1px_var(--color-line)]", !colorwayInStock(product, c.slug) && "opacity-50")}
+                    style={{ backgroundColor: c.hex }}
+                  />
+                ))}
+              </span>
+              <span>{colorway.name[locale]}</span>
+              {product.colorways.length > 1 && <span className="hidden text-stone/70 sm:inline">· {product.colorways.length} {dict.product.colours}</span>}
               {low && inStock && <span className="text-bordeaux">· {dict.common.lowStock}</span>}
-            </p>
+            </div>
           </div>
-          <p className="font-latin text-sm text-green">{formatPrice(product.price, locale)}</p>
+          <p className="shrink-0 font-latin text-sm text-green">{formatPrice(product.price, locale)}</p>
         </div>
       </Link>
     </Reveal>

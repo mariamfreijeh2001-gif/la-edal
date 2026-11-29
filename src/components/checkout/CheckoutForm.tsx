@@ -72,7 +72,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
 
       <form action={action} className="mt-10 grid gap-14 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate>
         <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="lines" value={JSON.stringify(lines.map((l) => ({ productId: l.productId, variantId: l.variantId, slug: l.slug, size: l.size, quantity: l.quantity })))} />
+        <input type="hidden" name="lines" value={JSON.stringify(lines.map((l) => ({ productId: l.productId, variantId: l.variantId, slug: l.slug, colorSlug: l.colorSlug, size: l.size, quantity: l.quantity })))} />
         <input type="hidden" name="shippingMethodId" value={shipping} />
         <input type="hidden" name="paymentMethod" value={payment} />
 

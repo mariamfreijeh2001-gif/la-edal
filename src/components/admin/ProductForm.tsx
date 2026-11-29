@@ -33,8 +33,28 @@ export function ProductForm({ product, categories, saved }: { product: Product |
             ))}
           </div>
         </Card>
-        <Card title="Photography">
-          <Textarea label="Image URLs (one per line, first = main)" name="images" rows={4} mono defaultValue={p?.images.map((i) => i.url).join("\n") ?? ""} hint="Upload to /public/products/<slug>/ or the Supabase 'products' storage bucket, then paste the paths. 3:4 ratio, WebP recommended." />
+        <Card title="Colourways, photography and inventory">
+          <p className="mb-5 text-xs text-stone">Each colour has its own photography and its own stock per size. Leave a colourway name empty to omit it. Upload images to /public/products/&lt;slug&gt;/&lt;colour&gt;/ or the Supabase bucket and paste the paths (3:4, WebP).</p>
+          <div className="space-y-6">
+            {[0, 1, 2, 3].map((i) => {
+              const c = p?.colorways[i];
+              return (
+                <fieldset key={i} className="border border-line p-4">
+                  <legend className="px-2 text-xs uppercase tracking-[0.16em] text-stone">Colourway {i + 1}{i === 0 ? " (default)" : ""}</legend>
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    <Input label="Colour name (EN)" name={`cw_${i}_name_en`} defaultValue={c?.name.en} required={i === 0} />
+                    <Input label="Colour name (AR)" name={`cw_${i}_name_ar`} defaultValue={c?.name.ar} className="[&_input]:font-arabic [&_input]:text-right" />
+                    <Input label="Swatch (hex)" name={`cw_${i}_hex`} defaultValue={c?.hex ?? (i === 0 ? "#1F3F34" : "")} />
+                    <input type="hidden" name={`cw_${i}_slug`} value={c?.slug ?? ""} readOnly />
+                    <Textarea label="Image paths (one per line, first = main)" name={`cw_${i}_images`} rows={3} mono defaultValue={c?.images.map((img) => img.url).join("\n") ?? ""} className="sm:col-span-3" />
+                    <div className="sm:col-span-3 grid grid-cols-3 gap-3">
+                      {SIZES.map((s) => <Input key={s} label={`Stock ${s}`} name={`cw_${i}_stock_${s}`} type="number" defaultValue={p?.variants.find((v) => v.colorSlug === c?.slug && v.size === s)?.stock ?? 0} />)}
+                    </div>
+                  </div>
+                </fieldset>
+              );
+            })}
+          </div>
         </Card>
         <Card title="SEO">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -61,18 +81,8 @@ export function ProductForm({ product, categories, saved }: { product: Product |
             <Checkbox label="New arrival" name="newArrival" defaultChecked={p?.newArrival} />
           </div>
         </Card>
-        <Card title="Colour">
-          <div className="space-y-4">
-            <Input label="Colour name (EN)" name="colorName_en" defaultValue={p?.color.name.en} required />
-            <Input label="Colour name (AR)" name="colorName_ar" defaultValue={p?.color.name.ar} required className="[&_input]:font-arabic [&_input]:text-right" />
-            <Input label="Swatch (hex)" name="colorHex" defaultValue={p?.color.hex ?? "#1F3F34"} required />
-          </div>
-        </Card>
-        <Card title="Inventory per size">
-          <div className="grid grid-cols-3 gap-3">
-            {SIZES.map((s) => <Input key={s} label={s} name={`stock_${s}`} type="number" defaultValue={p?.variants.find((v) => v.size === s)?.stock ?? 0} />)}
-          </div>
-          <p className="mt-3 text-xs text-stone">Sizes are defined centrally in lib/types.ts (currently {SIZES.join(", ")}).</p>
+        <Card title="Sizes">
+          <p className="text-xs text-stone">Sizes are defined centrally in lib/types.ts (currently {SIZES.join(", ")}). Stock is entered per colourway on the left.</p>
         </Card>
         <button type="submit" disabled={pending} className="btn-primary w-full">{pending ? "Saving…" : "Save product"}</button>
       </div>

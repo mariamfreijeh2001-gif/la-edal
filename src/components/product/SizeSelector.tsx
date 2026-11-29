@@ -1,25 +1,34 @@
 "use client";
+import { useI18n } from "@/components/providers/I18nProvider";
+import { stockFor } from "@/lib/catalogue";
 import { cn } from "@/lib/utils";
-import type { Product, Size } from "@/lib/types";
+import { SIZES, type Product, type Size } from "@/lib/types";
 
-export function SizeSelector({ product, value, onChange, error }: { product: Product; value: Size | null; onChange: (s: Size) => void; error?: string | null }) {
+/** Size buttons reflect the stock of the selected colourway; sizes with no stock in that colour are struck through. */
+export function SizeSelector({ product, colorSlug, value, onChange, error }: { product: Product; colorSlug: string; value: Size | null; onChange: (s: Size) => void; error?: string | null }) {
+  const { dict } = useI18n();
+  const sizes = SIZES.filter((s) => product.variants.some((v) => v.size === s));
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
-        {product.variants.map((v) => {
-          const out = v.stock <= 0;
-          const selected = value === v.size;
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={dict.common.size}>
+        {sizes.map((size) => {
+          const stock = stockFor(product, colorSlug, size);
+          const out = stock <= 0;
+          const selected = value === size;
+          const low = stock > 0 && stock <= 2;
           return (
             <button
-              key={v.id} type="button" role="radio" aria-checked={selected} disabled={out}
-              onClick={() => onChange(v.size)}
+              key={size} type="button" role="radio" aria-checked={selected} disabled={out}
+              aria-label={out ? `${size} — ${dict.common.soldOut}` : low ? `${size} — ${dict.common.lowStock}` : size}
+              onClick={() => onChange(size)}
               className={cn(
                 "relative min-w-12 border px-4 py-2.5 font-latin text-sm transition-colors",
                 selected ? "border-green bg-green text-ivory" : "border-line text-green hover:border-green",
                 out && "cursor-not-allowed text-stone/60 line-through hover:border-line",
               )}
             >
-              {v.size}
+              {size}
+              {low && !selected && <span aria-hidden className="absolute -end-1 -top-1 h-2 w-2 rounded-full bg-bordeaux" />}
             </button>
           );
         })}

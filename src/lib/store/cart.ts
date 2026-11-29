@@ -6,6 +6,7 @@ import type { CartLine, Size } from "@/lib/types";
 export interface BagLine extends CartLine {
   name: { en: string; ar: string };
   colorName: { en: string; ar: string };
+  colorHex?: string;
   price: number;
   image: string;
   maxQty: number;

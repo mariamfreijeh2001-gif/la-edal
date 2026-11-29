@@ -9,10 +9,12 @@ import { useRecentlyViewed } from "@/lib/store/recently-viewed";
 import { formatPrice } from "@/lib/utils";
 import type { Product, Size } from "@/lib/types";
 import { SizeSelector } from "./SizeSelector";
+import { ColorSelector } from "./ColorSelector";
+import { getColorway, stockFor, colorwayInStock } from "@/lib/catalogue";
 import { WishlistButton } from "./WishlistButton";
 import { useAddToBag } from "./useAddToBag";
 
-export function PurchasePanel({ product }: { product: Product }) {
+export function PurchasePanel({ product, colorSlug, onColorChange }: { product: Product; colorSlug: string; onColorChange: (slug: string) => void }) {
   const { locale, dict } = useI18n();
   const router = useRouter();
   const addToBag = useAddToBag();
@@ -21,19 +23,29 @@ export function PurchasePanel({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
-  const inStock = product.variants.some((v) => v.stock > 0);
-  const maxQty = size ? Math.min(10, product.variants.find((v) => v.size === size)?.stock ?? 1) : 10;
+  const colorway = getColorway(product, colorSlug);
+  void colorway;
+  const inStock = colorwayInStock(product, colorSlug);
+  const maxQty = size ? Math.min(10, stockFor(product, colorSlug, size) || 1) : 10;
+  const selectColor = (slug: string) => {
+    onColorChange(slug);
+    // Size drives colour and colour drives size: if the chosen size is not
+    // available in the new colour, clear it so the customer picks again.
+    if (size && stockFor(product, slug, size) <= 0) { setSize(null); setError(dict.product.notInSizeHint.replace("{size}", size)); }
+    else setError(null);
+    setQty(1);
+  };
 
   useEffect(() => { push(product.slug); }, [product.slug, push]);
 
   const validate = () => { if (!size) { setError(dict.product.selectSize); return false; } return true; };
   const onAdd = () => {
     if (!validate() || !size) return;
-    if (addToBag(product, size, qty)) { setAdded(true); setTimeout(() => setAdded(false), 2200); }
+    if (addToBag(product, colorSlug, size, qty)) { setAdded(true); setTimeout(() => setAdded(false), 2200); }
   };
   const onBuy = () => {
     if (!validate() || !size) return;
-    if (addToBag(product, size, qty)) router.push(href(locale, "/checkout"));
+    if (addToBag(product, colorSlug, size, qty)) router.push(href(locale, "/checkout"));
   };
 
   return (
@@ -42,13 +54,12 @@ export function PurchasePanel({ product }: { product: Product }) {
       <h1 className="display-md mt-3 text-green">{product.name[locale]}</h1>
       <div className="mt-4 flex items-center justify-between">
         <p className="font-latin text-xl text-green">{formatPrice(product.price, locale)}</p>
-        <p className="text-xs text-stone">{dict.product.sku} <span className="font-latin">{product.sku}</span></p>
+        <p className="text-xs text-stone">{dict.product.sku} <span className="font-latin">{size ? (product.variants.find((v) => v.colorSlug === colorSlug && v.size === size)?.sku ?? product.sku) : product.sku}</span></p>
       </div>
       <div className="gold-rule mt-6" />
 
       <div className="mt-7">
-        <p className="field-label flex items-center gap-2">{dict.product.colourLabel}<span className="normal-case tracking-normal text-stone">— {product.color.name[locale]}</span></p>
-        <span role="img" className="inline-block h-8 w-8 rounded-full border-2 border-ivory shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: product.color.hex }} aria-label={product.color.name[locale]} />
+        <ColorSelector product={product} value={colorSlug} size={size} onChange={selectColor} />
       </div>
 
       <div className="mt-7">
@@ -56,7 +67,7 @@ export function PurchasePanel({ product }: { product: Product }) {
           <span className="field-label mb-0">{dict.common.size}</span>
           <Link href={href(locale, "/size-guide")} className="inline-flex items-center gap-1.5 text-xs text-stone underline-offset-4 hover:text-bordeaux hover:underline"><RulerIcon className="h-4 w-4" />{dict.common.findYourSize}</Link>
         </div>
-        <SizeSelector product={product} value={size} onChange={(s) => { setSize(s); setError(null); setQty(1); }} error={error} />
+        <SizeSelector product={product} colorSlug={colorSlug} value={size} onChange={(s) => { setSize(s); setError(null); setQty(1); }} error={error} />
       </div>
 
       <div className="mt-7 flex items-center gap-6">

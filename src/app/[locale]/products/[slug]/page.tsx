@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Accordion } from "@/components/ui/Accordion";
-import { Gallery } from "@/components/product/Gallery";
-import { PurchasePanel } from "@/components/product/PurchasePanel";
+import { ProductView } from "@/components/product/ProductView";
 import { ProductCard } from "@/components/product/ProductCard";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
 import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
@@ -54,28 +53,24 @@ export default async function ProductPage({ params }: Props) {
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>
-      <section className="container-edel grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12 xl:gap-24">
-        <Gallery images={product.images} sampleNote={d.common.sampleBadge} />
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <PurchasePanel product={product} />
-          <div className="mt-10">
-            <Accordion
-              items={[
-                { title: d.product.description, content: <p>{product.description[locale]}</p> },
-                { title: d.product.details, content: (
-                  <ul className="space-y-2">
-                    {product.details.map((x, i) => <li key={i} className="flex items-start gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-gold" />{x[locale]}</li>)}
-                    <li className="flex items-start gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-gold" />{d.common.colour}: {product.color.name[locale]}</li>
-                  </ul>
-                ) },
-                { title: d.product.care, content: <p className="text-stone">{d.product.careNote}</p> },
-                { title: d.product.delivery, content: <p className="text-stone">{d.product.deliveryNote}</p> },
-              ]}
-            />
-            <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>
-          </div>
+      <ProductView product={product} sampleNote={d.common.sampleBadge}>
+        <div className="mt-10">
+          <Accordion
+            items={[
+              { title: d.product.description, content: <p>{product.description[locale]}</p> },
+              { title: d.product.details, content: (
+                <ul className="space-y-2">
+                  {product.details.map((x, i) => <li key={i} className="flex items-start gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-gold" />{x[locale]}</li>)}
+                  <li className="flex items-start gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-gold" />{d.common.colour}: {product.colorways.map((c) => c.name[locale]).join(" · ")}</li>
+                </ul>
+              ) },
+              { title: d.product.care, content: <p className="text-stone">{d.product.careNote}</p> },
+              { title: d.product.delivery, content: <p className="text-stone">{d.product.deliveryNote}</p> },
+            ]}
+          />
+          <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>
         </div>
-      </section>
+      </ProductView>
 
       <section className="bg-ivory-deep/60">
         <div className="container-edel py-16 lg:py-24">

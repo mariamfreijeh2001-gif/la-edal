@@ -133,11 +133,12 @@ Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the 
 ## Doha study and catalogue plan
 
 - `docs/DOHA_MARKET_AND_DESIGN_STUDY.md` — how luxury fashion is bought and worn in Doha, the customer profiles, the social calendar that should drive merchandising, what customers expect from a boutique website, the design direction behind the homepage, and the decisions the business must make before launch.
+- `docs/ORDERING_SCENARIOS.md` — every ordering scenario (finding, colour × size availability, bag, checkout, after-order, account, inventory, edge cases) with what the site does today and what still needs a decision.
 - `docs/CATALOGUE_PLAN.md` and `docs/catalogue-plan.csv` — the proposed category structure (including Kaftans & Jalabiyas and Bridal & Henna, defined but inactive in code), product attributes for coverage and occasion filtering, and a 52-item list across launch and two further seasons with names in both languages, colours, silhouettes and proposed fabrics. Prices are left blank on purpose.
 
 ## Replacing the sample catalogue
 
-1. Edit `src/lib/data/products.ts` (or use the admin Products module in Supabase mode). Each product carries bilingual name/description/details, colour, price, per-size stock, images and SEO fields.
+1. Edit `src/lib/data/products.ts` (or use the admin Products module). Each product carries bilingual name/description/details, one or more **colourways** (each with its own photography and per-size stock), price and SEO fields. Three sample dresses (Élodie, Celeste, Valentina) ship with three colourways each; their extra colours are recoloured samples in `public/products/<slug>/<colour>/`.
 2. Drop photography into `public/products/<slug>/` (3:4, WebP) or upload to the Supabase `products` bucket and paste the URLs.
 3. Sizes are defined once in `SIZES` in `src/lib/types.ts` (currently S, M, L; the database already accepts XS–XL).
 4. Hair care: the inactive `hair-care` category exists in `categories.ts`; set `isActive: true` and add products when ready.

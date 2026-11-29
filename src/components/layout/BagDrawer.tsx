@@ -60,7 +60,7 @@ export function BagDrawer() {
                         <div className="flex items-start justify-between gap-3">
                           <div>
                             <p className="font-display text-base text-green">{l.name[locale]}</p>
-                            <p className="mt-1 text-xs text-stone">{l.colorName[locale]} · {dict.common.size} {l.size}</p>
+                            <p className="mt-1 text-xs text-stone"><span className="inline-block h-2.5 w-2.5 rounded-full align-middle shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: l.colorHex }} /> {l.colorName[locale]} · {dict.common.size} {l.size}</p>
                           </div>
                           <p className="font-latin text-sm text-green">{formatPrice(l.price * l.quantity, locale)}</p>
                         </div>

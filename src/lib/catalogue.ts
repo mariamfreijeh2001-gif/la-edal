@@ -1,4 +1,4 @@
-import type { Product, Size } from "@/lib/types";
+import type { Colorway, Product, ProductVariant, Size } from "@/lib/types";
 
 export type SortKey = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -35,7 +35,7 @@ export function applyFilters(products: Product[], f: CatalogueFilters) {
   let list = f.q ? searchProducts(products, f.q) : [...products];
   if (f.categories?.length) list = list.filter((p) => f.categories!.includes(p.categorySlug));
   if (f.sizes?.length) list = list.filter((p) => p.variants.some((v) => f.sizes!.includes(v.size) && v.stock > 0));
-  if (f.colors?.length) list = list.filter((p) => f.colors!.includes(p.color.slug));
+  if (f.colors?.length) list = list.filter((p) => p.colorways.some((c) => f.colors!.includes(c.slug) && p.variants.some((v) => v.colorSlug === c.slug && v.stock > 0)));
   if (typeof f.minPrice === "number") list = list.filter((p) => p.price >= f.minPrice!);
   if (typeof f.maxPrice === "number") list = list.filter((p) => p.price <= f.maxPrice!);
   switch (f.sort) {
@@ -68,4 +68,23 @@ export function isInStock(p: Product) {
 export function isLowStock(p: Product) {
   const total = p.variants.reduce((s, v) => s + v.stock, 0);
   return total > 0 && total <= 3;
+}
+
+/* ── Colour × size helpers ─────────────────────────────────────────────── */
+export function getColorway(p: Product, slug?: string | null): Colorway {
+  return p.colorways.find((c) => c.slug === slug) ?? p.colorways[0];
+}
+export function variantFor(p: Product, colorSlug: string, size: Size): ProductVariant | undefined {
+  return p.variants.find((v) => v.colorSlug === colorSlug && v.size === size);
+}
+/** Stock of a size within a colourway (0 when the combination does not exist). */
+export function stockFor(p: Product, colorSlug: string, size: Size) {
+  return variantFor(p, colorSlug, size)?.stock ?? 0;
+}
+export function colorwayInStock(p: Product, colorSlug: string) {
+  return p.variants.some((v) => v.colorSlug === colorSlug && v.stock > 0);
+}
+/** Colourways that still have the given size. */
+export function colorsForSize(p: Product, size: Size) {
+  return p.colorways.filter((c) => stockFor(p, c.slug, size) > 0);
 }

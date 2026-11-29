@@ -45,7 +45,7 @@ export function BagPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <Link href={href(locale, `/products/${l.slug}`)} className="font-display text-lg text-green hover:text-bordeaux">{l.name[locale]}</Link>
-                    <p className="mt-1.5 text-sm text-stone">{dict.common.colour}: {l.colorName[locale]}</p>
+                    <p className="mt-1.5 flex items-center gap-2 text-sm text-stone">{dict.common.colour}: <span className="inline-block h-3 w-3 rounded-full shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: l.colorHex }} />{l.colorName[locale]}</p>
                     <p className="text-sm text-stone">{dict.common.size}: <span className="font-latin">{l.size}</span></p>
                     <p className="mt-1 font-latin text-sm text-stone">{formatPrice(l.price, locale)}</p>
                   </div>
