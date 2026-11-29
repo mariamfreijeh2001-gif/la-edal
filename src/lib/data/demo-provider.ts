@@ -33,20 +33,29 @@ function emptyStore(): StoreShape {
 }
 
 let memory: StoreShape | null = null;
+let memoryMtime = 0;
 let persistable = true;
 
+/**
+ * Reads the JSON store. Production bundles keep a separate module instance per
+ * route, so the cache is keyed on the file's modification time: any write made
+ * by another route (a server action, the admin) is picked up on the next read.
+ */
 function load(): StoreShape {
-  if (memory) return memory;
   try {
     if (fs.existsSync(STORE_FILE)) {
+      const mtime = fs.statSync(STORE_FILE).mtimeMs;
+      if (memory && mtime === memoryMtime) return memory;
       const parsed = JSON.parse(fs.readFileSync(STORE_FILE, "utf8")) as StoreShape;
       memory = { ...emptyStore(), ...parsed };
+      memoryMtime = mtime;
       return memory;
     }
   } catch (err) {
+    if (memory) return memory;
     console.warn("[la-edel] Could not read demo store, starting fresh:", err);
   }
-  memory = emptyStore();
+  if (!memory) memory = emptyStore();
   return memory;
 }
 
@@ -57,6 +66,7 @@ function save() {
     const tmp = `${STORE_FILE}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(memory, null, 2));
     fs.renameSync(tmp, STORE_FILE);
+    memoryMtime = fs.statSync(STORE_FILE).mtimeMs;
   } catch (err) {
     // Read-only filesystems (e.g. serverless): keep data in memory for the process lifetime.
     persistable = false;
