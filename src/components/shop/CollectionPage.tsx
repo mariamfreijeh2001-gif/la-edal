@@ -72,6 +72,7 @@ export async function CollectionPage(props: CollectionPageProps) {
         <div className="mt-10 flex gap-12">
           <Suspense><FilterSidebar {...filterProps} /></Suspense>
           <div className="min-w-0 flex-1">
+            <h2 className="sr-only">{countLabel}</h2>
             {products.length === 0 ? (
               <div className="flex flex-col items-center py-24 text-center">
                 <p className="font-display text-2xl text-green">{d.shop.empty}</p>

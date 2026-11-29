@@ -31,25 +31,26 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row-reverse lg:gap-4">
+      <div className="relative w-full">
       <div
         className="group relative aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-ivory-deep"
         onMouseMove={onMove} onClick={() => setZoom(true)}
         role="button" aria-label={dict.product.zoom} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setZoom(true)}
       >
-        {images.map((i, idx) => (
-          <div key={i.id} className={cn("absolute inset-0 transition-opacity duration-500", idx === active ? "opacity-100" : "pointer-events-none opacity-0")} aria-hidden={idx !== active}>
-            <Image
-              src={i.url} alt={i.alt[locale]} fill priority={idx === 0} sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.6]"
-              style={{ transformOrigin: origin }}
-            />
-          </div>
-        ))}
-        <span className="pointer-events-none absolute end-4 top-4 rounded-full bg-ivory/80 p-2 text-green opacity-0 transition-opacity group-hover:opacity-100"><ZoomIcon className="h-4 w-4" /></span>
-        <span className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone [dir=rtl]_&:tracking-normal">{sampleNote}</span>
-        <div className="absolute bottom-3 end-3 flex gap-1.5 lg:hidden">
-          {images.map((i, idx) => <span key={i.id} className={cn("h-1.5 w-1.5 rounded-full", idx === active ? "bg-green" : "bg-ivory/80")} />)}
+        {/* Only the active image is mounted (keeps the product page light); a short fade covers the change. */}
+        <div key={img.id} className="absolute inset-0 animate-fade-in motion-reduce:animate-none">
+          <Image
+            src={img.url} alt={img.alt[locale]} fill priority={active === 0} sizes="(max-width: 1024px) 100vw, 55vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.6]"
+            style={{ transformOrigin: origin }}
+          />
         </div>
+        <span className="pointer-events-none absolute end-4 top-4 rounded-full bg-ivory/80 p-2 text-green opacity-0 transition-opacity group-hover:opacity-100"><ZoomIcon className="h-4 w-4" /></span>
+      </div>
+      <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone [dir=rtl]_&:tracking-normal">{sampleNote}</span>
+      <div aria-hidden className="pointer-events-none absolute bottom-3 end-3 flex gap-1.5 lg:hidden">
+        {images.map((i, idx) => <span key={i.id} className={cn("h-1.5 w-1.5 rounded-full", idx === active ? "bg-green" : "bg-ivory/80")} />)}
+      </div>
       </div>
       <ul className="flex gap-3 overflow-x-auto no-scrollbar lg:w-20 lg:flex-col">
         {images.map((i, idx) => (

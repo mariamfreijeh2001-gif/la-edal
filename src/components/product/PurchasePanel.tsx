@@ -48,7 +48,7 @@ export function PurchasePanel({ product }: { product: Product }) {
 
       <div className="mt-7">
         <p className="field-label flex items-center gap-2">{dict.product.colourLabel}<span className="normal-case tracking-normal text-stone">— {product.color.name[locale]}</span></p>
-        <span className="inline-block h-8 w-8 rounded-full border-2 border-ivory shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: product.color.hex }} aria-label={product.color.name[locale]} />
+        <span role="img" className="inline-block h-8 w-8 rounded-full border-2 border-ivory shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: product.color.hex }} aria-label={product.color.name[locale]} />
       </div>
 
       <div className="mt-7">

@@ -72,7 +72,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
         <div className="mt-16 flex flex-col items-center gap-6 border-t border-gold/30 pt-8 sm:flex-row sm:justify-between">
           <p className="text-xs text-ivory/60">{fmt(d.footer.copyright, { year: new Date().getFullYear() })}</p>
           <Monogram className="h-9 w-9 text-gold/80" />
-          <p className="text-xs text-ivory/50">{d.footer.demoNotice}</p>
+          <p className="text-xs text-ivory/70">{d.footer.demoNotice}</p>
         </div>
       </div>
     </footer>

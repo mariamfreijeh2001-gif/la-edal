@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: Props) {
                 { title: d.product.delivery, content: <p className="text-stone">{d.product.deliveryNote}</p> },
               ]}
             />
-            <p className="mt-6 text-xs text-stone/80">{d.product.sampleNote}</p>
+            <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>
           </div>
         </div>
       </section>

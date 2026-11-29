@@ -16,6 +16,9 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
 
   return (
     <section className="relative min-h-[88svh] overflow-hidden bg-green-deep text-ivory lg:min-h-[92vh]">
+      {/* React hoists these to <head>: the LCP image starts downloading before CSS and JS, per breakpoint. */}
+      {portrait && <link rel="preload" as="image" media="(max-width: 767px)" imageSrcSet={portrait.srcSet} imageSizes="100vw" fetchPriority="high" />}
+      <link rel="preload" as="image" media="(min-width: 768px)" imageSrcSet={landscape.srcSet} imageSizes="100vw" fetchPriority="high" />
       <div className="absolute inset-0 animate-hero-zoom motion-reduce:animate-none">
         <picture>
           {portrait && <source media="(max-width: 767px)" srcSet={portrait.srcSet} sizes="100vw" />}
