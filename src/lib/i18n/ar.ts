@@ -133,6 +133,8 @@ export const ar: Dictionary = {
     newsletterSuccess: "أهلًا بكِ في عالم لا إيدل. دعوتكِ في طريقها إليكِ.",
     newsletterError: "يرجى إدخال بريد إلكتروني صحيح.",
     heroLocation: "الدوحة · قطر",
+    heroAccent: "فستان، من كلّ الزوايا",
+    heroViews: "الزوايا",
     scroll: "مرّري للأسفل",
     marquee: ["الأناقة في كلّ تفصيل", "سهرة · مناسبات · كلّ يوم", "صُمّم للدوحة", "LA EDEL"],
     momentsEyebrow: "إطلالة لكلّ لحظة",

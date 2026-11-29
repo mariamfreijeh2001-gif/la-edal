@@ -1,4 +1,4 @@
-import { Castoro_Titling, Jost, Amiri } from "next/font/google";
+import { Castoro_Titling, Jost, Amiri, Cormorant_Garamond } from "next/font/google";
 
 export const castoro = Castoro_Titling({
   weight: "400",
@@ -22,4 +22,14 @@ export const amiri = Amiri({
   preload: false, // loaded on demand by Arabic pages only
 });
 
-export const fontVariables = `${castoro.variable} ${jost.variable} ${amiri.variable}`;
+/** Italian editorial accent: an italic serif for whispered phrases and numerals. */
+export const cormorant = Cormorant_Garamond({
+  weight: ["400", "500"],
+  style: ["italic"],
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  display: "swap",
+  preload: false,
+});
+
+export const fontVariables = `${castoro.variable} ${jost.variable} ${amiri.variable} ${cormorant.variable}`;

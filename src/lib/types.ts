@@ -233,6 +233,8 @@ export interface HomepageBanner {
   ctaHref: string;
   image: string;
   imagePortrait?: string;
+  /** Optional additional views (e.g. profile, back) cross-faded in the hero. */
+  frames?: Array<{ image: string; label: Localized }>;
   active: boolean;
 }
 

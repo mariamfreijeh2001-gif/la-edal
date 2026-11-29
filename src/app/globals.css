@@ -23,6 +23,9 @@
   --font-display: var(--font-castoro), "Castoro Titling", Georgia, serif;
   --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
   --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", serif;
+  --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --color-travertine: #e9e1d3;
+  --color-marble: #f4efe6;
 
   --tracking-brand: 0.3em;
   --tracking-eyebrow: 0.22em;
@@ -161,3 +164,21 @@
 .hero-plane-text { transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0); }
 .hero-light { background: radial-gradient(600px circle at calc(50% + var(--mx) * 30%) calc(50% + var(--my) * 30%), rgb(194 160 98 / 0.18), transparent 60%); mix-blend-mode: screen; }
 @media (prefers-reduced-motion: reduce) { .hero-plane { transform: none !important; transition: none; } .hero-light { display: none; } }
+
+/* ── Italian touch: accent italics, marble, arches ───────────────────────── */
+.accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0.01em; }
+[dir="rtl"] .accent { font-family: var(--font-arabic); font-style: normal; }
+.numeral { font-family: var(--font-accent); font-style: italic; letter-spacing: 0.08em; }
+.texture-marble {
+  background-color: var(--color-marble);
+  background-image:
+    radial-gradient(1200px 500px at 10% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(900px 600px at 90% 100%, rgb(194 160 98 / 0.08), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+.arch { border-radius: 999px 999px 0 0 / 60% 60% 0 0; }
+.arch-sm { border-radius: 999px 999px 0 0 / 40% 40% 0 0; }
+.hero-frames { position: absolute; inset: 0; }
+.hero-frames > picture { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease-luxe); }
+.hero-frames > picture.is-active { opacity: 1; }
+.hero-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

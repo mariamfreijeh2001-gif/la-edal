@@ -24,7 +24,7 @@ export function ContentForm({ content }: { content: SiteContent }) {
             <Input label="Button label (AR)" name="hero_cta_ar" defaultValue={hero.ctaLabel.ar} className="[&_input]:font-arabic [&_input]:text-right" />
             <Input label="Button link" name="hero_href" defaultValue={hero.ctaHref} hint="Path without language prefix, e.g. /shop" />
             <Input label="Image (landscape)" name="hero_image" defaultValue={hero.image} />
-            <Input label="Image (portrait, mobile)" name="hero_image_portrait" defaultValue={hero.imagePortrait ?? ""} />
+            <Input label="Image (portrait, mobile)" name="hero_image_portrait" defaultValue={hero.imagePortrait ?? ""} hint={hero.frames?.length ? `Additional views cross-faded in the hero: ${hero.frames.map((f) => f.image).join(", ")} (edit in src/lib/data/settings.ts)` : undefined} />
           </div>
         </Card>
       )}

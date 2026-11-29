@@ -20,7 +20,7 @@ export function SignatureMarquee({ locale }: { locale: Locale }) {
         {[0, 1].map((k) => (
           <div key={k} className="flex shrink-0 items-center">
             {items.map((t, i) => (
-              <span key={`${k}-${i}`} className="flex items-center gap-8 px-8 font-display text-[12px] uppercase tracking-[0.3em] text-green [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm">
+              <span key={`${k}-${i}`} className={`flex items-center gap-8 px-8 text-green ${i % 2 ? "accent text-lg normal-case tracking-normal" : "font-display text-[12px] uppercase tracking-[0.3em] [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm"}`}>
                 {t}<Monogram className="h-3.5 w-3.5 text-gold" />
               </span>
             ))}
@@ -35,12 +35,12 @@ export function SignatureMarquee({ locale }: { locale: Locale }) {
 export function BrandIntro({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
-    <section className="relative overflow-hidden bg-ivory">
+    <section className="texture-marble relative overflow-hidden">
       <Monogram className="watermark -start-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 text-green" />
       <div className="container-edel relative py-24 lg:py-36">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,2fr)_1fr]">
           <ImageReveal className="float-stamp hidden lg:block">
-            <div className="relative mx-auto aspect-[3/4] w-44 overflow-hidden border-[6px] border-white shadow-[0_30px_60px_-30px_rgba(31,63,52,0.45)]">
+            <div className="arch relative mx-auto aspect-[3/4] w-44 overflow-hidden border-[6px] border-white shadow-[0_30px_60px_-30px_rgba(31,63,52,0.45)]">
               <Image src="/products/amelie/02.webp" alt="" fill sizes="176px" className="object-cover" />
             </div>
           </ImageReveal>
@@ -53,7 +53,7 @@ export function BrandIntro({ locale }: { locale: Locale }) {
             <Link href={href(locale, "/about")} className="btn-outline mt-10">{d.common.discoverStory}</Link>
           </Reveal>
           <ImageReveal delay={0.15} className="float-stamp hidden lg:block [animation-delay:-3s]">
-            <div className="relative mx-auto aspect-[3/4] w-44 translate-y-10 overflow-hidden border-[6px] border-white shadow-[0_30px_60px_-30px_rgba(31,63,52,0.45)]">
+            <div className="arch relative mx-auto aspect-[3/4] w-44 translate-y-10 overflow-hidden border-[6px] border-white shadow-[0_30px_60px_-30px_rgba(31,63,52,0.45)]">
               <Image src="/products/valentina/02.webp" alt="" fill sizes="176px" className="object-cover" />
             </div>
           </ImageReveal>
@@ -90,10 +90,10 @@ export function ShopByCollection({ locale, categories }: { locale: Locale; categ
             return (
               <Reveal key={c.id} delay={i * 0.12} as="div" className={i === 1 ? "md:-mt-10" : i === 2 ? "md:mt-10" : ""}>
                 <Link href={href(locale, `/${c.slug}`)} className="group block">
-                  <ImageReveal className="gold-frame relative aspect-[4/5] overflow-hidden bg-green-deep">
+                  <ImageReveal className="arch relative aspect-[4/5] overflow-hidden bg-green-deep">
                     <Image src={collectionImages[c.slug] ?? c.image} alt={text.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-[center_15%] transition-transform duration-[1600ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-green-deep/80 via-green-deep/10 to-transparent" />
-                    <span className="absolute start-6 top-6 font-latin text-[11px] tracking-[0.3em] text-gold-soft">0{i + 1}</span>
+                    <span className="numeral absolute start-1/2 top-8 -translate-x-1/2 text-xl text-gold-soft">{["I", "II", "III"][i]}</span>
                     <div className="absolute inset-x-0 bottom-0 p-7">
                       <h3 className="gold-line-draw inline-block font-display text-2xl text-ivory">{text.title}</h3>
                     </div>
@@ -115,12 +115,12 @@ const momentImages = ["/products/florence/01.webp", "/products/elodie/01.webp", 
 export function DressForTheMoment({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
-    <section className="bg-ivory">
+    <section className="bg-travertine/40">
       <div className="container-edel py-20 lg:py-28">
         <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
           <Reveal>
-            <p className="eyebrow">{d.home.momentsEyebrow}</p>
-            <h2 className="display-lg mt-4 text-green">{d.home.momentsTitle}</h2>
+            <p className="accent text-xl text-gold-ink">{d.home.momentsEyebrow}</p>
+            <h2 className="display-lg mt-3 text-green">{d.home.momentsTitle}</h2>
           </Reveal>
           <Reveal delay={0.1}><p className="lede max-w-lg lg:ms-auto">{d.home.momentsBody}</p></Reveal>
         </div>
@@ -128,11 +128,11 @@ export function DressForTheMoment({ locale }: { locale: Locale }) {
           {d.home.moments.map((m, i) => (
             <Reveal key={m.title} as="li" delay={i * 0.08} className="w-[72vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
               <Link href={href(locale, m.href)} className="group block">
-                <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
+                <div className="arch-sm relative aspect-[3/4] overflow-hidden bg-ivory-deep">
                   <Image src={momentImages[i]} alt={m.title} fill sizes="(max-width: 1024px) 72vw, 25vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-green-deep/75 via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                    <p className="font-latin text-[10px] tracking-[0.3em] text-gold-soft">0{i + 1}</p>
+                    <p className="numeral text-lg text-gold-soft">{["I", "II", "III", "IV"][i]}</p>
                     <h3 className="mt-2 font-display text-xl">{m.title}</h3>
                     <p className="mt-1 text-xs text-ivory/80">{m.body}</p>
                   </div>
@@ -211,8 +211,8 @@ export function DetailsReel({ locale }: { locale: Locale }) {
     <section className="overflow-hidden bg-ivory">
       <div className="container-edel pt-20 lg:pt-28">
         <Reveal className="max-w-xl">
-          <p className="eyebrow">{d.home.detailsEyebrow}</p>
-          <h2 className="display-lg mt-4 text-green">{d.home.detailsTitle}</h2>
+          <p className="accent text-xl text-gold-ink">{d.home.detailsEyebrow}</p>
+          <h2 className="display-lg mt-3 text-green">{d.home.detailsTitle}</h2>
           <p className="lede mt-4">{d.home.detailsBody}</p>
         </Reveal>
       </div>
@@ -281,6 +281,7 @@ export function Services({ locale }: { locale: Locale }) {
             return (
               <Reveal key={s.title} as="li" delay={i * 0.08} className="bg-ivory p-8 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold text-gold"><Icon className="h-5 w-5" /></span>
+                <span className="numeral mt-3 block text-sm text-gold-ink">{["I", "II", "III", "IV"][i]}</span>
                 <h3 className="mt-5 font-display text-lg text-green">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone">{s.body}</p>
               </Reveal>
@@ -296,7 +297,7 @@ export function Services({ locale }: { locale: Locale }) {
 export function Philosophy({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
-    <section className="relative overflow-hidden bg-green-mist/60">
+    <section className="texture-marble relative overflow-hidden">
       <Monogram className="watermark -end-32 -top-20 h-[460px] w-[460px] text-green" />
       <div className="container-edel relative py-24 text-center lg:py-32">
         <Reveal className="mx-auto max-w-3xl">

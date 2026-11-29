@@ -132,6 +132,8 @@ export const en = {
     newsletterSuccess: "Welcome to the world of LA EDEL. Your invitation is on its way.",
     newsletterError: "Please enter a valid email address.",
     heroLocation: "Doha · Qatar",
+    heroAccent: "a gown, seen in the round",
+    heroViews: "Views",
     scroll: "Scroll",
     marquee: ["Elegance in Every Detail", "Evening · Occasion · Everyday", "Designed for Doha", "LA EDEL"],
     momentsEyebrow: "Dress for the Moment",
