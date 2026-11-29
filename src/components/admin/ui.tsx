@@ -52,7 +52,7 @@ export function Input({ label, name, defaultValue, type = "text", hint, required
   return (
     <div className={className}>
       <label htmlFor={name} className="field-label">{label}</label>
-      <input id={name} name={name} type={type} defaultValue={defaultValue} required={required} step={step} className="field" />
+      <input id={name} name={name} type={type} defaultValue={defaultValue} required={required} step={step} dir={className?.includes("font-arabic") ? "rtl" : undefined} className="field" />
       {hint && <p className="mt-1 text-xs text-stone">{hint}</p>}
     </div>
   );
@@ -62,7 +62,7 @@ export function Textarea({ label, name, defaultValue, rows = 4, hint, className,
   return (
     <div className={className}>
       <label htmlFor={name} className="field-label">{label}</label>
-      <textarea id={name} name={name} defaultValue={defaultValue} rows={rows} className={cn("field", mono && "font-mono text-xs")} />
+      <textarea id={name} name={name} defaultValue={defaultValue} rows={rows} dir={className?.includes("font-arabic") ? "rtl" : undefined} className={cn("field", mono && "font-mono text-xs")} />
       {hint && <p className="mt-1 text-xs text-stone">{hint}</p>}
     </div>
   );
