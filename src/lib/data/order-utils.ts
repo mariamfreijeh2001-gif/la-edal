@@ -1,0 +1,65 @@
+import type { CartLine, Locale, Order, OrderItem, Product, SiteSettings } from "@/lib/types";
+
+export function generateOrderNumber() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 6; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
+  return `LE-${s}`;
+}
+
+/**
+ * Build order items from cart lines using *server-side* product data. Prices
+ * come from the catalogue, never from the client. Returns an error code when
+ * a product, variant or stock level does not allow the purchase.
+ */
+export function buildOrderItems(
+  lines: CartLine[],
+  products: Map<string, Product>,
+): { ok: true; items: OrderItem[] } | { ok: false; code: "EMPTY" | "STOCK" | "PRODUCT"; detail?: string } {
+  if (!lines.length) return { ok: false, code: "EMPTY" };
+  const items: OrderItem[] = [];
+  // Merge duplicate lines (same variant) so stock is checked once.
+  const merged = new Map<string, CartLine>();
+  for (const line of lines) {
+    const key = line.variantId;
+    const existing = merged.get(key);
+    if (existing) existing.quantity += line.quantity;
+    else merged.set(key, { ...line });
+  }
+  for (const line of merged.values()) {
+    const product = products.get(line.productId);
+    if (!product || product.status !== "active") return { ok: false, code: "PRODUCT", detail: line.productId };
+    const variant = product.variants.find((v) => v.id === line.variantId);
+    if (!variant || variant.size !== line.size) return { ok: false, code: "PRODUCT", detail: line.variantId };
+    const qty = Math.max(1, Math.min(10, Math.floor(line.quantity)));
+    if (variant.stock < qty) return { ok: false, code: "STOCK", detail: `${product.name.en} ${variant.size}` };
+    items.push({
+      id: `${line.variantId}-${items.length + 1}`,
+      productId: product.id,
+      variantId: variant.id,
+      sku: variant.sku,
+      slug: product.slug,
+      name: product.name,
+      colorName: product.color.name,
+      size: variant.size,
+      quantity: qty,
+      unitPrice: product.price,
+      lineTotal: product.price * qty,
+      image: product.images[0]?.url ?? "",
+    });
+  }
+  return { ok: true, items };
+}
+
+export function computeTotals(items: OrderItem[], settings: SiteSettings, shippingMethodId: string) {
+  const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
+  const method = settings.shippingMethods.find((m) => m.id === shippingMethodId && m.enabled);
+  if (!method) return null;
+  const threshold = settings.freeShippingThreshold;
+  const shippingFee = threshold !== null && subtotal >= threshold ? 0 : method.fee;
+  return { subtotal, shippingFee, total: subtotal + shippingFee, method };
+}
+
+export function orderLocaleName(order: Order, locale: Locale) {
+  return order.shippingMethodName[locale] || order.shippingMethodName.en;
+}

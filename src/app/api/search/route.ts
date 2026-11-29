@@ -1,0 +1,23 @@
+import { NextResponse } from "next/server";
+import { getProvider } from "@/lib/data/provider";
+import { isLocale } from "@/lib/i18n/config";
+import { searchProducts } from "@/lib/catalogue";
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const q = (searchParams.get("q") ?? "").trim().slice(0, 80);
+  const localeParam = searchParams.get("locale");
+  const locale = isLocale(localeParam) ? localeParam : "en";
+  if (q.length < 2) return NextResponse.json([]);
+  const provider = await getProvider();
+  const products = await provider.listProducts();
+  const hits = searchProducts(products, q).slice(0, 9).map((p) => ({
+    slug: p.slug,
+    name: p.name[locale],
+    color: p.color.name[locale],
+    price: p.price,
+    image: p.images[0]?.url ?? "",
+    category: p.categorySlug,
+  }));
+  return NextResponse.json(hits, { headers: { "Cache-Control": "no-store" } });
+}

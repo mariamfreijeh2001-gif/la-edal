@@ -1,0 +1,161 @@
+# LA EDEL — Luxury Fashion E-Commerce
+
+A bilingual (English / العربية) luxury fashion storefront and administration dashboard for **LA EDEL**, built as a digital extension of the brand's Packaging System: deep Edel Green, Bordeaux accents, fine gold details, the original wordmark and LE monogram.
+
+> **Status: demonstration build.** The catalogue holds 12 sample dresses at a placeholder price (QAR 100) in three sizes (S, M, L), with AI-generated sample photography. Checkout is a *test checkout* — no payment is taken. Search-engine indexing is off. See [Remaining business configuration](#remaining-business-configuration) before launch.
+
+---
+
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS v4 with brand tokens in `src/app/globals.css` |
+| Motion | Framer Motion (respects `prefers-reduced-motion`) |
+| Validation | Zod (server actions) |
+| State | Zustand (bag, wishlist, recently viewed — persisted in the browser) |
+| Data | Supabase (Postgres, Auth, Storage) **or** a zero-config demo provider |
+| Fonts | Castoro Titling (headings / wordmark), Jost (body), Amiri (Arabic) via `next/font` |
+| Deploy | Vercel-compatible |
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local   # optional — the site runs without it
+npm run dev
+```
+
+Open <http://localhost:3000> — you are redirected to `/en` or `/ar` based on your saved preference or browser language.
+
+| Route | Purpose |
+| --- | --- |
+| `/en`, `/ar` | Storefront (every page exists in both languages) |
+| `/admin` | Administration dashboard (see [Admin access](#admin-access)) |
+| `/sitemap.xml`, `/robots.txt` | Generated; robots disallows everything until indexing is enabled |
+
+### Scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm run db:seed` | Seed Supabase with the sample catalogue, settings and content |
+
+## Two data modes
+
+The storefront and admin talk to a single `DataProvider` interface (`src/lib/data/provider.ts`).
+
+**Demo mode (default).** With no Supabase variables, products come from `src/lib/data/products.ts` and everything written at runtime — orders, enquiries, newsletter sign-ups, settings and admin product edits — is kept in `.data/store.json` (git-ignored). On read-only hosting it falls back to memory for the life of the process. This is what you get on a fresh clone.
+
+**Supabase mode.** Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; the same interface reads and writes Postgres with server-side price validation and atomic stock reservation.
+
+### Database setup (Supabase)
+
+1. Create a project at supabase.com.
+2. Run the migrations in order, in the SQL editor or with the Supabase CLI:
+   - `supabase/migrations/0001_schema.sql` — tables for products, variants, images, categories, collections, profiles, addresses, carts, wishlists, orders, order items, payments, inventory movements, newsletter subscribers, contact enquiries, site settings and content; the `reserve_stock()` function.
+   - `supabase/migrations/0002_rls.sql` — Row Level Security policies (public read of the active catalogue, customers see their own data, admins write) and the public `products` storage bucket.
+3. Seed the sample data:
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… npm run db:seed
+   ```
+4. Create an admin: sign a user up through Supabase Auth, then `ADMIN_EMAIL=you@example.com npm run db:seed` (or set `role = 'admin'` on their row in `profiles`).
+
+Orders are only ever created by server code using the service role, so prices and stock cannot be manipulated from the browser.
+
+## Admin access
+
+`/admin` is protected by a signed, HTTP-only session cookie (HMAC-SHA256, 12 h) checked both in the middleware and in every admin page/action.
+
+- **Supabase mode** — sign in with an email/password user whose profile role is `admin`.
+- **Demo mode** — sign in with `ADMIN_DEMO_PASSWORD`. In development, if that variable is unset, the password `laedel-admin` is used and shown on the login page. In production the variable is required and `ADMIN_SESSION_SECRET` must be set.
+
+Modules: dashboard (orders, sales, pending/completed, inventory alerts, activity), products (create / edit / archive, bilingual fields, images, per-size stock, SEO), orders (search, filter, status and payment updates with timeline notes; cancelling returns stock), customers (derived from orders, with history), website content (hero banner, policy templates with "approved" flags), enquiries, newsletter (CSV export) and settings (shipping methods and fees, payment methods, business and contact details, social links, indexing, announcement bar).
+
+## Environment variables
+
+See `.env.example`.
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | production | Canonical URLs, sitemap, Open Graph |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | — | `true` opens the site to search engines and enables Product JSON-LD. Keep `false` until approved. |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase mode | Browser + server auth clients |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase mode | Server only — never exposed to the browser |
+| `ADMIN_SESSION_SECRET` | production | ≥ 16 random characters |
+| `ADMIN_DEMO_PASSWORD` | demo mode in production | Admin password when Supabase auth is not used |
+| `PAYMENT_PROVIDER`, `PAYMENT_PUBLIC_KEY`, `PAYMENT_SECRET_KEY` | later | Reserved for the payment integration |
+
+## Project structure
+
+```
+src/
+  app/
+    [locale]/            storefront routes (en, ar) — layout, home, shop, categories, products/[slug],
+                         bag, checkout, order-confirmation, order-tracking, account, wishlist,
+                         about, experience, contact, faq, size-guide, (policies)/…
+    admin/               dashboard, products, orders, customers, content, enquiries, subscribers, settings
+    actions/             server actions: checkout, contact, newsletter, tracking
+    api/                 search and product lookup endpoints
+    sitemap.ts, robots.ts
+  components/            brand (logo, loader), layout, home, shop, product, checkout, content, admin, motion, ui
+  lib/
+    data/                products.ts (sample catalogue), categories.ts, settings.ts, provider.ts,
+                         demo-provider.ts, supabase-provider.ts, order-utils.ts
+    i18n/                en.ts, ar.ts dictionaries, config, helpers
+    store/               zustand stores (bag, wishlist, recently viewed, quick view)
+    seo/                 metadata and JSON-LD helpers
+    admin-auth.ts        signed admin sessions
+    validation.ts        zod schemas (Qatar phone, checkout, contact)
+  middleware.ts          locale routing + admin protection
+supabase/                migrations and seed script
+public/
+  brand/                 wordmark.svg, monogram.svg, lockup.svg (vectors extracted from the brand PDF), tissue-tile.svg
+  packaging/             packaging visuals extracted from the brand PDF
+  campaign/              hero and editorial imagery
+  products/<slug>/       sample product photography (01 front, 02–03 details)
+```
+
+## Brand system
+
+Tokens live in `src/app/globals.css` (`@theme`): `green #1F3F34`, `bordeaux #6B2131`, `gold #C2A062`, warm ivory canvas, plus display/body/arabic font variables. Reusable classes: `display-xl/lg/md`, `eyebrow`, `lede`, `btn-primary/gold/bordeaux/outline/outline-light`, `field`, `gold-rule`, `texture-linen`, `wordmark`, `monogram`.
+
+The wordmark and monogram are rendered through CSS masks from the extracted vector files so they take `currentColor` without ever being retyped or stretched.
+
+## Localisation
+
+Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the middleware, and sets `lang`/`dir` on `<html>`. All copy is in `src/lib/i18n/en.ts` and `ar.ts` (same shape, type-checked). Product, category, settings and policy text is stored as `{ en, ar }` pairs. Prices keep Latin digits in both languages (`QAR 100` / `100 ر.ق`). `hreflang` alternates are emitted on every page.
+
+## Replacing the sample catalogue
+
+1. Edit `src/lib/data/products.ts` (or use the admin Products module in Supabase mode). Each product carries bilingual name/description/details, colour, price, per-size stock, images and SEO fields.
+2. Drop photography into `public/products/<slug>/` (3:4, WebP) or upload to the Supabase `products` bucket and paste the URLs.
+3. Sizes are defined once in `SIZES` in `src/lib/types.ts` (currently S, M, L; the database already accepts XS–XL).
+4. Hair care: the inactive `hair-care` category exists in `categories.ts`; set `isActive: true` and add products when ready.
+
+## Remaining business configuration
+
+Nothing below has been invented; each item is a placeholder to be confirmed by the business and then entered in **Admin → Settings / Website content** or the dictionaries:
+
+- Real products, prices, photography, fabric compositions and care instructions.
+- Delivery areas, fees, timings and any complimentary-delivery threshold.
+- Payment provider and merchant credentials (card / wallets / cash on delivery); until then every order is flagged `test`.
+- Returns and exchange periods, refund conditions; shipping, privacy and terms wording; legal entity details.
+- Contact email, WhatsApp, business location, Instagram / TikTok links.
+- `NEXT_PUBLIC_SITE_URL`, then `NEXT_PUBLIC_ALLOW_INDEXING=true` once the above is approved.
+- Customer accounts (Supabase Auth magic link is wired on the Account page once Supabase variables exist).
+- Transactional email (order confirmation) — not yet connected to a mail provider.
+
+## Deployment (Vercel)
+
+1. Import the repository, framework preset *Next.js*.
+2. Add the environment variables above (`NEXT_PUBLIC_SITE_URL`, `ADMIN_SESSION_SECRET`, Supabase keys or `ADMIN_DEMO_PASSWORD`).
+3. Deploy. In demo mode on Vercel the JSON store is in-memory per instance, so use Supabase for anything beyond previews.
+
+## Quality checks run
+
+`npm run typecheck`, `npm run lint`, `npm run build`, a Playwright end-to-end pass (size validation, bag drawer, quick view, filtered search, test checkout and order creation, order tracking, contact form, Arabic newsletter, admin sign-in and order status update) and visual review of every page in English and Arabic at desktop and mobile widths.

@@ -1,0 +1,269 @@
+export type Locale = "en" | "ar";
+export type Localized = { en: string; ar: string };
+
+/** Three sizes for the demonstration catalogue; extend here (e.g. XS, XL) when the real size range is confirmed. */
+export const SIZES = ["S", "M", "L"] as const;
+export const ALL_SIZES = ["XS", "S", "M", "L", "XL"] as const;
+export type Size = (typeof ALL_SIZES)[number];
+
+export type CategoryKind = "dresses" | "hair-care";
+
+export interface Category {
+  id: string;
+  slug: string;
+  kind: CategoryKind;
+  name: Localized;
+  description: Localized;
+  image: string;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface Collection {
+  id: string;
+  slug: string;
+  name: Localized;
+  description: Localized;
+  image: string;
+  productIds: string[];
+  isActive: boolean;
+}
+
+export interface ProductImage {
+  id: string;
+  url: string;
+  alt: Localized;
+  kind: "front" | "back" | "detail";
+  sortOrder: number;
+}
+
+export interface ProductVariant {
+  id: string;
+  sku: string;
+  size: Size;
+  /** Units available. Demo stock — not a verified inventory figure. */
+  stock: number;
+}
+
+export interface ProductColor {
+  slug: string;
+  name: Localized;
+  hex: string;
+}
+
+export type ProductStatus = "active" | "draft" | "archived";
+
+export interface Product {
+  id: string;
+  sku: string;
+  slug: string;
+  name: Localized;
+  description: Localized;
+  /** Short editable bullet points ("Product details"). */
+  details: Localized[];
+  categoryId: string;
+  categorySlug: string;
+  price: number;
+  compareAtPrice?: number | null;
+  currency: "QAR";
+  color: ProductColor;
+  sizes: Size[];
+  images: ProductImage[];
+  variants: ProductVariant[];
+  featured: boolean;
+  newArrival: boolean;
+  status: ProductStatus;
+  seo: { title: Localized; description: Localized };
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "processing"
+  | "shipped"
+  | "delivered"
+  | "cancelled"
+  | "refunded";
+
+export type PaymentStatus = "unpaid" | "test" | "authorised" | "paid" | "refunded" | "failed";
+export type PaymentMethodType = "cod" | "card" | "wallet";
+
+export interface OrderItem {
+  id: string;
+  productId: string;
+  variantId: string;
+  sku: string;
+  slug: string;
+  name: Localized;
+  colorName: Localized;
+  size: Size;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+  image: string;
+}
+
+export interface Address {
+  fullName: string;
+  phone: string;
+  area: string;
+  zone?: string;
+  street: string;
+  building: string;
+  apartment?: string;
+  notes?: string;
+  country: "QA";
+}
+
+export interface Order {
+  id: string;
+  number: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethodType;
+  paymentReference?: string | null;
+  customerId?: string | null;
+  email: string;
+  locale: Locale;
+  shippingAddress: Address;
+  shippingMethodId: string;
+  shippingMethodName: Localized;
+  items: OrderItem[];
+  subtotal: number;
+  shippingFee: number;
+  total: number;
+  currency: "QAR";
+  isTest: boolean;
+  notes?: string;
+  timeline: Array<{ at: string; status: OrderStatus | "created" | "note"; note?: string }>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Customer {
+  id: string;
+  email: string;
+  fullName: string;
+  phone?: string;
+  locale: Locale;
+  ordersCount: number;
+  totalSpent: number;
+  createdAt: string;
+  lastOrderAt?: string;
+}
+
+export interface ShippingMethod {
+  id: string;
+  name: Localized;
+  description: Localized;
+  fee: number;
+  /** Free text, approved by the business — e.g. "2–4 working days". Empty until confirmed. */
+  estimate: Localized;
+  enabled: boolean;
+  sortOrder: number;
+}
+
+export interface PaymentMethodConfig {
+  id: string;
+  type: PaymentMethodType;
+  name: Localized;
+  description: Localized;
+  /** e.g. "stripe", "tap", "myfatoorah", "qpay", "cod". Provider integration lives in lib/payments. */
+  provider: string;
+  enabled: boolean;
+  /** When false, checkout creates orders with paymentStatus "test". */
+  live: boolean;
+  sortOrder: number;
+}
+
+export interface SiteSettings {
+  currency: "QAR";
+  freeShippingThreshold: number | null;
+  shippingMethods: ShippingMethod[];
+  paymentMethods: PaymentMethodConfig[];
+  business: {
+    legalName: string;
+    tradeName: string;
+    email: string;
+    phone: string;
+    whatsapp: string;
+    addressLine: string;
+    city: string;
+    country: string;
+    crNumber: string;
+    vatNumber: string;
+  };
+  social: {
+    instagram: string;
+    tiktok: string;
+    snapchat: string;
+    pinterest: string;
+  };
+  seo: {
+    /** Keep false until real products and business details are approved. */
+    allowIndexing: boolean;
+    siteUrl: string;
+  };
+  announcement: Localized;
+  updatedAt: string;
+}
+
+export interface HomepageBanner {
+  id: string;
+  eyebrow: Localized;
+  title: Localized;
+  body: Localized;
+  ctaLabel: Localized;
+  ctaHref: string;
+  image: string;
+  imagePortrait?: string;
+  active: boolean;
+}
+
+export interface SiteContent {
+  banners: HomepageBanner[];
+  featuredCollectionSlugs: string[];
+  policies: Record<"shipping" | "returns" | "privacy" | "terms", { title: Localized; body: Localized; approved: boolean; updatedAt: string }>;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  locale: Locale;
+  consent: boolean;
+  createdAt: string;
+}
+
+export interface ContactEnquiry {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  subject: string;
+  orderNumber?: string;
+  message: string;
+  locale: Locale;
+  status: "new" | "read" | "replied" | "closed";
+  createdAt: string;
+}
+
+export interface CartLine {
+  productId: string;
+  variantId: string;
+  slug: string;
+  size: Size;
+  quantity: number;
+}
+
+export interface AdminStats {
+  totalOrders: number;
+  totalSales: number;
+  pendingOrders: number;
+  completedOrders: number;
+  lowStockVariants: Array<{ product: Localized; sku: string; size: Size; stock: number }>;
+  recentOrders: Order[];
+  recentEnquiries: ContactEnquiry[];
+  subscribers: number;
+}

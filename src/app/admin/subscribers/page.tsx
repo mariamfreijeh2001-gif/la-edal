@@ -1,0 +1,21 @@
+import { requireAdmin } from "@/lib/admin-session";
+import { getProvider } from "@/lib/data/provider";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { PageTitle, Table, Td, when } from "@/components/admin/ui";
+
+export default async function AdminSubscribers() {
+  const session = await requireAdmin();
+  const provider = await getProvider();
+  const subs = await provider.listSubscribers();
+  const csv = `data:text/csv;charset=utf-8,${encodeURIComponent(["email,locale,consent,created_at", ...subs.map((s) => `${s.email},${s.locale},${s.consent},${s.createdAt}`)].join("\n"))}`;
+  return (
+    <AdminShell session={session} providerName={provider.name}>
+      <PageTitle eyebrow="Marketing" title={`Newsletter subscribers (${subs.length})`} action={<a href={csv} download="la-edel-subscribers.csv" className="btn-outline">Export CSV</a>} />
+      {subs.length === 0 ? <p className="text-sm text-stone">No subscribers yet.</p> : (
+        <Table head={["Email", "Language", "Consent", "Joined"]}>
+          {subs.map((s) => <tr key={s.id}><Td>{s.email}</Td><Td>{s.locale.toUpperCase()}</Td><Td>{s.consent ? "Yes" : "No"}</Td><Td className="text-xs text-stone">{when(s.createdAt)}</Td></tr>)}
+        </Table>
+      )}
+    </AdminShell>
+  );
+}

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* LA EDEL brand palette — from the Packaging System, page 10 */
+  --color-green: #1f3f34;
+  --color-green-deep: #16302a;
+  --color-green-soft: #2a5245;
+  --color-green-mist: #e9eeeb;
+  --color-bordeaux: #6b2131;
+  --color-bordeaux-deep: #521826;
+  --color-bordeaux-soft: #8a3a4b;
+  --color-gold: #c2a062;
+  --color-gold-soft: #d9c293;
+  --color-gold-deep: #a98849;
+  --color-ivory: #f7f3ec;
+  --color-ivory-deep: #efe9df;
+  --color-ivory-dark: #e5ddcf;
+  --color-ink: #1e1e1c;
+  --color-stone: #7a756d;
+  --color-line: #ddd5c6;
+
+  --font-display: var(--font-castoro), "Castoro Titling", Georgia, serif;
+  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", serif;
+
+  --tracking-brand: 0.3em;
+  --tracking-eyebrow: 0.22em;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.9s var(--ease-luxe) both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  [dir="rtl"] body { font-family: var(--font-arabic); font-weight: 400; line-height: 1.85; }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; line-height: 1.15; }
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .font-display { font-family: var(--font-arabic); letter-spacing: 0; line-height: 1.4; }
+  /* The Latin wordmark and prices stay in their Latin faces in both languages */
+  [dir="rtl"] .font-latin { font-family: var(--font-body); }
+  [dir="rtl"] .font-latin-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+  ::selection { background: var(--color-gold-soft); color: var(--color-green-deep); }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  img { color: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-edel { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply font-body text-[11px] font-normal uppercase tracking-[0.22em] text-gold; }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 13px; }
+  .display-xl { @apply font-display text-[2.4rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-[4.25rem]; }
+  .display-lg { @apply font-display text-3xl leading-[1.15] sm:text-4xl lg:text-5xl; }
+  .display-md { @apply font-display text-2xl leading-[1.2] sm:text-3xl lg:text-4xl; }
+  .lede { @apply text-base leading-relaxed text-stone sm:text-lg; }
+  .gold-rule { @apply h-px w-16 bg-gold; }
+  .btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] transition-all duration-500 ease-[var(--ease-luxe)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  [dir="rtl"] .btn, [dir="rtl"] .btn-primary, [dir="rtl"] .btn-gold, [dir="rtl"] .btn-bordeaux, [dir="rtl"] .btn-outline, [dir="rtl"] .btn-outline-light, [dir="rtl"] .btn-ghost { letter-spacing: 0; font-size: 14px; }
+  .btn-primary { @apply border-green bg-green text-ivory hover:bg-green-deep hover:border-green-deep; }
+  .btn-gold { @apply border-gold bg-gold text-green-deep hover:bg-gold-deep hover:border-gold-deep; }
+  .btn-bordeaux { @apply border-bordeaux bg-bordeaux text-ivory hover:bg-bordeaux-deep hover:border-bordeaux-deep; }
+  .btn-outline { @apply border-green text-green hover:bg-green hover:text-ivory; }
+  .btn-outline-light { @apply border-ivory/70 text-ivory hover:bg-ivory hover:text-green; }
+  .btn-ghost { @apply border-transparent px-0 text-green hover:text-bordeaux; }
+  .link-underline { @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100; }
+  .nav-link { @apply text-[12px] uppercase tracking-[0.2em] text-green transition-colors hover:text-bordeaux; }
+  [dir="rtl"] .nav-link { letter-spacing: 0; font-size: 15px; }
+  .field { @apply w-full border border-line bg-white/70 px-4 py-3 text-sm text-ink placeholder:text-stone/70 transition-colors focus:border-green focus:bg-white focus:outline-none; }
+  .field-label { @apply mb-1.5 block text-[11px] uppercase tracking-[0.18em] text-green; }
+  [dir="rtl"] .field-label { letter-spacing: 0; font-size: 13px; }
+  .card-surface { @apply bg-white/60 border border-line; }
+  .gold-frame { @apply relative before:pointer-events-none before:absolute before:inset-3 before:border before:border-gold/60; }
+  .texture-linen { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .wordmark, .monogram { display: inline-block; background-color: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
+  .wordmark { mask-image: url("/brand/wordmark.svg"); -webkit-mask-image: url("/brand/wordmark.svg"); aspect-ratio: 138 / 18.5; }
+  .monogram { mask-image: url("/brand/monogram.svg"); -webkit-mask-image: url("/brand/monogram.svg"); aspect-ratio: 1 / 1; }
+  .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/brand/tissue-tile.svg"); background-size: 96px 96px; }
+  .skeleton { @apply bg-[linear-gradient(90deg,#efe9df_25%,#f7f3ec_50%,#efe9df_75%)] bg-[length:200%_100%] animate-shimmer; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

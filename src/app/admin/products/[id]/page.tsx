@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireAdmin } from "@/lib/admin-session";
+import { getProvider } from "@/lib/data/provider";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { PageTitle } from "@/components/admin/ui";
+import { ProductForm } from "@/components/admin/ProductForm";
+
+export default async function EditProduct({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
+  const session = await requireAdmin();
+  const { id } = await params;
+  const { saved } = await searchParams;
+  const provider = await getProvider();
+  const product = await provider.getProductById(id);
+  if (!product) notFound();
+  const categories = (await provider.listCategories()).filter((c) => c.kind === "dresses");
+  return (
+    <AdminShell session={session} providerName={provider.name}>
+      <PageTitle eyebrow="Catalogue" title={product.name.en} action={<Link href={`/en/products/${product.slug}`} target="_blank" className="btn-outline">View on storefront</Link>} />
+      <ProductForm product={product} categories={categories} saved={saved === "1"} />
+    </AdminShell>
+  );
+}

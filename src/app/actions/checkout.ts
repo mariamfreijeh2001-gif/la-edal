@@ -1,0 +1,49 @@
+"use server";
+import { cookies } from "next/headers";
+import { getProvider } from "@/lib/data/provider";
+import { checkoutSchema } from "@/lib/validation";
+import { LAST_ORDER_COOKIE } from "@/lib/constants";
+
+export type CheckoutState =
+  | { status: "idle" }
+  | { status: "error"; code?: "EMPTY" | "STOCK" | "PRODUCT" | "SHIPPING" | "PAYMENT" | "VALIDATION"; fieldErrors?: Record<string, string> }
+  | { status: "success"; number: string };
+
+
+export async function placeOrder(_prev: CheckoutState, formData: FormData): Promise<CheckoutState> {
+  let lines: unknown = [];
+  try { lines = JSON.parse(String(formData.get("lines") ?? "[]")); } catch { lines = []; }
+  const parsed = checkoutSchema.safeParse({
+    email: formData.get("email"), phone: formData.get("phone"), fullName: formData.get("fullName"), area: formData.get("area"),
+    zone: formData.get("zone"), street: formData.get("street"), building: formData.get("building"), apartment: formData.get("apartment"),
+    notes: formData.get("notes"), shippingMethodId: formData.get("shippingMethodId"), paymentMethod: formData.get("paymentMethod"),
+    locale: formData.get("locale"), lines,
+  });
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] ?? "form");
+      if (!fieldErrors[key]) fieldErrors[key] = issue.message === "Required" ? "requiredField" : issue.message;
+    }
+    return { status: "error", code: fieldErrors.lines ? "EMPTY" : "VALIDATION", fieldErrors };
+  }
+  const d = parsed.data;
+  const provider = await getProvider();
+  const result = await provider.createOrder({
+    lines: d.lines,
+    email: d.email,
+    locale: d.locale,
+    shippingAddress: {
+      fullName: d.fullName, phone: d.phone, area: d.area, zone: d.zone || undefined, street: d.street, building: d.building,
+      apartment: d.apartment || undefined, notes: d.notes || undefined, country: "QA",
+    },
+    shippingMethodId: d.shippingMethodId,
+    paymentMethod: d.paymentMethod,
+  });
+  if (!result.ok) return { status: "error", code: result.code };
+  const jar = await cookies();
+  jar.set(LAST_ORDER_COOKIE, JSON.stringify({ number: result.order.number, email: result.order.email }), {
+    httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24,
+  });
+  return { status: "success", number: result.order.number };
+}
