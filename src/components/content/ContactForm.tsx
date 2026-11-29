@@ -1,6 +1,5 @@
 "use client";
 import { useActionState } from "react";
-import { motion } from "framer-motion";
 import { sendEnquiry, type ContactState } from "@/app/actions/contact";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { cn } from "@/lib/utils";
@@ -14,10 +13,10 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center border border-gold/50 bg-white/50 px-8 py-16 text-center">
+      <div className="flex animate-fade-up flex-col items-center border border-gold/50 bg-white/50 px-8 py-16 text-center motion-reduce:animate-none">
         <Monogram className="h-12 w-12 text-gold" />
         <p role="status" className="mt-6 font-display text-xl text-green">{dict.contact.success}</p>
-      </motion.div>
+      </div>
     );
   }
   const F = ({ name, label, type = "text", required = true, as = "input", children }: { name: string; label: string; type?: string; required?: boolean; as?: "input" | "textarea" | "select"; children?: React.ReactNode }) => {

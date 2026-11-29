@@ -19,6 +19,7 @@ export const amiri = Amiri({
   subsets: ["arabic", "latin"],
   variable: "--font-amiri",
   display: "swap",
+  preload: false, // loaded on demand by Arabic pages only
 });
 
 export const fontVariables = `${castoro.variable} ${jost.variable} ${amiri.variable}`;

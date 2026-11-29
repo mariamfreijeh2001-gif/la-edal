@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
-import { QuickView } from "@/components/product/QuickView";
+import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
 import { Reveal } from "@/components/motion/Reveal";
 import { getDictionary, href, fmt } from "@/lib/i18n";
 import { applyFilters, parseFilters } from "@/lib/catalogue";
@@ -63,8 +63,8 @@ export async function CollectionPage(props: CollectionPageProps) {
 
       <section className="container-edel py-10 lg:py-16">
         <div className="flex items-center justify-between border-b border-line pb-5">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{countLabel}</p>
-          <div className="flex items-center gap-6">
+          <p className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{countLabel}</p>
+          <div className="flex items-center gap-5 sm:gap-8">
             <Suspense><FilterDrawerButton {...filterProps} /></Suspense>
             <Suspense><SortSelect /></Suspense>
           </div>

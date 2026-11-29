@@ -16,7 +16,8 @@
   --color-ivory-deep: #efe9df;
   --color-ivory-dark: #e5ddcf;
   --color-ink: #1e1e1c;
-  --color-stone: #7a756d;
+  --color-stone: #655f57;
+  --color-gold-ink: #7f6230;
   --color-line: #ddd5c6;
 
   --font-display: var(--font-castoro), "Castoro Titling", Georgia, serif;
@@ -29,6 +30,10 @@
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-up: fade-up 0.9s var(--ease-luxe) both;
   --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-hero-zoom: hero-zoom 2.4s var(--ease-luxe) both;
+  /* "backwards" so no transform lingers on the page wrapper (keeps position:fixed children viewport-relative) */
+  --animate-page-enter: fade-up 0.6s var(--ease-luxe) backwards;
+  --animate-breathe: breathe 2.2s ease-in-out infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(18px); }
@@ -37,6 +42,14 @@
   @keyframes shimmer {
     from { background-position: -200% 0; }
     to { background-position: 200% 0; }
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.35; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1); }
   }
 }
 
@@ -67,7 +80,7 @@
 
 @layer components {
   .container-edel { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply font-body text-[11px] font-normal uppercase tracking-[0.22em] text-gold; }
+  .eyebrow { @apply font-body text-[11px] font-normal uppercase tracking-[0.22em] text-gold-ink; }
   [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 13px; }
   .display-xl { @apply font-display text-[2.4rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-[4.25rem]; }
   .display-lg { @apply font-display text-3xl leading-[1.15] sm:text-4xl lg:text-5xl; }
@@ -98,6 +111,19 @@
   .monogram { mask-image: url("/brand/monogram.svg"); -webkit-mask-image: url("/brand/monogram.svg"); aspect-ratio: 1 / 1; }
   .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/brand/tissue-tile.svg"); background-size: 96px 96px; }
   .skeleton { @apply bg-[linear-gradient(90deg,#efe9df_25%,#f7f3ec_50%,#efe9df_75%)] bg-[length:200%_100%] animate-shimmer; }
+  /* Scroll reveals (IntersectionObserver adds .is-visible) */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-luxe), transform 0.9s var(--ease-luxe); will-change: opacity, transform; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-img { opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--ease-luxe), transform 1.4s var(--ease-luxe); }
+  .reveal-img.is-visible { opacity: 1; transform: none; }
+  .no-js .reveal, .no-js .reveal-img { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal, .reveal-img { opacity: 1; transform: none; transition: none; } }
+  /* Drawers and overlays without JS animation libraries */
+  .drawer-backdrop { @apply fixed inset-0 z-50 bg-green-deep/60 backdrop-blur-[2px] transition-opacity duration-500; }
+  .drawer-panel { transition: transform 0.5s var(--ease-luxe), visibility 0s linear 0.5s; }
+  .drawer-panel.is-open { transition: transform 0.5s var(--ease-luxe), visibility 0s; visibility: visible; }
+  .fade-overlay { transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
+  .fade-overlay.is-open { transition: opacity 0.35s ease, visibility 0s; visibility: visible; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }

@@ -50,7 +50,7 @@ export function ShopByCollection({ locale, categories }: { locale: Locale; categ
               <Reveal key={c.id} delay={i * 0.12} as="div">
                 <Link href={href(locale, `/${c.slug}`)} className="group block">
                   <ImageReveal className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
-                    <Image src={collectionImages[c.slug] ?? c.image} alt={text.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]" />
+                    <Image src={collectionImages[c.slug] ?? c.image} alt={text.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-[center_15%] transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-green-deep/70 via-transparent to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-7 text-ivory">
                       <h3 className="font-display text-2xl">{text.title}</h3>

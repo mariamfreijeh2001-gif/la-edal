@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { Hero } from "@/components/home/Hero";
 import { Newsletter } from "@/components/home/Newsletter";
 import { BrandIntro, Campaign, NewArrivals, Philosophy, ShopByCollection, SignaturePackaging } from "@/components/home/HomeSections";
-import { QuickView } from "@/components/product/QuickView";
+import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -31,7 +31,7 @@ export default async function HomePage({ params }: Params) {
 
   return (
     <>
-      <Hero banner={banner} />
+      <Hero banner={banner} locale={locale} />
       <BrandIntro locale={locale} />
       <ShopByCollection locale={locale} categories={dressCategories} />
       <NewArrivals locale={locale} products={newArrivals.slice(0, 8)} />

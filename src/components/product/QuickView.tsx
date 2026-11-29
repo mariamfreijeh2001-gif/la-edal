@@ -41,7 +41,7 @@ export function QuickView() {
           <motion.div
             role="dialog" aria-modal="true" aria-label={product.name[locale]}
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-ivory sm:grid-cols-2"
+            className="gold-frame relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-ivory sm:grid-cols-2"
           >
             <button type="button" aria-label={dict.nav.close} onClick={close} className="absolute end-3 top-3 z-10 rounded-full bg-ivory/80 p-2 text-green"><CloseIcon className="h-5 w-5" /></button>
             <div className="relative aspect-[3/4] max-h-[45vh] bg-ivory-deep sm:max-h-none">

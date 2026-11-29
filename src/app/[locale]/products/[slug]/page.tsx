@@ -6,7 +6,7 @@ import { Gallery } from "@/components/product/Gallery";
 import { PurchasePanel } from "@/components/product/PurchasePanel";
 import { ProductCard } from "@/components/product/ProductCard";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
-import { QuickView } from "@/components/product/QuickView";
+import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
 import { Reveal } from "@/components/motion/Reveal";
 import { getProvider } from "@/lib/data/provider";
 import { findCategory } from "@/lib/data/categories";

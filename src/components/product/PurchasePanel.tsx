@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { MinusIcon, PlusIcon, RulerIcon, TruckIcon, CheckIcon } from "@/components/icons";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
@@ -71,13 +70,9 @@ export function PurchasePanel({ product }: { product: Product }) {
 
       <div className="mt-8 grid gap-3">
         <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary relative w-full overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
-            {added ? (
-              <motion.span key="added" className="inline-flex items-center gap-2" initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }}><CheckIcon className="h-4 w-4" />{dict.product.added}</motion.span>
-            ) : (
-              <motion.span key="add" initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }}>{inStock ? dict.common.addToBag : dict.common.soldOut}</motion.span>
-            )}
-          </AnimatePresence>
+          <span key={added ? "added" : "add"} className="inline-flex animate-fade-up items-center gap-2 motion-reduce:animate-none" style={{ animationDuration: "0.4s" }}>
+            {added ? <><CheckIcon className="h-4 w-4" />{dict.product.added}</> : inStock ? dict.common.addToBag : dict.common.soldOut}
+          </span>
         </button>
         <button type="button" onClick={onBuy} disabled={!inStock} className="btn-gold w-full">{dict.common.buyNow}</button>
         <WishlistButton productId={product.id} labelled className="mt-2 justify-center" />

@@ -8,7 +8,7 @@ import { I18nProvider } from "@/components/providers/I18nProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { BagDrawer } from "@/components/layout/BagDrawer";
+import { LazyBagDrawer as BagDrawer } from "@/components/layout/LazyBagDrawer";
 import { pageMetadata, SITE_URL } from "@/lib/seo/metadata";
 import { organisationJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";

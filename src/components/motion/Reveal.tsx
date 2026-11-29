@@ -1,43 +1,33 @@
 "use client";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-const variants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
+type Tag = "div" | "section" | "li" | "span" | "article" | "p";
 
-export function Reveal({
-  children, className, delay = 0, as = "div", once = true, amount = 0.2,
-}: { children: ReactNode; className?: string; delay?: number; as?: "div" | "section" | "li" | "span"; once?: boolean; amount?: number }) {
-  const reduce = useReducedMotion();
-  const Comp = (motion as unknown as Record<string, typeof motion.div>)[as] ?? motion.div;
-  return (
-    <Comp
-      className={className}
-      initial={reduce ? false : "hidden"}
-      whileInView="visible"
-      viewport={{ once, amount }}
-      variants={variants}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </Comp>
-  );
+function useInView(amount: number) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setShown(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setShown(true); io.disconnect(); }
+    }, { threshold: amount, rootMargin: "0px 0px -6% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [amount]);
+  return { ref, shown };
 }
 
-/** Image that reveals with a soft scale-down, as in editorial fashion sites. */
+/** Editorial fade-up reveal driven by IntersectionObserver and CSS transitions (no animation library). */
+export function Reveal({ children, className, delay = 0, as = "div", amount = 0.15 }: { children: ReactNode; className?: string; delay?: number; as?: Tag; amount?: number; once?: boolean }) {
+  const { ref, shown } = useInView(amount);
+  return createElement(as, { ref, className: cn("reveal", shown && "is-visible", className), style: delay ? { transitionDelay: `${delay}s` } : undefined }, children);
+}
+
+/** Image reveal with a soft scale-down. */
 export function ImageReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, scale: 1.06 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </motion.div>
-  );
+  const { ref, shown } = useInView(0.2);
+  return createElement("div", { ref, className: cn("reveal-img", shown && "is-visible", className), style: delay ? { transitionDelay: `${delay}s` } : undefined }, children);
 }

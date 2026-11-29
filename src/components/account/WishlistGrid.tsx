@@ -7,7 +7,7 @@ import { fmt } from "@/lib/i18n";
 import { useWishlist } from "@/lib/store/wishlist";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "@/components/product/ProductCard";
-import { QuickView } from "@/components/product/QuickView";
+import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
 import { Monogram } from "@/components/brand/Logo";
 
 export function WishlistGrid() {

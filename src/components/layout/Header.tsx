@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Wordmark } from "@/components/brand/Logo";
 import { BagIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown } from "@/components/icons";
 import { useI18n } from "@/components/providers/I18nProvider";
@@ -11,8 +10,10 @@ import { useWishlist } from "@/lib/store/wishlist";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/lib/types";
-import { MobileNav } from "./MobileNav";
-import { SearchOverlay } from "./SearchOverlay";
+import dynamic from "next/dynamic";
+
+const MobileNav = dynamic(() => import("./MobileNav").then((m) => m.MobileNav), { ssr: false });
+const SearchOverlay = dynamic(() => import("./SearchOverlay").then((m) => m.SearchOverlay), { ssr: false });
 
 export function Header({ categories }: { categories: Category[] }) {
   const { locale, dict } = useI18n();
@@ -20,6 +21,8 @@ export function Header({ categories }: { categories: Category[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [menuEver, setMenuEver] = useState(false);
+  const [searchEver, setSearchEver] = useState(false);
   const [dressesOpen, setDressesOpen] = useState(false);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const count = useCart(selectCount);
@@ -35,6 +38,8 @@ export function Header({ categories }: { categories: Category[] }) {
   }, []);
 
   useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
+  useEffect(() => { if (menuOpen) setMenuEver(true); }, [menuOpen]);
+  useEffect(() => { if (searchOpen) setSearchEver(true); }, [searchOpen]);
 
   const switchHref = `/${otherLocale(locale)}${stripLocale(pathname) === "/" ? "" : stripLocale(pathname)}`;
 
@@ -49,21 +54,19 @@ export function Header({ categories }: { categories: Category[] }) {
   ];
 
   const Dropdown = ({ open, items }: { open: boolean; items: { label: string; to: string }[] }) => (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
-          transition={{ duration: 0.25 }}
-          className="absolute start-0 top-full min-w-[220px] border border-line bg-ivory p-5 shadow-[0_20px_40px_-20px_rgba(31,63,52,0.35)]"
-        >
-          <ul className="space-y-3">
-            {items.map((i) => (
-              <li key={i.to}><Link href={i.to} className="nav-link link-underline">{i.label}</Link></li>
-            ))}
-          </ul>
-        </motion.div>
+    <div
+      aria-hidden={!open}
+      className={cn(
+        "absolute start-0 top-full min-w-[220px] border border-line bg-ivory p-5 shadow-[0_20px_40px_-20px_rgba(31,63,52,0.35)] transition-all duration-300 ease-[var(--ease-luxe)]",
+        open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1.5 opacity-0",
       )}
-    </AnimatePresence>
+    >
+      <ul className="space-y-3">
+        {items.map((i) => (
+          <li key={i.to}><Link href={i.to} tabIndex={open ? 0 : -1} className="nav-link link-underline">{i.label}</Link></li>
+        ))}
+      </ul>
+    </div>
   );
 
   const iconBtn = "relative inline-flex h-10 w-10 items-center justify-center text-green transition-colors hover:text-bordeaux";
@@ -133,8 +136,8 @@ export function Header({ categories }: { categories: Category[] }) {
         </div>
       </header>
 
-      <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} categories={categories} switchHref={switchHref} />
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {(menuOpen || menuEver) && <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} categories={categories} switchHref={switchHref} />}
+      {(searchOpen || searchEver) && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

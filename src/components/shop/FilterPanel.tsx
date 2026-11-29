@@ -1,6 +1,5 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { CloseIcon, FilterIcon } from "@/components/icons";
 import { useI18n } from "@/components/providers/I18nProvider";
@@ -35,8 +34,8 @@ export function SortSelect() {
   const { sp, set } = useParamState();
   const options: Array<[SortKey, string]> = [["featured", dict.shop.sortFeatured], ["newest", dict.shop.sortNewest], ["price-asc", dict.shop.sortPriceAsc], ["price-desc", dict.shop.sortPriceDesc]];
   return (
-    <label className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
-      <span>{dict.shop.sort}</span>
+    <label className="flex items-center gap-3 whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
+      <span className="hidden sm:inline">{dict.shop.sort}</span>
       <select value={sp.get("sort") ?? "featured"} onChange={(e) => set("sort", e.target.value === "featured" ? null : e.target.value)} className="cursor-pointer border-b border-line bg-transparent py-1 pe-6 font-body text-[11px] uppercase tracking-[0.18em] text-green focus:outline-none [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
@@ -118,29 +117,22 @@ export function FilterDrawerButton(props: Props) {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open]);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-green lg:hidden [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-green lg:hidden [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">
         <FilterIcon className="h-4 w-4" />{dict.shop.filters}
       </button>
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.button aria-label={dict.nav.close} className="fixed inset-0 z-50 bg-green-deep/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-            <motion.aside role="dialog" aria-modal="true" aria-label={dict.shop.filters}
-              className="fixed inset-y-0 end-0 z-50 flex w-[88vw] max-w-sm flex-col bg-ivory"
-              initial={{ x: dir === "rtl" ? "-100%" : "100%" }} animate={{ x: 0 }} exit={{ x: dir === "rtl" ? "-100%" : "100%" }} transition={{ type: "tween", duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-              <div className="flex items-center justify-between border-b border-line px-6 py-5">
-                <h2 className="font-display text-xl text-green">{dict.shop.filters}</h2>
-                <button type="button" aria-label={dict.nav.close} onClick={() => setOpen(false)} className="-me-2 p-2 text-green"><CloseIcon className="h-6 w-6" /></button>
-              </div>
-              <div className="flex-1 overflow-y-auto px-6 py-6"><FilterGroups {...props} /></div>
-              <div className="grid grid-cols-2 gap-3 border-t border-line px-6 py-5">
-                <button type="button" onClick={() => { clear(); }} className="btn-outline">{dict.shop.clearFilters}</button>
-                <button type="button" onClick={() => setOpen(false)} className="btn-primary">{dict.shop.apply}</button>
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
+      <button aria-label={dict.nav.close} aria-hidden={!open} tabIndex={-1} className={cn("drawer-backdrop", open ? "opacity-100" : "pointer-events-none opacity-0")} onClick={() => setOpen(false)} />
+      <aside role="dialog" aria-modal="true" aria-label={dict.shop.filters} aria-hidden={!open}
+        className={cn("drawer-panel fixed inset-y-0 end-0 z-50 flex w-[88vw] max-w-sm flex-col bg-ivory", open ? "is-open translate-x-0" : "invisible", !open && (dir === "rtl" ? "-translate-x-full" : "translate-x-full"))}>
+        <div className="flex items-center justify-between border-b border-line px-6 py-5">
+          <h2 className="font-display text-xl text-green">{dict.shop.filters}</h2>
+          <button type="button" aria-label={dict.nav.close} onClick={() => setOpen(false)} className="-me-2 p-2 text-green"><CloseIcon className="h-6 w-6" /></button>
+        </div>
+        <div className="flex-1 overflow-y-auto px-6 py-6"><FilterGroups {...props} /></div>
+        <div className="grid grid-cols-2 gap-3 border-t border-line px-6 py-5">
+          <button type="button" onClick={() => { clear(); }} className="btn-outline">{dict.shop.clearFilters}</button>
+          <button type="button" onClick={() => setOpen(false)} className="btn-primary">{dict.shop.apply}</button>
+        </div>
+      </aside>
     </>
   );
 }

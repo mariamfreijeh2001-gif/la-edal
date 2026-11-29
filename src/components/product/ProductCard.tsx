@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { useQuickView } from "@/lib/store/quick-view";
@@ -13,20 +13,13 @@ import { WishlistButton } from "./WishlistButton";
 export function ProductCard({ product, index = 0, priority = false }: { product: Product; index?: number; priority?: boolean }) {
   const { locale, dict } = useI18n();
   const openQuickView = useQuickView((s) => s.open);
-  const reduce = useReducedMotion();
   const [front, second] = product.images;
   const inStock = isInStock(product);
   const low = isLowStock(product);
   const to = href(locale, `/products/${product.slug}`);
 
   return (
-    <motion.article
-      initial={reduce ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: Math.min(index, 7) * 0.06 }}
-      className="group relative"
-    >
+    <Reveal as="article" delay={Math.min(index % 4, 3) * 0.06} className="group relative">
       <Link href={to} className="block">
         <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
           {front && (
@@ -70,6 +63,6 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           <p className="font-latin text-sm text-green">{formatPrice(product.price, locale)}</p>
         </div>
       </Link>
-    </motion.article>
+    </Reveal>
   );
 }
