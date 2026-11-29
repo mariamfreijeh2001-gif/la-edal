@@ -5,7 +5,7 @@ import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Hero } from "@/components/home/Hero";
 import { Newsletter } from "@/components/home/Newsletter";
-import { BrandIntro, Campaign, NewArrivals, Philosophy, ShopByCollection, SignaturePackaging } from "@/components/home/HomeSections";
+import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee, SignaturePackaging } from "@/components/home/HomeSections";
 import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
 
 type Params = { params: Promise<{ locale: string }> };
@@ -32,11 +32,15 @@ export default async function HomePage({ params }: Params) {
   return (
     <>
       <Hero banner={banner} locale={locale} />
+      <SignatureMarquee locale={locale} />
       <BrandIntro locale={locale} />
       <ShopByCollection locale={locale} categories={dressCategories} />
-      <NewArrivals locale={locale} products={newArrivals.slice(0, 8)} />
+      <DressForTheMoment locale={locale} />
+      <NewArrivals locale={locale} products={newArrivals.slice(0, 5)} />
       <Campaign locale={locale} />
+      <DetailsReel locale={locale} />
       <SignaturePackaging locale={locale} />
+      <Services locale={locale} />
       <Philosophy locale={locale} />
       <Newsletter />
       <QuickView />

@@ -45,6 +45,32 @@ export const categories: Category[] = [
     isActive: true,
   },
   {
+    id: "cat_kaftans",
+    slug: "kaftans-jalabiyas",
+    kind: "dresses",
+    name: { en: "Kaftans & Jalabiyas", ar: "قفاطين وجلابيات" },
+    description: {
+      en: "Covered, graceful silhouettes for Ramadan evenings, Eid mornings and gatherings at home.",
+      ar: "قصّات محتشمة رشيقة لأمسيات رمضان وصباحات العيد واللقاءات في البيت.",
+    },
+    image: "",
+    sortOrder: 4,
+    isActive: false, // proposed second-season category — activate when products exist
+  },
+  {
+    id: "cat_bridal",
+    slug: "bridal-henna",
+    kind: "dresses",
+    name: { en: "Bridal & Henna", ar: "العروس وليلة الحنّاء" },
+    description: {
+      en: "Pearl, ivory and gold for henna nights, engagements and women-only receptions.",
+      ar: "لؤلؤي وعاجي وذهبي لليالي الحنّاء والخطوبة وحفلات الاستقبال النسائية.",
+    },
+    image: "",
+    sortOrder: 5,
+    isActive: false, // proposed third-season category — activate when products exist
+  },
+  {
     id: "cat_hair_care",
     slug: "hair-care",
     kind: "hair-care",

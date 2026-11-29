@@ -1,0 +1,53 @@
+﻿code,name_en,name_ar,category_slug,colour,colour_hex,silhouette,length,neckline,sleeve,coverage,fabric_proposed,occasions,price_qar,sizes,status,notes
+LE-DR-001,The Élodie Dress,فستان إيلودي,evening-dresses,Emerald Green,#1E5A44,A-line,floor,cowl,sleeveless,open arms,crepe,wedding;gala,,S;M;L,live sample,
+LE-DR-002,The Amélie Dress,فستان أميلي,occasion-dresses,Champagne,#E6D3B3,A-line,floor,cowl,straps,open arms,satin,engagement;celebration,,S;M;L,live sample,
+LE-DR-003,The Victoria Dress,فستان فيكتوريا,evening-dresses,Black,#161616,column,floor,boat,long,fully covered,matte crepe,gala;formal,,S;M;L,live sample,
+LE-DR-004,The Rosalie Dress,فستان روزالي,occasion-dresses,Dusty Rose,#C9A0A4,A-line,floor,V,flutter,covered arms,chiffon,eid;celebration,,S;M;L,live sample,
+LE-DR-005,The Celeste Dress,فستان سيليست,evening-dresses,Midnight Blue,#1E2A4A,fitted,floor,off-shoulder,sleeveless,open shoulders,satin,wedding,,S;M;L,live sample,
+LE-DR-006,The Isabelle Dress,فستان إيزابيل,everyday-elegance,Ivory,#F1EBE0,tailored,midi,boat,short,covered,structured crepe,office;lunch,,S;M;L,live sample,
+LE-DR-007,The Valentina Dress,فستان فالنتينا,evening-dresses,Bordeaux,#6B2131,wrap,floor,V,sleeveless,open arms,silk satin,national day;gala,,S;M;L,live sample,
+LE-DR-008,The Sofia Dress,فستان صوفيا,everyday-elegance,Sand Beige,#D7C8B0,relaxed,midi,round,short,covered,linen blend,brunch;travel,,S;M;L,live sample,
+LE-DR-009,The Aurora Dress,فستان أورورا,occasion-dresses,Soft Gold,#D8C08E,A-line,floor,halter,sleeveless,open shoulders,pleated lamé,eid;party,,S;M;L,live sample,
+LE-DR-010,The Camille Dress,فستان كاميل,everyday-elegance,Olive Green,#6B6D3F,wrap,midi,V,long,covered,fine knit,office;dinner,,S;M;L,live sample,
+LE-DR-011,The Florence Dress,فستان فلورنس,occasion-dresses,Pearl White,#F4F0E8,slip,floor,V lace,straps,open arms,silk satin,henna;celebration,,S;M;L,live sample,
+LE-DR-012,The Margot Dress,فستان مارغو,evening-dresses,Chocolate Brown,#4A2E22,column,floor,cowl,thin straps,open shoulders,satin,dinner,,S;M;L,live sample,
+LE-DR-013,The Hélène Gown,فستان هيلين,evening-dresses,Edel Green,#1F3F34,column,floor,high,long,fully covered,velvet,winter wedding;gala,,,proposed,
+LE-DR-014,The Noor Gown,فستان نور,evening-dresses,Deep Gold,#A98849,A-line,floor,square,long sheer,covered sheer sleeves,lamé with chiffon,wedding;eid evening,,,proposed,
+LE-DR-015,The Léa Gown,فستان ليا,evening-dresses,Ivory,#F1EBE0,column,floor,boat,cap,covered,crepe,wedding guest;graduation,,,proposed,
+LE-DR-016,The Soraya Gown,فستان ثريا,evening-dresses,Plum,#4E2439,mermaid,floor,V,long,covered,stretch velvet,gala,,,proposed,
+LE-DR-017,The Clémence Gown,فستان كليمانس,evening-dresses,Sapphire,#20356B,A-line,floor,halter,sleeveless,open arms,chiffon,gala;wedding,,,proposed,
+LE-DR-018,The Dalia Gown,فستان داليا,evening-dresses,Black / gold embroidery,#161616,column,floor,high,long,fully covered,crepe embroidered,gala;formal,,,proposed,
+LE-DR-019,The Inès Gown,فستان إيناس,evening-dresses,Champagne,#E6D3B3,A-line,floor,V,flutter,covered arms,pleated chiffon,wedding;engagement,,,proposed,
+LE-DR-020,The Yasmine Dress,فستان ياسمين,occasion-dresses,Sage,#9AA58B,wrap,midi,V,long,covered,crepe,eid;lunch,,,proposed,
+LE-DR-021,The Lina Dress,فستان لينا,occasion-dresses,Blush,#E8C9C1,A-line,midi,round,cap,covered,organza over satin,eid;engagement,,,proposed,
+LE-DR-022,The Maryam Dress,فستان مريم,occasion-dresses,Pearl Grey,#C9C6C0,column,midi,high,three-quarter,fully covered,crepe pearl buttons,eid;graduation,,,proposed,
+LE-DR-023,The Aline Dress,فستان ألين,occasion-dresses,Terracotta,#B5674B,tiered,midi,square,short,covered,linen-silk,celebration lunch,,,proposed,
+LE-DR-024,The Giselle Dress,فستان جيزيل,occasion-dresses,Lavender,#B9A7CC,A-line,floor,boat,long sheer,covered sheer sleeves,chiffon,eid;wedding lunch,,,proposed,
+LE-DR-025,The Reem Dress,فستان ريم,occasion-dresses,Bordeaux,#6B2131,fit-and-flare,midi,V,long,covered,satin crepe,national day;celebration,,,proposed,
+LE-DR-026,The Juliette Dress,فستان جولييت,everyday-elegance,Black,#161616,shirt,midi,collar,long,fully covered,crepe,office,,,proposed,
+LE-DR-027,The Ava Dress,فستان آفا,everyday-elegance,Navy,#1E2A4A,column,midi,high,long,fully covered,ponte,office;graduation,,,proposed,
+LE-DR-028,The Élise Dress,فستان إليز,everyday-elegance,Camel,#C19A6B,A-line,midi,round,three-quarter,covered,wool crepe,winter day,,,proposed,
+LE-DR-029,The Mila Dress,فستان ميلا,everyday-elegance,Ivory stripe,#F1EBE0,shirt,maxi,collar,long,fully covered,cotton poplin,brunch;travel,,,proposed,
+LE-DR-030,The Hana Dress,فستان هنا,everyday-elegance,Dusty Blue,#9DB0C4,pleated,midi,V,short,covered,crepe de chine,lunch,,,proposed,
+LE-DR-031,The Celine Dress,فستان سيلين,everyday-elegance,Chocolate,#4A2E22,knit column,midi,boat,long,fully covered,merino blend,office;dinner,,,proposed,
+LE-DR-032,The Nadia Dress,فستان نادية,everyday-elegance,Sand,#D7C8B0,belted,maxi,round,long,fully covered,linen blend,travel;resort,,,proposed,
+LE-KF-001,The Layla Kaftan,قفطان ليلى,kaftans-jalabiyas,Edel Green,#1F3F34,kaftan,floor,round,long,fully covered,silk crepe,ramadan;eid,,,proposed season 2,gold embroidery neckline and cuffs
+LE-KF-002,The Zahra Kaftan,قفطان زهرة,kaftans-jalabiyas,Bordeaux,#6B2131,kaftan,floor,round,long,fully covered,velvet / crepe,eid;national day,,,proposed season 2,monogram-inspired placket embroidery
+LE-KF-003,The Aya Jalabiya,جلابية آية,kaftans-jalabiyas,Ivory,#F1EBE0,jalabiya,floor,round,long,fully covered,crepe,eid,,,proposed season 2,pearl buttons
+LE-KF-004,The Mariam Kaftan,قفطان مريم,kaftans-jalabiyas,Soft Gold,#D8C08E,kaftan,floor,V,long,fully covered,lamé chiffon over satin,eid evening,,,proposed season 2,"pleated front, tie belt"
+LE-KF-005,The Sara Jalabiya,جلابية سارة,kaftans-jalabiyas,Dusty Rose,#C9A0A4,jalabiya,floor,round,long,fully covered,chiffon over satin,ramadan,,,proposed season 2,floral embroidery
+LE-KF-006,The Hessa Kaftan,قفطان حصة,kaftans-jalabiyas,Black,#161616,kaftan,floor,round,cape,fully covered,crepe,ramadan evening,,,proposed season 2,gold piping
+LE-KF-007,The Farah Kaftan,قفطان فرح,kaftans-jalabiyas,Sage,#9AA58B,kaftan,floor,round,long,fully covered,linen-silk,summer gatherings,,,proposed season 2,embroidered yoke
+LE-KF-008,The Dana Jalabiya,جلابية دانة,kaftans-jalabiyas,Pearl Grey,#C9C6C0,jalabiya,floor,square,long,fully covered,crepe,eid,,,proposed season 2,silver thread
+LE-BR-001,The Jana Gown,فستان جنى,bridal-henna,Pearl White,#F4F0E8,A-line,floor,V,long sheer,covered sheer sleeves,tulle over satin,reception,,,proposed season 3,beaded bodice
+LE-BR-002,The Alia Gown,فستان عالية,bridal-henna,Ivory,#F1EBE0,column,floor,boat,cap,"covered, draped back",silk satin,ceremony;second day,,,proposed season 3,
+LE-BR-003,The Henna Gown,فستان الحنّاء,bridal-henna,Deep Gold,#A98849,A-line,floor,round,long,fully covered,lamé embroidered tulle,henna night,,,proposed season 3,hand embroidery
+LE-BR-004,The Rose Gown,فستان روز,bridal-henna,Blush,#E8C9C1,A-line,floor,V,sleeveless,open arms,organza,engagement,,,proposed season 3,feather hem
+LE-BR-005,The Maha Gown,فستان مها,bridal-henna,Emerald,#1E5A44,column,floor,high,long,fully covered,sequinned tulle,henna night,,,proposed season 3,
+LE-BR-006,The Reception Cape,كاب الاستقبال,bridal-henna,Ivory,#F1EBE0,cape,floor,-,-,-,organza,reception,,,proposed season 3,"detachable, gold piping"
+LE-GC-100,Gift Card,بطاقة هدية,signature-gifts,-,,-,-,-,-,-,-,gift,,,proposed,digital and boxed
+LE-AC-001,The LE Silk Scarf,وشاح LE الحريري,accessories,Bordeaux,#6B2131,-,-,-,-,-,silk twill,gift,,,proposed,monogram repeat
+LE-AC-002,The Velvet Clutch,حقيبة كلاتش مخملية,accessories,Edel Green,#1F3F34,-,-,-,-,-,velvet,evening,,,proposed,gold-tone clasp
+LE-HC-001,Hair Oil,زيت الشعر,hair-care,-,,-,-,-,-,-,-,-,,,future,drawer box
+LE-HC-002,Hair Serum,سيروم الشعر,hair-care,-,,-,-,-,-,-,-,-,,,future,drawer box
+LE-HC-003,Hair Mist,رذاذ الشعر,hair-care,-,,-,-,-,-,-,-,-,,,future,drawer box

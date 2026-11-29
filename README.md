@@ -130,6 +130,11 @@ The wordmark and monogram are rendered through CSS masks from the extracted vect
 
 Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the middleware, and sets `lang`/`dir` on `<html>`. All copy is in `src/lib/i18n/en.ts` and `ar.ts` (same shape, type-checked). Product, category, settings and policy text is stored as `{ en, ar }` pairs. Prices keep Latin digits in both languages (`QAR 100` / `100 ر.ق`). `hreflang` alternates are emitted on every page.
 
+## Doha study and catalogue plan
+
+- `docs/DOHA_MARKET_AND_DESIGN_STUDY.md` — how luxury fashion is bought and worn in Doha, the customer profiles, the social calendar that should drive merchandising, what customers expect from a boutique website, the design direction behind the homepage, and the decisions the business must make before launch.
+- `docs/CATALOGUE_PLAN.md` and `docs/catalogue-plan.csv` — the proposed category structure (including Kaftans & Jalabiyas and Bridal & Henna, defined but inactive in code), product attributes for coverage and occasion filtering, and a 52-item list across launch and two further seasons with names in both languages, colours, silhouettes and proposed fabrics. Prices are left blank on purpose.
+
 ## Replacing the sample catalogue
 
 1. Edit `src/lib/data/products.ts` (or use the admin Products module in Supabase mode). Each product carries bilingual name/description/details, colour, price, per-size stock, images and SEO fields.
