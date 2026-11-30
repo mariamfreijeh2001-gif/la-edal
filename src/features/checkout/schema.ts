@@ -31,7 +31,7 @@ export const checkoutSchema = z.object({
   shippingMethodId: z.string().min(1, "requiredField"),
   paymentMethod: z.enum(["cod", "card", "wallet"]),
   locale: z.enum(["en", "ar"]),
-  lines: z.array(cartLineSchema).min(1),
+  lines: z.array(cartLineSchema).min(1).max(50),
 });
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
@@ -43,5 +43,5 @@ export const contactSchema = z.object({
   orderNumber: z.string().trim().max(20).optional().or(z.literal("")),
   message: z.string().trim().min(10, "requiredField").max(3000),
   locale: z.enum(["en", "ar"]),
-  website: z.string().max(0).optional(), // honeypot
+  website: z.string().max(200).optional(), // honeypot: any value means a bot filled the hidden field
 });

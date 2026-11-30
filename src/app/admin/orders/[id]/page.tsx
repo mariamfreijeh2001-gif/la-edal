@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ORDER_STATUSES } from "@/types/index";
 import { requireAdmin } from "@/features/admin/session";
 import { getProvider } from "@/services/data/provider";
 import { AdminShell } from "@/features/admin/components/AdminShell";
@@ -7,14 +8,14 @@ import { Badge, Card, PageTitle, money, orderTone, when } from "@/features/admin
 import { SubmitButton } from "@/features/admin/components/SubmitButton";
 import { updateOrderStatus } from "@/features/admin/actions";
 
-const statuses = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"];
+const statuses = ORDER_STATUSES;
 const payStatuses = ["", "unpaid", "test", "authorised", "paid", "refunded", "failed"];
 
 export default async function AdminOrder({ params }: { params: Promise<{ id: string }> }) {
   const session = await requireAdmin();
   const { id } = await params;
   const provider = await getProvider();
-  const order = (await provider.listOrders()).find((o) => o.id === id);
+  const order = await provider.getOrderById(id);
   if (!order) notFound();
   return (
     <AdminShell session={session} providerName={provider.name}>

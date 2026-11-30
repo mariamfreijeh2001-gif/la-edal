@@ -1,12 +1,14 @@
 "use server";
 import { cookies } from "next/headers";
 import { getProvider } from "@/services/data/provider";
+import { rateLimit } from "@/lib/rate-limit";
+import { logger } from "@/lib/logger";
 import { checkoutSchema } from "@/features/checkout/schema";
 import { LAST_ORDER_COOKIE } from "@/constants/index";
 
 export type CheckoutState =
   | { status: "idle" }
-  | { status: "error"; code?: "EMPTY" | "STOCK" | "PRODUCT" | "SHIPPING" | "PAYMENT" | "VALIDATION"; fieldErrors?: Record<string, string> }
+  | { status: "error"; code?: "EMPTY" | "STOCK" | "PRODUCT" | "SHIPPING" | "PAYMENT" | "VALIDATION" | "RATE" | "SERVER"; fieldErrors?: Record<string, string> }
   | { status: "success"; number: string };
 
 
@@ -28,8 +30,11 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     return { status: "error", code: fieldErrors.lines ? "EMPTY" : "VALIDATION", fieldErrors };
   }
   const d = parsed.data;
+  if (!(await rateLimit("checkout", 10))) return { status: "error", code: "RATE" };
   const provider = await getProvider();
-  const result = await provider.createOrder({
+  let result: Awaited<ReturnType<typeof provider.createOrder>>;
+  try {
+    result = await provider.createOrder({
     lines: d.lines,
     email: d.email,
     locale: d.locale,
@@ -40,11 +45,15 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     shippingMethodId: d.shippingMethodId,
     paymentMethod: d.paymentMethod,
     giftNote: d.giftNote || undefined,
-  });
+    });
+  } catch (err) {
+    logger.error("checkout.create_order_failed", { error: String(err) });
+    return { status: "error", code: "SERVER" };
+  }
   if (!result.ok) return { status: "error", code: result.code };
   const jar = await cookies();
   jar.set(LAST_ORDER_COOKIE, JSON.stringify({ number: result.order.number, email: result.order.email }), {
-    httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24,
+    httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24,
   });
   return { status: "success", number: result.order.number };
 }

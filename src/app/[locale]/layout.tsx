@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { jsonLdString } from "@/lib/url";
 import { Toaster } from "@/components/ui/Toast";
 import { BrandEntrance, entranceScript } from "@/components/brand/BrandEntrance";
+import { DocumentAttributes } from "@/components/providers/DocumentAttributes";
 
 export const viewport: Viewport = { themeColor: BRAND.green, width: "device-width", initialScale: 1 };
 
@@ -46,6 +47,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} dir={dirOf(locale)} className={cn(fontVariables)} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: entranceScript }} /></head>
       <body className="min-h-screen bg-ivory text-ink">
+        {/* lang/dir/fonts are repeated on this wrapper so the storefront shell stays styled when Next serves a 404 in its bare document. */}
+        <div lang={locale} dir={dirOf(locale)} className={cn(fontVariables, "min-h-screen bg-ivory text-ink")}>
+        <DocumentAttributes lang={locale} dir={dirOf(locale)} className={fontVariables} />
         <BrandEntrance />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organisationJsonLd(settings)) }} />
         <I18nProvider locale={locale} dict={dict}>
@@ -57,6 +61,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <BagDrawer />
           <Toaster />
         </I18nProvider>
+        </div>
       </body>
     </html>
   );

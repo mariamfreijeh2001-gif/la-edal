@@ -7,7 +7,9 @@ export default async function AdminSubscribers() {
   const session = await requireAdmin();
   const provider = await getProvider();
   const subs = await provider.listSubscribers();
-  const csv = `data:text/csv;charset=utf-8,${encodeURIComponent(["email,locale,consent,created_at", ...subs.map((s) => `${s.email},${s.locale},${s.consent},${s.createdAt}`)].join("\n"))}`;
+  // Cells are quoted and formula-leading characters neutralised so the export is safe to open in a spreadsheet.
+  const cell = (v: string | boolean) => { const t = String(v).replace(/"/g, '""'); return `"${/^[=+\-@\t\r]/.test(t) ? `'${t}` : t}"`; };
+  const csv = `data:text/csv;charset=utf-8,${encodeURIComponent(["email,locale,consent,created_at", ...subs.map((s) => [s.email, s.locale, s.consent, s.createdAt].map(cell).join(","))].join("\n"))}`;
   return (
     <AdminShell session={session} providerName={provider.name}>
       <PageTitle eyebrow="Marketing" title={`Newsletter subscribers (${subs.length})`} action={<a href={csv} download="la-edel-subscribers.csv" className="btn-outline">Export CSV</a>} />

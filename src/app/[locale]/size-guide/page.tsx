@@ -16,7 +16,7 @@ const chart: Record<string, { bust: string; waist: string; hips: string }> = {
 
 type Props = { params: Promise<{ locale: string }> };
 /** noindex until real garment measurements replace the reference chart (docs/SEO_STRATEGY.md, 2.9). */
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/size-guide", title: d.sizeGuide.seoTitle, description: d.sizeGuide.seoDescription, noindex: true }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/size-guide", title: d.sizeGuide.seoTitle, description: d.sizeGuide.seoDescription, noSuffix: true, noindex: true }));
 export default async function SizeGuidePage({ params }: Props) {
   const locale = await resolveLocale(params);
   const d = getDictionary(locale);

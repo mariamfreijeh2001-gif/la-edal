@@ -1,5 +1,6 @@
 "use server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -15,6 +16,11 @@ import { BRAND } from "@/constants/index";
 export type ActionState = { status: "idle" | "success" | "error"; message?: string };
 
 /* ───────────── Auth ───────────── */
+/** Constant-time string comparison via fixed-length digests. */
+function safeEqual(a: string, b: string) {
+  return timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
+}
+
 const attempts = new Map<string, { count: number; until: number }>();
 function throttled(key: string) {
   const a = attempts.get(key);
@@ -29,7 +35,9 @@ function recordFailure(key: string) {
 
 export async function adminLogin(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const key = email || "demo";
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  // Keyed by client, not by target account, so a flood cannot lock a real admin out.
+  const key = `${ip}:${email || "demo"}`;
   if (throttled(key)) return { status: "error", message: "Too many attempts. Please try again in 15 minutes." };
   const password = String(formData.get("password") ?? "");
   const next = String(formData.get("next") ?? "/admin");
@@ -47,7 +55,7 @@ export async function adminLogin(_prev: ActionState, formData: FormData): Promis
   } else {
     const demo = demoAdminPassword();
     if (!demo) return { status: "error", message: "Admin access is not configured. Set ADMIN_DEMO_PASSWORD or Supabase credentials." };
-    if (password !== demo) { recordFailure(key); return { status: "error", message: "Invalid password." }; }
+    if (!safeEqual(password, demo)) { recordFailure(key); return { status: "error", message: "Invalid password." }; }
     session = { sub: "demo-admin", name: email || "Demo administrator", mode: "demo" };
   }
   attempts.delete(key);
@@ -75,7 +83,7 @@ const productSchema = z.object({
   name_en: z.string().trim().min(1), name_ar: z.string().trim().min(1),
   description_en: z.string().trim().min(1), description_ar: z.string().trim().min(1),
   categorySlug: z.string().min(1),
-  price: z.coerce.number().min(0),
+  price: z.coerce.number().min(0).max(1_000_000),
   status: z.enum(["active", "draft", "archived"]),
 });
 
@@ -109,7 +117,7 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
       const hex = /^#[0-9a-fA-F]{6}$/.test(str(`cw_${i}_hex`)) ? str(`cw_${i}_hex`) : BRAND.green;
       const images = str(`cw_${i}_images`).split("\n").map((l) => safeImageSrc(l)).filter(Boolean)
         .map((url, k) => ({ id: `${id}-${slug}-img-${k + 1}`, url, kind: (k === 0 ? "front" : "detail") as "front" | "detail", sortOrder: k + 1, alt: { en: `${d.name_en} in ${nameEn} — view ${k + 1}`, ar: `${d.name_ar} بلون ${str(`cw_${i}_name_ar`) || nameEn} — صورة ${k + 1}` } }));
-      return { slug, name: { en: nameEn, ar: str(`cw_${i}_name_ar`) || nameEn }, hex, images, stock: SIZES.map((size) => Math.max(0, Number(formData.get(`cw_${i}_stock_${size}`) ?? 0) || 0)) };
+      return { slug, name: { en: nameEn, ar: str(`cw_${i}_name_ar`) || nameEn }, hex, images, stock: SIZES.map((size) => { const n = Math.floor(Number(formData.get(`cw_${i}_stock_${size}`) ?? 0)); return Number.isFinite(n) ? Math.min(100_000, Math.max(0, n)) : 0; }) };
     })
     .filter((c): c is NonNullable<typeof c> => c !== null);
   if (colorways.length === 0) return { status: "error", message: "Add at least one colourway." };
@@ -233,7 +241,7 @@ export async function saveContent(_prev: ActionState, formData: FormData): Promi
     title: { en: str("hero_title_en"), ar: str("hero_title_ar") },
     body: { en: str("hero_body_en"), ar: str("hero_body_ar") },
     ctaLabel: { en: str("hero_cta_en"), ar: str("hero_cta_ar") },
-    ctaHref: /^\/[a-z0-9\-\/?=&,]*$/i.test(str("hero_href")) ? str("hero_href") : "/shop",
+    ctaHref: /^\/(?!\/)[a-z0-9\-\/?=&,]*$/i.test(str("hero_href")) ? str("hero_href") : "/shop",
     image: safeImageSrc(str("hero_image")) || banner.image,
     imagePortrait: safeImageSrc(str("hero_image_portrait")) || banner.imagePortrait,
   }, ...current.banners.slice(1)] : current.banners;

@@ -162,7 +162,7 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
             <Reveal className="group col-span-2 lg:row-span-2">
               <Link href={href(locale, `/products/${featured.slug}`)} className="block lg:h-full">
                 <ImageReveal className="gold-frame relative aspect-[4/5] overflow-hidden bg-ivory-deep lg:aspect-auto lg:h-full lg:min-h-[640px]">
-                  <Image src={featured.images[0]?.url ?? ""} alt={featured.images[0]?.alt[locale] ?? ""} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]" />
+                  <Image src={featured.images[0]?.url ?? ""} alt={featured.images[0]?.alt[locale] ?? ""} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-green-deep/90 via-green-deep/55 to-transparent p-8 pt-28 text-ivory">
                     <p className="eyebrow text-gold-soft">{d.home.featuredLabel}</p>
                     <h3 className="mt-2 font-display text-3xl">{featured.name[locale]}</h3>

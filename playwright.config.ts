@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /** Smoke suite against a production build: `npm run build && npm run test:e2e`. */
+const executablePath = process.env.PW_CHROMIUM_PATH || undefined; // set to /opt/pw-browsers/chromium in the build container
+
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 60_000,
@@ -8,7 +10,7 @@ export default defineConfig({
   use: { baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3000", trace: "off", locale: "en-QA" },
   webServer: process.env.E2E_BASE_URL ? undefined : { command: "npm run start", url: "http://localhost:3000/en", reuseExistingServer: true, timeout: 120_000 },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions: { executablePath: "/opt/pw-browsers/chromium" } } },
-    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { executablePath: "/opt/pw-browsers/chromium" } } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions: { executablePath } } },
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { executablePath } } },
   ],
 });

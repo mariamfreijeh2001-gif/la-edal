@@ -1,10 +1,11 @@
 import { getDictionary, L } from "@/lib/i18n";
-import type { Locale, Order } from "@/types/index";
+import type { Locale } from "@/types/index";
+import type { PublicOrder } from "@/features/orders/public";
 import { LineItem, PriceSummary } from "@/components/commerce";
 
 const statusOrder = ["pending", "confirmed", "processing", "shipped", "delivered"] as const;
 
-export function OrderSummary({ order, locale }: { order: Order; locale: Locale }) {
+export function OrderSummary({ order, locale }: { order: PublicOrder; locale: Locale }) {
   const d = getDictionary(locale);
   const idx = statusOrder.indexOf(order.status as (typeof statusOrder)[number]);
   const cancelled = order.status === "cancelled" || order.status === "refunded";

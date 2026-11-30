@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getProvider } from "@/services/data/provider";
 import { isLocale } from "@/lib/i18n/config";
 import { searchProducts } from "@/features/products/catalogue";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -9,6 +10,7 @@ export async function GET(request: Request) {
   const localeParam = searchParams.get("locale");
   const locale = isLocale(localeParam) ? localeParam : "en";
   if (q.length < 2) return NextResponse.json([]);
+  if (!(await rateLimit("search", 300))) return NextResponse.json([], { status: 429 });
   const provider = await getProvider();
   const products = await provider.listProducts();
   const hits = searchProducts(products, q).slice(0, 9).map((p) => ({

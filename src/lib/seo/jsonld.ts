@@ -28,8 +28,9 @@ export function productJsonLd(product: Product, locale: Locale) {
     description: product.description[locale],
     sku: product.sku,
     brand: { "@type": "Brand", name: "LA EDEL" },
-    image: product.images.map((i) => `${SITE_URL}${i.url}`),
-    color: product.color.name[locale],
+    image: product.images.map((i) => (i.url.startsWith("http") ? i.url : `${SITE_URL}${i.url}`)),
+    color: product.colorways.map((c) => c.name[locale]).join(", "),
+    inLanguage: locale === "ar" ? "ar-QA" : "en-QA",
     offers: {
       "@type": "Offer",
       url: `${SITE_URL}/${locale}/products/${product.slug}`,
@@ -41,10 +42,11 @@ export function productJsonLd(product: Product, locale: Locale) {
   };
 }
 
-export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
+/** Breadcrumb trail; the last item may omit `url` (the current page). */
+export function breadcrumbJsonLd(items: Array<{ name: string; url?: string }>) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE_URL}${it.url}` })),
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, ...(it.url ? { item: `${SITE_URL}${it.url}` } : {}) })),
   };
 }

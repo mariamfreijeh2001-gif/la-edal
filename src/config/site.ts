@@ -8,3 +8,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 export const ALLOW_INDEXING = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
 export const SITE_NAME = "LA EDEL";
+
+/** Last editorial content change; used as lastmod for static sitemap entries. Update on content releases. */
+export const CONTENT_UPDATED = "2026-11-30";

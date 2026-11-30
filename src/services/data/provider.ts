@@ -50,6 +50,7 @@ export interface DataProvider {
 
   createOrder(input: CreateOrderInput): Promise<CreateOrderResult>;
   getOrderByNumber(number: string, email?: string): Promise<Order | null>;
+  getOrderById(id: string): Promise<Order | null>;
   listOrders(filters?: OrderFilters): Promise<Order[]>;
   updateOrder(id: string, patch: { status?: OrderStatus; paymentStatus?: PaymentStatus; note?: string }): Promise<Order | null>;
 
@@ -82,7 +83,7 @@ let cached: DataProvider | null = null;
  * Returns the active data provider. With Supabase credentials in the
  * environment the storefront and admin read and write the database;
  * otherwise a demo provider serves the sample catalogue from
- * `lib/data/products.ts` and keeps orders, enquiries and settings in a
+ * `services/data/seed/products.ts` and keeps orders, enquiries and settings in a
  * local JSON file (`.data/store.json`, git-ignored).
  */
 export async function getProvider(): Promise<DataProvider> {

@@ -8,7 +8,7 @@ import type {
 import { products as seedProducts } from "@/services/data/seed/products";
 import { categories, collections } from "@/services/data/seed/categories";
 import { defaultContent, defaultSettings } from "@/services/data/seed/settings";
-import { buildOrderItems, computeTotals, generateOrderNumber } from "@/services/data/order-utils";
+import { buildOrderItems, computeTotals, generateOrderNumber, shouldReturnStock } from "@/services/data/order-utils";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters } from "@/services/data/provider";
 import { generateId } from "@/lib/utils";
 import { logger } from "@/lib/logger";
@@ -241,6 +241,9 @@ export function createDemoProvider(): DataProvider {
       if (email && o.email !== email.trim().toLowerCase()) return null;
       return o;
     },
+    async getOrderById(id) {
+      return load().orders.find((x) => x.id === id) ?? null;
+    },
     async listOrders(filters: OrderFilters = {}) {
       let list = [...load().orders];
       if (filters.status && filters.status !== "all") list = list.filter((o) => o.status === filters.status);
@@ -257,8 +260,8 @@ export function createDemoProvider(): DataProvider {
       if (!o) return null;
       const now = new Date().toISOString();
       if (patch.status && patch.status !== o.status) {
-        // Return stock on cancellation.
-        if (patch.status === "cancelled" && o.status !== "cancelled") {
+        // Return stock once, on cancellation or refund, unless the dress already left.
+        if (shouldReturnStock(o, patch.status)) {
           for (const item of o.items) store.stock[item.variantId] = (store.stock[item.variantId] ?? 0) + item.quantity;
         }
         o.status = patch.status;

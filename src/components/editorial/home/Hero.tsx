@@ -52,8 +52,11 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
           </p>
           <h1 className="display-xl mt-7 text-ivory xl:text-[5.25rem]">
             {words.map((w, i) => (
-              <span key={i} className="word-rise me-[0.28em] last:me-0">
-                <span style={delay(0.45 + i * 0.09)}>{w}</span>
+              <span key={i}>
+                {i > 0 && " "}
+                <span className="word-rise">
+                  <span style={delay(0.45 + i * 0.09)}>{w}</span>
+                </span>
               </span>
             ))}
           </h1>

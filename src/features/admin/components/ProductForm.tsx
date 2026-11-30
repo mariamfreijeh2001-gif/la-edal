@@ -34,7 +34,7 @@ export function ProductForm({ product, categories, saved }: { product: Product |
           </div>
         </Card>
         <Card title="Colourways, photography and inventory">
-          <p className="mb-5 text-xs text-stone">Each colour has its own photography and its own stock per size. Leave a colourway name empty to omit it. Upload images to /public/products/&lt;slug&gt;/&lt;colour&gt;/ or the Supabase bucket and paste the paths (3:4, WebP).</p>
+          <p className="mb-5 text-xs text-stone">Each colour has its own photography and its own stock per size. Leave a colourway name empty to omit it. Upload images to /public/assets/products/&lt;slug&gt;/&lt;colour&gt;/ or the Supabase bucket and paste the paths (3:4, WebP).</p>
           <div className="space-y-6">
             {[0, 1, 2, 3].map((i) => {
               const c = p?.colorways[i];
@@ -82,7 +82,7 @@ export function ProductForm({ product, categories, saved }: { product: Product |
           </div>
         </Card>
         <Card title="Sizes">
-          <p className="text-xs text-stone">Sizes are defined centrally in lib/types.ts (currently {SIZES.join(", ")}). Stock is entered per colourway on the left.</p>
+          <p className="text-xs text-stone">Sizes are defined centrally in src/types/index.ts (currently {SIZES.join(", ")}). Stock is entered per colourway on the left.</p>
         </Card>
         <button type="submit" disabled={pending} className="btn-primary w-full">{pending ? "Saving…" : "Save product"}</button>
       </div>

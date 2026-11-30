@@ -99,14 +99,8 @@ export interface Product {
   updatedAt: string;
 }
 
-export type OrderStatus =
-  | "pending"
-  | "confirmed"
-  | "processing"
-  | "shipped"
-  | "delivered"
-  | "cancelled"
-  | "refunded";
+export const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export type PaymentStatus = "unpaid" | "test" | "authorised" | "paid" | "refunded" | "failed";
 export type PaymentMethodType = "cod" | "card" | "wallet";

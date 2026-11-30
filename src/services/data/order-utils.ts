@@ -1,9 +1,10 @@
-import type { CartLine, OrderItem, Product, SiteSettings } from "@/types/index";
+import type { CartLine, Order, OrderItem, OrderStatus, Product, SiteSettings } from "@/types/index";
 
 export function generateOrderNumber() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
   let s = "";
-  for (let i = 0; i < 6; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
+  for (const b of bytes) s += alphabet[b % alphabet.length];
   return `LE-${s}`;
 }
 
@@ -50,6 +51,17 @@ export function buildOrderItems(
     });
   }
   return { ok: true, items };
+}
+
+/**
+ * Stock goes back on the shelf once, when an order is cancelled or refunded
+ * before it shipped; a second cancellation or a refund after a cancellation
+ * must not double-count, and a delivered dress is not restocked automatically.
+ */
+export function shouldReturnStock(order: Pick<Order, "status" | "timeline">, next: OrderStatus) {
+  if (next !== "cancelled" && next !== "refunded") return false;
+  if (order.status === "shipped" || order.status === "delivered") return false;
+  return !order.timeline.some((t) => t.status === "cancelled" || t.status === "refunded");
 }
 
 export function computeTotals(items: OrderItem[], settings: SiteSettings, shippingMethodId: string) {

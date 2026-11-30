@@ -28,6 +28,6 @@ export function slugify(input: string) {
 }
 
 export function generateId(prefix = "") {
-  const rand = Math.random().toString(36).slice(2, 10);
+  const rand = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => (b % 36).toString(36)).join("");
   return `${prefix}${Date.now().toString(36)}${rand}`;
 }

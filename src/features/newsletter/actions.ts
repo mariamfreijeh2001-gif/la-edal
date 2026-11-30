@@ -1,6 +1,8 @@
 "use server";
 import { z } from "zod";
 import { getProvider } from "@/services/data/provider";
+import { rateLimit } from "@/lib/rate-limit";
+import { logger } from "@/lib/logger";
 import { isLocale } from "@/lib/i18n/config";
 
 const schema = z.object({
@@ -15,7 +17,12 @@ export async function subscribeNewsletter(_prev: NewsletterState, formData: Form
   const parsed = schema.safeParse({ email: formData.get("email"), consent: formData.get("consent"), locale: formData.get("locale") });
   if (!parsed.success) return { status: "error" };
   const locale = isLocale(parsed.data.locale) ? parsed.data.locale : "en";
-  const provider = await getProvider();
-  await provider.subscribeNewsletter(parsed.data.email, locale);
-  return { status: "success" };
+  if (!(await rateLimit("newsletter", 5))) return { status: "success" };
+  try {
+    await (await getProvider()).subscribeNewsletter(parsed.data.email, locale);
+    return { status: "success" };
+  } catch (err) {
+    logger.error("newsletter.subscribe_failed", { error: String(err) });
+    return { status: "error" };
+  }
 }

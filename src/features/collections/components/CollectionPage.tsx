@@ -39,7 +39,9 @@ export async function CollectionPage(props: CollectionPageProps) {
   const priceBounds: [number, number] = [Math.min(...prices, 0), Math.max(...prices, 0)];
   const colors = colorOptions.filter((c) => all.some((p) => p.color.slug === c.slug));
   const dressCategories = categories.filter((c) => c.kind === "dresses");
-  const countLabel = products.length === 1 ? d.shop.result : fmt(d.shop.results, { count: products.length });
+  // Arabic counts agree with the noun: 1 singular, 2 dual, 3–10 plural, 11+ singular accusative.
+  const n = products.length;
+  const countLabel = n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n >= 3 && n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n });
   const filterProps = { categories: dressCategories, colors, showCategories: !props.category, priceBounds, resultCount: products.length };
 
   return (

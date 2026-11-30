@@ -6,7 +6,7 @@ import type {
 import { ALL_SIZES } from "@/types/index";
 import { supabaseAdmin } from "@/services/supabase/admin";
 import { defaultContent, defaultSettings } from "@/services/data/seed/settings";
-import { buildOrderItems, computeTotals, generateOrderNumber } from "@/services/data/order-utils";
+import { buildOrderItems, computeTotals, generateOrderNumber, shouldReturnStock } from "@/services/data/order-utils";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters } from "@/services/data/provider";
 import { generateId } from "@/lib/utils";
 import { logger } from "@/lib/logger";
@@ -222,6 +222,10 @@ export function createSupabaseProvider(): DataProvider {
       const data = must(await q.maybeSingle(), "getOrderByNumber");
       return data ? toOrder(data) : null;
     },
+    async getOrderById(id) {
+      const data = must(await db().from("orders").select("*, order_items(*)").eq("id", id).maybeSingle(), "getOrderById");
+      return data ? toOrder(data as OrderRow) : null;
+    },
     async listOrders(filters: OrderFilters = {}) {
       let q = db().from("orders").select("*, order_items(*)").order("created_at", { ascending: false });
       if (filters.status && filters.status !== "all") q = q.eq("status", filters.status);
@@ -238,8 +242,8 @@ export function createSupabaseProvider(): DataProvider {
       const now = new Date().toISOString();
       const update: OrderUpdate = {};
       if (patch.status && patch.status !== order.status) {
-        if (patch.status === "cancelled") {
-          for (const item of order.items) await db().rpc("reserve_stock", { p_variant_id: item.variantId, p_quantity: -item.quantity, p_order_id: order.id });
+        if (shouldReturnStock(order, patch.status)) {
+          for (const item of order.items) must(await db().rpc("reserve_stock", { p_variant_id: item.variantId, p_quantity: -item.quantity, p_order_id: order.id }), "updateOrder.returnStock");
         }
         update.status = patch.status;
         update.timeline = [...order.timeline, { at: now, status: patch.status, note: patch.note }];

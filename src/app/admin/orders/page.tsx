@@ -3,7 +3,7 @@ import { requireAdmin } from "@/features/admin/session";
 import { getProvider } from "@/services/data/provider";
 import { AdminShell } from "@/features/admin/components/AdminShell";
 import { Badge, PageTitle, Table, Td, money, orderTone, when } from "@/features/admin/components/primitives";
-import type { OrderStatus } from "@/types/index";
+import { ORDER_STATUSES, type OrderStatus } from "@/types/index";
 
 const statuses: Array<OrderStatus | "all"> = ["all", "pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"];
 
@@ -11,7 +11,8 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
   const session = await requireAdmin();
   const { q, status } = await searchParams;
   const provider = await getProvider();
-  const orders = await provider.listOrders({ query: q, status: (status as OrderStatus) || "all" });
+  const statusFilter: OrderStatus | "all" = ORDER_STATUSES.includes(status as OrderStatus) ? (status as OrderStatus) : "all";
+  const orders = await provider.listOrders({ query: q, status: statusFilter });
   return (
     <AdminShell session={session} providerName={provider.name}>
       <PageTitle eyebrow="Sales" title="Orders" />

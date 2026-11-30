@@ -16,8 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, category } = await params;
   if (!isLocale(locale)) return {};
   const cat = await (await getProvider()).getCategoryBySlug(category);
-  // Decided here, before the streamed shell is flushed, so the response carries a real 404 status.
-  if (!cat || cat.kind !== "dresses") notFound();
+  if (!cat || cat.kind !== "dresses") return {};
   return pageMetadata({
     locale, path: `/${cat.slug}`,
     title: cat.seo?.title[locale] || cat.name[locale],

@@ -51,7 +51,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
     const code = state.fieldErrors[k] as keyof typeof dict.checkout.fields;
     return dict.checkout.fields[code] ?? dict.checkout.fields.requiredField;
   };
-  const topError = state.status === "error" ? (state.code === "STOCK" ? dict.checkout.errorStock : state.code === "EMPTY" ? dict.checkout.errorEmpty : dict.checkout.errorGeneric) : null;
+  const topError = state.status === "error" ? (state.code === "STOCK" ? dict.checkout.errorStock : state.code === "EMPTY" ? dict.checkout.errorEmpty : state.code === "SERVER" || state.code === "RATE" ? dict.errors.somethingWrong : dict.checkout.errorGeneric) : null;
   const optional = dict.common.optional;
 
   return (

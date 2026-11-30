@@ -20,8 +20,8 @@ test.describe("storefront smoke", () => {
     await expect(page).toHaveURL(/\/en\/products\//);
     await page.getByRole("button", { name: "Add to Bag", exact: true }).click();
     await expect(page.getByText("Please select a size")).toBeVisible();
-    const size = page.getByRole("radio", { name: /^(S|M|L)(\s|$)/ }).filter({ hasNot: page.locator("[aria-disabled=true]") }).first();
-    await size.click();
+    // First size still in stock for the default colour (the demo store keeps stock across test runs).
+    await page.getByRole("radiogroup", { name: "Size" }).locator("button:not([disabled])").first().click();
     await page.getByRole("button", { name: "Add to Bag", exact: true }).click();
     await expect(page.getByRole("dialog", { name: /bag/i })).toBeVisible();
     await page.getByRole("dialog", { name: /bag/i }).getByRole("link", { name: /checkout/i }).click();

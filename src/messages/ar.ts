@@ -215,6 +215,8 @@ export const ar: Dictionary = {
     newSeoTitle: "أحدث التصاميم | فساتين جديدة هذا الموسم",
     newSeoDescription: "أحدث فساتين لا إيدل فور وصولها إلى الدوحة: فساتين سهرة ومناسبات وقطع يومية، بكميات محدودة من كلّ مقاس.",
     results: "{count} فستانًا",
+    resultsTwo: "فستانان",
+    resultsFew: "{count} فساتين",
     result: "فستان واحد",
     filters: "التصفية",
     clearFilters: "مسح الكلّ",

@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { Monogram } from "@/components/brand/Logo";
 import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { LOCALE_COOKIE } from "@/lib/i18n/config";
 
 export default async function NotFound() {
+  // Not-found pages receive no route params; the middleware stores the locale
+  // of every request in a cookie before responding, so that is the reliable source.
+  const saved = (await cookies()).get(LOCALE_COOKIE)?.value;
   const h = await headers();
   const seg = (h.get("x-invoke-path") ?? h.get("referer") ?? "").split("/").find((s) => isLocale(s));
-  const locale = isLocale(seg) ? seg : "en";
+  const locale = isLocale(saved) ? saved : isLocale(seg) ? seg : "en";
   const d = getDictionary(locale);
   return (
     <section className="container-edel flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">

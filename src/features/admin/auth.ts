@@ -6,8 +6,9 @@ import { ADMIN_COOKIE } from "@/constants";
  */
 function secret() {
   const s = process.env.ADMIN_SESSION_SECRET;
-  if (s && s.length >= 16) return s;
-  if (process.env.NODE_ENV === "production") throw new Error("ADMIN_SESSION_SECRET must be set in production");
+  if (s && s.length >= 32) return s;
+  if (process.env.NODE_ENV === "production") throw new Error("ADMIN_SESSION_SECRET must be set in production (at least 32 random characters)");
+  if (s) return s; // short secrets tolerated outside production
   return "la-edel-dev-only-secret-change-me";
 }
 

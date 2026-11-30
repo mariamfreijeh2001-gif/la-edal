@@ -25,8 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const product = await (await getProvider()).getProductBySlug(slug);
-  // Decided here, before the streamed shell is flushed, so the response carries a real 404 status.
-  if (!product) notFound();
+  if (!product) return {};
   return pageMetadata({ locale, path: `/products/${product.slug}`, title: product.seo.title[locale] || product.name[locale], description: product.seo.description[locale] || product.description[locale], image: product.images[0]?.url, noSuffix: Boolean(product.seo.title[locale]) });
 }
 
@@ -51,7 +50,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd(crumbs.filter((c) => c.href).map((c) => ({ name: c.label, url: c.href! })))) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd(crumbs.map((c) => ({ name: c.label, url: c.href })))) }} />
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>

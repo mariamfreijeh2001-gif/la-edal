@@ -29,7 +29,7 @@ export function pageMetadata(opts: {
     openGraph: {
       title, description: opts.description, url: canonical, siteName: "LA EDEL", type: opts.type ?? "website",
       locale: opts.locale === "ar" ? "ar_QA" : "en_QA", alternateLocale: opts.locale === "ar" ? "en_QA" : "ar_QA",
-      images: [{ url: image, width: 1200, height: 630, alt: "LA EDEL" }],
+      images: [opts.image ? { url: image, alt: opts.title } : { url: image, width: 1200, height: 630, alt: "LA EDEL" }],
     },
     twitter: { card: "summary_large_image", title, description: opts.description, images: [image] },
     robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false, nocache: true },

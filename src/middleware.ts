@@ -48,7 +48,9 @@ export async function middleware(request: NextRequest) {
 
   const url = request.nextUrl.clone();
   url.pathname = `/${preferred}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  const redirect = NextResponse.redirect(url);
+  redirect.headers.set("Vary", "Accept-Language, Cookie");
+  return redirect;
 }
 
 export const config = {

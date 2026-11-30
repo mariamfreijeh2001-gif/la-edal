@@ -1,5 +1,7 @@
 "use server";
 import { getProvider } from "@/services/data/provider";
+import { rateLimit } from "@/lib/rate-limit";
+import { logger } from "@/lib/logger";
 import { contactSchema } from "@/features/checkout/schema";
 
 export type ContactState = { status: "idle" | "success" | "error"; fieldErrors?: Record<string, string> };
@@ -15,8 +17,14 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
     return { status: "error", fieldErrors };
   }
   if (parsed.data.website) return { status: "success" }; // bot — pretend success
+  if (!(await rateLimit("contact", 5))) return { status: "success" }; // quietly drop floods
   const { website: _w, ...rest } = parsed.data;
   void _w;
-  await (await getProvider()).createEnquiry({ ...rest, orderNumber: rest.orderNumber || undefined });
-  return { status: "success" };
+  try {
+    await (await getProvider()).createEnquiry({ ...rest, orderNumber: rest.orderNumber || undefined });
+    return { status: "success" };
+  } catch (err) {
+    logger.error("contact.create_failed", { error: String(err) });
+    return { status: "error", fieldErrors: { form: "server" } };
+  }
 }
