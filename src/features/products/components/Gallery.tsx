@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CloseIcon, ZoomIcon } from "@/components/icons";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { cn } from "@/lib/utils";
+import { useEscapeKey, useScrollLock } from "@/hooks";
 import type { ProductImage } from "@/types/index";
 
 export function Gallery({ images, sampleNote }: { images: ProductImage[]; sampleNote: string }) {
@@ -13,16 +14,16 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
   const [origin, setOrigin] = useState("50% 50%");
   const img = images[active] ?? images[0];
 
+  useScrollLock(zoom);
+  useEscapeKey(zoom, () => setZoom(false));
   useEffect(() => {
-    document.body.style.overflow = zoom ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoom(false);
       if (e.key === "ArrowRight") setActive((a) => (a + 1) % images.length);
       if (e.key === "ArrowLeft") setActive((a) => (a - 1 + images.length) % images.length);
     };
     window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [zoom, images.length]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [images.length]);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();

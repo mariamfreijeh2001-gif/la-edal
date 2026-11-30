@@ -41,7 +41,7 @@ export function PackagingReveal() {
             >
               <div className="absolute inset-[7%] border border-gold/70" />
               <Monogram className="mt-[10%] h-[28%] w-[28%] text-gold" />
-              <span className="mb-[10%] font-body text-[6px] uppercase tracking-[0.25em] text-gold">Thank you</span>
+              <span className="mb-[10%] font-body text-[6px] uppercase tracking-[0.25em] text-gold">{dict.common.thankYou}</span>
             </div>
           </div>
           {/* Lid */}

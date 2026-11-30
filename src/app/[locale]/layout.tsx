@@ -50,7 +50,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <AnnouncementBar text={settings.announcement[locale] || dict.announcement} />
           <Header categories={categories.filter((c) => c.kind === "dresses")} />
           <main id="main">{children}</main>
-          <Footer locale={locale} settings={settings} />
+          <Footer locale={locale} settings={settings} categories={categories} />
           <BagDrawer />
           <Toaster />
         </I18nProvider>

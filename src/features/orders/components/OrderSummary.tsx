@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { getDictionary, L } from "@/lib/i18n";
 import type { Locale, Order } from "@/types/index";
-import { formatPrice } from "@/lib/utils";
+import { LineItem, PriceSummary } from "@/components/commerce";
 
 const statusOrder = ["pending", "confirmed", "processing", "shipped", "delivered"] as const;
 
@@ -44,14 +43,7 @@ export function OrderSummary({ order, locale }: { order: Order; locale: Locale }
 
         <ul className="mt-8 divide-y divide-line border-y border-line">
           {order.items.map((it) => (
-            <li key={it.id} className="flex gap-5 py-5">
-              <div className="relative aspect-[3/4] w-16 shrink-0 overflow-hidden bg-ivory-deep"><Image src={it.image} alt="" fill sizes="64px" className="object-cover" /></div>
-              <div className="flex-1">
-                <p className="font-display text-base text-green">{L(it.name, locale)}</p>
-                <p className="mt-1 text-xs text-stone">{L(it.colorName, locale)} · {d.common.size} {it.size} · ×<span className="font-latin">{it.quantity}</span></p>
-              </div>
-              <p className="font-latin text-sm text-green">{formatPrice(it.lineTotal, locale)}</p>
-            </li>
+            <LineItem key={it.id} locale={locale} image={it.image} name={it.name} colorName={it.colorName} size={it.size} sizeLabel={d.common.size} quantity={it.quantity} total={it.lineTotal} className="py-5" />
           ))}
         </ul>
       </div>
@@ -62,22 +54,14 @@ export function OrderSummary({ order, locale }: { order: Order; locale: Locale }
           <address className="mt-3 text-sm not-italic leading-relaxed text-ink/80">
             {order.shippingAddress.fullName}<br />
             {order.shippingAddress.building}, {order.shippingAddress.street}<br />
-            {order.shippingAddress.area}{order.shippingAddress.zone ? ` · Zone ${order.shippingAddress.zone}` : ""}<br />
+            {order.shippingAddress.area}{order.shippingAddress.zone ? ` · ${d.common.zone} ${order.shippingAddress.zone}` : ""}<br />
             <span className="font-latin">{order.shippingAddress.phone}</span><br />
             <span className="text-stone">{order.email}</span>
           </address>
           <p className="mt-3 text-xs text-stone">{L(order.shippingMethodName, locale)}</p>
         </div>
         <div className="border border-line bg-white/50 p-6">
-          <dl className="space-y-2 text-sm">
-            <div className="flex justify-between"><dt className="text-stone">{d.common.subtotal}</dt><dd className="font-latin">{formatPrice(order.subtotal, locale)}</dd></div>
-            <div className="flex justify-between"><dt className="text-stone">{d.common.shipping}</dt><dd className="font-latin">{order.shippingFee === 0 ? d.common.free : formatPrice(order.shippingFee, locale)}</dd></div>
-          </dl>
-          <div className="my-4 h-px bg-gold/50" />
-          <div className="flex items-baseline justify-between">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-green [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm">{d.common.total}</span>
-            <span className="font-latin text-2xl text-green">{formatPrice(order.total, locale)}</span>
-          </div>
+          <PriceSummary locale={locale} subtotal={order.subtotal} shipping={order.shippingFee} total={order.total} labels={{ subtotal: d.common.subtotal, shipping: d.common.shipping, total: d.common.total, free: d.common.free }} />
         </div>
       </aside>
     </div>

@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Wordmark, Monogram } from "@/components/brand/Logo";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 import { getDictionary, href, fmt } from "@/lib/i18n";
-import type { Locale, SiteSettings } from "@/types/index";
+import type { Category, Locale, SiteSettings } from "@/types/index";
 
-export function Footer({ locale, settings }: { locale: Locale; settings: SiteSettings }) {
+export function Footer({ locale, settings, categories }: { locale: Locale; settings: SiteSettings; categories: Category[] }) {
   const d = getDictionary(locale);
   const groups = [
     { title: d.footer.discover, links: [
-      [d.nav.newArrivals, "/new-arrivals"], [d.nav.shopAll, "/shop"], [d.nav.evening, "/evening-dresses"], [d.nav.occasion, "/occasion-dresses"],
+      [d.nav.newArrivals, "/new-arrivals"], [d.nav.shopAll, "/shop"], ...categories.filter((c) => c.kind === "dresses").map((c): [string, string] => [c.name[locale], `/${c.slug}`]),
     ] },
     { title: d.footer.care, links: [
       [d.footer.contact, "/contact"], [d.footer.sizeGuide, "/size-guide"], [d.footer.shipping, "/shipping"], [d.footer.returns, "/returns"], [d.footer.faqs, "/faq"],

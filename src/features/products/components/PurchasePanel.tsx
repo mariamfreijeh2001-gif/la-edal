@@ -6,7 +6,6 @@ import { RulerIcon, TruckIcon, CheckIcon } from "@/components/icons";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useToast } from "@/components/ui/Toast";
 import { fmt } from "@/lib/i18n";
-import { findCategory } from "@/services/data/seed/categories";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { useRecentlyViewed } from "@/features/products/store/recently-viewed";
@@ -18,7 +17,7 @@ import { stockFor, colorwayInStock } from "@/features/products/catalogue";
 import { WishlistButton } from "@/features/wishlist/components/WishlistButton";
 import { useAddToBag } from "@/features/cart/hooks/useAddToBag";
 
-export function PurchasePanel({ product, colorSlug, onColorChange }: { product: Product; colorSlug: string; onColorChange: (slug: string) => void }) {
+export function PurchasePanel({ product, categoryName, colorSlug, onColorChange }: { product: Product; categoryName: string; colorSlug: string; onColorChange: (slug: string) => void }) {
   const { locale, dict } = useI18n();
   const router = useRouter();
   const addToBag = useAddToBag();
@@ -53,7 +52,7 @@ export function PurchasePanel({ product, colorSlug, onColorChange }: { product: 
 
   return (
     <div>
-      <p className="eyebrow">{findCategory(product.categorySlug)?.name[locale] ?? ""}</p>
+      <p className="eyebrow">{categoryName}</p>
       <h1 className="display-md mt-3 text-green">{product.name[locale]}</h1>
       <div className="mt-4 flex items-center justify-between">
         <p className="font-latin text-xl text-green">{formatPrice(product.price, locale)}</p>

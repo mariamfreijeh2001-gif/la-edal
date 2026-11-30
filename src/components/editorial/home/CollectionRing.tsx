@@ -98,7 +98,7 @@ export function CollectionRing({ products }: { products: Product[] }) {
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-green-deep via-green-deep/60 to-transparent" aria-hidden />
       </div>
-      <div className="container-edel min-h-[150px] pb-20 text-center lg:pb-24" aria-live="polite">
+      <div className="container-edel min-h-[150px] pb-20 text-center lg:pb-24">
         {current && (
           <Link href={href(locale, `/products/${current.slug}`)} className="inline-block">
             <p className="font-display text-2xl text-ivory">{current.name[locale]}</p>

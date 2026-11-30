@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/utils";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -79,5 +80,5 @@ export function LinkButton({ href, children, variant = "primary" }: { href: stri
 export const orderTone = (s: string): "neutral" | "green" | "gold" | "bordeaux" =>
   s === "delivered" ? "green" : s === "cancelled" || s === "refunded" ? "bordeaux" : s === "pending" ? "gold" : "neutral";
 
-export const money = (n: number) => `QAR ${n.toLocaleString("en-QA", { maximumFractionDigits: 2 })}`;
+export const money = (n: number) => formatPrice(n, "en");
 export const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });

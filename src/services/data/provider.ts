@@ -1,6 +1,6 @@
 import "server-only";
 import type {
-  AdminStats, Address, CartLine, Category, Collection, ContactEnquiry, Customer, Locale, NewsletterSubscriber,
+  AdminStats, Address, CartLine, Category, Collection, ColorOption, ContactEnquiry, Customer, Locale, NewsletterSubscriber,
   Order, OrderStatus, PaymentMethodType, PaymentStatus, Product, SiteContent, SiteSettings,
 } from "@/types/index";
 
@@ -42,7 +42,10 @@ export interface DataProvider {
   setVariantStock(productId: string, variantId: string, stock: number): Promise<void>;
 
   listCategories(): Promise<Category[]>;
+  getCategoryBySlug(slug: string): Promise<Category | null>;
   listCollections(): Promise<Collection[]>;
+  /** Distinct colours across active products, for the colour filter. */
+  listColorOptions(): Promise<ColorOption[]>;
 
   createOrder(input: CreateOrderInput): Promise<CreateOrderResult>;
   getOrderByNumber(number: string, email?: string): Promise<Order | null>;

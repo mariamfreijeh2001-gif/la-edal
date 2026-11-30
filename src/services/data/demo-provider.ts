@@ -175,6 +175,13 @@ export function createDemoProvider(): DataProvider {
     async listCategories() {
       return categories.filter((c) => c.isActive).sort((a, b) => a.sortOrder - b.sortOrder);
     },
+    async getCategoryBySlug(slug) {
+      return categories.find((c) => c.slug === slug && c.isActive) ?? null;
+    },
+    async listColorOptions() {
+      const active = allProducts(load()).filter((p) => p.status === "active");
+      return Array.from(new Map(active.flatMap((p) => p.colorways.map((c) => [c.slug, { slug: c.slug, name: c.name, hex: c.hex }] as const))).values());
+    },
     async listCollections() {
       return collections.filter((c) => c.isActive);
     },

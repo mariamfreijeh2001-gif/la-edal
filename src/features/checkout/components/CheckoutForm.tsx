@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { placeOrder, type CheckoutState } from "@/features/checkout/actions";
@@ -11,6 +10,7 @@ import type { SiteSettings } from "@/types/index";
 import { Input, Textarea, ChoiceCard } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Typography";
+import { LineItem, PriceSummary } from "@/components/commerce";
 import { EmptyState } from "@/components/ui/States";
 import { CheckIcon } from "@/components/icons";
 
@@ -113,25 +113,10 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
           <h2 className="font-display text-xl text-green">{dict.bag.summary}</h2>
           <ul className="mt-6 divide-y divide-line">
             {lines.map((l) => (
-              <li key={l.variantId} className="flex gap-4 py-4">
-                <div className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden bg-ivory-deep"><Image src={l.image} alt="" fill sizes="56px" className="object-cover" /></div>
-                <div className="flex-1 text-sm">
-                  <p className="font-display text-green">{l.name[locale]}</p>
-                  <p className="text-xs text-stone">{l.colorName[locale]} · {l.size} · ×<span className="font-latin">{l.quantity}</span></p>
-                </div>
-                <Price amount={l.price * l.quantity} locale={locale} className="text-sm text-green" />
-              </li>
+              <LineItem key={l.variantId} locale={locale} image={l.image} name={l.name} colorName={l.colorName} size={l.size} sizeLabel={dict.common.size} quantity={l.quantity} total={l.price * l.quantity} />
             ))}
           </ul>
-          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
-            <div className="flex justify-between"><dt className="text-stone">{dict.common.subtotal}</dt><dd><Price amount={subtotal} locale={locale} /></dd></div>
-            <div className="flex justify-between"><dt className="text-stone">{dict.common.shipping}</dt><dd>{fee === 0 ? dict.common.free : <Price amount={fee} locale={locale} />}</dd></div>
-          </dl>
-          <div className="my-5 h-px bg-gold/50" />
-          <div className="flex items-baseline justify-between">
-            <span className="caps-sm text-green">{dict.common.total}</span>
-            <Price amount={subtotal + fee} locale={locale} className="text-2xl text-green" />
-          </div>
+          <PriceSummary className="mt-4 border-t border-line pt-4" locale={locale} subtotal={subtotal} shipping={fee} total={subtotal + fee} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }} />
           <Button type="submit" loading={pending} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
           <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
         </aside>

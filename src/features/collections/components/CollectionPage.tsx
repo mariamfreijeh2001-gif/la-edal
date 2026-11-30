@@ -8,7 +8,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getDictionary, href, fmt } from "@/lib/i18n";
 import { applyFilters, parseFilters } from "@/features/products/catalogue";
 import { getProvider } from "@/services/data/provider";
-import { colorOptions } from "@/services/data/seed/products";
 import type { Locale, Product } from "@/types/index";
 import { FilterDrawerButton, FilterSidebar, SortSelect } from "@/features/collections/components/FilterPanel";
 
@@ -29,9 +28,10 @@ export async function CollectionPage(props: CollectionPageProps) {
   const { locale, searchParams } = props;
   const d = getDictionary(locale);
   const provider = await getProvider();
-  const [all, categories] = await Promise.all([
+  const [all, categories, colorOptions] = await Promise.all([
     provider.listProducts({ category: props.category, newArrivals: props.newArrivals }),
     provider.listCategories(),
+    provider.listColorOptions(),
   ]);
   const filters = parseFilters(searchParams);
   const products: Product[] = applyFilters(all, filters);

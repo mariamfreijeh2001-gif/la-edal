@@ -8,24 +8,24 @@ import { RecentlyViewed } from "@/features/products/components/RecentlyViewed";
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
 import { Reveal } from "@/components/motion/Reveal";
 import { getProvider } from "@/services/data/provider";
-import { findCategory } from "@/services/data/seed/categories";
 import { getDictionary, href, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { jsonLdString } from "@/lib/url";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
-import { products as seedProducts } from "@/services/data/seed/products";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-export function generateStaticParams() {
-  return locales.flatMap((locale) => seedProducts.map((p) => ({ locale, slug: p.slug })));
+export async function generateStaticParams() {
+  const products = await (await getProvider()).listProducts();
+  return locales.flatMap((locale) => products.map((p) => ({ locale, slug: p.slug })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const product = await (await getProvider()).getProductBySlug(slug);
-  if (!product) return {};
+  // Decided here, before the streamed shell is flushed, so the response carries a real 404 status.
+  if (!product) notFound();
   return pageMetadata({ locale, path: `/products/${product.slug}`, title: product.seo.title[locale] || product.name[locale], description: product.seo.description[locale] || product.description[locale], image: product.images[0]?.url, noSuffix: Boolean(product.seo.title[locale]) });
 }
 
@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: Props) {
   const product = await provider.getProductBySlug(slug);
   if (!product) notFound();
   const d = getDictionary(locale);
-  const category = findCategory(product.categorySlug);
+  const category = await provider.getCategoryBySlug(product.categorySlug);
   const related = (await provider.listProducts({ category: product.categorySlug })).filter((p) => p.id !== product.id).slice(0, 4);
   const more = related.length < 4 ? (await provider.listProducts()).filter((p) => p.id !== product.id && !related.some((r) => r.id === p.id)).slice(0, 4 - related.length) : [];
   const jsonLd = productJsonLd(product, locale);
@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>
-      <ProductView product={product} sampleNote={d.common.sampleBadge}>
+      <ProductView product={product} categoryName={category?.name[locale] ?? ""} sampleNote={d.common.sampleBadge}>
         <div className="mt-10">
           <Accordion
             items={[

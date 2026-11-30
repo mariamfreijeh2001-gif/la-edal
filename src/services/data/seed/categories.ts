@@ -15,6 +15,11 @@ export const categories: Category[] = [
       ar: "ادخلي بإطلالة لا تُنسى، بتصاميم تضفي رقيًّا على أجمل أمسياتك.",
     },
     image: "/assets/products/elodie/01.webp",
+    heroImage: "/assets/campaigns/campaign-gold.webp",
+    seo: {
+      title: { en: "Evening Dresses in Qatar — Elegant Evening Gowns", ar: "فساتين سهرة في قطر — فساتين سهرة أنيقة" },
+      description: { en: "Evening gowns and dresses designed in Doha for galas, weddings and the nights that matter. Delivered in the LA EDEL signature box.", ar: "فساتين سهرة مصمّمة في الدوحة للحفلات والأعراس والأمسيات المميّزة. تصل في علبة لا إيدل المميّزة." },
+    },
     sortOrder: 1,
     isActive: true,
   },
@@ -28,6 +33,11 @@ export const categories: Category[] = [
       ar: "للاحتفالات واللقاءات الخاصة واللحظات التي تستحق شيئًا استثنائيًّا.",
     },
     image: "/assets/products/rosalie/01.webp",
+    heroImage: "/assets/campaigns/campaign-rose.webp",
+    seo: {
+      title: { en: "Occasion Dresses in Qatar — Dresses for Celebrations", ar: "فساتين مناسبات في قطر — فساتين للاحتفالات" },
+      description: { en: "Occasion dresses for engagements, Eid gatherings and celebrations across Qatar and the GCC.", ar: "فساتين مناسبات للخطوبة ولقاءات العيد والاحتفالات في قطر والخليج." },
+    },
     sortOrder: 2,
     isActive: true,
   },
@@ -41,6 +51,11 @@ export const categories: Category[] = [
       ar: "اكتشفي تصاميم سلسة تمنح لحظاتك اليومية لمسة من الأناقة.",
     },
     image: "/assets/products/sofia/01.webp",
+    heroImage: "/assets/products/isabelle/01.webp",
+    seo: {
+      title: { en: "Everyday Elegance — Refined Dresses for Every Day", ar: "أناقة كلّ يوم — فساتين راقية لكلّ يوم" },
+      description: { en: "Refined everyday dresses with the LA EDEL finish: considered silhouettes for brunches, offices and Doha afternoons.", ar: "فساتين يومية راقية بلمسة لا إيدل: قصّات مدروسة للغداء والعمل وأمسيات الدوحة." },
+    },
     sortOrder: 3,
     isActive: true,
   },
@@ -98,4 +113,5 @@ export const collections: Collection[] = [
 ];
 
 export const activeCategories = () => categories.filter((c) => c.isActive).sort((a, b) => a.sortOrder - b.sortOrder);
+/** Seed lookup for the demo provider and the seed script; routes and components go through the provider. */
 export const findCategory = (slug: string) => categories.find((c) => c.slug === slug && c.isActive);

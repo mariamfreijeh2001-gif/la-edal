@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import type { Locale } from "@/types/index";
 import { getDictionary } from "@/lib/i18n";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-/** Indexing stays off until real products and business information are approved. */
-export const ALLOW_INDEXING = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+import { ALLOW_INDEXING, SITE_URL } from "@/config/site";
+export { ALLOW_INDEXING, SITE_URL };
 
 export function pageMetadata(opts: {
   locale: Locale;

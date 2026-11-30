@@ -8,7 +8,7 @@ export function organisationJsonLd(settings: SiteSettings) {
     "@type": "Organization",
     name: "LA EDEL",
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/lockup.svg`,
+    logo: `${SITE_URL}/assets/brand/lockup.svg`,
     ...(sameAs.length ? { sameAs } : {}),
     ...(settings.business.email ? { email: settings.business.email } : {}),
     address: { "@type": "PostalAddress", addressLocality: settings.business.city || "Doha", addressCountry: "QA" },

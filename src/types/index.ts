@@ -15,9 +15,16 @@ export interface Category {
   name: Localized;
   description: Localized;
   image: string;
+  /** Wide editorial image for the category landing page header. */
+  heroImage?: string;
+  /** Search titles/descriptions per locale; falls back to name/description. */
+  seo?: { title: Localized; description: Localized };
   sortOrder: number;
   isActive: boolean;
 }
+
+/** A colour available somewhere in the catalogue, used by filters. */
+export interface ColorOption { slug: string; name: Localized; hex: string }
 
 export interface Collection {
   id: string;

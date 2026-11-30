@@ -11,15 +11,14 @@ import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOpt
 import { generateId } from "@/lib/utils";
 import { logger } from "@/lib/logger";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-type Row = Record<string, any>;
+import type { CategoryRow, CollectionRow, EnquiryRow, NewsletterRow, OrderRow, OrderUpdate, ProductRow } from "@/services/supabase/types";
 
-function toProduct(row: Row): Product {
+function toProduct(row: ProductRow): Product {
   const variants: ProductVariant[] = (row.product_variants ?? [])
-    .map((v: Row) => ({ id: v.id, sku: v.sku, colorSlug: v.color_slug || row.color_slug, size: v.size, stock: v.stock }))
+    .map((v): ProductVariant => ({ id: v.id, sku: v.sku, colorSlug: v.color_slug || row.color_slug, size: v.size, stock: v.stock }))
     .sort((a: ProductVariant, b: ProductVariant) => ALL_SIZES.indexOf(a.size) - ALL_SIZES.indexOf(b.size));
   const images: ProductImage[] = (row.product_images ?? [])
-    .map((i: Row) => ({ id: i.id, url: i.url, alt: i.alt ?? { en: "", ar: "" }, kind: i.kind, sortOrder: i.sort_order }))
+    .map((i): ProductImage => ({ id: i.id, url: i.url, alt: i.alt ?? { en: "", ar: "" }, kind: i.kind as ProductImage["kind"], sortOrder: i.sort_order }))
     .sort((a: ProductImage, b: ProductImage) => a.sortOrder - b.sortOrder);
   const colorways: Colorway[] = Array.isArray(row.colorways) && row.colorways.length
     ? row.colorways
@@ -50,21 +49,28 @@ function toProduct(row: Row): Product {
   };
 }
 
-function toOrder(row: Row): Order {
+function toCategory(c: CategoryRow): Category {
+  const seo = c.seo_title?.en || c.seo_title?.ar
+    ? { title: { en: c.seo_title.en ?? "", ar: c.seo_title.ar ?? "" }, description: { en: c.seo_description?.en ?? "", ar: c.seo_description?.ar ?? "" } }
+    : undefined;
+  return { id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image ?? "", heroImage: c.hero_image ?? undefined, seo, sortOrder: c.sort_order, isActive: c.is_active };
+}
+
+function toOrder(row: OrderRow): Order {
   return {
     id: row.id,
     number: row.number,
     status: row.status,
     paymentStatus: row.payment_status,
     paymentMethod: row.payment_method,
-    paymentReference: row.payment_reference,
-    customerId: row.profile_id,
+    paymentReference: row.payment_reference ?? undefined,
+    customerId: row.profile_id ?? undefined,
     email: row.email,
     locale: row.locale,
     shippingAddress: row.shipping_address,
     shippingMethodId: row.shipping_method_id,
     shippingMethodName: row.shipping_method_name,
-    items: (row.order_items ?? []).map((i: Row) => ({
+    items: (row.order_items ?? []).map((i) => ({
       id: i.id, productId: i.product_id, variantId: i.variant_id, sku: i.sku, slug: i.slug, name: i.name,
       colorName: i.color_name, size: i.size, quantity: i.quantity, unitPrice: Number(i.unit_price), lineTotal: Number(i.line_total), image: i.image,
     })),
@@ -145,11 +151,19 @@ export function createSupabaseProvider(): DataProvider {
 
     async listCategories() {
       const data = must(await db().from("categories").select("*").eq("is_active", true).order("sort_order"), "listCategories");
-      return (data ?? []).map((c: Row): Category => ({ id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image ?? "", sortOrder: c.sort_order, isActive: c.is_active }));
+      return ((data ?? []) as CategoryRow[]).map(toCategory);
+    },
+    async getCategoryBySlug(slug) {
+      const data = must(await db().from("categories").select("*").eq("slug", slug).eq("is_active", true).maybeSingle(), "getCategoryBySlug");
+      return data ? toCategory(data as CategoryRow) : null;
+    },
+    async listColorOptions() {
+      const products = await fetchProducts();
+      return Array.from(new Map(products.flatMap((p) => p.colorways.map((c) => [c.slug, { slug: c.slug, name: c.name, hex: c.hex }] as const))).values());
     },
     async listCollections() {
       const data = must(await db().from("collections").select("*, collection_products(product_id)").eq("is_active", true), "listCollections");
-      return (data ?? []).map((c: Row): Collection => ({ id: c.id, slug: c.slug, name: c.name, description: c.description, image: c.image ?? "", productIds: (c.collection_products ?? []).map((x: Row) => x.product_id), isActive: c.is_active }));
+      return ((data ?? []) as CollectionRow[]).map((c): Collection => ({ id: c.id, slug: c.slug, name: c.name, description: c.description, image: c.image ?? "", productIds: (c.collection_products ?? []).map((x) => x.product_id), isActive: c.is_active }));
     },
 
     async createOrder(input: CreateOrderInput): Promise<CreateOrderResult> {
@@ -221,7 +235,7 @@ export function createSupabaseProvider(): DataProvider {
       if (!existing) return null;
       const order = toOrder(existing);
       const now = new Date().toISOString();
-      const update: Row = {};
+      const update: OrderUpdate = {};
       if (patch.status && patch.status !== order.status) {
         if (patch.status === "cancelled") {
           for (const item of order.items) await db().rpc("reserve_stock", { p_variant_id: item.variantId, p_quantity: -item.quantity, p_order_id: order.id });
@@ -260,7 +274,7 @@ export function createSupabaseProvider(): DataProvider {
     },
     async listSubscribers() {
       const data = must(await db().from("newsletter_subscribers").select("*").order("created_at", { ascending: false }), "listSubscribers");
-      return (data ?? []).map((s: Row): NewsletterSubscriber => ({ id: s.id, email: s.email, locale: s.locale, consent: s.consent, createdAt: s.created_at }));
+      return ((data ?? []) as NewsletterRow[]).map((s): NewsletterSubscriber => ({ id: s.id, email: s.email, locale: s.locale, consent: s.consent, createdAt: s.created_at }));
     },
 
     async createEnquiry(input) {
@@ -272,7 +286,7 @@ export function createSupabaseProvider(): DataProvider {
     },
     async listEnquiries() {
       const data = must(await db().from("contact_enquiries").select("*").order("created_at", { ascending: false }), "listEnquiries");
-      return (data ?? []).map((e: Row): ContactEnquiry => ({ id: e.id, fullName: e.full_name, email: e.email, phone: e.phone, subject: e.subject, orderNumber: e.order_number ?? undefined, message: e.message, locale: e.locale, status: e.status, createdAt: e.created_at }));
+      return ((data ?? []) as EnquiryRow[]).map((e): ContactEnquiry => ({ id: e.id, fullName: e.full_name, email: e.email, phone: e.phone, subject: e.subject, orderNumber: e.order_number ?? undefined, message: e.message, locale: e.locale, status: e.status, createdAt: e.created_at }));
     },
     async updateEnquiryStatus(id, status) {
       must(await db().from("contact_enquiries").update({ status }).eq("id", id), "updateEnquiryStatus");
