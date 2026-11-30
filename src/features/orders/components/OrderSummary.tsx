@@ -60,6 +60,12 @@ export function OrderSummary({ order, locale }: { order: Order; locale: Locale }
           </address>
           <p className="mt-3 text-xs text-stone">{L(order.shippingMethodName, locale)}</p>
         </div>
+        {order.giftNote && (
+          <div className="border border-gold/50 bg-white/50 p-6">
+            <p className="eyebrow">{d.checkout.giftNote}</p>
+            <p className="accent mt-3 text-lg text-green">“{order.giftNote}”</p>
+          </div>
+        )}
         <div className="border border-line bg-white/50 p-6">
           <PriceSummary locale={locale} subtotal={order.subtotal} shipping={order.shippingFee} total={order.total} labels={{ subtotal: d.common.subtotal, shipping: d.common.shipping, total: d.common.total, free: d.common.free }} />
         </div>

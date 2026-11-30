@@ -27,6 +27,7 @@ export const checkoutSchema = z.object({
   building: z.string().trim().min(1, "requiredField").max(120),
   apartment: z.string().trim().max(120).optional().or(z.literal("")),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
+  giftNote: z.string().trim().max(200).optional().or(z.literal("")),
   shippingMethodId: z.string().min(1, "requiredField"),
   paymentMethod: z.enum(["cod", "card", "wallet"]),
   locale: z.enum(["en", "ar"]),

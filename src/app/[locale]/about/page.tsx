@@ -7,7 +7,7 @@ import { Monogram, Wordmark } from "@/components/brand/Logo";
 import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/about", title: locale === "ar" ? "قصّتنا — عالم من الأناقة الخالدة" : "Our Story — A World of Timeless Elegance", description: d.about.p1, image: "/assets/campaigns/campaign-rose.webp" }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/about", title: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/campaign-rose.webp" }));
 
 export default async function AboutPage({ params }: Props) {
   const locale = await resolveLocale(params);

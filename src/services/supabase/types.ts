@@ -32,7 +32,7 @@ export interface OrderItemRow {
 export interface OrderRow {
   id: string; number: string; profile_id: string | null; email: string; locale: "en" | "ar"; status: OrderStatus; payment_status: PaymentStatus;
   payment_method: PaymentMethodType; payment_reference: string | null; shipping_address: Address; shipping_method_id: string; shipping_method_name: Localized;
-  subtotal: number | string; shipping_fee: number | string; total: number | string; currency: string; is_test: boolean; notes: string | null;
+  subtotal: number | string; shipping_fee: number | string; total: number | string; currency: string; is_test: boolean; notes: string | null; gift_note: string | null;
   timeline: OrderTimelineEntry[] | null; created_at: string; updated_at: string; order_items?: OrderItemRow[];
 }
 export interface NewsletterRow { id: string; email: string; locale: "en" | "ar"; consent: boolean; created_at: string }

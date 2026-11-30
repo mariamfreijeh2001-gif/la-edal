@@ -19,6 +19,16 @@ const PackagingScene = dynamic(() => import("@/components/three/PackagingScene")
 
 type Step = { at: number; title: string; body: string };
 
+function ChapterLabel({ number, title }: { number: string; title: string }) {
+  return (
+    <p className="mb-6 flex items-center gap-3" aria-hidden>
+      <span className="numeral text-lg text-gold-soft">{number}</span>
+      <span className="h-px w-8 bg-ivory/30" />
+      <span className="caps-xs text-ivory/60">{title}</span>
+    </p>
+  );
+}
+
 function webglAvailable() {
   try {
     const c = document.createElement("canvas");
@@ -26,7 +36,16 @@ function webglAvailable() {
   } catch { return false; }
 }
 
-export function PackagingExperience() {
+export interface PackagingExperienceProps {
+  /** Heading level: h1 on the Experience page, h2 as a homepage chapter. */
+  as?: "h1" | "h2";
+  /** Hide the "discover the experience" link when already on that page. */
+  showExperienceLink?: boolean;
+  /** Chapter marker shown above the eyebrow, e.g. "06 · The signature reveal". */
+  chapter?: { number: string; title: string };
+}
+
+export function PackagingExperience({ as: Heading = "h2", showExperienceLink = true, chapter }: PackagingExperienceProps = {}) {
   const { locale, dict } = useI18n();
   const section = useRef<HTMLElement>(null);
   const progress = useRef(0);
@@ -82,12 +101,13 @@ export function PackagingExperience() {
         <div className="container-edel py-20 lg:py-28">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
+              {chapter && <ChapterLabel {...chapter} />}
               <p className="eyebrow text-gold-soft">{dict.home.packagingEyebrow}</p>
-              <h2 className="display-lg mt-5 text-ivory">{dict.home.packagingTitle}</h2>
+              <Heading className="display-lg mt-5 text-ivory">{dict.home.packagingTitle}</Heading>
               <div className="gold-rule mt-7" />
               <p className="mt-7 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{dict.home.packagingP1}</p>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{dict.home.packagingP2}</p>
-              <Link href={href(locale, "/experience")} className="btn-gold mt-10">{dict.common.discoverExperience}</Link>
+              <Link href={href(locale, showExperienceLink ? "/experience" : "/shop")} className="btn-gold mt-10">{showExperienceLink ? dict.common.discoverExperience : dict.common.discoverCollection}</Link>
               <p className="mt-6 text-xs text-ivory/60">{dict.home.packagingNote}</p>
             </div>
             {mode === "fallback" && <div className="lg:px-6"><PackagingReveal /></div>}
@@ -110,8 +130,9 @@ export function PackagingExperience() {
         {/* chapter copy */}
         <div className="container-edel pointer-events-none relative flex h-full flex-col justify-between py-16 lg:py-20">
           <div className="max-w-md">
+            {chapter && <ChapterLabel {...chapter} />}
             <p className="eyebrow text-gold-soft">{dict.home.packagingEyebrow}</p>
-            <h2 className="display-lg mt-4 text-ivory">{dict.home.packagingTitle}</h2>
+            <Heading className="display-lg mt-4 text-ivory">{dict.home.packagingTitle}</Heading>
           </div>
           <div className="max-w-md">
             <ol className="relative min-h-[150px]">
@@ -125,7 +146,7 @@ export function PackagingExperience() {
             </ol>
             <div className={cn("pointer-events-auto mt-6 transition-opacity duration-700", step >= steps.length - 1 ? "opacity-100" : "opacity-0")}>
               <Link href={href(locale, "/shop")} className="btn-gold">{dict.common.discoverCollection}</Link>
-              <Link href={href(locale, "/experience")} className="btn-outline-light ms-3">{dict.common.discoverExperience}</Link>
+              {showExperienceLink && <Link href={href(locale, "/experience")} className="btn-outline-light ms-3">{dict.common.discoverExperience}</Link>}
             </div>
             <p className="mt-6 text-xs text-ivory/50">{dict.home.packagingNote}</p>
           </div>

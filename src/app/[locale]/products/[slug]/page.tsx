@@ -5,6 +5,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { ProductView } from "@/features/products/components/ProductView";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { RecentlyViewed } from "@/features/products/components/RecentlyViewed";
+import { WhatArrives } from "@/features/products/components/WhatArrives";
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
 import { Reveal } from "@/components/motion/Reveal";
 import { getProvider } from "@/services/data/provider";
@@ -70,6 +71,7 @@ export default async function ProductPage({ params }: Props) {
             ]}
           />
           <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>
+          <WhatArrives locale={locale} />
         </div>
       </ProductView>
 

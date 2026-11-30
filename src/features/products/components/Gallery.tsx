@@ -63,7 +63,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
         ))}
       </ul>
 
-      <div className={cn("fade-overlay fixed inset-0 z-[60] flex items-center justify-center bg-green-deep/95", zoom ? "is-open opacity-100" : "invisible opacity-0")} onClick={() => setZoom(false)} aria-hidden={!zoom}>
+      <div className={cn("fade-overlay fixed inset-0 z-lightbox flex items-center justify-center bg-green-deep/95", zoom ? "is-open opacity-100" : "invisible opacity-0")} onClick={() => setZoom(false)} aria-hidden={!zoom}>
         <button type="button" aria-label={dict.nav.close} className="absolute end-5 top-5 p-2 text-ivory" onClick={() => setZoom(false)} tabIndex={zoom ? 0 : -1}><CloseIcon className="h-7 w-7" /></button>
         <div className={cn("relative h-[92vh] w-full max-w-[70vh] transition-transform duration-500", zoom ? "scale-100" : "scale-95")} onClick={(e) => e.stopPropagation()}>
           {zoom && <Image src={img.url} alt={img.alt[locale]} fill sizes="100vw" className="object-contain" />}

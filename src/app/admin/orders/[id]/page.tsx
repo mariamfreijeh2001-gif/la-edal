@@ -70,6 +70,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
               Qatar
             </address>
             {order.shippingAddress.notes && <p className="mt-3 text-xs text-stone">Notes: {order.shippingAddress.notes}</p>}
+            {order.giftNote && <p className="mt-3 border-t border-line pt-3 text-xs text-stone">Gift card message: <span className="text-green">“{order.giftNote}”</span></p>}
           </Card>
           <Card title="Payment">
             <p className="text-sm">{order.paymentMethod} · <Badge>{order.paymentStatus}</Badge></p>

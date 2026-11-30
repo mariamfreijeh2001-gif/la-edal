@@ -6,6 +6,8 @@ import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Phil
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
 import { CollectionRing } from "@/components/editorial/home/CollectionRing";
 import { PackagingExperience } from "@/components/three/PackagingExperience";
+import { Chapter, ChapterMark } from "@/components/editorial/home/Chapter";
+import { getDictionary } from "@/lib/i18n";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -21,22 +23,46 @@ export default async function HomePage({ params }: Params) {
   ]);
   const banner = content.banners.find((b) => b.active) ?? content.banners[0];
   const dressCategories = categories.filter((c) => c.kind === "dresses");
+  const d = getDictionary(locale);
+  const ch = d.home.chapters;
 
+  /* The homepage reads as an editorial journey in seven chapters:
+     01 arrival · 02 philosophy · 03 collections · 04 the latest edit ·
+     05 fashion story · 06 the signature reveal · 07 the world of LA EDEL. */
   return (
     <>
-      <Hero banner={banner} locale={locale} />
-      <SignatureMarquee locale={locale} />
-      <BrandIntro locale={locale} />
-      <CollectionRing products={newArrivals} />
-      <ShopByCollection locale={locale} categories={dressCategories} />
-      <DressForTheMoment locale={locale} />
-      <NewArrivals locale={locale} products={newArrivals.slice(0, 5)} />
-      <Campaign locale={locale} />
-      <DetailsReel locale={locale} />
-      <PackagingExperience />
-      <Services locale={locale} />
-      <Philosophy locale={locale} />
-      <Newsletter />
+      <Chapter id="arrival">
+        <Hero banner={banner} locale={locale} />
+        <SignatureMarquee locale={locale} />
+      </Chapter>
+      <Chapter id="philosophy">
+        <ChapterMark number="02" title={ch[1]} />
+        <BrandIntro locale={locale} />
+      </Chapter>
+      <Chapter id="collections">
+        <ChapterMark number="03" title={ch[2]} tone="dark" className="bg-green" />
+        <ShopByCollection locale={locale} categories={dressCategories} />
+        <DressForTheMoment locale={locale} />
+      </Chapter>
+      <Chapter id="latest">
+        <ChapterMark number="04" title={ch[3]} tone="dark" className="bg-green-deep" />
+        <CollectionRing products={newArrivals} />
+        <NewArrivals locale={locale} products={newArrivals.slice(0, 5)} />
+      </Chapter>
+      <Chapter id="story">
+        <ChapterMark number="05" title={ch[4]} tone="dark" className="bg-green" />
+        <Campaign locale={locale} />
+        <DetailsReel locale={locale} />
+      </Chapter>
+      <Chapter id="reveal">
+        <PackagingExperience chapter={{ number: "06", title: ch[5] }} />
+      </Chapter>
+      <Chapter id="world">
+        <ChapterMark number="07" title={ch[6]} />
+        <Services locale={locale} />
+        <Philosophy locale={locale} />
+        <Newsletter />
+      </Chapter>
       <QuickView />
     </>
   );

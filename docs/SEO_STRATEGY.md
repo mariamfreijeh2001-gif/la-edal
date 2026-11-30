@@ -568,3 +568,24 @@ Copy and tone
 - [Smashing Magazine, e-commerce copywriting](https://www.smashingmagazine.com/2010/12/ecommerce-copywriting-the-ultimate-guide-to-selling-more/)
 - [Jellyfish, employing product descriptions to provide great service](https://www.jellyfish.com/en-gb/blog/employing-product-descriptions-to-provide-great-service/)
 - [Liquid Web, product descriptions for your clothing store](https://www.liquidweb.com/ecommerce/products/descriptions/)
+
+---
+
+## Implementation status
+
+Applied to the storefront (30 November 2026), both locales:
+
+- **2.1 Home**: `meta.homeTitle` / `meta.homeDescription` in `src/messages/en.ts` and `src/messages/ar.ts` (rendered without the brand suffix, so no double "LA EDEL").
+- **2.2 Shop All**: new keys `shop.allSeoTitle` / `shop.allSeoDescription` (the page no longer hard-codes copy); H1 `shop.allTitle` is now "Shop All Dresses" / "تسوّقي كلّ الفساتين" and the intro `shop.allBody` carries the primary phrase.
+- **2.3–2.5 Evening, Occasion, Everyday Elegance**: `seo.title` / `seo.description` and the intro `description` on each category in `src/services/data/seed/categories.ts` (each intro now names the primary phrase, QAR and "delivery across Qatar" once). Category `name` (H1, nav, filters) is unchanged. A Supabase deployment must re-run `db:seed` or edit the category rows for this to reach the live database.
+- **2.6 New Arrivals**: new keys `shop.newSeoTitle` / `shop.newSeoDescription` / `shop.newBody`; the year (2027) sits in the intro paragraph, not the title, and must be updated each season. The home page's `home.newBody` is untouched.
+- **2.9 Size Guide**: `sizeGuide.seoTitle` / `sizeGuide.seoDescription`, intro rewritten to lead with centimetres; the page is now `noindex` until real garment measurements replace the reference chart.
+- **2.10 Contact**: `contact.seoTitle` / `contact.seoDescription`, intro mentions Doha and sizing help. The meta promises WhatsApp, email and one-working-day replies; confirm these before launch.
+- **2.11 templates**: FAQ (`faq.seoTitle` / `faq.seoDescription`, intro, and three questions rewritten as customers type them: delivery time in Doha, cash on delivery, exchanging for another size); About (`about.seoTitle` / `about.seoDescription`); Signature Packaging (`experience.seoTitle` / `experience.seoDescription`); Shipping, Returns, Privacy and Terms (`policies.<kind>.seoTitle` / `seoDescription`, replacing the draft-template notice that was previously the meta description). Bag, Checkout, Account, Wishlist and Order Tracking keep "{page} | LA EDEL" and are `noindex`.
+
+Not yet implemented:
+
+- **2.7 The Eid Edit** (`/eid-edit`) and **2.8 The Wedding Guest Edit** (`/wedding-guest`): proposed landing pages, not built.
+- **2.11 Kaftans & Jalabiyas** and **Bridal & Henna**: categories exist in the seed but are inactive (no products); their SEO fields are not yet set.
+- **2.11 Product title/meta template** (`The {Name} Dress in {Colour} | …`): product SEO is still per-product data, not generated from the template.
+- FAQ question "Do you alter hems?" is not added, as there is no confirmed alterations policy to answer it with.

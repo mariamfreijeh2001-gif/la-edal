@@ -80,6 +80,7 @@ function toOrder(row: OrderRow): Order {
     currency: "QAR",
     isTest: row.is_test,
     notes: row.notes ?? undefined,
+    giftNote: row.gift_note ?? undefined,
     timeline: row.timeline ?? [],
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -185,7 +186,7 @@ export function createSupabaseProvider(): DataProvider {
         paymentMethod: input.paymentMethod, paymentReference: null, customerId: null, email: input.email.trim().toLowerCase(),
         locale: input.locale, shippingAddress: input.shippingAddress, shippingMethodId: totals.method.id,
         shippingMethodName: totals.method.name, items: built.items, subtotal: totals.subtotal, shippingFee: totals.shippingFee,
-        total: totals.total, currency: "QAR", isTest: !payment.live, notes: input.notes,
+        total: totals.total, currency: "QAR", isTest: !payment.live, notes: input.notes, giftNote: input.giftNote,
         timeline: [{ at: now, status: "created" }, { at: now, status: "pending" }], createdAt: now, updatedAt: now,
       };
       // The create_order() function reserves stock and writes order, items and payment atomically.
@@ -196,7 +197,7 @@ export function createSupabaseProvider(): DataProvider {
             id, number, email: base.email, locale: base.locale, status: base.status, payment_status: base.paymentStatus,
             payment_method: base.paymentMethod, shipping_address: base.shippingAddress, shipping_method_id: base.shippingMethodId,
             shipping_method_name: base.shippingMethodName, subtotal: base.subtotal, shipping_fee: base.shippingFee, total: base.total,
-            is_test: base.isTest, notes: base.notes ?? null, timeline: base.timeline,
+            is_test: base.isTest, notes: base.notes ?? null, gift_note: base.giftNote ?? null, timeline: base.timeline,
           },
           p_items: base.items.map((i) => ({
             id: `${id}-${i.id}`, product_id: i.productId, variant_id: i.variantId, sku: i.sku, slug: i.slug, name: i.name,

@@ -3,7 +3,7 @@ import { TrackingForm } from "@/features/orders/components/TrackingForm";
 import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/order-tracking", title: d.tracking.title, description: d.tracking.body }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/order-tracking", title: d.tracking.title, description: d.tracking.body, noindex: true }));
 export default async function Page({ params }: Props) {
   const locale = await resolveLocale(params);
   const d = getDictionary(locale);

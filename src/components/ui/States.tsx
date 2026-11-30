@@ -42,7 +42,7 @@ export function ErrorState({ title, hint, action }: { title: string; hint?: stri
 }
 
 export function Badge({ children, tone = "ivory", className }: { children: ReactNode; tone?: "ivory" | "gold" | "bordeaux" | "green"; className?: string }) {
-  const tones = { ivory: "bg-ivory/90 text-green", gold: "bg-gold/20 text-green", bordeaux: "bg-ivory/90 text-bordeaux", green: "bg-green/10 text-green" };
+  const tones = { ivory: "bg-ivory/90 text-green", gold: "bg-gold/20 text-green", bordeaux: "bg-bordeaux text-ivory", green: "bg-green/10 text-green" };
   return <span className={cn("caps-xs inline-block px-2 py-1", tones[tone], className)}>{children}</span>;
 }
 

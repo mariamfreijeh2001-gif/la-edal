@@ -16,7 +16,7 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
   const parsed = checkoutSchema.safeParse({
     email: formData.get("email"), phone: formData.get("phone"), fullName: formData.get("fullName"), area: formData.get("area"),
     zone: formData.get("zone"), street: formData.get("street"), building: formData.get("building"), apartment: formData.get("apartment"),
-    notes: formData.get("notes"), shippingMethodId: formData.get("shippingMethodId"), paymentMethod: formData.get("paymentMethod"),
+    notes: formData.get("notes"), giftNote: formData.get("giftNote"), shippingMethodId: formData.get("shippingMethodId"), paymentMethod: formData.get("paymentMethod"),
     locale: formData.get("locale"), lines,
   });
   if (!parsed.success) {
@@ -39,6 +39,7 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     },
     shippingMethodId: d.shippingMethodId,
     paymentMethod: d.paymentMethod,
+    giftNote: d.giftNote || undefined,
   });
   if (!result.ok) return { status: "error", code: result.code };
   const jar = await cookies();

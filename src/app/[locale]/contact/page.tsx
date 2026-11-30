@@ -6,7 +6,7 @@ import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/contact", title: d.contact.eyebrow, description: d.contact.body }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/contact", title: d.contact.seoTitle, description: d.contact.seoDescription }));
 
 export default async function ContactPage({ params }: Props) {
   const locale = await resolveLocale(params);

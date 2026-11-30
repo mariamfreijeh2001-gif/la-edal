@@ -220,6 +220,7 @@ export function createDemoProvider(): DataProvider {
         currency: "QAR",
         isTest: !payment.live,
         notes: input.notes,
+        giftNote: input.giftNote,
         timeline: [{ at: now, status: "created" }, { at: now, status: "pending" }],
         createdAt: now,
         updatedAt: now,

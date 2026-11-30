@@ -27,7 +27,7 @@ export const Input = forwardRef<HTMLInputElement, Common & InputHTMLAttributes<H
 export const Textarea = forwardRef<HTMLTextAreaElement, Common & TextareaHTMLAttributes<HTMLTextAreaElement> & { id: string }>(function Textarea({ label, hint, error, optionalLabel, className, dir, id, ...rest }, ref) {
   return (
     <Wrap id={id} label={label} hint={hint} error={error} optionalLabel={optionalLabel} required={rest.required} className={className}>
-      <textarea ref={ref} id={id} dir={dir} aria-invalid={Boolean(error)} className={cn("field resize-none", error && "border-bordeaux")} {...rest} />
+      <textarea ref={ref} id={id} dir={dir} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined} className={cn("field resize-none", error && "border-bordeaux")} {...rest} />
     </Wrap>
   );
 });
@@ -35,7 +35,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, Common & TextareaHTMLAtt
 export const Select = forwardRef<HTMLSelectElement, Common & SelectHTMLAttributes<HTMLSelectElement> & { id: string; children: ReactNode }>(function Select({ label, hint, error, optionalLabel, className, dir, id, children, ...rest }, ref) {
   return (
     <Wrap id={id} label={label} hint={hint} error={error} optionalLabel={optionalLabel} required={rest.required} className={className}>
-      <select ref={ref} id={id} dir={dir} aria-invalid={Boolean(error)} className={cn("field", error && "border-bordeaux")} {...rest}>{children}</select>
+      <select ref={ref} id={id} dir={dir} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined} className={cn("field", error && "border-bordeaux")} {...rest}>{children}</select>
     </Wrap>
   );
 });

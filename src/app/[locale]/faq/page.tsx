@@ -6,7 +6,7 @@ import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 import { jsonLdString } from "@/lib/url";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/faq", title: d.footer.faqs, description: d.faq.body }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/faq", title: d.faq.seoTitle, description: d.faq.seoDescription }));
 export default async function FaqPage({ params }: Props) {
   const locale = await resolveLocale(params);
   const d = getDictionary(locale);

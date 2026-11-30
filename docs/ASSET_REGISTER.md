@@ -1,0 +1,67 @@
+# LA EDEL — Asset Register
+
+Every image and vector shipped under `public/assets/` with its origin, usage rights status and where it is used. **Nothing in this register is a photograph of a real LA EDEL product.** Garment imagery is AI-generated sample photography created for layout and demonstration; it must be replaced by the brand's own campaign and product photography before launch, and the `sampleBadge` / `sampleNote` labels in the dictionaries stay on until that happens.
+
+| Legend | |
+|---|---|
+| **PDF** | Extracted from the client's *LA EDEL Packaging System* PDF (brand-owned artwork). |
+| **GEN** | Generated with Figma's image-generation tools during this project, from text prompts referencing the brand palette. Sample use only; not presented as product photography. |
+| **DERIVED** | Produced in this repository from a listed asset (recolour, crop, composition). |
+
+## Brand vectors — `public/assets/brand/`
+
+| File | Origin | Notes | Used by |
+|---|---|---|---|
+| `wordmark.svg`, `wordmark-gold.svg`, `wordmark-green.svg` | PDF, page 19 (vector) | Original letterforms, never retyped. The plain file is a mask (`.wordmark` takes `currentColor`); the coloured copies exist for email/OG use. | Header, footer, loader, packaging scene texture, OG image |
+| `monogram.svg`, `monogram-gold.svg`, `monogram-green.svg` | PDF, pages 9 and 19 (vector) | LE double-ring monogram. Mask-rendered via `.monogram`. | Loader, entrance, section ornaments, wax seal, tissue tile |
+| `lockup.svg` | DERIVED (wordmark + monogram) | Organisation logo for JSON-LD. | `lib/seo/jsonld.ts` |
+| `tissue-tile.svg`, `tissue-texture.svg` | DERIVED (monogram repeat on Bordeaux, to the PDF tissue layout) | 96 px repeating tile; texture variant for the 3D tissue material. | `.tissue-pattern`, `PackagingScene` |
+| `og-default.jpg` | DERIVED (brand palette + wordmark composition, 1200×630) | Default social image. | `pageMetadata` fallback |
+| `../icons/icon.svg` | DERIVED (monogram on Edel Green) | Favicon / app icon. | `app/[locale]/layout.tsx` |
+
+## Packaging — `public/assets/packaging/`
+
+| File | Size | Origin | Used by |
+|---|---|---|---|
+| `collection.webp` | 1500×1000 | PDF (packaging family visual, cropped and converted) | Experience page hero, OG image for `/experience` |
+| `reveal.webp` | 1500×1000 | PDF (open box with tissue and card) | Experience "pieces" grid, PDP "What arrives" module |
+| `bags.webp` | 1500×1000 | PDF (carrier bags) | Experience pieces |
+| `paper-details.webp` | 1500×1000 | PDF (tissue and card details) | Experience pieces |
+| `wax-seals.webp` | 750×540 | PDF (wax seal detail) | Experience pieces |
+| `garment-bag.webp` | 1000×1500 | PDF (garment bag) | Experience pieces |
+
+The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry follows the PDF's dimensions (450 × 350 × 100 mm box, 40 mm lid, 32 mm velvet band, Ø 46 mm seal, A6 card) and its only textures are the brand SVGs above.
+
+## Campaign imagery — `public/assets/campaigns/` (all GEN, sample only)
+
+| File | Size | Prompt intent | Used by |
+|---|---|---|---|
+| `dress-front.webp`, `dress-profile.webp`, `dress-back.webp` | 1536×864 | Ghost-mannequin emerald gown in a sunlit Italian loggia, three views | Homepage hero (views I/II/III cross-fade) |
+| `dress-portrait.webp` | 900×1350 | Portrait crop of the same scene | Homepage hero below 768 px |
+| `hero.webp`, `hero-portrait.webp` | 1536×864, 900×1350 | Earlier hero variant (model in Edel Green) | Kept for the admin banner picker; not on the homepage |
+| `campaign-gold.webp` | 1024×1536 | Gold evening gown, editorial | Evening category hero, Shop by collection card I |
+| `campaign-rose.webp` | 1024×1536 | Rose occasion dress | Occasion category hero, Shop by collection card II |
+| `detail-bordeaux.webp` | 1024×1280 | Bordeaux fabric close-up | Homepage chapter 05 campaign split |
+
+## Product imagery — `public/assets/products/<slug>/` (all GEN or DERIVED, sample only)
+
+Twelve dresses × three frames (`01` front, `02`/`03` details), 960×1280 WebP, generated to the catalogue plan in `docs/CATALOGUE_PLAN.md`. Three products (Élodie, Celeste, Valentina) have additional colourways under `<slug>/<colour>/`; these are **DERIVED** recolours of the base frames made with the HSV mask script kept in the project scratchpad during development (hue shift on the garment mask only, background untouched). Alt text per frame lives on the product record.
+
+| Slug | Base colour | Extra colourways |
+|---|---|---|
+| elodie, celeste, valentina | per seed | 2 recoloured each (see `services/data/seed/products.ts`) |
+| amelie, aurora, camille, florence, isabelle, margot, rosalie, sofia, victoria | per seed | — |
+
+## Usage-rights summary
+
+| Class | Status | Action before launch |
+|---|---|---|
+| PDF-derived vectors and packaging crops | Client-owned artwork supplied for this project | None, keep as is |
+| Generated imagery (campaigns, products, hero) | Created for layout demonstration; no model releases, not real products | Replace with brand photography; delete generated files; remove `sample` labels |
+| Fonts (Castoro Titling, Jost, Amiri, Cormorant) | SIL Open Font License, self-hosted in `src/styles/fonts/` | None |
+
+## Adding an asset
+
+1. Put it under `public/assets/<brand|campaigns|packaging|products>/`, WebP for photographs (quality 80–85, longest side ≤ 1536 px for campaigns, 1280 px for products, 3:4 for product frames).
+2. Add a row above with origin and rights.
+3. Reference it with a root path (`/assets/...`); remote hosts must be listed in `NEXT_PUBLIC_IMAGE_HOSTS`.

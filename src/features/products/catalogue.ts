@@ -1,4 +1,4 @@
-import type { Colorway, Product, ProductVariant, Size } from "@/types/index";
+import { ALL_SIZES, type Colorway, type Product, type ProductVariant, type Size } from "@/types/index";
 
 export type SortKey = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -54,7 +54,7 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
   return {
     q: Array.isArray(sp.q) ? sp.q[0] : sp.q,
     categories: list(sp.category),
-    sizes: list(sp.size) as Size[],
+    sizes: list(sp.size).filter((x): x is Size => (ALL_SIZES as readonly string[]).includes(x)),
     colors: list(sp.color),
     minPrice: num(sp.min),
     maxPrice: num(sp.max),

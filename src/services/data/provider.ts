@@ -19,6 +19,7 @@ export interface CreateOrderInput {
   shippingMethodId: string;
   paymentMethod: PaymentMethodType;
   notes?: string;
+  giftNote?: string;
 }
 
 export type CreateOrderResult =

@@ -158,6 +158,8 @@ export interface Order {
   currency: "QAR";
   isTest: boolean;
   notes?: string;
+  /** Message handwritten on the thank-you card, in the customer's words. */
+  giftNote?: string;
   timeline: Array<{ at: string; status: OrderStatus | "created" | "note"; note?: string }>;
   createdAt: string;
   updatedAt: string;

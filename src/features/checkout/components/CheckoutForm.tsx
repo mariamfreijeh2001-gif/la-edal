@@ -90,7 +90,11 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
               <Textarea id="co-notes" name="notes" rows={3} label={dict.checkout.notes} optionalLabel={optional} className="sm:col-span-2" />
             </div>
           </Section>
-          <Section n={3} title={dict.checkout.deliveryMethod}>
+          <Section n={3} title={dict.checkout.giftTitle}>
+            <p className="mb-5 text-sm text-stone">{dict.checkout.giftBody}</p>
+            <Textarea id="co-giftNote" name="giftNote" rows={2} maxLength={200} label={dict.checkout.giftNote} optionalLabel={optional} hint={dict.checkout.giftHint} error={fieldError("giftNote")} />
+          </Section>
+          <Section n={4} title={dict.checkout.deliveryMethod}>
             <div className="grid gap-3">
               {shippingMethods.map((m) => (
                 <ChoiceCard key={m.id} name="_ship" value={m.id} selected={shipping === m.id} onSelect={() => setShipping(m.id)}
@@ -99,7 +103,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
               ))}
             </div>
           </Section>
-          <Section n={4} title={dict.checkout.paymentMethod}>
+          <Section n={5} title={dict.checkout.paymentMethod}>
             <div className="grid gap-3">
               {paymentMethods.map((m) => (
                 <ChoiceCard key={m.id} name="_pay" value={m.type} selected={payment === m.type} onSelect={() => setPayment(m.type)}

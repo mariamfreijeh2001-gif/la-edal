@@ -58,6 +58,11 @@
   .wordmark, .monogram { display: inline-block; background-color: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
   .wordmark { mask-image: url("/assets/brand/wordmark.svg"); -webkit-mask-image: url("/assets/brand/wordmark.svg"); aspect-ratio: 138 / 18.5; }
   .monogram { mask-image: url("/assets/brand/monogram.svg"); -webkit-mask-image: url("/assets/brand/monogram.svg"); aspect-ratio: 1 / 1; }
+  /* Signature entrance curtain (see components/brand/BrandEntrance) */
+  .entrance { display: none; position: fixed; inset: 0; z-index: var(--z-loader); place-items: center; background: var(--color-ivory); pointer-events: none; animation: entrance-lift 0.7s var(--ease-luxe) 0.9s forwards; }
+  html[data-entrance="1"] .entrance { display: grid; }
+  .entrance-mark { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; animation: entrance-mark 0.9s var(--ease-luxe) both; }
+  .entrance-rule { display: block; height: 1px; width: 0; background: var(--color-gold); animation: entrance-rule 0.7s var(--ease-luxe) 0.25s forwards; }
   .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/assets/brand/tissue-tile.svg"); background-size: 96px 96px; }
   .skeleton { @apply bg-[linear-gradient(90deg,#efe9df_25%,#f7f3ec_50%,#efe9df_75%)] bg-[length:200%_100%] animate-shimmer; }
   /* Scroll reveals (IntersectionObserver adds .is-visible) */
@@ -68,7 +73,13 @@
   .no-js .reveal, .no-js .reveal-img { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal, .reveal-img { opacity: 1; transform: none; transition: none; } }
   /* Drawers and overlays without JS animation libraries */
-  .drawer-backdrop { @apply fixed inset-0 z-50 bg-green-deep/60 backdrop-blur-[2px] transition-opacity duration-500; }
+  /* Tailwind v4 has no z-index theme namespace, so the --z-* tokens are mapped to utilities here. */
+  .z-header { z-index: var(--z-header); }
+  .z-drawer { z-index: var(--z-drawer); }
+  .z-modal { z-index: var(--z-modal); }
+  .z-lightbox { z-index: var(--z-lightbox); }
+  .z-loader, .focus\:z-loader:focus { z-index: var(--z-loader); }
+  .drawer-backdrop { @apply fixed inset-0 bg-green-deep/60 backdrop-blur-[2px] transition-opacity duration-500; z-index: var(--z-drawer); }
   .drawer-panel { transition: transform 0.5s var(--ease-luxe), visibility 0s linear 0.5s; }
   .drawer-panel.is-open { transition: transform 0.5s var(--ease-luxe), visibility 0s; visibility: visible; }
   .fade-overlay { transition: opacity 0.35s ease, visibility 0s linear 0.35s; }

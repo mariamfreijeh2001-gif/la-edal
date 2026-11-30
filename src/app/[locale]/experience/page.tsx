@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal, ImageReveal } from "@/components/motion/Reveal";
 import { Monogram } from "@/components/brand/Logo";
-import { PackagingReveal } from "@/components/editorial/PackagingReveal";
+import { PackagingExperience } from "@/components/three/PackagingExperience";
 import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/experience", title: d.nav.experience, description: d.experience.body, image: "/assets/packaging/collection.webp" }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/experience", title: d.experience.seoTitle, description: d.experience.seoDescription, image: "/assets/packaging/collection.webp" }));
 
 export default async function ExperiencePage({ params }: Props) {
   const locale = await resolveLocale(params);
@@ -32,10 +32,16 @@ export default async function ExperiencePage({ params }: Props) {
               <p className="mt-8 font-display text-xl leading-snug text-gold-soft">{d.experience.intro}</p>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-ivory/80">{d.experience.body}</p>
             </Reveal>
-            <Reveal delay={0.15}><PackagingReveal /></Reveal>
+            <Reveal delay={0.15}>
+              <ImageReveal className="gold-frame relative aspect-[4/3] overflow-hidden bg-green">
+                <Image src="/assets/packaging/collection.webp" alt={d.experience.pieces} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+              </ImageReveal>
+            </Reveal>
           </div>
         </div>
       </section>
+
+      <PackagingExperience showExperienceLink={false} />
 
       <section className="container-edel py-20 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-20">

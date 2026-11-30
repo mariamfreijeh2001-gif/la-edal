@@ -15,6 +15,7 @@ import { organisationJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
 import { jsonLdString } from "@/lib/url";
 import { Toaster } from "@/components/ui/Toast";
+import { BrandEntrance, entranceScript } from "@/components/brand/BrandEntrance";
 
 export const viewport: Viewport = { themeColor: BRAND.green, width: "device-width", initialScale: 1 };
 
@@ -43,7 +44,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 
   return (
     <html lang={locale} dir={dirOf(locale)} className={cn(fontVariables)} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: entranceScript }} /></head>
       <body className="min-h-screen bg-ivory text-ink">
+        <BrandEntrance />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organisationJsonLd(settings)) }} />
         <I18nProvider locale={locale} dict={dict}>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-loader focus:bg-green focus:px-4 focus:py-2 focus:text-ivory">{dict.common.skipToContent}</a>

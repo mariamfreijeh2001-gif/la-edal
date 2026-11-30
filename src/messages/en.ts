@@ -1,9 +1,9 @@
 export const en = {
   meta: {
     siteName: "LA EDEL",
-    homeTitle: "LA EDEL | Elegant Women's Dresses & Fashion in Qatar",
+    homeTitle: "LA EDEL | Luxury Women's Dresses in Doha, Qatar",
     homeDescription:
-      "Discover LA EDEL, a world of timeless femininity and modern elegance. Explore evening dresses, occasion wear and refined women's fashion in Qatar.",
+      "A Doha house of evening gowns, occasion dresses and everyday elegance. Prices in QAR, delivery across Qatar, sizes guided in centimetres.",
     titleSuffix: " | LA EDEL",
   },
   brand: {
@@ -181,6 +181,7 @@ export const en = {
     ringEyebrow: "The Collection, in the Round",
     ringTitle: "Turn, and Choose.",
     ringHint: "Drag to turn · tap a dress to discover it",
+    chapters: ["Arrival", "Philosophy", "The Collections", "The Latest Edit", "A Fashion Story", "The Signature Reveal", "The World of LA EDEL"],
   },
   footer: {
     discover: "Discover",
@@ -202,11 +203,16 @@ export const en = {
     demoNotice: "Demonstration storefront — sample products and test prices.",
   },
   shop: {
-    allTitle: "Shop All",
+    allTitle: "Shop All Dresses",
     allEyebrow: "The Collection",
-    allBody: "Every LA EDEL dress, from evening silhouettes to everyday refinement.",
+    allBody: "Every LA EDEL dress in one place: women's dresses in Qatar, from evening gowns and occasion dresses to midi and day pieces, delivered anywhere in the country.",
+    allSeoTitle: "Shop All Dresses | Women's Dresses in Qatar",
+    allSeoDescription: "Every LA EDEL dress in one place: evening gowns, occasion dresses, kaftans and midi dresses. Filter by colour and size; delivered anywhere in Qatar.",
     newTitle: "New Arrivals",
     newEyebrow: "The Latest Edit",
+    newBody: "New dresses in Qatar as they arrive in Doha for 2027: evening gowns, occasion dresses and everyday pieces, each in a limited run of every size.",
+    newSeoTitle: "New Arrivals | New Dresses This Season",
+    newSeoDescription: "The newest LA EDEL dresses, added as they arrive in Doha: evening gowns, occasion dresses and everyday pieces, in limited runs of each size.",
     results: "{count} dresses",
     result: "1 dress",
     filters: "Filters",
@@ -248,6 +254,10 @@ export const en = {
     sampleNote: "Sample product — demonstration catalogue. Photography, price and availability are placeholders.",
     breadcrumbShop: "Shop",
     shareTitle: "Share",
+    arrivesEyebrow: "What arrives",
+    arrivesTitle: "Every dress arrives as a gift.",
+    arrivesItems: ["Edel Green box with a gold frame", "Bordeaux velvet band and wax seal", "Monogram tissue and a thank-you card", "Garment bag on a silk cord"],
+    arrivesLink: "Discover the signature packaging",
   },
   bag: {
     title: "Shopping Bag",
@@ -276,6 +286,10 @@ export const en = {
     building: "Building",
     apartment: "Apartment / villa / floor",
     notes: "Delivery notes",
+    giftTitle: "A word on the card",
+    giftBody: "Every order arrives with a gilded thank-you card. Add a message of your own and we will write it by hand.",
+    giftNote: "Gift message",
+    giftHint: "Up to 200 characters, in English or Arabic.",
     deliveryMethod: "Delivery method",
     paymentMethod: "Payment method",
     placeOrder: "Place Order",
@@ -354,7 +368,9 @@ export const en = {
   about: {
     title: "A World of Timeless Elegance.",
     eyebrow: "About LA EDEL",
-    p1: "LA EDEL is a fashion destination inspired by the beauty of femininity, individuality and modern sophistication.",
+    seoTitle: "Our Story | A Doha House of Elegant Dresses",
+    seoDescription: "A Doha house of evening, occasion and everyday dresses, built on refined silhouettes, feminine detail and a signature palette of green, bordeaux and gold.",
+    p1: "LA EDEL is a fashion destination in Doha, inspired by the beauty of femininity, individuality and modern sophistication.",
     p2: "Our philosophy is simple: elegance should feel natural, personal and timeless. Through refined silhouettes and a distinctive visual identity, LA EDEL celebrates the confidence of women who express themselves through style.",
     p3: "From the dress you choose to the details that complete your experience, our world is defined by thoughtful simplicity and an appreciation for beauty.",
     visionTitle: "Our Vision",
@@ -368,6 +384,8 @@ export const en = {
   experience: {
     eyebrow: "The LA EDEL Experience",
     title: "The Beauty of the Reveal.",
+    seoTitle: "Signature Packaging | Your Dress Arrives as a Gift",
+    seoDescription: "Every LA EDEL dress arrives in a linen-embossed Edel Green box with a gold frame, bordeaux velvet band and wax seal, delivered to your door across Qatar.",
     intro: "Deep green outside. Bordeaux for everything you touch or open. Real gold for the marks.",
     body: "Every LA EDEL order is conceived to arrive as a gift. The dress box, wrapped in linen-embossed Edel Green with a fine gold frame, is closed with a Bordeaux velvet band and a gold wax seal. Inside, Bordeaux tissue printed with the LE monogram, a gilded thank-you card and a hang tag on a silk cord.",
     elements: "Signature elements",
@@ -388,7 +406,9 @@ export const en = {
   contact: {
     eyebrow: "Contact Us",
     title: "At Your Service.",
-    body: "Whether you need assistance choosing your dress, have a question about your order or wish to know more about LA EDEL, we would love to hear from you.",
+    seoTitle: "Contact LA EDEL | Doha, Qatar",
+    seoDescription: "Reach LA EDEL in Doha through the enquiry form for sizing advice, order questions and appointments. Customer care contact details are published as they are confirmed.",
+    body: "Whether you need help choosing your dress or your size, have a question about your order or wish to know more about LA EDEL in Doha, we would love to hear from you.",
     fullName: "Full name",
     email: "Email address",
     phone: "Phone number",
@@ -417,31 +437,33 @@ export const en = {
   faq: {
     eyebrow: "Help",
     title: "Frequently Asked Questions.",
-    body: "Answers to the questions we hear most often. For anything else, our customer care team is at your service.",
+    seoTitle: "Delivery, Returns & Sizing in Qatar — FAQ",
+    seoDescription: "Answers on delivery across Qatar and timings in Doha, cash on delivery, exchanging a dress for another size and paying in QAR, from LA EDEL customer care.",
+    body: "Answers to the questions we hear most often about delivery across Qatar, returns, sizing and paying in QAR. For anything else, our customer care team in Doha is at your service.",
     items: [
       {
         q: "How do I place an order?",
-        a: "Choose your dress, select your size and add it to your bag. When you are ready, proceed to checkout, enter your contact and delivery details and confirm your order. You will receive an order number straight away.",
+        a: "Choose your dress, select your size and add it to your bag. When you are ready, proceed to checkout, enter your contact and delivery details and confirm your order. You will receive an order number straight away. Prices are shown in Qatari riyals (QAR).",
       },
       {
         q: "How do I choose my size?",
         a: "Each dress is currently offered in three sizes: S, M and L. Our Size Guide explains how to take your measurements and compare them with the measurement chart. If you are between sizes, our customer care team will be glad to advise.",
       },
       {
-        q: "Which payment methods are available?",
-        a: "Payment methods will be confirmed before launch. We are preparing card payments, supported digital wallets and cash on delivery within Qatar. The current checkout is a demonstration and does not take payment.",
+        q: "Do you offer cash on delivery?",
+        a: "Cash on delivery within Qatar is planned, alongside card payments and supported digital wallets. Payment methods will be confirmed before launch; the current checkout is a demonstration and does not take payment.",
       },
       {
-        q: "Where does LA EDEL deliver?",
-        a: "LA EDEL will initially deliver within Qatar. Delivery areas, fees and timings will be confirmed and published on the Shipping and Delivery page before launch.",
+        q: "How long does delivery take in Doha?",
+        a: "LA EDEL will initially deliver within Qatar, with Doha first. Delivery areas, fees and timings will be confirmed and published on the Shipping and Delivery page before launch.",
       },
       {
         q: "How can I track my order?",
         a: "Visit Order Tracking and enter your order number together with the email address used at checkout to see the current status of your order.",
       },
       {
-        q: "Can I return or exchange a dress?",
-        a: "Our returns and exchange conditions, including timeframes, will be confirmed before launch and published on the Returns and Exchanges page.",
+        q: "Can I exchange a dress for another size?",
+        a: "Exchanges for another size, returns and their timeframes will be confirmed before launch and published on the Returns and Exchanges page.",
       },
       {
         q: "How can I contact customer care?",
@@ -452,7 +474,9 @@ export const en = {
   sizeGuide: {
     eyebrow: "Fit",
     title: "Find Your Size.",
-    body: "Our dresses are currently offered in three sizes. Measure yourself in light clothing, keeping the tape comfortably close to the body, and compare with the chart below.",
+    seoTitle: "Size Guide | Find Your LA EDEL Size",
+    seoDescription: "LA EDEL sizes in centimetres with bust, waist, hip and length for every dress, how to measure at home, and what to do if you sit between two sizes.",
+    body: "LA EDEL sizes are given in centimetres, with bust, waist and hips for each of our three sizes. Measure yourself in light clothing, keeping the tape comfortably close to the body, and compare with the chart below.",
     howTo: "How to measure",
     bust: "Bust", bustHow: "Around the fullest part of your bust, keeping the tape level.",
     waist: "Waist", waistHow: "Around the narrowest part of your waist.",
@@ -464,10 +488,26 @@ export const en = {
     help: "Between sizes? Our customer care team will be glad to advise.",
   },
   policies: {
-    shipping: { title: "Shipping and Delivery", eyebrow: "Customer care" },
-    returns: { title: "Returns and Exchanges", eyebrow: "Customer care" },
-    privacy: { title: "Privacy Policy", eyebrow: "Legal" },
-    terms: { title: "Terms and Conditions", eyebrow: "Legal" },
+    shipping: {
+      title: "Shipping and Delivery", eyebrow: "Customer care",
+      seoTitle: "Shipping & Delivery Across Qatar",
+      seoDescription: "How LA EDEL delivers across Qatar: delivery areas, fees and timings for Doha and beyond, order tracking, and what to expect when your dress arrives.",
+    },
+    returns: {
+      title: "Returns and Exchanges", eyebrow: "Customer care",
+      seoTitle: "Returns & Exchanges",
+      seoDescription: "LA EDEL's returns and exchange conditions: timeframes, how to exchange a dress for another size, and how refunds are handled for orders in Qatar.",
+    },
+    privacy: {
+      title: "Privacy Policy", eyebrow: "Legal",
+      seoTitle: "Privacy Policy",
+      seoDescription: "How LA EDEL collects, uses and protects your personal data when you shop, subscribe or contact us in Qatar, and the choices you have over it.",
+    },
+    terms: {
+      title: "Terms and Conditions", eyebrow: "Legal",
+      seoTitle: "Terms & Conditions",
+      seoDescription: "The terms that apply to orders placed with LA EDEL in Qatar: pricing in QAR, payment, delivery, returns and your rights as a customer.",
+    },
     draftNotice: "This page is an editable template. The business must confirm and approve its contents before launch.",
     lastUpdated: "Last updated",
   },
