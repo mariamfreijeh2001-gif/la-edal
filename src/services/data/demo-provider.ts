@@ -60,11 +60,13 @@ function load(): StoreShape {
   return memory;
 }
 
+let saveCounter = 0;
+/** Writes are synchronous and every mutation reads, changes and saves in one event-loop turn, so bundles never interleave; the tmp name is still unique per write. */
 function save() {
   if (!memory || !persistable) return;
   try {
     fs.mkdirSync(STORE_DIR, { recursive: true });
-    const tmp = `${STORE_FILE}.${process.pid}.tmp`;
+    const tmp = `${STORE_FILE}.${process.pid}-${Date.now()}-${++saveCounter}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(memory, null, 2));
     fs.renameSync(tmp, STORE_FILE);
     memoryMtime = fs.statSync(STORE_FILE).mtimeMs;
