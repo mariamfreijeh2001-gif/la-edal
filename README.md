@@ -11,12 +11,12 @@ A bilingual (English / العربية) luxury fashion storefront and administrat
 | Layer | Choice |
 | --- | --- |
 | Framework | Next.js 15 (App Router), React 19, TypeScript |
-| Styling | Tailwind CSS v4 with brand tokens in `src/app/globals.css` |
-| Motion | Framer Motion (respects `prefers-reduced-motion`) |
+| Styling | Tailwind CSS v4; every token in `src/styles/tokens.css` (`@theme`), shared classes in `src/app/globals.css` |
+| Motion | CSS transitions/keyframes + IntersectionObserver reveals; three.js/React Three Fiber for the 3D packaging reveal only (lazy, with CSS fallback); all of it respects `prefers-reduced-motion` |
 | Validation | Zod (server actions) |
 | State | Zustand (bag, wishlist, recently viewed — persisted in the browser) |
 | Data | Supabase (Postgres, Auth, Storage) **or** a zero-config demo provider |
-| Fonts | Castoro Titling (headings / wordmark), Jost (body), Amiri (Arabic) via `next/font` |
+| Fonts | Castoro Titling (headings / wordmark), Jost (body), Amiri (Arabic), Cormorant Garamond italic (accents), self-hosted via `next/font/local` |
 | Deploy | Vercel-compatible |
 
 ## Quick start
@@ -43,22 +43,25 @@ Open <http://localhost:3000> — you are redirected to `/en` or `/ar` based on y
 | `npm run build` / `npm start` | Production build and server |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Unit tests (vitest) |
+| `npm run test:e2e` | Playwright smoke suite against a production build (`npm run build && npm start` first, or let the config start it) |
 | `npm run db:seed` | Seed Supabase with the sample catalogue, settings and content |
 
 ## Two data modes
 
-The storefront and admin talk to a single `DataProvider` interface (`src/lib/data/provider.ts`).
+The storefront and admin talk to a single `DataProvider` interface (`src/services/data/provider.ts`).
 
-**Demo mode (default).** With no Supabase variables, products come from `src/lib/data/products.ts` and everything written at runtime — orders, enquiries, newsletter sign-ups, settings and admin product edits — is kept in `.data/store.json` (git-ignored). On read-only hosting it falls back to memory for the life of the process. This is what you get on a fresh clone.
+**Demo mode (default).** With no Supabase variables, products come from `src/services/data/seed/products.ts` and everything written at runtime — orders, enquiries, newsletter sign-ups, settings and admin product edits — is kept in `.data/store.json` (git-ignored). On read-only hosting it falls back to memory for the life of the process. This is what you get on a fresh clone.
 
 **Supabase mode.** Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; the same interface reads and writes Postgres with server-side price validation and atomic stock reservation.
 
 ### Database setup (Supabase)
 
 1. Create a project at supabase.com.
-2. Run the migrations in order, in the SQL editor or with the Supabase CLI:
+2. Run the migrations `0001` to `0006` in order, in the SQL editor or with the Supabase CLI:
    - `supabase/migrations/0001_schema.sql` — tables for products, variants, images, categories, collections, profiles, addresses, carts, wishlists, orders, order items, payments, inventory movements, newsletter subscribers, contact enquiries, site settings and content; the `reserve_stock()` function.
    - `supabase/migrations/0002_rls.sql` — Row Level Security policies (public read of the active catalogue, customers see their own data, admins write) and the public `products` storage bucket.
+   - `0003` colourways, `0004` atomic `create_order()`, `0005` category hero image and SEO copy, `0006` gift message on orders.
 3. Seed the sample data:
    ```bash
    NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… npm run db:seed
@@ -92,49 +95,39 @@ See `.env.example`.
 
 ## Project structure
 
+Feature-based; the full map and the reasoning are in `docs/ARCHITECTURE.md`.
+
 ```
 src/
-  app/
-    [locale]/            storefront routes (en, ar) — layout, home, shop, categories, products/[slug],
-                         bag, checkout, order-confirmation, order-tracking, account, wishlist,
-                         about, experience, contact, faq, size-guide, (policies)/…
-    admin/               dashboard, products, orders, customers, content, enquiries, subscribers, settings
-    actions/             server actions: checkout, contact, newsletter, tracking
-    api/                 search and product lookup endpoints
-    sitemap.ts, robots.ts
-  components/            brand (logo, loader), layout, home, shop, product, checkout, content, admin, motion, ui
-  lib/
-    data/                products.ts (sample catalogue), categories.ts, settings.ts, provider.ts,
-                         demo-provider.ts, supabase-provider.ts, order-utils.ts
-    i18n/                en.ts, ar.ts dictionaries, config, helpers
-    store/               zustand stores (bag, wishlist, recently viewed, quick view)
-    seo/                 metadata and JSON-LD helpers
-    admin-auth.ts        signed admin sessions
-    validation.ts        zod schemas (Qatar phone, checkout, contact)
+  app/[locale]/          storefront routes (en, ar) incl. design-system preview; app/admin; app/api
+  components/            ui (primitives), commerce, layout, editorial, motion, three, brand, icons, providers
+  features/              products, collections, cart, wishlist, checkout, orders, account, contact, newsletter, admin
+  services/data          provider interface, demo + Supabase providers, order utils, seed data
+  services/supabase      clients and row types
+  lib/ config/ constants/ hooks/ types/ messages/ styles/
   middleware.ts          locale routing + admin protection
-supabase/                migrations and seed script
-public/
-  brand/                 wordmark.svg, monogram.svg, lockup.svg (vectors extracted from the brand PDF), tissue-tile.svg
-  packaging/             packaging visuals extracted from the brand PDF
-  campaign/              hero and editorial imagery
-  products/<slug>/       sample product photography (01 front, 02–03 details)
+supabase/migrations/     0001–0006
+scripts/seed.ts          Supabase seed
+tests/unit, tests/e2e    vitest, Playwright
+public/assets/           brand, campaigns, packaging, products, icons (docs/ASSET_REGISTER.md)
+docs/                    research, strategy, guidelines, reviews, QA report
 ```
 
 ## Homepage hero and Italian design touches
 
-The hero shows the gown itself, floating in a sunlit Italian loggia, as a slow cross-fade between front, profile and back views (Roman numerals I · II · III on desktop; phones keep the portrait frame). Cursor movement separates the photograph, the warm light, the gold hairline frame, the wax-seal monogram and the headline into depth planes. Frames are configured on the hero banner in `src/lib/data/settings.ts` (`frames`), and the admin Content module edits the banner text and main images.
+The hero shows the gown itself, floating in a sunlit Italian loggia, as a slow cross-fade between front, profile and back views (Roman numerals I · II · III on desktop; phones keep the portrait frame). Cursor movement separates the photograph, the warm light, the gold hairline frame, the wax-seal monogram and the headline into depth planes. Frames are configured on the hero banner in `src/services/data/seed/settings.ts` (`frames`), and the admin Content module edits the banner text and main images.
 
 Italian editorial cues: Cormorant Garamond italic for whispered phrases and numerals (`.accent`, `.numeral`), a marble texture for editorial sections (`.texture-marble`), travertine neutrals, and arched image frames (`.arch`, `.arch-sm`) on the collection and occasion cards. A draggable 3D "collection ring" presents the newest dresses in the round.
 
 ## Brand system
 
-Tokens live in `src/app/globals.css` (`@theme`): `green #1F3F34`, `bordeaux #6B2131`, `gold #C2A062`, warm ivory canvas, plus display/body/arabic font variables. Reusable classes: `display-xl/lg/md`, `eyebrow`, `lede`, `btn-primary/gold/bordeaux/outline/outline-light`, `field`, `gold-rule`, `texture-linen`, `wordmark`, `monogram`.
+Tokens live in `src/styles/tokens.css` (`@theme`, imported by `globals.css`): `green #1F3F34`, `bordeaux #6B2131`, `gold #C2A062`, warm ivory canvas, plus display/body/arabic font variables. Reusable classes: `display-xl/lg/md`, `eyebrow`, `lede`, `btn-primary/gold/bordeaux/outline/outline-light`, `field`, `gold-rule`, `texture-linen`, `wordmark`, `monogram`.
 
 The wordmark and monogram are rendered through CSS masks from the extracted vector files so they take `currentColor` without ever being retyped or stretched.
 
 ## Localisation
 
-Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the middleware, and sets `lang`/`dir` on `<html>`. All copy is in `src/lib/i18n/en.ts` and `ar.ts` (same shape, type-checked). Product, category, settings and policy text is stored as `{ en, ar }` pairs. Prices keep Latin digits in both languages (`QAR 100` / `100 ر.ق`). `hreflang` alternates are emitted on every page.
+Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the middleware, and sets `lang`/`dir` on `<html>`. All copy is in `src/messages/en.ts` and `ar.ts` (same shape, type-checked). Product, category, settings and policy text is stored as `{ en, ar }` pairs. Prices keep Latin digits in both languages (`QAR 100` / `100 ر.ق`). `hreflang` alternates are emitted on every page.
 
 ## Doha study and catalogue plan
 
@@ -142,11 +135,27 @@ Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the 
 - `docs/ORDERING_SCENARIOS.md` — every ordering scenario (finding, colour × size availability, bag, checkout, after-order, account, inventory, edge cases) with what the site does today and what still needs a decision.
 - `docs/CATALOGUE_PLAN.md` and `docs/catalogue-plan.csv` — the proposed category structure (including Kaftans & Jalabiyas and Bridal & Henna, defined but inactive in code), product attributes for coverage and occasion filtering, and a 52-item list across launch and two further seasons with names in both languages, colours, silhouettes and proposed fabrics. Prices are left blank on purpose.
 
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| `docs/MARKET_RESEARCH.md` | Live-site research across GCC, Italian and international luxury e-commerce |
+| `docs/SEO_STRATEGY.md` | Qatar/GCC search behaviour, keyword map, titles and metas (EN/AR), implementation status |
+| `docs/DESIGN_SYSTEM.md` · `/en/design-system` | Tokens, CSS components, React primitives and their states |
+| `docs/BRAND_GUIDELINES.md` | Digital application of the Packaging System identity |
+| `docs/MOTION_GUIDELINES.md` | Motion principles, inventory and fallbacks |
+| `docs/ARCHITECTURE.md` | Structure, request flow, data model, security posture, decisions |
+| `docs/ASSET_REGISTER.md` | Every shipped asset with origin and rights |
+| `docs/DEPLOYMENT.md` | Environments, Vercel/Supabase/self-hosted steps, pre-launch checklist |
+| `docs/QA_REPORT.md` | Test results, Lighthouse, review findings and their resolution |
+| `docs/reviews/*` | Independent design, customer, engineering/security and SEO reviews |
+| `docs/ARCHITECTURE_AUDIT.md` | The audit that drove the restructure |
+
 ## Replacing the sample catalogue
 
-1. Edit `src/lib/data/products.ts` (or use the admin Products module). Each product carries bilingual name/description/details, one or more **colourways** (each with its own photography and per-size stock), price and SEO fields. Three sample dresses (Élodie, Celeste, Valentina) ship with three colourways each; their extra colours are recoloured samples in `public/products/<slug>/<colour>/`.
-2. Drop photography into `public/products/<slug>/` (3:4, WebP) or upload to the Supabase `products` bucket and paste the URLs.
-3. Sizes are defined once in `SIZES` in `src/lib/types.ts` (currently S, M, L; the database already accepts XS–XL).
+1. Edit `src/services/data/seed/products.ts` (or use the admin Products module). Each product carries bilingual name/description/details, one or more **colourways** (each with its own photography and per-size stock), price and SEO fields. Three sample dresses (Élodie, Celeste, Valentina) ship with three colourways each; their extra colours are recoloured samples in `public/assets/products/<slug>/<colour>/`.
+2. Drop photography into `public/assets/products/<slug>/` (3:4, WebP) or upload to the Supabase `products` bucket and paste the URLs.
+3. Sizes are defined once in `SIZES` in `src/types/index.ts` (currently S, M, L; the database already accepts XS–XL).
 4. Hair care: the inactive `hair-care` category exists in `categories.ts`; set `isActive: true` and add products when ready.
 
 ## Remaining business configuration
