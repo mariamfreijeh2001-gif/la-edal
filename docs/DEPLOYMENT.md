@@ -16,7 +16,7 @@
 
 1. Import the repository; framework preset Next.js; Node 20+.
 2. Set the variables above for Production and Preview. Demo mode on serverless keeps runtime writes in memory per instance, so use Supabase for anything shared.
-3. Deploy. The build runs `next build`; no extra step.
+3. Deploy. `npm run build` first runs `prebuild`, which generates the responsive image variants into `public/assets/_opt/` (git-ignored, about 11 MB for the sample catalogue); no extra step. Self-hosted builds need `sharp` (installed with Next).
 4. Point the domain, then set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 
 ## Supabase

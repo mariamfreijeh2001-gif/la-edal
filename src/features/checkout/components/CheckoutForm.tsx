@@ -14,7 +14,7 @@ import { Price } from "@/components/ui/Typography";
 import { LineItem, PriceSummary } from "@/components/commerce";
 import { StickyBar } from "@/components/mobile/StickyBar";
 import { ChevronDown } from "@/components/icons";
-import { EmptyState } from "@/components/ui/States";
+import { EmptyState, Skeleton } from "@/components/ui/States";
 import { CheckIcon } from "@/components/icons";
 
 /** Numbered checkout section (module-level so React never remounts its children). */
@@ -53,7 +53,30 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
     }
   }, [state, clear, router, locale]);
 
-  if (!hydrated) return <div className="container-edel py-24" />;
+  const header = (
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+        <div>
+          <h1 className="display-md text-green">{dict.checkout.title}</h1>
+          <p className="mt-2 text-sm text-stone">{dict.checkout.guest}</p>
+        </div>
+        <p className="caps-sm inline-flex items-center gap-2 text-green"><CheckIcon className="h-4 w-4 text-gold" />{dict.checkout.secure}</p>
+      </div>
+      <div className="mt-4 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{dict.checkout.testMode}</div>
+    </>
+  );
+  // Bag lines live in the browser: until hydration, hold the form's space with a quiet skeleton so nothing jumps.
+  if (!hydrated) {
+    return (
+      <section className="container-edel py-12 lg:py-16">
+        {header}
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16" aria-busy="true">
+          <div className="space-y-6"><Skeleton className="h-14 w-full" /><Skeleton className="h-12 w-2/3" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-1/2" /><Skeleton className="h-40 w-full" /><Skeleton className="h-40 w-full" /></div>
+          <Skeleton className="h-64 w-full" />
+        </div>
+      </section>
+    );
+  }
   if (lines.length === 0 && state.status !== "success") {
     return <section className="container-edel"><EmptyState title={dict.bag.empty} hint={dict.bag.emptyHint} action={<Button href={href(locale, "/shop")}>{dict.common.discoverCollection}</Button>} /></section>;
   }
@@ -69,14 +92,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
 
   return (
     <section className="container-edel py-12 lg:py-16">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
-        <div>
-          <h1 className="display-md text-green">{dict.checkout.title}</h1>
-          <p className="mt-2 text-sm text-stone">{dict.checkout.guest}</p>
-        </div>
-        <p className="caps-sm inline-flex items-center gap-2 text-green"><CheckIcon className="h-4 w-4 text-gold" />{dict.checkout.secure}</p>
-      </div>
-      <div className="mt-4 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{dict.checkout.testMode}</div>
+      {header}
 
       <form id="checkout-form" action={action} className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate>
         <input type="hidden" name="locale" value={locale} />

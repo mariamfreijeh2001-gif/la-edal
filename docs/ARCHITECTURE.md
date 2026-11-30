@@ -80,6 +80,14 @@ zustand with `persist` for bag, wishlist and recently viewed; `useToast` and qui
 
 Dictionaries are plain TypeScript objects; `Dictionary = Widen<typeof en>` makes the Arabic file structurally identical at compile time. Routes are prefixed; the locale cookie is `la-edel-locale`. RTL uses logical properties and the `.caps-*` utilities; prices keep Latin digits.
 
+## Images
+
+Raster assets under `public/assets/{campaigns,products,packaging}` get build-time responsive WebP variants from `scripts/optimise-images.mjs` (also run by `prebuild` and `predev`), written to `public/assets/_opt/<path>/<width>.webp` (git-ignored) with a manifest at `src/generated/image-manifest.json`. `next/image` uses the custom loader in `src/lib/image-loader.ts`, which maps a requested width to the smallest generated variant at or above it; URLs outside the manifest (remote hosts) pass through. The runtime optimiser is not used: it encodes on request and deduplicates in-flight work in a way that an abandoned client request could leave pending.
+
+## Mobile shell
+
+Phones get an app-like shell on top of the same routes: `components/mobile/{TabBar,StickyBar,SnapCarousel}`, the bottom-sheet variant of `ui/Drawer`, and the shared overlay store `ui/overlays.ts` (search open state used by the header and the tab bar). Pages switch composition with Tailwind breakpoints rather than separate route trees, so there is one HTML document per page.
+
 ## Motion and 3D
 
 CSS first (`docs/MOTION_GUIDELINES.md`). The only WebGL is `components/three/PackagingScene.tsx`, loaded with `next/dynamic` when the section is near the viewport and skipped under reduced motion, small screens, weak CPUs or no WebGL (CSS `PackagingReveal` takes over).

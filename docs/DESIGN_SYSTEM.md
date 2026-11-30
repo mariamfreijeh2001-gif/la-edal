@@ -81,7 +81,22 @@ Buttons `.btn-primary` (green), `.btn-gold`, `.btn-bordeaux`, `.btn-outline`, `.
 | `PackagingExperience`, `PackagingScene`, `PackagingReveal` | `three/`, `editorial/` | scroll-driven 3D, CSS fallback |
 | `BrandEntrance`, `MonogramLoader`, `Wordmark`, `Monogram` | `brand/` | once-per-session entrance, route loading, logo masks |
 
-## 5. Rules for new work
+## 5. Mobile system (phones, below `lg`)
+
+The phone experience is designed as its own product, app-like, and may differ from desktop wherever that serves one-thumb use (study and page specs: `docs/MOBILE_STUDY.md`).
+
+| Element | Component | Behaviour |
+|---|---|---|
+| Tab bar | `components/mobile/TabBar` | Home · Shop · Search · Wishlist · Bag; fixed, 56 px + safe-area inset; hidden from `lg` and on checkout/confirmation. The header keeps only menu, wordmark and language. |
+| Bottom sheet | `ui/Drawer side="bottom"` | Gold hairline handle, `max-h-[88svh]`, safe-area padding, focus trap and scroll lock. Used for size (with colour), filters, and anything that would be a modal on desktop. |
+| Sticky action bar | `components/mobile/StickyBar` | Duplicates the primary in-flow action once it is off screen: product (size + add to bag), bag (checkout), checkout (total + place order, replaces the tab bar). |
+| Snap rail | `components/mobile/SnapCarousel` | Scroll-snap, momentum, dots. Product gallery on phones; home rails for collections, the latest edit and details. |
+| Listing toolbar | `features/collections` | Sticky under the header; count · Filters · Sort; applied filters as removable chips. |
+| Footer | `layout/FooterGroup` | Link groups collapse on phones, always open from `sm`. |
+
+Rules: 44 × 44 px targets (swatches, chips, dots, tab items, sheet buttons); `svh` for viewport heights; `viewport-fit=cover` with `env(safe-area-inset-bottom)` on every fixed element; hover-only affordances hidden under `@media (hover: none)`; Arabic body 17 px and no tracking; rails align to the 20 px gutter and peek the next item; one sticky commerce action per page.
+
+## 6. Rules for new work
 
 1. Add a token before you add a value. No raw hex, `rgba()` or pixel z-index in components.
 2. Prefer a primitive over markup. If a primitive is missing a state, add the state there and show it on `/design-system`.

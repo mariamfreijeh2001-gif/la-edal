@@ -45,6 +45,7 @@ Open <http://localhost:3000> — you are redirected to `/en` or `/ar` based on y
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Unit tests (vitest) |
 | `npm run test:e2e` | Playwright smoke suite against a production build (`npm run build && npm start` first, or let the config start it) |
+| `npm run images` | Generate responsive WebP variants for `public/assets` (runs automatically before `dev` and `build`) |
 | `npm run db:seed` | Seed Supabase with the sample catalogue, settings and content |
 
 ## Two data modes
@@ -141,7 +142,8 @@ Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the 
 | --- | --- |
 | `docs/MARKET_RESEARCH.md` | Live-site research across GCC, Italian and international luxury e-commerce |
 | `docs/SEO_STRATEGY.md` | Qatar/GCC search behaviour, keyword map, titles and metas (EN/AR), implementation status |
-| `docs/DESIGN_SYSTEM.md` · `/en/design-system` | Tokens, CSS components, React primitives and their states |
+| `docs/DESIGN_SYSTEM.md` · `/en/design-system` | Tokens, CSS components, React primitives and their states, mobile system |
+| `docs/MOBILE_STUDY.md` | Phone research (benchmarks, principles, page-by-page spec, targets, QA checklist) |
 | `docs/BRAND_GUIDELINES.md` | Digital application of the Packaging System identity |
 | `docs/MOTION_GUIDELINES.md` | Motion principles, inventory and fallbacks |
 | `docs/ARCHITECTURE.md` | Structure, request flow, data model, security posture, decisions |
