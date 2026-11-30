@@ -94,8 +94,15 @@ export function OverlayDemo({ dir }: { dir: "ltr" | "rtl" }) {
   const [end, setEnd] = useState(false);
   const [start, setStart] = useState(false);
   const [dialog, setDialog] = useState(false);
+  const [sheet, setSheet] = useState(false);
   return (
     <>
+      <Example dir={dir} name="Drawer" props='side="bottom" · heightClass="max-h-[88svh]"' note="Phone sheet: rises from the bottom with a gold hairline handle, respects the safe-area inset. Used for size, filters and sort.">
+        <Button variant="outline" onClick={() => setSheet(true)}>{dict.common.size}</Button>
+      </Example>
+      <Drawer open={sheet} onClose={() => setSheet(false)} side="bottom" label={dict.common.size} closeLabel={dict.nav.close} title={dict.common.size} footer={<Button full onClick={() => setSheet(false)}>{dict.common.addToBag}</Button>}>
+        <div className="flex gap-2">{["S", "M", "L"].map((s) => <span key={s} className="min-w-12 border border-line px-4 py-2.5 text-center font-latin text-sm text-green">{s}</span>)}</div>
+      </Drawer>
       <Example dir={dir} name="Drawer" props='open · onClose · side="end" · title · footer · label · closeLabel · widthClass="w-full max-w-md"' note="Slides from the inline end (right in LTR, left in RTL). Locks scroll, traps focus, Escape closes.">
         <Button variant="outline" onClick={() => setEnd(true)}>{dict.nav.bag}</Button>
       </Example>

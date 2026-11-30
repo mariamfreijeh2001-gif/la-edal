@@ -45,7 +45,7 @@ export default async function HomePage({ params }: Params) {
       </Chapter>
       <Chapter id="latest">
         <ChapterMark number="04" title={ch[3]} tone="dark" className="bg-green-deep" />
-        <CollectionRing products={newArrivals} />
+        <div className="hidden md:block"><CollectionRing products={newArrivals} /></div>
         <NewArrivals locale={locale} products={newArrivals.slice(0, 5)} />
       </Chapter>
       <Chapter id="story">

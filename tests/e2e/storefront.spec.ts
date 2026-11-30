@@ -18,11 +18,15 @@ test.describe("storefront smoke", () => {
     await page.goto("/en/shop");
     await page.locator('a[href^="/en/products/"]').first().click();
     await expect(page).toHaveURL(/\/en\/products\//);
-    await page.getByRole("button", { name: "Add to Bag", exact: true }).click();
-    await expect(page.getByText("Please select a size")).toBeVisible();
-    // First size still in stock for the default colour (the demo store keeps stock across test runs).
-    await page.getByRole("radiogroup", { name: "Size" }).locator("button:not([disabled])").first().click();
-    await page.getByRole("button", { name: "Add to Bag", exact: true }).click();
+    // The in-flow button (the phone sticky bar duplicates it later in the DOM).
+    const addToBag = page.getByRole("button", { name: "Add to Bag", exact: true }).first();
+    await addToBag.click();
+    await expect(page.getByText("Please select a size").first()).toBeVisible();
+    // Close the phone size sheet if it opened, then pick the first size still in stock.
+    const sheet = page.getByRole("dialog", { name: "Size" });
+    if (await sheet.isVisible()) await sheet.getByRole("button", { name: "Close" }).click();
+    await page.getByRole("radiogroup", { name: "Size" }).first().locator("button:not([disabled])").first().click();
+    await addToBag.click();
     await expect(page.getByRole("dialog", { name: /bag/i })).toBeVisible();
     await page.getByRole("dialog", { name: /bag/i }).getByRole("link", { name: /checkout/i }).click();
     await expect(page).toHaveURL(/\/en\/checkout/);
@@ -44,6 +48,42 @@ test.describe("storefront smoke", () => {
     await expect(page).toHaveURL(/\/en\/order-confirmation\/LE-/, { timeout: 30_000 });
     await expect(page.getByText(/LE-[A-Z2-9]{6}/)).toBeVisible();
     await expect(page.getByText("With love")).toBeVisible();
+  });
+
+  test("phone shell: tab bar, size sheet with sticky bar, filter sheet, checkout summary and sticky place-order", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phone-only shell");
+    await page.goto("/en/products/elodie-dress");
+    const tabBar = page.getByRole("navigation", { name: "Menu" });
+    await expect(tabBar).toBeVisible();
+    // Scroll past the purchase panel: the sticky bar appears and opens the size sheet.
+    await page.evaluate(() => window.scrollTo(0, 1800));
+    await page.getByRole("button", { name: "Size", exact: true }).last().click();
+    const sheet = page.getByRole("dialog", { name: "Size" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("radiogroup", { name: "Size" }).locator("button:not([disabled])").first().click();
+    await sheet.getByRole("button", { name: "Add to Bag" }).click();
+    await expect(page.getByRole("dialog", { name: /bag/i })).toBeVisible();
+    await page.getByRole("dialog", { name: /bag/i }).getByRole("button", { name: "Close" }).first().click();
+    // Filters open as a bottom sheet and leave a removable chip.
+    await page.goto("/en/shop");
+    await page.getByRole("button", { name: /filters/i }).click();
+    await page.getByRole("dialog", { name: "Filters" }).getByRole("button", { name: "M", exact: true }).click();
+    await page.getByRole("button", { name: /show .* dresses/i }).click();
+    await expect(page.getByRole("button", { name: /Size M/ })).toBeVisible();
+    // Checkout: collapsed summary toggles; the sticky place-order bar submits the form.
+    await page.goto("/en/checkout");
+    await page.getByRole("button", { name: /order summary/i }).click();
+    await expect(page.locator("#checkout-summary")).toBeVisible();
+    await expect(tabBar).toBeHidden();
+    await page.locator("#co-email").fill("phone@example.com");
+    await page.locator("#co-phone").fill("55555555");
+    await page.locator("#co-fullName").fill("Phone Customer");
+    await page.locator("#co-area").fill("The Pearl");
+    await page.locator("#co-street").fill("Street 9");
+    await page.locator("#co-building").fill("Villa 3");
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await page.getByRole("button", { name: /place order/i }).last().click();
+    await expect(page).toHaveURL(/\/en\/order-confirmation\/LE-/, { timeout: 30_000 });
   });
 
   test("arabic product page shows Latin-digit prices and RTL layout", async ({ page }) => {

@@ -82,11 +82,11 @@ export function ShopByCollection({ locale, categories }: { locale: Locale; categ
           <p className="eyebrow text-gold-soft">{d.home.collectionsEyebrow}</p>
           <h2 className="display-md mt-4 text-ivory">{d.nav.dresses}</h2>
         </Reveal>
-        <div className="grid gap-8 md:grid-cols-3 lg:gap-10">
+        <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 lg:gap-10">
           {categories.map((c, i) => {
             const text = copy[c.slug] ?? { title: c.name[locale], body: c.description[locale], cta: d.common.exploreCollection };
             return (
-              <Reveal key={c.id} delay={i * 0.12} as="div">
+              <Reveal key={c.id} delay={i * 0.12} as="div" className="w-[78vw] shrink-0 snap-start md:w-auto">
                 <Link href={href(locale, `/${c.slug}`)} className="group block">
                   <ImageReveal className="arch relative aspect-[4/5] overflow-hidden bg-green-deep">
                     <Image src={collectionImages[c.slug] ?? c.image} alt={text.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-[center_10%] transition-transform duration-[1600ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
@@ -156,7 +156,10 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
           <h2 className="display-lg mt-5 text-green">{d.home.newTitle}</h2>
           <p className="lede mt-5">{d.home.newBody}</p>
         </Reveal>
-        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14">
+        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:hidden">
+          {products.map((p, i) => <li key={p.id} className="w-[64vw] shrink-0 snap-start"><ProductCard product={p} index={i} /></li>)}
+        </ul>
+        <div className="mt-14 hidden grid-cols-2 gap-x-4 gap-y-10 md:grid lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14">
           {featured && (
             <Reveal className="group col-span-2 lg:row-span-2">
               <Link href={href(locale, `/products/${featured.slug}`)} className="block lg:h-full">
@@ -214,7 +217,15 @@ export function DetailsReel({ locale }: { locale: Locale }) {
           <p className="lede mt-4">{d.home.detailsBody}</p>
         </Reveal>
       </div>
-      <div className="marquee mt-12 pb-20 lg:pb-28" aria-hidden>
+      <ul className="no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-16 md:hidden" aria-label={d.home.detailsTitle}>
+        {items.map((it, i) => (
+          <li key={i} className="relative aspect-[3/4] w-[58vw] shrink-0 snap-start overflow-hidden">
+            <Image src={it.img} alt={it.t} fill sizes="58vw" className="object-cover" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-green-deep/70 to-transparent p-4 font-display text-sm text-ivory">{it.t}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="marquee mt-12 hidden pb-20 md:block lg:pb-28" aria-hidden>
         <div className="marquee-track [animation-duration:70s]">
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 gap-5 pe-5">

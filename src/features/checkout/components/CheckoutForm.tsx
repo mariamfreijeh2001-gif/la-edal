@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { placeOrder, type CheckoutState } from "@/features/checkout/actions";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
@@ -9,8 +9,11 @@ import { useCart, selectSubtotal } from "@/features/cart/store";
 import type { SiteSettings } from "@/types/index";
 import { Input, Textarea, ChoiceCard } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
 import { Price } from "@/components/ui/Typography";
 import { LineItem, PriceSummary } from "@/components/commerce";
+import { StickyBar } from "@/components/mobile/StickyBar";
+import { ChevronDown } from "@/components/icons";
 import { EmptyState } from "@/components/ui/States";
 import { CheckIcon } from "@/components/icons";
 
@@ -34,6 +37,8 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
   const paymentMethods = settings.paymentMethods.filter((m) => m.enabled).sort((a, b) => a.sortOrder - b.sortOrder);
   const [shipping, setShipping] = useState(shippingMethods[0]?.id ?? "");
   const [payment, setPayment] = useState(paymentMethods[0]?.type ?? "cod");
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const submitRef = useRef<HTMLButtonElement>(null);
   const method = shippingMethods.find((m) => m.id === shipping);
   const fee = method ? (settings.freeShippingThreshold !== null && subtotal >= settings.freeShippingThreshold ? 0 : method.fee) : 0;
 
@@ -73,7 +78,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
       </div>
       <div className="mt-4 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{dict.checkout.testMode}</div>
 
-      <form action={action} className="mt-10 grid gap-14 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate>
+      <form id="checkout-form" action={action} className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate>
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="lines" value={JSON.stringify(lines.map((l) => ({ productId: l.productId, variantId: l.variantId, slug: l.slug, colorSlug: l.colorSlug, size: l.size, quantity: l.quantity })))} />
         <input type="hidden" name="shippingMethodId" value={shipping} />
@@ -121,7 +126,12 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
           </Section>
         </div>
 
-        <aside className="h-fit border border-line bg-white/50 p-7 lg:sticky lg:top-28">
+        {/* Phones: the summary collapses to one line with the total; desktop shows it beside the form. */}
+        <button type="button" onClick={() => setSummaryOpen((v) => !v)} aria-expanded={summaryOpen} aria-controls="checkout-summary" className="-order-1 flex items-center justify-between border border-line bg-white/50 px-5 py-4 text-start lg:hidden">
+          <span className="font-display text-base text-green">{dict.bag.summary}</span>
+          <span className="flex items-center gap-3"><Price amount={subtotal + fee} locale={locale} className="text-green" /><ChevronDown className={cn("h-4 w-4 text-stone transition-transform", summaryOpen && "rotate-180")} /></span>
+        </button>
+        <aside id="checkout-summary" className={cn("-order-1 h-fit border border-line bg-white/50 p-7 lg:order-none lg:sticky lg:top-28 lg:block", !summaryOpen && "max-lg:hidden")}>
           <h2 className="font-display text-xl text-green">{dict.bag.summary}</h2>
           <ul className="mt-6 divide-y divide-line">
             {lines.map((l) => (
@@ -130,10 +140,19 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
           </ul>
           <PriceSummary className="mt-4 border-t border-line pt-4" locale={locale} subtotal={subtotal} shipping={fee} total={subtotal + fee} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }} />
           {topError && <p role="alert" className="mt-6 border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
-          <Button type="submit" loading={pending} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
+          <Button ref={submitRef} type="submit" loading={pending} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
           <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
         </aside>
       </form>
+      <StickyBar watch={submitRef} above={false}>
+        <div className="flex items-center gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="caps-xs text-stone">{dict.common.total}</p>
+            <Price amount={subtotal + fee} locale={locale} className="text-lg text-green" />
+          </div>
+          <Button type="submit" form="checkout-form" loading={pending} className="px-6">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
+        </div>
+      </StickyBar>
     </section>
   );
 }

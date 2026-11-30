@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RulerIcon, TruckIcon, CheckIcon } from "@/components/icons";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useToast } from "@/components/ui/Toast";
@@ -16,6 +16,9 @@ import { ColorSelector } from "@/features/products/components/ColorSelector";
 import { stockFor, colorwayInStock } from "@/features/products/catalogue";
 import { WishlistButton } from "@/features/wishlist/components/WishlistButton";
 import { useAddToBag } from "@/features/cart/hooks/useAddToBag";
+import { StickyBar } from "@/components/mobile/StickyBar";
+import { Drawer } from "@/components/ui/Drawer";
+import { Price } from "@/components/ui/Typography";
 
 export function PurchasePanel({ product, categoryName, colorSlug, onColorChange }: { product: Product; categoryName: string; colorSlug: string; onColorChange: (slug: string) => void }) {
   const { locale, dict } = useI18n();
@@ -27,6 +30,8 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
   const [qty, setQty] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const addRef = useRef<HTMLButtonElement>(null);
   const inStock = colorwayInStock(product, colorSlug);
   const maxQty = size ? Math.min(10, stockFor(product, colorSlug, size) || 1) : 10;
   const selectColor = (slug: string) => {
@@ -42,7 +47,8 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
 
   const validate = () => { if (!size) { setError(dict.product.selectSize); return false; } return true; };
   const onAdd = () => {
-    if (!validate() || !size) return;
+    if (!size) { setError(dict.product.selectSize); if (window.matchMedia("(max-width: 1023px)").matches) setSheet(true); return; }
+    if (!validate()) return;
     const r = addToBag(product, colorSlug, size, qty);
     if (r === "added") { setAdded(true); toast(fmt(dict.common.addedToBag, { name: product.name[locale] })); setTimeout(() => setAdded(false), 2200); }
     else if (r === "max") toast(dict.product.maxInBag, "info");
@@ -83,7 +89,7 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
       </div>
 
       <div className="mt-8 grid gap-3">
-        <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary relative w-full overflow-hidden">
+        <button ref={addRef} type="button" onClick={onAdd} disabled={!inStock} className="btn-primary relative w-full overflow-hidden">
           <span key={added ? "added" : "add"} className="inline-flex animate-fade-up items-center gap-2 motion-reduce:animate-none" style={{ animationDuration: "0.4s" }}>
             {added ? <><CheckIcon className="h-4 w-4" />{dict.product.added}</> : inStock ? dict.common.addToBag : dict.common.soldOut}
           </span>
@@ -96,6 +102,26 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
         <TruckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
         <p>{dict.product.deliveryNote}</p>
       </div>
+
+      {/* Phone: the buy action follows the customer once the panel scrolls away; the size picker rises as a sheet. */}
+      <StickyBar watch={addRef}>
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-display text-sm text-green">{product.name[locale]}</p>
+            <p className="text-xs text-stone"><Price amount={product.price} locale={locale} className="text-green" />{size ? <> · {dict.common.size} <span className="font-latin">{size}</span></> : null}</p>
+          </div>
+          <button type="button" onClick={() => setSheet(true)} className="btn-outline px-4 py-2.5 text-[11px]">{size ? <span className="font-latin">{size}</span> : dict.common.size}</button>
+          <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary px-5 py-2.5 text-[11px]">{inStock ? dict.common.addToBag : dict.common.soldOut}</button>
+        </div>
+      </StickyBar>
+      <Drawer open={sheet} onClose={() => setSheet(false)} side="bottom" label={dict.common.size} closeLabel={dict.nav.close} title={dict.common.size}
+        footer={<button type="button" onClick={() => { setSheet(false); if (size) onAdd(); }} disabled={!inStock} className="btn-primary w-full">{size ? dict.common.addToBag : dict.product.selectSize}</button>}>
+        <div className="space-y-5">
+          <ColorSelector product={product} value={colorSlug} size={size} onChange={selectColor} />
+          <SizeSelector product={product} colorSlug={colorSlug} value={size} onChange={(s) => { setSize(s); setError(null); setQty(1); }} error={error} />
+          <Link href={href(locale, "/size-guide")} className="inline-flex items-center gap-1.5 text-xs text-stone underline-offset-4 hover:text-bordeaux hover:underline"><RulerIcon className="h-4 w-4" />{dict.common.findYourSize}</Link>
+        </div>
+      </Drawer>
     </div>
   );
 }

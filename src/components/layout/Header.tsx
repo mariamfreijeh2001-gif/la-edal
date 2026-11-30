@@ -6,6 +6,7 @@ import { BagIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown } from 
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href, otherLocale, stripLocale } from "@/lib/i18n/config";
 import { useCart, selectCount } from "@/features/cart/store";
+import { useOverlays } from "@/components/ui/overlays";
 import { useWishlist } from "@/features/wishlist/store";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -30,7 +31,8 @@ export function Header({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const searchOpen = useOverlays((s) => s.searchOpen);
+  const setSearchOpen = (v: boolean) => (v ? useOverlays.getState().openSearch() : useOverlays.getState().closeSearch());
   const [menuEver, setMenuEver] = useState(false);
   const [searchEver, setSearchEver] = useState(false);
   const [dressesOpen, setDressesOpen] = useState(false);
@@ -82,9 +84,6 @@ export function Header({ categories }: { categories: Category[] }) {
             <button type="button" aria-label={dict.nav.menu} className={cn(iconBtn, "lg:hidden -ms-2")} onClick={() => setMenuOpen(true)}>
               <MenuIcon className="h-6 w-6" />
             </button>
-            <button type="button" aria-label={dict.nav.search} className={cn(iconBtn, "lg:hidden")} onClick={() => setSearchOpen(true)}>
-              <SearchIcon className="h-5 w-5" />
-            </button>
             <nav aria-label={dict.common.mainNavigation} className="hidden items-center gap-8 lg:flex">
               <Link href={href(locale, "/new-arrivals")} className="nav-link link-underline">{dict.nav.newArrivals}</Link>
               <div className="relative" onMouseEnter={() => setDressesOpen(true)} onMouseLeave={() => setDressesOpen(false)}>
@@ -120,11 +119,11 @@ export function Header({ categories }: { categories: Category[] }) {
             <Link href={href(locale, "/account")} aria-label={dict.nav.account} className={cn(iconBtn, "max-sm:hidden")}>
               <UserIcon className="h-5 w-5" />
             </Link>
-            <Link href={href(locale, "/wishlist")} aria-label={dict.nav.wishlist} className={iconBtn}>
+            <Link href={href(locale, "/wishlist")} aria-label={dict.nav.wishlist} className={cn(iconBtn, "max-lg:hidden")}>
               <HeartIcon className="h-5 w-5" />
               {hydrated && wishCount > 0 && <span className={badge}>{wishCount}</span>}
             </Link>
-            <button type="button" aria-label={dict.nav.bag} className={cn(iconBtn, "-me-2")} onClick={openBag}>
+            <button type="button" aria-label={dict.nav.bag} className={cn(iconBtn, "-me-2 max-lg:hidden")} onClick={openBag}>
               <BagIcon className="h-5 w-5" />
               {hydrated && count > 0 && <span className={badge}>{count}</span>}
             </button>

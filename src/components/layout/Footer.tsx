@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Logo";
+import { FooterGroup } from "@/components/layout/FooterGroup";
 import { SHOW_SAMPLE_NOTICES } from "@/config/site";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 import { getDictionary, href, fmt } from "@/lib/i18n";
@@ -41,14 +42,13 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
             </div>
           </div>
           {groups.map((g) => (
-            <div key={g.title}>
-              <h3 className="font-body text-[11px] uppercase tracking-[0.22em] text-gold [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-[13px]">{g.title}</h3>
-              <ul className="mt-5 space-y-3">
+            <FooterGroup key={g.title} title={g.title}>
+              <ul className="space-y-3">
                 {g.links.map(([label, to]) => (
                   <li key={to}><Link href={href(locale, to)} className={linkCls}>{label}</Link></li>
                 ))}
               </ul>
-            </div>
+            </FooterGroup>
           ))}
           <div>
             <h3 className="font-body text-[11px] uppercase tracking-[0.22em] text-gold [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-[13px]">{d.footer.world}</h3>

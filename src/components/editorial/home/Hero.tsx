@@ -45,7 +45,7 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
             <span className="eyebrow text-gold-soft">{banner.eyebrow[locale] || dict.home.heroEyebrow}</span>
           </p>
           <h1 className="display-xl mt-7 text-ivory xl:text-[5.25rem]">
-            {words.map((w, i) => (
+            {locale === "ar" ? <span className="block animate-fade-up motion-reduce:animate-none" style={delay(0.45)}>{title}</span> : words.map((w, i) => (
               <span key={i}>
                 {i > 0 && " "}
                 <span className="word-rise">
@@ -55,7 +55,7 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
             ))}
           </h1>
           <p className="accent mt-4 animate-fade-up text-2xl text-gold-soft motion-reduce:animate-none" style={delay(0.85)}>{dict.home.heroAccent}</p>
-          <p className="mt-5 max-w-md animate-fade-up text-base leading-relaxed text-ivory/85 motion-reduce:animate-none sm:text-lg" style={delay(0.95)}>{banner.body[locale] || dict.home.heroBody}</p>
+          <p className="mt-5 hidden max-w-md animate-fade-up text-base leading-relaxed text-ivory/85 motion-reduce:animate-none sm:block sm:text-lg" style={delay(0.95)}>{banner.body[locale] || dict.home.heroBody}</p>
           <div className="mt-10 flex animate-fade-up flex-col items-start gap-5 motion-reduce:animate-none sm:flex-row sm:items-center sm:gap-8" style={delay(1.1)}>
             <Link href={href(locale, banner.ctaHref || "/shop")} className="btn-outline-light max-sm:w-full">{banner.ctaLabel[locale] || dict.common.discoverCollection}</Link>
             <Link href={href(locale, "/new-arrivals")} className="link-underline caps-sm text-ivory/85">{dict.common.exploreNew}</Link>

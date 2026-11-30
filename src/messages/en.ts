@@ -35,6 +35,9 @@ export const en = {
     searchHint: "Press Enter to see all results",
     noResults: "No dresses match your search.",
     shopByCollection: "Shop by collection",
+    home: "Home",
+    shop: "Shop",
+    bagShort: "Bag",
     customerCare: "Customer care",
   },
   common: {
@@ -220,6 +223,7 @@ export const en = {
     filters: "Filters",
     clearFilters: "Clear all",
     apply: "Show results",
+    showResults: "Show {count} dresses",
     category: "Category",
     sizes: "Size",
     colours: "Colour",

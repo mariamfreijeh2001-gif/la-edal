@@ -49,7 +49,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); openQuickView(product); }}
-            className="absolute inset-x-0 bottom-0 translate-y-full bg-ivory/95 py-3 text-center text-[11px] uppercase tracking-[0.2em] text-green opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100 [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm"
+            className="absolute inset-x-0 bottom-0 translate-y-full bg-ivory/95 py-3 text-center [@media(hover:none)]:hidden text-[11px] uppercase tracking-[0.2em] text-green opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100 [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm"
           >
             {dict.common.quickView}
           </button>

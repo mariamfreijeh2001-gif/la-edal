@@ -8,12 +8,16 @@ import { href } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n";
 import { useCart, selectCount, selectSubtotal } from "@/features/cart/store";
 import { LineItem, PriceSummary } from "@/components/commerce";
+import { StickyBar } from "@/components/mobile/StickyBar";
+import { Price } from "@/components/ui/Typography";
+import { useRef } from "react";
 
 export function BagPage() {
   const { locale, dict } = useI18n();
   const { lines, setQuantity, remove, hydrated } = useCart();
   const count = useCart(selectCount);
   const subtotal = useCart(selectSubtotal);
+  const checkoutRef = useRef<HTMLAnchorElement>(null);
 
   if (!hydrated) return <div className="container-edel py-24" />;
 
@@ -46,11 +50,17 @@ export function BagPage() {
         <aside className="h-fit border border-line bg-white/50 p-7 lg:sticky lg:top-28">
           <h2 className="font-display text-xl text-green">{dict.bag.summary}</h2>
           <PriceSummary className="mt-6" locale={locale} subtotal={subtotal} shipping={null} shippingNote={dict.common.calculatedAtCheckout} total={subtotal} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }} />
-          <Link href={href(locale, "/checkout")} className="btn-primary mt-8 w-full">{dict.common.proceedToCheckout}</Link>
+          <Link ref={checkoutRef} href={href(locale, "/checkout")} className="btn-primary mt-8 w-full">{dict.common.proceedToCheckout}</Link>
           <Link href={href(locale, "/shop")} className="link-underline caps-xs mt-5 block text-center text-green">{dict.common.continueShopping}</Link>
           <p className="mt-6 text-center text-xs text-stone">{dict.bag.testNotice}</p>
         </aside>
       </div>
+      <StickyBar watch={checkoutRef}>
+        <div className="flex items-center gap-4">
+          <div className="min-w-0 flex-1"><p className="caps-xs text-stone">{dict.common.subtotal}</p><Price amount={subtotal} locale={locale} className="text-lg text-green" /></div>
+          <Link href={href(locale, "/checkout")} className="btn-primary px-6">{dict.common.proceedToCheckout}</Link>
+        </div>
+      </StickyBar>
     </section>
   );
 }

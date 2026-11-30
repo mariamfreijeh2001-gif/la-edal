@@ -23,9 +23,12 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    // WebP only: AVIF encoding is slow on small servers and an aborted encode can wedge the optimiser's in-flight cache.
-    formats: ["image/webp"],
+    // Responsive variants are generated at build time (scripts/optimise-images.mjs) and served as static files:
+    // no runtime encoding, and no in-flight dedupe that a dropped client can wedge.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     deviceSizes: [390, 640, 768, 1024, 1280, 1536, 1920],
+    imageSizes: [256, 384],
     remotePatterns: remoteHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
   },
   headers: async () => [

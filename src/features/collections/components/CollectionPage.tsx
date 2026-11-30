@@ -8,7 +8,7 @@ import { getDictionary, href, fmt } from "@/lib/i18n";
 import { applyFilters, parseFilters } from "@/features/products/catalogue";
 import { getProvider } from "@/services/data/provider";
 import type { Locale, Product } from "@/types/index";
-import { FilterDrawerButton, FilterSidebar, SortSelect } from "@/features/collections/components/FilterPanel";
+import { ActiveFilterChips, FilterDrawerButton, FilterSidebar, SortSelect } from "@/features/collections/components/FilterPanel";
 
 export interface CollectionPageProps {
   locale: Locale;
@@ -57,14 +57,15 @@ export async function CollectionPage(props: CollectionPageProps) {
       </section>
 
       <section className="container-edel py-10 lg:py-16">
-        <div className="flex items-center justify-between border-b border-line pb-5">
+        <div className="sticky top-[72px] z-10 -mx-5 flex items-center justify-between border-b border-line bg-ivory/95 px-5 py-3 backdrop-blur-sm sm:mx-0 sm:px-0 lg:static lg:bg-transparent lg:pb-5 lg:pt-0 lg:backdrop-blur-none">
           <p className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{countLabel}</p>
           <div className="flex items-center gap-5 sm:gap-8">
             <Suspense><FilterDrawerButton {...filterProps} /></Suspense>
             <Suspense><SortSelect /></Suspense>
           </div>
         </div>
-        <div className="mt-10 flex gap-12">
+        <Suspense><ActiveFilterChips categories={dressCategories} colors={colors} /></Suspense>
+        <div className="mt-8 flex gap-12 lg:mt-10">
           <Suspense><FilterSidebar {...filterProps} /></Suspense>
           <div className="min-w-0 flex-1">
             <h2 className="sr-only">{countLabel}</h2>

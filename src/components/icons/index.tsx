@@ -74,3 +74,10 @@ export const TikTokIcon = (p: SVGProps<SVGSVGElement>) => (
 export const WhatsAppIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M4 20l1.3-3.8A8 8 0 1 1 8.2 19L4 20Z" /><path d="M9.5 9.5c.3 2 2.3 4 4.5 4.5l1-1 1.5.8-.5 1.5c-3.5.5-7.5-3.5-7.5-7l1.5-.5.8 1.5-1.3.7Z" /></svg>
 );
+
+export function HomeIcon({ className }: { className?: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={className} aria-hidden><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v10h13V10" /><path d="M10 20v-6h4v6" /></svg>;
+}
+export function ShopIcon({ className }: { className?: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={className} aria-hidden><path d="M4 9.5 5.2 4h13.6L20 9.5" /><path d="M4 9.5h16v10H4z" /><path d="M9 13.5h6" /></svg>;
+}

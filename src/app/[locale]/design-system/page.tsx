@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
@@ -18,6 +19,7 @@ import { getDictionary, href, localeMetadata, resolveLocale, dirOf } from "@/lib
 import { getProvider } from "@/services/data/provider";
 import type { Product } from "@/types/index";
 import { Section, Group, Example, TokenTable, Code } from "./primitives";
+import { SnapCarousel } from "@/components/mobile/SnapCarousel";
 import { SectionIndex, ChoiceCardDemo, StepperDemo, OverlayDemo, ToastDemo, SelectorDemo } from "./Showcase";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -87,7 +89,8 @@ export default async function DesignSystemPage({ params }: Props) {
   const en = getDictionary("en");
   const ar = getDictionary("ar");
   const provider = await getProvider();
-  const { base, single, soldOut, lowStock } = fixtures(await provider.listProducts());
+  const all = await provider.listProducts();
+  const { base, single, soldOut, lowStock } = fixtures(all);
   const line = { locale, image: base.images[0].url, name: base.name, colorName: base.colorways[0].name, colorHex: base.colorways[0].hex, size: "M", sizeLabel: d.common.size, quantity: 2, total: base.price * 2 };
   const summaryLabels = { subtotal: d.common.subtotal, shipping: d.common.shipping, total: d.common.total, free: d.common.free };
   const icons = Object.entries(Icons);
@@ -332,6 +335,21 @@ export default async function DesignSystemPage({ params }: Props) {
                 ))}
               </div>
               <Example dir={dir} name="HeartIcon" props="filled" note="The only icon with a fill prop."><div className="flex gap-4 text-bordeaux"><Icons.HeartIcon className="h-6 w-6" /><Icons.HeartIcon className="h-6 w-6" filled /></div></Example>
+            </Group>
+          </Section>
+          <Section id="mobile" n="09" title="Mobile" intro="Phones get an app-like shell: a bottom tab bar (home, shop, search, wishlist, bag) with the safe-area inset, bottom sheets instead of side drawers, sticky action bars that follow the in-flow control, and horizontal snap rails for editorial chapters. Resize the window below 1024px to see the tab bar; see docs/MOBILE_STUDY.md.">
+            <Group title="Snap rail" note="components/mobile/SnapCarousel — scroll-snap, momentum, dots driven by an IntersectionObserver. Used for the product gallery and home rails on phones." cols={1}>
+              <Example dir={dir} name="SnapCarousel" props="items · peek · dots · label" surface="white">
+                <SnapCarousel label="Demo" peek items={all.slice(0, 4).map((p) => <div key={p.id} className="relative aspect-[3/4] overflow-hidden bg-ivory-deep"><Image src={p.images[0]?.url ?? ""} alt="" fill sizes="78vw" className="object-cover" /></div>)} />
+              </Example>
+            </Group>
+            <Group title="Sticky bars and sheets" note="components/mobile/StickyBar duplicates the primary action (add to bag, place order, checkout) once the in-flow control is off screen; the size picker and filters open as bottom sheets (see Overlays).">
+              <Example dir={dir} name="StickyBar (static preview)" props="watch · above · children">
+                <div className="flex items-center gap-3 border border-line bg-ivory/95 px-4 py-3"><div className="min-w-0 flex-1"><p className="truncate font-display text-sm text-green">{base.name[locale]}</p><p className="text-xs text-stone">QAR 100</p></div><span className="btn-outline px-4 py-2.5 text-[11px]">{d.common.size}</span><span className="btn-primary px-5 py-2.5 text-[11px]">{d.common.addToBag}</span></div>
+              </Example>
+              <Example dir={dir} name="TabBar (static preview)" props="— reads cart, wishlist and overlay state">
+                <div className="flex border-t border-line bg-ivory">{[d.nav.home, d.nav.shop, d.nav.search, d.nav.wishlist, d.nav.bagShort].map((l) => <span key={l} className="flex h-14 flex-1 flex-col items-center justify-center gap-1 text-[10px] uppercase tracking-[0.12em] text-stone"><span className="h-5 w-5 rounded-sm border border-line" />{l}</span>)}</div>
+              </Example>
             </Group>
           </Section>
         </div>

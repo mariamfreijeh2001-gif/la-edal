@@ -59,6 +59,16 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} type="search" autoComplete="off" tabIndex={open ? 0 : -1} placeholder={dict.nav.searchPlaceholder} className="w-full bg-transparent font-display text-2xl text-green placeholder:text-stone/60 focus:outline-none sm:text-3xl [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none" />
         </form>
         <p className="mt-3 text-xs text-stone">{dict.nav.searchHint}</p>
+        {q.trim().length < 2 && (
+          <div className="mt-8">
+            <p className="eyebrow">{dict.nav.shopByCollection}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {[[dict.nav.newArrivals, "/new-arrivals"], [dict.nav.evening, "/evening-dresses"], [dict.nav.occasion, "/occasion-dresses"], [dict.nav.everyday, "/everyday-elegance"], [dict.nav.shopAll, "/shop"]].map(([label, to]) => (
+                <li key={to}><Link href={href(locale, to)} onClick={onClose} tabIndex={open ? 0 : -1} className="inline-flex min-h-10 items-center border border-line px-4 text-xs text-green hover:border-green">{label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="mt-10" aria-live="polite">
           {loading && <p className="text-sm text-stone">{dict.common.loading}</p>}
           {!loading && q.trim().length >= 2 && hits.length === 0 && <p className="text-sm text-stone">{dict.nav.noResults}</p>}

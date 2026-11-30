@@ -11,6 +11,7 @@ export const SECTIONS = [
   { id: "overlays", n: "06", title: "Overlays" },
   { id: "commerce", n: "07", title: "Commerce" },
   { id: "brand", n: "08", title: "Brand & icons" },
+  { id: "mobile", n: "09", title: "Mobile" },
 ] as const;
 
 export function Section({ id, n, title, intro, children }: { id: string; n: string; title: string; intro?: string; children: ReactNode }) {

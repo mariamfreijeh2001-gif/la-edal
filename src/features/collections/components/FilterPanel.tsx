@@ -8,6 +8,7 @@ import { Price } from "@/components/ui/Typography";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { SIZES, type Category, type ProductColor } from "@/types/index";
 import { cn } from "@/lib/utils";
+import { fmt } from "@/lib/i18n";
 import type { SortKey } from "@/features/products/catalogue";
 
 type Props = { categories: Category[]; colors: ProductColor[]; showCategories: boolean; priceBounds: [number, number]; resultCount: number };
@@ -88,7 +89,16 @@ function FilterGroups({ categories, colors, showCategories, priceBounds }: Omit<
         </div>
       </Group>
       <Group title={dict.shop.colours}>
-        {colors.map((c) => <Check key={c.slug} checked={list("color").includes(c.slug)} onChange={() => toggle("color", c.slug)} label={c.name[locale]} swatch={c.hex} />)}
+        <div className="flex flex-wrap gap-2">
+          {colors.map((c) => {
+            const on = list("color").includes(c.slug);
+            return (
+              <button key={c.slug} type="button" aria-pressed={on} onClick={() => toggle("color", c.slug)} className={cn("inline-flex min-h-10 items-center gap-2 border px-3 py-1.5 text-xs transition-colors", on ? "border-green bg-green text-ivory" : "border-line text-green hover:border-green")}>
+                <span className="h-3 w-3 rounded-full border border-line/60" style={{ backgroundColor: c.hex }} aria-hidden />{c.name[locale]}
+              </button>
+            );
+          })}
+        </div>
       </Group>
       <Group title={dict.shop.priceRange}>
         <div className="flex flex-wrap gap-2">
@@ -128,10 +138,35 @@ export function FilterDrawerButton(props: Props) {
       <button type="button" onClick={() => setOpen(true)} className="caps-sm inline-flex items-center gap-2 whitespace-nowrap text-green lg:hidden">
         <FilterIcon className="h-4 w-4" />{dict.shop.filters}
       </button>
-      <Drawer open={open} onClose={() => setOpen(false)} label={dict.shop.filters} closeLabel={dict.nav.close} title={dict.shop.filters} widthClass="w-[88vw] max-w-sm"
-        footer={<div className="grid grid-cols-2 gap-3"><Button variant="outline" onClick={clear}>{dict.shop.clearFilters}</Button><Button onClick={() => setOpen(false)}>{dict.shop.apply}</Button></div>}>
+      <Drawer open={open} onClose={() => setOpen(false)} side="bottom" heightClass="max-h-[86svh]" label={dict.shop.filters} closeLabel={dict.nav.close} title={dict.shop.filters}
+        footer={<div className="grid grid-cols-2 gap-3"><Button variant="outline" onClick={clear}>{dict.shop.clearFilters}</Button><Button onClick={() => setOpen(false)}>{fmt(dict.shop.showResults, { count: props.resultCount })}</Button></div>}>
         <FilterGroups {...props} />
       </Drawer>
     </>
+  );
+}
+
+/** Applied filters as removable chips under the toolbar (phones and desktop). */
+export function ActiveFilterChips({ categories, colors }: Pick<Props, "categories" | "colors">) {
+  const { locale, dict } = useI18n();
+  const { sp, list, toggle, set, clear } = useParamState();
+  const chips: Array<{ key: string; label: string; remove: () => void }> = [
+    ...list("category").map((v) => ({ key: `c-${v}`, label: categories.find((c) => c.slug === v)?.name[locale] ?? v, remove: () => toggle("category", v) })),
+    ...list("size").map((v) => ({ key: `s-${v}`, label: `${dict.shop.sizes} ${v}`, remove: () => toggle("size", v) })),
+    ...list("color").map((v) => ({ key: `k-${v}`, label: colors.find((c) => c.slug === v)?.name[locale] ?? v, remove: () => toggle("color", v) })),
+    ...(sp.get("max") ? [{ key: "max", label: `${dict.shop.upTo} QAR ${sp.get("max")}`, remove: () => set("max", null) }] : []),
+  ];
+  if (!chips.length) return null;
+  return (
+    <ul className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pt-4 sm:mx-0 sm:flex-wrap sm:px-0" aria-label={dict.shop.filters}>
+      {chips.map((c) => (
+        <li key={c.key} className="shrink-0">
+          <button type="button" onClick={c.remove} className="inline-flex min-h-9 items-center gap-2 border border-green/40 px-3 text-xs text-green">
+            {c.label}<span aria-hidden className="text-stone">×</span>
+          </button>
+        </li>
+      ))}
+      <li className="shrink-0"><button type="button" onClick={clear} className="min-h-9 px-2 text-xs text-stone underline underline-offset-4">{dict.shop.clearFilters}</button></li>
+    </ul>
   );
 }

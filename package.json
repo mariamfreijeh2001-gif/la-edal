@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "db:seed": "tsx scripts/seed.ts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "images": "node scripts/optimise-images.mjs",
+    "prebuild": "node scripts/optimise-images.mjs",
+    "predev": "node scripts/optimise-images.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
