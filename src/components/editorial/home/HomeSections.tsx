@@ -4,8 +4,7 @@ import { Reveal, ImageReveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { Monogram } from "@/components/brand/Logo";
 import { ProductCard } from "@/features/products/components/ProductCard";
-import { TruckIcon, UserIcon, CheckIcon, HeartIcon } from "@/components/icons";
-import { getDictionary, href } from "@/lib/i18n";
+import { getDictionary, href, numeral } from "@/lib/i18n";
 import { formatPrice } from "@/lib/utils";
 import type { Category, Locale, Product } from "@/types/index";
 
@@ -38,9 +37,9 @@ export function BrandIntro({ locale }: { locale: Locale }) {
       <Monogram className="watermark -start-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 text-green" />
       <div className="container-edel relative py-24 lg:py-36">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,2fr)_1fr]">
-          <ImageReveal className="float-stamp hidden lg:block">
-            <div className="arch relative mx-auto aspect-[3/4] w-44 overflow-hidden border-[6px] border-white shadow-[0_30px_60px_-30px_rgba(31,63,52,0.45)]">
-              <Image src="/assets/products/amelie/02.webp" alt="" fill sizes="176px" className="object-cover" />
+          <ImageReveal className="hidden lg:block">
+            <div className="arch relative mx-auto -mt-16 aspect-[3/4] w-52 overflow-hidden">
+              <Image src="/assets/products/amelie/02.webp" alt="" fill sizes="208px" className="object-cover" />
             </div>
           </ImageReveal>
           <Reveal className="text-center">
@@ -51,9 +50,9 @@ export function BrandIntro({ locale }: { locale: Locale }) {
             <p className="lede mx-auto mt-4 max-w-xl">{d.home.introP2}</p>
             <Link href={href(locale, "/about")} className="btn-outline mt-10">{d.common.discoverStory}</Link>
           </Reveal>
-          <ImageReveal delay={0.15} className="float-stamp hidden lg:block [animation-delay:-3s]">
-            <div className="arch relative mx-auto aspect-[3/4] w-44 translate-y-10 overflow-hidden border-[6px] border-white shadow-[0_30px_60px_-30px_rgba(31,63,52,0.45)]">
-              <Image src="/assets/products/valentina/02.webp" alt="" fill sizes="176px" className="object-cover" />
+          <ImageReveal delay={0.15} className="hidden lg:block">
+            <div className="arch relative mx-auto mt-16 aspect-[3/4] w-52 overflow-hidden">
+              <Image src="/assets/products/valentina/02.webp" alt="" fill sizes="208px" className="object-cover" />
             </div>
           </ImageReveal>
         </div>
@@ -87,14 +86,14 @@ export function ShopByCollection({ locale, categories }: { locale: Locale; categ
           {categories.map((c, i) => {
             const text = copy[c.slug] ?? { title: c.name[locale], body: c.description[locale], cta: d.common.exploreCollection };
             return (
-              <Reveal key={c.id} delay={i * 0.12} as="div" className={i === 1 ? "md:-mt-10" : i === 2 ? "md:mt-10" : ""}>
+              <Reveal key={c.id} delay={i * 0.12} as="div">
                 <Link href={href(locale, `/${c.slug}`)} className="group block">
                   <ImageReveal className="arch relative aspect-[4/5] overflow-hidden bg-green-deep">
-                    <Image src={collectionImages[c.slug] ?? c.image} alt={text.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-[center_15%] transition-transform duration-[1600ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
+                    <Image src={collectionImages[c.slug] ?? c.image} alt={text.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-[center_10%] transition-transform duration-[1600ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-green-deep/80 via-green-deep/10 to-transparent" />
-                    <span className="numeral absolute start-1/2 top-8 -translate-x-1/2 text-xl text-gold-soft">{["I", "II", "III"][i]}</span>
                     <div className="absolute inset-x-0 bottom-0 p-7">
-                      <h3 className="gold-line-draw inline-block font-display text-2xl text-ivory">{text.title}</h3>
+                      <span className="numeral block text-base text-gold-soft">{numeral(i, locale)}</span>
+                      <h3 className="gold-line-draw mt-2 inline-block font-display text-2xl text-ivory">{text.title}</h3>
                     </div>
                   </ImageReveal>
                   <p className="mt-6 text-sm leading-relaxed text-ivory/75">{text.body}</p>
@@ -131,7 +130,7 @@ export function DressForTheMoment({ locale }: { locale: Locale }) {
                   <Image src={momentImages[i]} alt={m.title} fill sizes="(max-width: 1024px) 72vw, 25vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-green-deep/75 via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                    <p className="numeral text-lg text-gold-soft">{["I", "II", "III", "IV"][i]}</p>
+                    <p className="numeral text-lg text-gold-soft">{numeral(i, locale)}</p>
                     <h3 className="mt-2 font-display text-xl">{m.title}</h3>
                     <p className="mt-1 text-xs text-ivory/80">{m.body}</p>
                   </div>
@@ -194,7 +193,7 @@ export function Campaign({ locale }: { locale: Locale }) {
           <h2 className="display-lg mt-8 text-ivory">{d.home.campaignTitle}</h2>
           <div className="gold-rule mt-7" />
           <p className="mt-7 max-w-md text-base leading-relaxed text-ivory/80 sm:text-lg">{d.home.campaignBody}</p>
-          <Link href={href(locale, "/shop")} className="btn-gold mt-10">{d.common.findYourDress}</Link>
+          <Link href={href(locale, "/shop")} className="btn-outline-light mt-10">{d.common.findYourDress}</Link>
         </Reveal>
       </div>
     </section>
@@ -233,29 +232,24 @@ export function DetailsReel({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── Services: at your service in Doha ─────────────────────────────────── */
-const serviceIcons = [TruckIcon, UserIcon, HeartIcon, CheckIcon];
+/* ── Services: at your service in Doha — a hairline-ruled row, no icons ──── */
 export function Services({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
     <section className="bg-ivory">
       <div className="container-edel py-20 lg:py-24">
-        <Reveal className="text-center">
+        <Reveal className="max-w-xl">
           <p className="eyebrow">{d.home.servicesEyebrow}</p>
           <h2 className="display-md mt-4 text-green">{d.home.servicesTitle}</h2>
         </Reveal>
-        <ul className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {d.home.services.map((s, i) => {
-            const Icon = serviceIcons[i];
-            return (
-              <Reveal key={s.title} as="li" delay={i * 0.08} className="bg-ivory p-8 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold text-gold"><Icon className="h-5 w-5" /></span>
-                <span className="numeral mt-3 block text-sm text-gold-ink">{["I", "II", "III", "IV"][i]}</span>
-                <h3 className="mt-5 font-display text-lg text-green">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone">{s.body}</p>
-              </Reveal>
-            );
-          })}
+        <ul className="mt-12 grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+          {d.home.services.map((s, i) => (
+            <Reveal key={s.title} as="li" delay={i * 0.08} className="border-b border-line py-7 lg:border-b-0 lg:border-e lg:pe-8 lg:last:border-e-0">
+              <span className="numeral block text-base text-gold-ink">{numeral(i, locale)}</span>
+              <h3 className="mt-3 font-display text-lg text-green">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone">{s.body}</p>
+            </Reveal>
+          ))}
         </ul>
       </div>
     </section>

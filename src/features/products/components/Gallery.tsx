@@ -48,7 +48,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
         </div>
         <span className="pointer-events-none absolute end-4 top-4 rounded-full bg-ivory/80 p-2 text-green opacity-0 transition-opacity group-hover:opacity-100"><ZoomIcon className="h-4 w-4" /></span>
       </div>
-      <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone [dir=rtl]_&:tracking-normal">{sampleNote}</span>
+      {sampleNote && <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone [dir=rtl]_&:tracking-normal">{sampleNote}</span>}
       <div aria-hidden className="pointer-events-none absolute bottom-3 end-3 flex gap-1.5 lg:hidden">
         {images.map((i, idx) => <span key={i.id} className={cn("h-1.5 w-1.5 rounded-full", idx === active ? "bg-green" : "bg-ivory/80")} />)}
       </div>

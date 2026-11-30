@@ -34,8 +34,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const d = getDictionary(locale);
   return (
     <CollectionPage
-      locale={locale} category={cat.slug} eyebrow={d.nav.dresses} title={cat.name[locale]} body={cat.description[locale]}
-      heroImage={cat.heroImage ?? cat.image} searchParams={await searchParams}
+      locale={locale} category={cat.slug} eyebrow={d.nav.dresses} title={cat.name[locale]} body={cat.description[locale]} searchParams={await searchParams}
       breadcrumb={{ label: cat.name[locale] }}
     />
   );

@@ -43,11 +43,15 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
   const validate = () => { if (!size) { setError(dict.product.selectSize); return false; } return true; };
   const onAdd = () => {
     if (!validate() || !size) return;
-    if (addToBag(product, colorSlug, size, qty)) { setAdded(true); toast(fmt(dict.common.addedToBag, { name: product.name[locale] })); setTimeout(() => setAdded(false), 2200); }
+    const r = addToBag(product, colorSlug, size, qty);
+    if (r === "added") { setAdded(true); toast(fmt(dict.common.addedToBag, { name: product.name[locale] })); setTimeout(() => setAdded(false), 2200); }
+    else if (r === "max") toast(dict.product.maxInBag, "info");
   };
   const onBuy = () => {
     if (!validate() || !size) return;
-    if (addToBag(product, colorSlug, size, qty)) router.push(href(locale, "/checkout"));
+    // Straight to the checkout form: the drawer must not open on top of it.
+    const r = addToBag(product, colorSlug, size, qty, { open: false });
+    if (r === "added" || r === "max") router.push(href(locale, "/checkout"));
   };
 
   return (
@@ -75,6 +79,7 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
       <div className="mt-7 flex items-center gap-6">
         <span className="field-label mb-0">{dict.common.quantity}</span>
         <QuantityStepper value={qty} max={maxQty} onChange={setQty} decreaseLabel={dict.common.decrease} increaseLabel={dict.common.increase} />
+        {size && stockFor(product, colorSlug, size) > 0 && stockFor(product, colorSlug, size) <= 3 && <span className="text-xs text-bordeaux">{fmt(dict.product.onlyLeft, { count: stockFor(product, colorSlug, size) })}</span>}
       </div>
 
       <div className="mt-8 grid gap-3">
@@ -83,7 +88,7 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
             {added ? <><CheckIcon className="h-4 w-4" />{dict.product.added}</> : inStock ? dict.common.addToBag : dict.common.soldOut}
           </span>
         </button>
-        <button type="button" onClick={onBuy} disabled={!inStock} className="btn-gold w-full">{dict.common.buyNow}</button>
+        <button type="button" onClick={onBuy} disabled={!inStock} className="btn-outline w-full">{dict.common.buyNow}</button>
         <WishlistButton productId={product.id} labelled className="mt-2 justify-center" />
       </div>
 

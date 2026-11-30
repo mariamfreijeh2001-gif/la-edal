@@ -2,7 +2,7 @@ import { getProvider } from "@/services/data/provider";
 import { localeMetadata, resolveLocale } from "@/lib/i18n";
 import { Hero } from "@/components/editorial/home/Hero";
 import { Newsletter } from "@/features/newsletter/components/Newsletter";
-import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee } from "@/components/editorial/home/HomeSections";
+import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection } from "@/components/editorial/home/HomeSections";
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
 import { CollectionRing } from "@/components/editorial/home/CollectionRing";
 import { PackagingExperience } from "@/components/three/PackagingExperience";
@@ -33,7 +33,6 @@ export default async function HomePage({ params }: Params) {
     <>
       <Chapter id="arrival">
         <Hero banner={banner} locale={locale} />
-        <SignatureMarquee locale={locale} />
       </Chapter>
       <Chapter id="philosophy">
         <ChapterMark number="02" title={ch[1]} />

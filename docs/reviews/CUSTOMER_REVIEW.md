@@ -15,7 +15,9 @@ It is not ready for a paying Doha customer yet, for two kinds of reason:
 1. Checkout friction that a phone shopper will hit on her first attempt: `Buy Now` lands on the checkout with the bag drawer open on top of it; a failed submission leaves her staring at "Place Order" with no visible error (the summary sits two screens up) and wipes everything she typed, including her full Qatar address.
 2. Mobile layout and content defects on the pages that build trust: the 390px header shows the desktop-only icons (two search icons, the wordmark colliding with one of them); Shipping, Returns, Terms and Privacy render each heading and its paragraph as one uppercase block; and the only ways to reach a human (WhatsApp, phone, email) are "to be published", with delivery timings "to be confirmed" on the product page, in checkout and in the FAQ.
 
-Nothing stops an order from being placed, so there is no blocker in the strict sense, but the three checkout issues together would lose most first-time mobile buyers. Fix those, the header, and the policy renderer, and the site is in the shape where it only waits for the real catalogue, prices, delivery promise and contact channels.
+Nothing stops an order from being placed, so there is no blocker in the strict sense, but the three checkout issues together (plus the Arabic-digit phone rejection in `/ar`) would lose most first-time mobile buyers. Fix those, the header, and the policy renderer, and the site is in the shape where it only waits for the real catalogue, prices, delivery promise and contact channels.
+
+Majors, in order of customer impact: #3 form wiped on a failed submit (checkout) and #23 (contact), #2 no visible error on mobile, #1 drawer over checkout, #28 Arabic-Indic digits rejected, #4 mobile header, #5 policy pages unreadable, #6 no contact channel or delivery promise, #7 Arabic search ignores diacritics.
 
 ## 2. Findings
 
@@ -50,6 +52,11 @@ Severity: blocker = stops the purchase; major = a demanding customer would aband
 | 25 | Order tracking → wrong email | Mobile, en | minor (praise) | Wrong email with a valid number gives the same neutral "could not find" message, so order details are not leaked. Nothing to fix. | — | — |
 | 26 | Newsletter signup in Arabic | Mobile, ar | minor | Field, placeholder ("بريدكِ الإلكتروني"), consent line and success state are Arabic and RTL, but the required-field and consent prompts are the browser's native bubbles ("Please fill out this field." / "Please check this box…"), which appear in the device language rather than the page language and are off-brand. | Inline bilingual validation like the checkout. | Add `noValidate` and render `dict.home.newsletterError`-style messages for email and consent in `Newsletter.tsx`. |
 | 27 | Bag drawer close vs "Proceed to checkout" | Mobile, en | minor | After `Buy Now` the drawer on top of the checkout page offers "Proceed to checkout" (a link to the page already underneath) and "View shopping bag"; both are dead ends in context. | See #1. | See #1. |
+| 28 | Arabic checkout → phone typed with Arabic-Indic digits | Mobile, ar | major | With every field filled correctly and the mobile typed as "٥٥٥٥١٢٣٤" (the default numeric row on many Arabic keyboards), the order is refused with "يرجى إدخال رقم جوّال قطري صحيح." and, because of #3, the whole form is emptied. Typing "55551234" then succeeds (`LE-26LPQ4`). | Arabic-Indic and Persian digits accepted and normalised. | In `qatarPhone` (`src/features/checkout/schema.ts`) map `[٠-٩]` and `[۰-۹]` to ASCII before the regex; add `inputMode="tel"` and `dir="ltr"` on the phone field. |
+| 29 | Arabic confirmation and tracking → dates | Mobile + desktop, ar | minor | Dates render in Arabic-Indic digits ("٣٠ نوفمبر ٢٠٢٦") while prices, order number, phone and zone use Latin digits on the same card; the address line uses a Latin comma ("مبنى ١٢, شارع الوعب"). | One digit system per page (the project's stated convention is Latin digits for figures). | Format dates with `ar-QA-u-nu-latn` (or `en-GB` day-month-year) in `OrderSummary.tsx` and `PolicyPage.tsx`; join address parts with "،". |
+| 30 | Gallery zoom | Desktop + mobile | minor | The lightbox opens the same 899×1199 image at 630×828 on a 1440 screen, so "zoom" shows less detail than the hover magnifier; on mobile it is simply the picture again, with no pinch-zoom. A customer who wants to see the beading or the drape cannot. | A 2000px+ asset in the lightbox with pinch/scroll zoom. | Serve a larger rendition for the lightbox `Image` (`sizes="100vw"` already; raise the source resolution) and allow `touch-action: pinch-zoom` on it. |
+| 31 | Quick view dialog frame | Desktop + mobile | minor | The image panel sits a few pixels outside the gold-ruled frame (the frame starts inset while the image bleeds to the dialog edge), which reads as a misaligned border (`d-en-quickview.png`, `m-en-quickview.png`). | Image inside the frame. | Apply the border to the outer dialog container rather than to the content column in `QuickView.tsx`. |
+| 32 | Mobile header language/currency | Mobile | minor | "QAR" and the language switch are hidden on phones; the only currency cue is the price itself. Fine for Doha, but a visitor from Dubai or Riyadh would like the currency badge in the menu. | Currency and language in the mobile menu header. | Add the `dict.nav.currency` badge next to the language link in `MobileNav.tsx`. |
 
 ## 3. Friction ranking — the ten worst moments
 
@@ -59,10 +66,10 @@ Severity: blocker = stops the purchase; major = a demanding customer would aband
 4. Opening Shipping and Returns to see when my dress arrives and finding all-caps placeholder blocks — #5.
 5. Looking for a WhatsApp number anywhere on the site and finding "to be published" — #6.
 6. The phone header with two search icons and the wordmark crushed against one of them — #4.
-7. Writing to customer care, being told my message is "required" after typing it, and finding the form emptied — #23.
-8. Searching "زمردي" in Arabic and getting nothing because of a shadda — #7.
-9. Filtering to "Up to QAR 50" and seeing zero dresses with no explanation, then losing my filters when I switch to Arabic — #9, #11.
-10. Tapping a product card and getting a stuck hover image with a blank band instead of Quick view — #10.
+7. Typing my mobile number with Arabic digits in the Arabic checkout and being told it is not a Qatar number, then losing the form — #28.
+8. Writing to customer care, being told my message is "required" after typing it, and finding the form emptied — #23.
+9. Searching "زمردي" in Arabic and getting nothing because of a shadda — #7.
+10. Filtering to "Up to QAR 50" and seeing zero dresses, then losing my filters when I switch to Arabic; tapping a card and getting a stuck hover image instead of Quick view — #9, #11, #10.
 
 ## 4. What worked unexpectedly well
 
@@ -77,6 +84,20 @@ Severity: blocker = stops the purchase; major = a demanding customer would aband
 - Language switching keeps you on the same page in both directions (product, bag, FAQ, category), the bag survives the switch, and the mobile menu's "العربية / ENGLISH" link is the real `hreflang` link, so it also works without JavaScript.
 - The packaging "experience" story (box, velvet band, wax seal) is a genuine differentiator for gifting in Doha and is repeated on the product page ("What arrives").
 
-## 5. Re-run on the restored production build (pending)
+## 5. Coverage and evidence
 
-(to be completed)
+Journeys exercised (all on the production build at :3000, mobile 390×844 unless noted):
+
+- Home discovery: hero CTAs, three chapters, four "moments" (Weddings & Galas, Eid & Ramadan, National Day, Brunch), collection ring (desktop: drag/turn works, tap opens the dress), signature piece, new arrivals, packaging reveal. `/en` and `/ar`.
+- Shop: filter drawer (category, size S/M/L, colour swatches, price), sort (featured, newest, price asc/desc), URL state, empty state, bogus params; desktop inline filters; search overlay with 17 English and Arabic queries and the "Results for …" page.
+- Product page: Élodie (3 colourways with per-size stock), Victoria, Amélie: size-less add, colour ↔ size interplay, sold-out states, stock-capped quantity, double add, wishlist, thumbnails, lightbox (mobile tap and desktop hover/lightbox), accordions, "What arrives".
+- Quick view from cards (desktop hover; mobile forced), card swatch switching, card wishlist, wishlist page.
+- Bag drawer and `/bag`: steppers at the stock cap, decrease, remove, summary, "Delivery calculated at checkout".
+- Checkout as guest: empty submit, invalid email/phone, every field filled, gift message in Arabic, delivery and payment choice cards, three successful demo orders (`LE-LGHJ9N`, `LE-PU2TT6`, `LE-26LPQ4`), confirmation page (and direct visits without the cookie), Arabic checkout with Arabic-Indic digits.
+- Order tracking with wrong email, right email (case/space variants), and a hyphen-less number; `/account`; contact form (empty, short message, valid); newsletter in Arabic (empty, no consent, success, repeat).
+- FAQ, size guide, shipping, returns, terms, privacy, about, experience; 404 in both languages; unknown product; `/fr/shop`; language switching from product, filtered shop, bag and FAQ via header (desktop) and menu (mobile); bag persistence across the switch.
+- Desktop 1440×900: home, ring, header dropdown, shop, card hover, quick view, product hover zoom and lightbox, checkout errors (summary in view on desktop, unlike mobile), Arabic home/shop/product/checkout.
+
+Console: React #418 hydration mismatch on the home page in both locales; no other page errors; all `/_next/image` and asset requests 200 on the healthy build.
+
+Screenshot index (folder above): `m-en-header.png` (#4), `m-en-buynow-checkout.png` (#1), `m-en-checkout-empty-errors.png` / `m-en-checkout-after-failed-submit.png` (#2, #3), `m-en-shipping.png` / `m-en-returns.png` (#5), `m-en-contact.png` (#6, #23), `m-ar-search.png` (#7), `m-en-shop-empty-filter.png` / `m-en-shop-filtered.png` (#9), `m-en-shop-card.png` (#10), `m-en-pdp-zoom.png` / `m-en-bag-drawer.png` (#14), `m-en-search-emerald.png` (#15), `m-en-bag-page.png` (#17), `m-ar-checkout-arabic-digits.png` (#28), `m-ar-confirmation.png` (#29), `d-en-pdp-lightbox.png` (#30), `d-en-quickview.png` / `m-en-quickview.png` (#31); and for what works: `m-en-pdp-colour-not-in-size.png`, `m-ar-pdp-interplay.png`, `m-en-confirmation.png`, `m-en-tracking-result.png`, `m-ar-shop-filters.png`, `m-en-404.png`, `d-en-home-top.png`, `d-en-home-ring.png`.

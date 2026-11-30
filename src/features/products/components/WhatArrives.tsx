@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Monogram } from "@/components/brand/Logo";
 import { getDictionary, href } from "@/lib/i18n";
 import type { Locale } from "@/types/index";
+import { SHOW_SAMPLE_NOTICES } from "@/config/site";
 
 /**
  * "What arrives": the signature packaging, shown on every product page so the
@@ -26,7 +27,7 @@ export function WhatArrives({ locale }: { locale: Locale }) {
             ))}
           </ul>
           <Link href={href(locale, "/experience")} className="link-underline caps-xs mt-5 inline-block text-green">{d.product.arrivesLink}</Link>
-          <p className="mt-3 text-[11px] text-stone">{d.home.packagingNote}</p>
+          {SHOW_SAMPLE_NOTICES && <p className="mt-3 text-[11px] text-stone">{d.home.packagingNote}</p>}
         </div>
       </div>
     </aside>

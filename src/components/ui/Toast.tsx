@@ -12,7 +12,8 @@ interface ToastState { toasts: Toast[]; push: (message: string, tone?: Toast["to
 /** Quiet notifications (added to bag, saved, errors). */
 export const useToast = create<ToastState>((set) => ({
   toasts: [],
-  push: (message, tone = "success") => set((s) => ({ toasts: [...s.toasts, { id: Date.now() + Math.random(), message, tone }] })),
+  // One toast at a time: a new message replaces the previous one instead of stacking over drawers.
+  push: (message, tone = "success") => set({ toasts: [{ id: Date.now() + Math.random(), message, tone }] }),
   dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 }));
 
@@ -27,7 +28,7 @@ export function Toaster() {
   const { dict } = useI18n();
   useEffect(() => {
     if (!toasts.length) return;
-    const t = setTimeout(() => dismiss(toasts[0].id), 3200);
+    const t = setTimeout(() => dismiss(toasts[0].id), 2800);
     return () => clearTimeout(t);
   }, [toasts, dismiss]);
   return (

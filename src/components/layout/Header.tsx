@@ -17,7 +17,7 @@ const SearchOverlay = dynamic(() => import("@/components/layout/SearchOverlay").
 
 function Dropdown({ open, items }: { open: boolean; items: { label: string; to: string }[] }) {
   return (
-    <div aria-hidden={!open} className={cn("absolute start-0 top-full min-w-[220px] border border-line bg-ivory p-5 shadow-drawer transition-all duration-300 ease-[var(--ease-luxe)]", open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1.5 opacity-0")}>
+    <div aria-hidden={!open} className={cn("absolute start-0 top-full min-w-[220px] border border-line bg-ivory p-5 transition-all duration-300 ease-[var(--ease-luxe)]", open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1.5 opacity-0")}>
       <ul className="space-y-3">
         {items.map((i) => <li key={i.to}><Link href={i.to} tabIndex={open ? 0 : -1} className="nav-link link-underline">{i.label}</Link></li>)}
       </ul>
@@ -52,6 +52,8 @@ export function Header({ categories }: { categories: Category[] }) {
   useEffect(() => { if (searchOpen) setSearchEver(true); }, [searchOpen]);
 
   const switchHref = `/${otherLocale(locale)}${stripLocale(pathname) === "/" ? "" : stripLocale(pathname)}`;
+  /** Keeps filters and search terms when switching language (the href stays clean for crawlers and no-JS). */
+  const keepQuery = (e: React.MouseEvent<HTMLAnchorElement>) => { if (window.location.search) { e.preventDefault(); window.location.assign(switchHref + window.location.search); } };
 
   const dressLinks = [
     { label: dict.nav.shopAll, to: href(locale, "/shop") },
@@ -71,10 +73,10 @@ export function Header({ categories }: { categories: Category[] }) {
       <header
         className={cn(
           "sticky top-0 z-header border-b border-line/80 bg-ivory/95 md:backdrop-blur transition-[padding,box-shadow] duration-500",
-          scrolled ? "shadow-drawer" : "",
+          "",
         )}
       >
-        <div className={cn("container-edel grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-500", scrolled ? "h-16 lg:h-[72px]" : "h-[72px] lg:h-24")}>
+        <div className={cn("container-edel grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-0 transition-[height] duration-500", scrolled ? "h-16 lg:h-[72px]" : "h-[72px] lg:h-24")}>
           {/* Left: menu (mobile) / nav (desktop) */}
           <div className="flex items-center gap-2">
             <button type="button" aria-label={dict.nav.menu} className={cn(iconBtn, "lg:hidden -ms-2")} onClick={() => setMenuOpen(true)}>
@@ -102,20 +104,20 @@ export function Header({ categories }: { categories: Category[] }) {
           </div>
 
           {/* Centre: the original wordmark */}
-          <Link href={href(locale, "/")} aria-label="LA EDEL — home" className="text-green">
-            <Wordmark className={cn("w-auto transition-[height] duration-500", scrolled ? "h-[15px] lg:h-4" : "h-4 lg:h-5")} />
+          <Link href={href(locale, "/")} aria-label="LA EDEL — home" className="flex justify-center text-green">
+            <Wordmark className={cn("w-auto transition-[height] duration-500", scrolled ? "h-[13px] sm:h-[15px] lg:h-4" : "h-[14px] sm:h-4 lg:h-5")} />
           </Link>
 
           {/* Right: utilities */}
-          <div className="flex items-center justify-end gap-0.5 sm:gap-1">
-            <Link href={switchHref} hrefLang={otherLocale(locale)} aria-label={dict.nav.languageLabel} className={cn("hidden h-10 items-center px-2 text-[12px] text-green transition-colors hover:text-bordeaux sm:inline-flex", locale === "en" ? "font-[system-ui] text-[15px]" : "font-body uppercase tracking-[0.18em]")}>
+          <div className="flex items-center justify-end gap-0 sm:gap-1">
+            <Link href={switchHref} hrefLang={otherLocale(locale)} aria-label={dict.nav.languageLabel} onClick={keepQuery} className={cn("inline-flex h-10 items-center px-1.5 text-[11px] text-green transition-colors hover:text-bordeaux sm:px-2 sm:text-[12px]", locale === "en" ? "font-[system-ui] text-[13px] sm:text-[15px]" : "font-body uppercase tracking-[0.12em] sm:tracking-[0.18em]")}>
               {dict.nav.language}
             </Link>
             <span className="caps-sm hidden h-10 items-center px-2 font-body text-stone md:inline-flex" aria-label={dict.nav.currency}>{dict.nav.currency}</span>
-            <button type="button" aria-label={dict.nav.search} className={cn(iconBtn, "hidden lg:inline-flex")} onClick={() => setSearchOpen(true)}>
+            <button type="button" aria-label={dict.nav.search} className={cn(iconBtn, "max-lg:hidden")} onClick={() => setSearchOpen(true)}>
               <SearchIcon className="h-5 w-5" />
             </button>
-            <Link href={href(locale, "/account")} aria-label={dict.nav.account} className={cn(iconBtn, "hidden sm:inline-flex")}>
+            <Link href={href(locale, "/account")} aria-label={dict.nav.account} className={cn(iconBtn, "max-sm:hidden")}>
               <UserIcon className="h-5 w-5" />
             </Link>
             <Link href={href(locale, "/wishlist")} aria-label={dict.nav.wishlist} className={iconBtn}>
@@ -130,7 +132,7 @@ export function Header({ categories }: { categories: Category[] }) {
         </div>
       </header>
 
-      {(menuOpen || menuEver) && <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} categories={categories} switchHref={switchHref} />}
+      {(menuOpen || menuEver) && <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} categories={categories} switchHref={switchHref} onSwitch={keepQuery} />}
       {(searchOpen || searchEver) && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>
   );

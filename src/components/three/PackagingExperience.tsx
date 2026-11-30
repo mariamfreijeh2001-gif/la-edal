@@ -11,6 +11,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
+import { numeral } from "@/lib/i18n";
+import { SHOW_SAMPLE_NOTICES } from "@/config/site";
 import { Monogram } from "@/components/brand/Logo";
 import { PackagingReveal } from "@/components/editorial/PackagingReveal";
 import { cn } from "@/lib/utils";
@@ -43,10 +45,13 @@ export interface PackagingExperienceProps {
   showExperienceLink?: boolean;
   /** Chapter marker shown above the eyebrow, e.g. "06 · The signature reveal". */
   chapter?: { number: string; title: string };
+  /** Stage title override (the Experience page already uses the default as its H1). */
+  title?: string;
 }
 
-export function PackagingExperience({ as: Heading = "h2", showExperienceLink = true, chapter }: PackagingExperienceProps = {}) {
+export function PackagingExperience({ as: Heading = "h2", showExperienceLink = true, chapter, title }: PackagingExperienceProps = {}) {
   const { locale, dict } = useI18n();
+  const stageTitle = title ?? dict.home.packagingTitle;
   const section = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
@@ -103,12 +108,12 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
             <div>
               {chapter && <ChapterLabel {...chapter} />}
               <p className="eyebrow text-gold-soft">{dict.home.packagingEyebrow}</p>
-              <Heading className="display-lg mt-5 text-ivory">{dict.home.packagingTitle}</Heading>
+              <Heading className="display-lg mt-5 text-ivory">{stageTitle}</Heading>
               <div className="gold-rule mt-7" />
               <p className="mt-7 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{dict.home.packagingP1}</p>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{dict.home.packagingP2}</p>
-              <Link href={href(locale, showExperienceLink ? "/experience" : "/shop")} className="btn-gold mt-10">{showExperienceLink ? dict.common.discoverExperience : dict.common.discoverCollection}</Link>
-              <p className="mt-6 text-xs text-ivory/60">{dict.home.packagingNote}</p>
+              <Link href={href(locale, showExperienceLink ? "/experience" : "/shop")} className="btn-outline-light mt-10">{showExperienceLink ? dict.common.discoverExperience : dict.common.discoverCollection}</Link>
+              {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-ivory/60">{dict.home.packagingNote}</p>}
             </div>
             {mode === "fallback" && <div className="lg:px-6"><PackagingReveal /></div>}
           </div>
@@ -132,23 +137,23 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
           <div className="max-w-md">
             {chapter && <ChapterLabel {...chapter} />}
             <p className="eyebrow text-gold-soft">{dict.home.packagingEyebrow}</p>
-            <Heading className="display-lg mt-4 text-ivory">{dict.home.packagingTitle}</Heading>
+            <Heading className="display-lg mt-4 text-ivory">{stageTitle}</Heading>
           </div>
           <div className="max-w-md">
             <ol className="relative min-h-[150px]">
               {steps.map((s, i) => (
                 <li key={i} className={cn("absolute inset-x-0 top-0 transition-all duration-700 ease-[var(--ease-luxe)]", i === step ? "translate-y-0 opacity-100" : i < step ? "-translate-y-4 opacity-0" : "translate-y-4 opacity-0")} aria-hidden={i !== step}>
-                  <p className="numeral text-xl text-gold-soft">{["I", "II", "III", "IV", "V", "VI", "VII"][i]}</p>
+                  <p className="numeral text-xl text-gold-soft">{numeral(i, locale)}</p>
                   <h3 className="mt-2 font-display text-2xl text-ivory">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ivory/80">{s.body}</p>
                 </li>
               ))}
             </ol>
             <div className={cn("pointer-events-auto mt-6 transition-opacity duration-700", step >= steps.length - 1 ? "opacity-100" : "opacity-0")}>
-              <Link href={href(locale, "/shop")} className="btn-gold">{dict.common.discoverCollection}</Link>
+              <Link href={href(locale, "/shop")} className="btn-outline-light">{dict.common.discoverCollection}</Link>
               {showExperienceLink && <Link href={href(locale, "/experience")} className="btn-outline-light ms-3">{dict.common.discoverExperience}</Link>}
             </div>
-            <p className="mt-6 text-xs text-ivory/50">{dict.home.packagingNote}</p>
+            {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-ivory/50">{dict.home.packagingNote}</p>}
           </div>
           <div className="absolute bottom-6 end-6 flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-ivory/50" aria-hidden>
             <Monogram className="h-4 w-4 text-gold" />{dict.home.revealHint}

@@ -8,7 +8,7 @@ import type {
 import { products as seedProducts } from "@/services/data/seed/products";
 import { categories, collections } from "@/services/data/seed/categories";
 import { defaultContent, defaultSettings } from "@/services/data/seed/settings";
-import { buildOrderItems, computeTotals, generateOrderNumber, shouldReturnStock } from "@/services/data/order-utils";
+import { buildOrderItems, computeTotals, generateOrderNumber, shouldReturnStock, normaliseOrderNumber } from "@/services/data/order-utils";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters } from "@/services/data/provider";
 import { generateId } from "@/lib/utils";
 import { logger } from "@/lib/logger";
@@ -238,7 +238,8 @@ export function createDemoProvider(): DataProvider {
       return { ok: true, order };
     },
     async getOrderByNumber(number, email) {
-      const o = load().orders.find((x) => x.number.toUpperCase() === number.trim().toUpperCase());
+      const wanted = normaliseOrderNumber(number);
+      const o = load().orders.find((x) => normaliseOrderNumber(x.number) === wanted);
       if (!o) return null;
       if (email && o.email !== email.trim().toLowerCase()) return null;
       return o;

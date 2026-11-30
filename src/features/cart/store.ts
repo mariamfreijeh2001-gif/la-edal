@@ -19,7 +19,7 @@ interface CartState {
   hydrated: boolean;
   open: () => void;
   close: () => void;
-  add: (line: Omit<BagLine, "quantity"> & { quantity?: number }) => void;
+  add: (line: Omit<BagLine, "quantity"> & { quantity?: number }, opts?: { open?: boolean }) => void;
   remove: (variantId: string) => void;
   setQuantity: (variantId: string, quantity: number) => void;
   clear: () => void;
@@ -35,14 +35,14 @@ export const useCart = create<CartState>()(
       hydrated: false,
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),
-      add: (line) =>
+      add: (line, opts) =>
         set((state) => {
           const qty = line.quantity ?? 1;
           const existing = state.lines.find((l) => l.variantId === line.variantId);
           const lines = existing
             ? state.lines.map((l) => (l.variantId === line.variantId ? { ...l, quantity: Math.min(l.maxQty, l.quantity + qty) } : l))
             : [...state.lines, { ...line, quantity: Math.min(line.maxQty, qty) }];
-          return { lines, isOpen: true, lastAdded: line.variantId };
+          return { lines, isOpen: opts?.open ?? true, lastAdded: line.variantId };
         }),
       remove: (variantId) => set((state) => ({ lines: state.lines.filter((l) => l.variantId !== variantId) })),
       setQuantity: (variantId, quantity) =>

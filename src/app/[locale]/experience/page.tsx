@@ -41,7 +41,7 @@ export default async function ExperiencePage({ params }: Props) {
         </div>
       </section>
 
-      <PackagingExperience showExperienceLink={false} />
+      <PackagingExperience showExperienceLink={false} title={d.experience.stageTitle} />
 
       <section className="container-edel py-20 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-20">

@@ -35,7 +35,9 @@ export function QuickView() {
   const submit = () => {
     if (!p) return;
     if (!size) { setError(dict.product.selectSize); return; }
-    if (addToBag(p, color || p.colorways[0].slug, size)) { toast(fmt(dict.common.addedToBag, { name: p.name[locale] })); close(); }
+    const r = addToBag(p, color || p.colorways[0].slug, size);
+    if (r === "added") { toast(fmt(dict.common.addedToBag, { name: p.name[locale] })); close(); }
+    else if (r === "max") toast(dict.product.maxInBag, "info");
   };
 
   return (

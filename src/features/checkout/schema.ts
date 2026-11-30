@@ -5,6 +5,8 @@ import { SIZES } from "@/types/index";
 export const qatarPhone = z
   .string()
   .trim()
+  // Arabic-Indic and Persian digits are accepted (Arabic keyboards type ٥٥٥٥١٢٣٤).
+  .transform((v) => v.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0)))
   .transform((v) => v.replace(/[\s()-]/g, "").replace(/^(\+?974)/, ""))
   .refine((v) => /^[3567]\d{7}$/.test(v), { message: "invalidPhone" });
 
@@ -41,7 +43,7 @@ export const contactSchema = z.object({
   phone: z.string().trim().min(6, "requiredField").max(30),
   subject: z.string().trim().min(1, "requiredField").max(120),
   orderNumber: z.string().trim().max(20).optional().or(z.literal("")),
-  message: z.string().trim().min(10, "requiredField").max(3000),
+  message: z.string().trim().min(10, "shortMessage").max(3000),
   locale: z.enum(["en", "ar"]),
   website: z.string().max(200).optional(), // honeypot: any value means a bot filled the hidden field
 });

@@ -41,13 +41,15 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
+  // An unknown two-letter prefix (/fr/shop) is dropped rather than nested under a locale.
+  const rest = /^[a-z]{2}$/i.test(segment) ? pathname.slice(segment.length + 1) || "/" : pathname;
   // No locale in the URL: use the saved preference, then Accept-Language, then English.
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
   const accept = request.headers.get("accept-language") || "";
   const preferred = isLocale(saved) ? saved : /^ar\b|,\s*ar\b/i.test(accept) ? "ar" : defaultLocale;
 
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferred}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${preferred}${rest === "/" ? "" : rest}`;
   const redirect = NextResponse.redirect(url);
   redirect.headers.set("Vary", "Accept-Language, Cookie");
   return redirect;

@@ -12,7 +12,11 @@ export interface CatalogueFilters {
   sort?: SortKey;
 }
 
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+/** Case-, accent- and tashkeel-insensitive; Arabic letter variants folded (أإآ→ا, ى→ي, ة→ه), tatweel removed. */
+const norm = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
 
 export function searchProducts(products: Product[], query: string) {
   const q = norm(query);

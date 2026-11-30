@@ -4,7 +4,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { logger } from "@/lib/logger";
 import { contactSchema } from "@/features/checkout/schema";
 
-export type ContactState = { status: "idle" | "success" | "error"; fieldErrors?: Record<string, string> };
+export type ContactState = { status: "idle" | "success" | "error"; fieldErrors?: Record<string, string>; values?: Record<string, string> };
 
 export async function sendEnquiry(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const parsed = contactSchema.safeParse({
@@ -14,7 +14,8 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of parsed.error.issues) { const k = String(issue.path[0]); if (!fieldErrors[k]) fieldErrors[k] = issue.message; }
-    return { status: "error", fieldErrors };
+    const values = Object.fromEntries(["fullName", "email", "phone", "subject", "orderNumber", "message"].map((k) => [k, String(formData.get(k) ?? "").slice(0, 3000)]));
+    return { status: "error", fieldErrors, values };
   }
   if (parsed.data.website) return { status: "success" }; // bot — pretend success
   if (!(await rateLimit("contact", 5))) return { status: "success" }; // quietly drop floods

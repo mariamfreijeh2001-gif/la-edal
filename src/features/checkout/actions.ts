@@ -8,11 +8,15 @@ import { LAST_ORDER_COOKIE } from "@/constants/index";
 
 export type CheckoutState =
   | { status: "idle" }
-  | { status: "error"; code?: "EMPTY" | "STOCK" | "PRODUCT" | "SHIPPING" | "PAYMENT" | "VALIDATION" | "RATE" | "SERVER"; fieldErrors?: Record<string, string> }
+  | { status: "error"; code?: "EMPTY" | "STOCK" | "PRODUCT" | "SHIPPING" | "PAYMENT" | "VALIDATION" | "RATE" | "SERVER"; fieldErrors?: Record<string, string>; values?: Record<string, string> }
   | { status: "success"; number: string };
 
 
+const TEXT_FIELDS = ["email", "phone", "fullName", "area", "zone", "street", "building", "apartment", "notes", "giftNote"] as const;
+
 export async function placeOrder(_prev: CheckoutState, formData: FormData): Promise<CheckoutState> {
+  // React resets the form after an action; the typed values go back so one typo never empties the address.
+  const values = Object.fromEntries(TEXT_FIELDS.map((k) => [k, String(formData.get(k) ?? "").slice(0, 500)]));
   let lines: unknown = [];
   try { lines = JSON.parse(String(formData.get("lines") ?? "[]")); } catch { lines = []; }
   const parsed = checkoutSchema.safeParse({
@@ -27,7 +31,7 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
       const key = String(issue.path[0] ?? "form");
       if (!fieldErrors[key]) fieldErrors[key] = issue.message === "Required" ? "requiredField" : issue.message;
     }
-    return { status: "error", code: fieldErrors.lines ? "EMPTY" : "VALIDATION", fieldErrors };
+    return { status: "error", code: fieldErrors.lines ? "EMPTY" : "VALIDATION", fieldErrors, values };
   }
   const d = parsed.data;
   if (!(await rateLimit("checkout", 10))) return { status: "error", code: "RATE" };
@@ -48,9 +52,9 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     });
   } catch (err) {
     logger.error("checkout.create_order_failed", { error: String(err) });
-    return { status: "error", code: "SERVER" };
+    return { status: "error", code: "SERVER", values };
   }
-  if (!result.ok) return { status: "error", code: result.code };
+  if (!result.ok) return { status: "error", code: result.code, values };
   const jar = await cookies();
   jar.set(LAST_ORDER_COOKIE, JSON.stringify({ number: result.order.number, email: result.order.email }), {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24,

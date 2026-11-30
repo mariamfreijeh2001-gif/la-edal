@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Wordmark, Monogram } from "@/components/brand/Logo";
+import { Wordmark } from "@/components/brand/Logo";
+import { SHOW_SAMPLE_NOTICES } from "@/config/site";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 import { getDictionary, href, fmt } from "@/lib/i18n";
 import type { Category, Locale, SiteSettings } from "@/types/index";
@@ -71,8 +72,7 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
         </div>
         <div className="mt-16 flex flex-col items-center gap-6 border-t border-gold/30 pt-8 sm:flex-row sm:justify-between">
           <p className="text-xs text-ivory/60">{fmt(d.footer.copyright, { year: new Date().getFullYear() })}</p>
-          <Monogram className="h-9 w-9 text-gold/80" />
-          <p className="text-xs text-ivory/70">{d.footer.demoNotice}</p>
+          {SHOW_SAMPLE_NOTICES && <p className="text-xs text-ivory/70">{d.footer.demoNotice}</p>}
         </div>
       </div>
     </footer>

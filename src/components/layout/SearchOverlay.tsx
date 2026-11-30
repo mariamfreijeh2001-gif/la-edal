@@ -56,7 +56,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
       <div className="container-edel max-w-3xl flex-1 overflow-y-auto pb-16">
         <form onSubmit={submit} className="flex items-center gap-4 border-b border-green pb-3">
           <SearchIcon className="h-6 w-6 shrink-0 text-green" />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} type="search" autoComplete="off" tabIndex={open ? 0 : -1} placeholder={dict.nav.searchPlaceholder} className="w-full bg-transparent font-display text-2xl text-green placeholder:text-stone/60 focus:outline-none sm:text-3xl" />
+          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} type="search" autoComplete="off" tabIndex={open ? 0 : -1} placeholder={dict.nav.searchPlaceholder} className="w-full bg-transparent font-display text-2xl text-green placeholder:text-stone/60 focus:outline-none sm:text-3xl [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none" />
         </form>
         <p className="mt-3 text-xs text-stone">{dict.nav.searchHint}</p>
         <div className="mt-10" aria-live="polite">

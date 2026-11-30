@@ -12,6 +12,7 @@ import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { jsonLdString } from "@/lib/url";
+import { SHOW_SAMPLE_NOTICES } from "@/config/site";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -54,7 +55,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>
-      <ProductView product={product} categoryName={category?.name[locale] ?? ""} sampleNote={d.common.sampleBadge}>
+      <ProductView product={product} categoryName={category?.name[locale] ?? ""} sampleNote={SHOW_SAMPLE_NOTICES ? d.common.sampleBadge : ""}>
         <div className="mt-10">
           <Accordion
             items={[
@@ -69,7 +70,7 @@ export default async function ProductPage({ params }: Props) {
               { title: d.product.delivery, content: <p className="text-stone">{d.product.deliveryNote}</p> },
             ]}
           />
-          <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>
+          {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>}
           <WhatArrives locale={locale} />
         </div>
       </ProductView>

@@ -39,6 +39,13 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
 
   useEffect(() => {
     if (state.status === "success") { clear(); router.push(href(locale, `/order-confirmation/${state.number}`)); }
+    if (state.status === "error") {
+      // Bring the first problem into view: the summary sits at the top of a long form.
+      const field = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+      const target = field ?? document.querySelector<HTMLElement>('[role="alert"]');
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      field?.focus({ preventScroll: true });
+    }
   }, [state, clear, router, locale]);
 
   if (!hydrated) return <div className="container-edel py-24" />;
@@ -53,6 +60,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
   };
   const topError = state.status === "error" ? (state.code === "STOCK" ? dict.checkout.errorStock : state.code === "EMPTY" ? dict.checkout.errorEmpty : state.code === "SERVER" || state.code === "RATE" ? dict.errors.somethingWrong : dict.checkout.errorGeneric) : null;
   const optional = dict.common.optional;
+  const v = (state.status === "error" && state.values) || {};
 
   return (
     <section className="container-edel py-12 lg:py-16">
@@ -75,24 +83,24 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
           {topError && <p role="alert" className="border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
           <Section n={1} title={dict.checkout.contact}>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Input id="co-email" name="email" type="email" autoComplete="email" required label={dict.checkout.email} error={fieldError("email")} />
-              <Input id="co-phone" name="phone" type="tel" autoComplete="tel" required label={dict.checkout.phone} hint={dict.checkout.phoneHint} placeholder="+974" error={fieldError("phone")} />
+              <Input id="co-email" name="email" defaultValue={v.email} type="email" autoComplete="email" required label={dict.checkout.email} error={fieldError("email")} />
+              <Input id="co-phone" name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" required label={dict.checkout.phone} hint={dict.checkout.phoneHint} placeholder="+974" error={fieldError("phone")} />
             </div>
           </Section>
           <Section n={2} title={dict.checkout.delivery}>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Input id="co-fullName" name="fullName" autoComplete="name" required label={dict.checkout.fullName} error={fieldError("fullName")} className="sm:col-span-2" />
-              <Input id="co-area" name="area" autoComplete="address-level2" required label={dict.checkout.area} placeholder={dict.checkout.areaPlaceholder} error={fieldError("area")} />
-              <Input id="co-zone" name="zone" label={dict.checkout.zone} optionalLabel={optional} error={fieldError("zone")} />
-              <Input id="co-street" name="street" autoComplete="address-line1" required label={dict.checkout.street} error={fieldError("street")} />
-              <Input id="co-building" name="building" autoComplete="address-line2" required label={dict.checkout.building} error={fieldError("building")} />
-              <Input id="co-apartment" name="apartment" label={dict.checkout.apartment} optionalLabel={optional} className="sm:col-span-2" />
-              <Textarea id="co-notes" name="notes" rows={3} label={dict.checkout.notes} optionalLabel={optional} className="sm:col-span-2" />
+              <Input id="co-fullName" name="fullName" defaultValue={v.fullName} autoComplete="name" required label={dict.checkout.fullName} error={fieldError("fullName")} className="sm:col-span-2" />
+              <Input id="co-area" name="area" defaultValue={v.area} autoComplete="address-level2" required label={dict.checkout.area} placeholder={dict.checkout.areaPlaceholder} error={fieldError("area")} />
+              <Input id="co-zone" name="zone" defaultValue={v.zone} label={dict.checkout.zone} optionalLabel={optional} error={fieldError("zone")} />
+              <Input id="co-street" name="street" defaultValue={v.street} autoComplete="address-line1" required label={dict.checkout.street} error={fieldError("street")} />
+              <Input id="co-building" name="building" defaultValue={v.building} autoComplete="address-line2" required label={dict.checkout.building} error={fieldError("building")} />
+              <Input id="co-apartment" name="apartment" defaultValue={v.apartment} label={dict.checkout.apartment} optionalLabel={optional} className="sm:col-span-2" />
+              <Textarea id="co-notes" name="notes" defaultValue={v.notes} rows={3} label={dict.checkout.notes} optionalLabel={optional} className="sm:col-span-2" />
             </div>
           </Section>
           <Section n={3} title={dict.checkout.giftTitle}>
             <p className="mb-5 text-sm text-stone">{dict.checkout.giftBody}</p>
-            <Textarea id="co-giftNote" name="giftNote" rows={2} maxLength={200} label={dict.checkout.giftNote} optionalLabel={optional} hint={dict.checkout.giftHint} error={fieldError("giftNote")} />
+            <Textarea id="co-giftNote" name="giftNote" defaultValue={v.giftNote} rows={2} maxLength={200} label={dict.checkout.giftNote} optionalLabel={optional} hint={dict.checkout.giftHint} error={fieldError("giftNote")} />
           </Section>
           <Section n={4} title={dict.checkout.deliveryMethod}>
             <div className="grid gap-3">
@@ -121,6 +129,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
             ))}
           </ul>
           <PriceSummary className="mt-4 border-t border-line pt-4" locale={locale} subtotal={subtotal} shipping={fee} total={subtotal + fee} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }} />
+          {topError && <p role="alert" className="mt-6 border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
           <Button type="submit" loading={pending} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
           <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
         </aside>

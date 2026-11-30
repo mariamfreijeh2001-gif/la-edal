@@ -11,7 +11,9 @@ export function ProductView({ product, categoryName, sampleNote, children }: { p
   const colorway = getColorway(product, colorSlug);
   return (
     <section className="container-edel grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12 xl:gap-24">
-      <Gallery key={colorway.slug} images={colorway.images} sampleNote={sampleNote} />
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <Gallery key={colorway.slug} images={colorway.images} sampleNote={sampleNote} />
+      </div>
       <div className="lg:sticky lg:top-28 lg:self-start">
         <PurchasePanel product={product} categoryName={categoryName} colorSlug={colorSlug} onColorChange={setColorSlug} />
         {children}

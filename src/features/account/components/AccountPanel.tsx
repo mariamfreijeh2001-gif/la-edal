@@ -44,11 +44,6 @@ export function AccountPanel() {
             )
           ) : (
             <>
-              <div className="mt-8 space-y-4 opacity-60" aria-hidden>
-                <div><span className="field-label">{dict.account.email}</span><div className="field h-11" /></div>
-                <div><span className="field-label">{dict.account.password}</span><div className="field h-11" /></div>
-                <div className="btn-primary w-full">{dict.account.signIn}</div>
-              </div>
               <p className="mt-5 text-xs leading-relaxed text-stone">{dict.account.notConfigured}</p>
             </>
           )}

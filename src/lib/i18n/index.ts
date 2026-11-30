@@ -18,6 +18,11 @@ export function L(value: Localized | undefined | null, locale: Locale): string {
 }
 
 /** Replace {placeholders} in a dictionary string. */
+/** Section numerals: Roman in Latin pages, Arabic-Indic in Arabic pages (never Latin leftovers in RTL). */
+export function numeral(index: number, locale: Locale) {
+  return locale === "ar" ? ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"][index] ?? String(index + 1) : ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][index] ?? String(index + 1);
+}
+
 export function fmt(template: string, vars: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 }

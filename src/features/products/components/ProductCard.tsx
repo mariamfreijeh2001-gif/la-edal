@@ -54,9 +54,9 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
             {dict.common.quickView}
           </button>
         </div>
-        <div className="mt-4 flex items-start justify-between gap-3">
+        <div className="mt-4 sm:flex sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0">
-            <h3 className="font-display text-[15px] leading-snug text-green">{product.name[locale]}</h3>
+            <h3 className="font-display text-[13px] leading-snug tracking-[0.03em] text-green sm:text-[15px]">{product.name[locale]}</h3>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone">
               <span className="-ms-1 flex items-center" role="group" aria-label={dict.common.colour}>
                 {product.colorways.slice(0, 5).map((c) => (
@@ -74,7 +74,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
               {low && inStock && <span className="text-bordeaux">· {dict.common.lowStock}</span>}
             </div>
           </div>
-          <p className="shrink-0 font-latin text-sm text-green">{formatPrice(product.price, locale)}</p>
+          <p className="mt-1.5 shrink-0 font-latin text-[13px] text-green sm:mt-0 sm:text-sm">{formatPrice(product.price, locale)}</p>
         </div>
       </Link>
     </Reveal>

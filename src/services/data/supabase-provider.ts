@@ -6,7 +6,7 @@ import type {
 import { ALL_SIZES } from "@/types/index";
 import { supabaseAdmin } from "@/services/supabase/admin";
 import { defaultContent, defaultSettings } from "@/services/data/seed/settings";
-import { buildOrderItems, computeTotals, generateOrderNumber, shouldReturnStock } from "@/services/data/order-utils";
+import { buildOrderItems, computeTotals, generateOrderNumber, shouldReturnStock, formatOrderNumber } from "@/services/data/order-utils";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters } from "@/services/data/provider";
 import { generateId } from "@/lib/utils";
 import { logger } from "@/lib/logger";
@@ -217,7 +217,7 @@ export function createSupabaseProvider(): DataProvider {
       throw new Error("Could not allocate an order number");
     },
     async getOrderByNumber(number, email) {
-      let q = db().from("orders").select("*, order_items(*)").eq("number", number.trim().toUpperCase());
+      let q = db().from("orders").select("*, order_items(*)").eq("number", formatOrderNumber(number));
       if (email) q = q.eq("email", email.trim().toLowerCase());
       const data = must(await q.maybeSingle(), "getOrderByNumber");
       return data ? toOrder(data) : null;

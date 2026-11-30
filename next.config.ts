@@ -23,7 +23,8 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF encoding is slow on small servers and an aborted encode can wedge the optimiser's in-flight cache.
+    formats: ["image/webp"],
     deviceSizes: [390, 640, 768, 1024, 1280, 1536, 1920],
     remotePatterns: remoteHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
   },

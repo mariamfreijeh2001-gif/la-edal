@@ -41,9 +41,9 @@ export function LineItem({ locale, image, name, colorName, colorHex, size, sizeL
           <div>
             {href ? <Link href={href} onClick={onNavigate} className={cn("font-display text-green hover:text-bordeaux", density === "md" ? "text-lg" : "text-base")}>{name[locale]}</Link>
               : <p className={cn("font-display text-green", density === "md" ? "text-lg" : "text-base")}>{name[locale]}</p>}
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-stone">
+            <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-stone">
               {colorHex && <span className="inline-block h-2.5 w-2.5 rounded-full shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: colorHex }} aria-hidden />}
-              {colorName[locale]} · {sizeLabel} <span className="font-latin">{size}</span> · ×<span className="font-latin">{quantity}</span>
+              <span>{colorName[locale]}</span><span className="whitespace-nowrap">· {sizeLabel} <span className="font-latin">{size}</span></span><span className="whitespace-nowrap">· ×<span className="font-latin">{quantity}</span></span>
             </p>
           </div>
           <Price amount={total} locale={locale} className={cn("text-green", density === "md" ? "text-base" : "text-sm")} />

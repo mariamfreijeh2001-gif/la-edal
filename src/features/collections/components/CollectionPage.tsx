@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -16,7 +15,6 @@ export interface CollectionPageProps {
   eyebrow: string;
   title: string;
   body?: string;
-  heroImage?: string;
   /** Restrict to one category (hides the category filter). */
   category?: string;
   newArrivals?: boolean;
@@ -36,7 +34,7 @@ export async function CollectionPage(props: CollectionPageProps) {
   const filters = parseFilters(searchParams);
   const products: Product[] = applyFilters(all, filters);
   const prices = all.map((p) => p.price);
-  const priceBounds: [number, number] = [Math.min(...prices, 0), Math.max(...prices, 0)];
+  const priceBounds: [number, number] = prices.length ? [Math.min(...prices), Math.max(...prices)] : [0, 0];
   const colors = colorOptions.filter((c) => all.some((p) => p.color.slug === c.slug));
   const dressCategories = categories.filter((c) => c.kind === "dresses");
   // Arabic counts agree with the noun: 1 singular, 2 dual, 3–10 plural, 11+ singular accusative.
@@ -46,19 +44,14 @@ export async function CollectionPage(props: CollectionPageProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-green text-ivory">
-        {props.heroImage && (
-          <>
-            <Image src={props.heroImage} alt="" fill sizes="100vw" priority className="object-cover object-[center_30%] opacity-70" />
-            <div className="absolute inset-0 bg-gradient-to-r from-green-deep/90 via-green-deep/60 to-green-deep/20 [dir=rtl]_&:bg-gradient-to-l" />
-          </>
-        )}
-        <div className="container-edel relative py-16 lg:py-24">
-          <Breadcrumbs light items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} />
-          <Reveal className="mt-8 max-w-2xl">
-            <p className="eyebrow text-gold-soft">{props.eyebrow}</p>
-            <h1 className="display-lg mt-4 text-ivory">{filters.q ? fmt(d.shop.searchFor, { query: filters.q }) : props.title}</h1>
-            {props.body && !filters.q && <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">{props.body}</p>}
+      {/* Ivory editorial header: the first row of dresses is the image. */}
+      <section className="bg-ivory">
+        <div className="container-edel pt-8 pb-4 lg:pt-10 lg:pb-6">
+          <Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} />
+          <Reveal className="mt-10 max-w-2xl lg:mt-14">
+            <p className="eyebrow">{props.eyebrow}</p>
+            <h1 className="display-lg mt-4 text-green">{filters.q ? fmt(d.shop.searchFor, { query: filters.q }) : props.title}</h1>
+            {props.body && !filters.q && <p className="lede mt-5 max-w-xl">{props.body}</p>}
           </Reveal>
         </div>
       </section>

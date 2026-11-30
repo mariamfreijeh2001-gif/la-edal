@@ -186,7 +186,7 @@ function Box({ progress }: { progress: MutableRefObject<number> }) {
         <mesh material={velvet} position={[0, (BOX_H + LID_H) / 2, 0]} castShadow>
           <boxGeometry args={[0.32, BOX_H + LID_H + 0.03, BOX_D + 0.07]} />
         </mesh>
-        <WaxSeal position={[0, BOX_H + LID_H + 0.015, 0]} />
+        <WaxSeal position={[0, BOX_H + LID_H + 0.015, 0.95]} />
       </group>
     </group>
   );

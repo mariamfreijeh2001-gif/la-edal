@@ -1,5 +1,15 @@
 import type { CartLine, Order, OrderItem, OrderStatus, Product, SiteSettings } from "@/types/index";
 
+/** Customers copy numbers from messages: ignore case, spaces and the hyphen. */
+export function normaliseOrderNumber(n: string) {
+  return n.replace(/[^a-z0-9]/gi, "").toUpperCase();
+}
+/** Canonical "LE-XXXXXX" form for a loosely typed number. */
+export function formatOrderNumber(n: string) {
+  const bare = normaliseOrderNumber(n);
+  return bare.startsWith("LE") && bare.length === 8 ? `LE-${bare.slice(2)}` : n.trim().toUpperCase();
+}
+
 export function generateOrderNumber() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = crypto.getRandomValues(new Uint8Array(6));
