@@ -9,7 +9,7 @@ Date: 2026-11-30 · Branch `claude/blissful-archimedes-nuimiz` · Production bui
 | `npm run typecheck` (TypeScript strict, no `any`) | pass, 0 errors |
 | `npm run lint` (ESLint, Next core-web-vitals) | pass, 0 warnings |
 | `npm test` (vitest: catalogue filters/search, colour×size stock, order pricing from catalogue, stock rejection, totals) | 9 / 9 pass |
-| `npm run test:e2e` (Playwright, desktop Chrome + Pixel 7: locale direction, real 404s, size gate → bag drawer → guest checkout with gift message → confirmation, Arabic prices and RTL) | 8 / 8 pass |
+| `npm run test:e2e` (Playwright, desktop Chrome + Pixel 7, serialised: locale direction, real 404s, size gate → bag drawer → guest checkout with gift message → confirmation, Arabic prices and RTL) | 8 / 8 pass |
 | `npm run build` | pass |
 
 ## 2. Lighthouse (local production build, headless Chromium)
@@ -31,14 +31,19 @@ Screens reviewed in English and Arabic at 1440×900 and 390×844: home (seven ch
 
 ## 4. Independent reviews
 
-See `docs/reviews/`. Findings and their resolution are listed below once the reviews complete.
+Four read-only reviews ran against the production build (`docs/reviews/`). Everything fixable in code was fixed and re-verified; items needing the business are listed as deferred.
 
-| Review | Findings | Fixed in this delivery | Deferred (needs business input) |
+| Review | Findings | Fixed in this delivery | Deferred |
 |---|---|---|---|
-| Design director | pending | | |
-| Customer journey | pending | | |
-| Engineering and security | pending | | |
-| SEO and content | pending | | |
+| Design director (`DESIGN_REVIEW.md`) | 1 blocker, 11 major, 10 minor, 5 polish | Policy-page rendering (blocker); numerals off faces; tilted stamps, marquee, hero rail/eyebrow monogram/seal shadow and idle motion removed; services as hairline row; ivory collection headers; gold reserved for the primary action; sticky gallery; mobile card type; Arabic body 17 px and one Amiri display scale; Arabic-Indic numerals; no card stagger; header/menu shadows removed; accordion single accent; breadcrumbs collapse on phones; equal-width stacked CTAs; demo notices behind a flag; one footer mark; experience stage retitled; 3D seal below the wordmark | Filter sidebar as swatch grid; still-image mobile fallback for the reveal; About page pull-quote band; lid-interior texture; mega menu with image column |
+| Customer journey (`CUSTOMER_REVIEW.md`) | 8 major, 19 minor | Buy Now without drawer; forms keep values and focus the first error; phone header icons; policy pages; Arabic search normalisation; Arabic-Indic phone digits; language switch keeps filters and is visible on phones; capped-add message and "Only N left"; one toast at a time; search clear button; hyphen-insensitive tracking; newsletter inline validation; price filter bounds; `/fr/*` redirect; account placeholder removed; line-item wrapping; shop copy consistent with policy; hero word spacing | Contact channels, delivery promise and policies (business); search synonyms and occasion tags; active-filter chips; per-product length; React hydration warning on home (console only; investigate with a dev build) |
+| Engineering and security (`ENGINEERING_SECURITY_REVIEW.md`) | 1 critical, 1 high, 8 medium, 18 low | RPC privileges revoked from anon (migration 0007); public order projection for tracking; rate limits on every public write path and search; provider errors handled; login throttle keyed by client with timing-safe compare; 32-char secret in production; CSP, HSTS, no `X-Powered-By`; secure last-order cookie; CSV quoting; stock returned once on cancel/refund; `getOrderById`; status filter validated; crypto-random ids; transactional product save (migration 0008); unused-insert and public-read RLS tightened; stale admin strings; Playwright path from env; order line cap | Shared rate-limit store for multi-instance hosting; unused cart/wishlist tables; `LOG_LEVEL` and PostgREST detail redaction; admin stock-return on `refunded` after shipping (policy decision) |
+| SEO and content (`SEO_CONTENT_REVIEW.md`) | 6 high, 11 medium | Hero H1 word spacing; sitemap without noindex pages, with x-default and real lastmod; FAQ rich data gated on indexing; product JSON-LD absolute images, colourways, `inLanguage`; breadcrumb includes current page; contact and size-guide titles without doubled brand; contact meta no longer promises unconfirmed channels; Arabic result counts; `Vary` on the language redirect | Placeholder content gate (product copy, fabrics, policies, contact) before indexing; product descriptions and titles per strategy §5.2; "(sample imagery)" alt suffix until real photography; category H1 with place; Eid and Wedding Guest edits; Amiri preload on Arabic pages |
+
+## 4a. Observations
+
+- The local Next image optimiser once left a request for a product thumbnail unanswered while two browser profiles loaded the same cold page in parallel; it cleared on restart and could not be reproduced with sequential or concurrent `curl`. Image formats are now WebP only (AVIF encoding was the slow path) and the e2e suite runs serialised. On Vercel the optimiser is a separate service; self-hosted deployments should monitor `/_next/image` latency.
+- Running `next dev` against the same `.next` directory as a running production server corrupts the served assets; use a separate `distDir` or stop the server first.
 
 ## 5. Known limitations
 
