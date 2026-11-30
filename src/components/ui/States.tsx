@@ -46,12 +46,12 @@ export function Badge({ children, tone = "ivory", className }: { children: React
   return <span className={cn("caps-xs inline-block px-2 py-1", tones[tone], className)}>{children}</span>;
 }
 
-/** Tooltip on hover/focus (CSS only). Wrap an element and pass the text. */
-export function Tooltip({ text, children, className }: { text: string; children: ReactNode; className?: string }) {
+/** Tooltip on hover/focus (CSS only). Wrap an element and pass the text; `placement="bottom"` near the top of a scroll container. */
+export function Tooltip({ text, children, className, placement = "top" }: { text: string; children: ReactNode; className?: string; placement?: "top" | "bottom" }) {
   return (
     <span className={cn("group/tip relative inline-flex", className)}>
       {children}
-      <span role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap border border-gold/40 bg-green px-2.5 py-1 text-[11px] text-ivory opacity-0 transition-opacity duration-300 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100">{text}</span>
+      <span role="tooltip" className={cn("pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap border border-gold/40 bg-green px-2.5 py-1 text-[11px] text-ivory opacity-0 transition-opacity duration-300 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100", placement === "top" ? "bottom-full mb-2" : "top-full mt-2")}>{text}</span>
     </span>
   );
 }

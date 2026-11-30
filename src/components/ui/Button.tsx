@@ -24,7 +24,7 @@ interface BaseProps {
   children: ReactNode;
 }
 type ButtonProps = BaseProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
-type LinkProps = BaseProps & { href: string; target?: string; rel?: string; onClick?: () => void; prefetch?: boolean };
+type LinkProps = BaseProps & { href: string; target?: string; rel?: string; onClick?: () => void; prefetch?: boolean; disabled?: boolean };
 
 /**
  * The LA EDEL button: rectilinear, tracked capitals, 500 ms luxe easing.
@@ -38,7 +38,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkProps>(fun
     <span className="inline-flex items-center gap-2"><span className="h-3 w-3 animate-breathe rounded-full border border-current" aria-hidden />{children}</span>
   ) : children;
   if ("href" in props && props.href) {
-    const { href, target, rel, onClick, prefetch } = props as LinkProps;
+    const { href, target, rel, onClick, prefetch, disabled } = props as LinkProps;
+    // A disabled link renders as inert text so it cannot be followed by keyboard or pointer.
+    if (disabled) return <span className={cn(cls, "pointer-events-none opacity-50")} aria-disabled="true">{content}</span>;
     return <Link href={href} target={target} rel={rel} onClick={onClick} prefetch={prefetch} className={cls} aria-busy={loading || undefined}>{content}</Link>;
   }
   const rest = Object.fromEntries(Object.entries(props).filter(([k]) => !["href", "variant", "size", "loading", "full", "className", "children"].includes(k))) as ButtonHTMLAttributes<HTMLButtonElement>;
