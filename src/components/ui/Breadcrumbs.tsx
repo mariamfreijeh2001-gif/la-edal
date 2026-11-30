@@ -7,16 +7,16 @@ export function Breadcrumbs({ items, light = false }: { items: Array<{ label: st
   const tone = light ? "text-ivory/70" : "text-stone";
   const hover = light ? "hover:text-gold-soft" : "hover:text-bordeaux";
   return (
-    <nav aria-label="Breadcrumb" className={`text-[11px] uppercase tracking-[0.16em] [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs ${tone}`}>
+    <nav aria-label="Breadcrumb" className={`text-[11px] uppercase tracking-[0.16em] rtl:tracking-normal rtl:text-xs ${tone}`}>
       {parent?.href && (
         <Link href={parent.href} className={`inline-flex items-center gap-2 md:hidden ${hover}`}>
-          <ChevronRight className="h-3 w-3 rotate-180 opacity-60 [dir=rtl]_&:rotate-0" />{parent.label}
+          <ChevronRight className="h-3 w-3 rotate-180 opacity-60 rtl:rotate-0" />{parent.label}
         </Link>
       )}
       <ol className="hidden flex-wrap items-center gap-2 md:flex">
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-2">
-            {i > 0 && <ChevronRight className="h-3 w-3 opacity-60 [dir=rtl]_&:rotate-180" />}
+            {i > 0 && <ChevronRight className="h-3 w-3 opacity-60 rtl:rotate-180" />}
             {it.href ? <Link href={it.href} className={`transition-colors ${hover}`}>{it.label}</Link> : <span aria-current="page" className={light ? "text-ivory" : "text-green"}>{it.label}</span>}
           </li>
         ))}

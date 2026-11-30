@@ -44,7 +44,9 @@ test.describe("storefront smoke", () => {
     for (let i = 0; i < n; i++) if (await radios.nth(i).isEnabled()) { await radios.nth(i).check(); }
     await expect(page.locator("#co-fullName")).toHaveValue("Test Customer");
 
-    await page.getByRole("button", { name: /place order/i }).click();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(600);
+    await page.locator("button[type=submit]:visible").first().click();
     await expect(page).toHaveURL(/\/en\/order-confirmation\/LE-/, { timeout: 30_000 });
     await expect(page.getByText(/LE-[A-Z2-9]{6}/)).toBeVisible();
     await expect(page.getByText("With love")).toBeVisible();
@@ -56,7 +58,8 @@ test.describe("storefront smoke", () => {
     const tabBar = page.getByRole("navigation", { name: "Menu" });
     await expect(tabBar).toBeVisible();
     // Scroll past the purchase panel: the sticky bar appears and opens the size sheet.
-    await page.evaluate(() => window.scrollTo(0, 1800));
+    await page.evaluate(() => window.scrollTo(0, 3200));
+    await page.waitForTimeout(400);
     await page.getByRole("button", { name: "Size", exact: true }).last().click();
     const sheet = page.getByRole("dialog", { name: "Size" });
     await expect(sheet).toBeVisible();
@@ -81,8 +84,10 @@ test.describe("storefront smoke", () => {
     await page.locator("#co-area").fill("The Pearl");
     await page.locator("#co-street").fill("Street 9");
     await page.locator("#co-building").fill("Villa 3");
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await page.getByRole("button", { name: /place order/i }).last().click();
+    // Leaving the last field (tap outside) brings the sticky bar back.
+    await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); window.scrollTo(0, 600); });
+    await page.waitForTimeout(600);
+    await page.locator("button[type=submit]:visible").last().click();
     await expect(page).toHaveURL(/\/en\/order-confirmation\/LE-/, { timeout: 30_000 });
   });
 

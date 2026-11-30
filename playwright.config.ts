@@ -5,6 +5,7 @@ const executablePath = process.env.PW_CHROMIUM_PATH || undefined; // set to /opt
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
   timeout: 60_000,
   retries: 0,
   // Serialised: the demo store is one JSON file, and two browser profiles racing a cold image-optimiser cache

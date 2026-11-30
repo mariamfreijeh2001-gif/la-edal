@@ -15,16 +15,27 @@ export interface CatalogueFilters {
 /** Case-, accent- and tashkeel-insensitive; Arabic letter variants folded (أإآ→ا, ى→ي, ة→ه), tatweel removed. */
 const norm = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[\u064B-\u0655\u0670\u0640]/g, "") // tashkeel and the combining hamza/madda that NFD splits off alef
     .replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
 
-export function searchProducts(products: Product[], query: string) {
+/** Common ways customers describe what they want, mapped to words that appear in the catalogue. */
+const SYNONYMS: Record<string, string[]> = {
+  gown: ["dress", "evening"], gowns: ["dress", "evening"], wedding: ["evening", "occasion"], weddings: ["evening", "occasion"],
+  eid: ["occasion"], ramadan: ["occasion"], party: ["evening"], cocktail: ["occasion"], graduation: ["occasion"],
+  emrald: ["emerald"], burgundy: ["bordeaux"], maroon: ["bordeaux"], wine: ["bordeaux"], navy: ["midnight"], cream: ["ivory", "champagne"],
+  "فستان": ["فساتين"], "عرس": ["سهره"], "اعراس": ["سهره"], "عيد": ["مناسبات"], "حفله": ["سهره"],
+};
+
+export interface SearchContext { categoryNames?: Record<string, string[]> }
+
+export function searchProducts(products: Product[], query: string, ctx: SearchContext = {}) {
   const q = norm(query);
-  const terms = q.split(/\s+/).filter(Boolean);
+  const terms = q.split(/\s+/).filter(Boolean).flatMap((t) => [t, ...(SYNONYMS[t] ?? []).map(norm)]);
   return products
     .map((p) => {
       const hay = norm([
-        p.name.en, p.name.ar, p.color.name.en, p.color.name.ar, p.categorySlug.replace(/-/g, " "),
+        p.name.en, p.name.ar, p.color.name.en, p.color.name.ar, p.categorySlug.replace(/-/g, " "), ...(ctx.categoryNames?.[p.categorySlug] ?? []),
+        ...p.colorways.flatMap((c) => [c.name.en, c.name.ar]),
         p.description.en, p.description.ar, p.sku, ...p.details.flatMap((d) => [d.en, d.ar]),
       ].join(" "));
       const score = terms.reduce((s, t) => s + (norm(p.name.en).includes(t) || norm(p.name.ar).includes(t) ? 3 : hay.includes(t) ? 1 : 0), 0);

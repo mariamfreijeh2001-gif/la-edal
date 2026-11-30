@@ -38,7 +38,9 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
   const [shipping, setShipping] = useState(shippingMethods[0]?.id ?? "");
   const [payment, setPayment] = useState(paymentMethods[0]?.type ?? "cod");
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [typing, setTyping] = useState(false);
   const submitRef = useRef<HTMLButtonElement>(null);
+  const mobileSubmitRef = useRef<HTMLDivElement>(null);
   const method = shippingMethods.find((m) => m.id === shipping);
   const fee = method ? (settings.freeShippingThreshold !== null && subtotal >= settings.freeShippingThreshold ? 0 : method.fee) : 0;
 
@@ -65,20 +67,14 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
       <div className="mt-4 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{dict.checkout.testMode}</div>
     </>
   );
-  // Bag lines live in the browser: until hydration, hold the form's space with a quiet skeleton so nothing jumps.
-  if (!hydrated) {
+  // Bag lines live in the browser: the form renders at once and only the line items wait for hydration, so nothing jumps.
+  if (hydrated && lines.length === 0 && state.status !== "success") {
     return (
       <section className="container-edel py-12 lg:py-16">
         {header}
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16" aria-busy="true">
-          <div className="space-y-6"><Skeleton className="h-14 w-full" /><Skeleton className="h-12 w-2/3" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-1/2" /><Skeleton className="h-40 w-full" /><Skeleton className="h-40 w-full" /></div>
-          <Skeleton className="h-64 w-full" />
-        </div>
+        <EmptyState className="mt-6" title={dict.bag.empty} hint={dict.bag.emptyHint} action={<Button href={href(locale, "/shop")}>{dict.common.discoverCollection}</Button>} />
       </section>
     );
-  }
-  if (lines.length === 0 && state.status !== "success") {
-    return <section className="container-edel"><EmptyState title={dict.bag.empty} hint={dict.bag.emptyHint} action={<Button href={href(locale, "/shop")}>{dict.common.discoverCollection}</Button>} /></section>;
   }
 
   const fieldError = (k: string) => {
@@ -94,7 +90,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
     <section className="container-edel py-12 lg:py-16">
       {header}
 
-      <form id="checkout-form" action={action} className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate>
+      <form id="checkout-form" action={action} className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate onFocus={(e) => setTyping(e.target.matches("input, textarea, select"))} onBlur={() => setTyping(false)}>
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="lines" value={JSON.stringify(lines.map((l) => ({ productId: l.productId, variantId: l.variantId, slug: l.slug, colorSlug: l.colorSlug, size: l.size, quantity: l.quantity })))} />
         <input type="hidden" name="shippingMethodId" value={shipping} />
@@ -140,6 +136,13 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
               ))}
             </div>
           </Section>
+          {/* Phones: the order summary is collapsed, so the total and the action also live here, at the end of the form. */}
+          <div ref={mobileSubmitRef} className="border-t border-line pt-8 lg:hidden">
+            {topError && <p role="alert" className="mb-5 border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
+            <div className="flex items-baseline justify-between"><span className="caps-sm text-green">{dict.common.total}</span><Price amount={subtotal + fee} locale={locale} className="text-2xl text-green" /></div>
+            <Button type="submit" loading={pending} disabled={!hydrated} full className="mt-5">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
+            <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
+          </div>
         </div>
 
         {/* Phones: the summary collapses to one line with the total; desktop shows it beside the form. */}
@@ -150,23 +153,23 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
         <aside id="checkout-summary" className={cn("-order-1 h-fit border border-line bg-white/50 p-7 lg:order-none lg:sticky lg:top-28 lg:block", !summaryOpen && "max-lg:hidden")}>
           <h2 className="font-display text-xl text-green">{dict.bag.summary}</h2>
           <ul className="mt-6 divide-y divide-line">
-            {lines.map((l) => (
+            {hydrated ? lines.map((l) => (
               <LineItem key={l.variantId} locale={locale} image={l.image} name={l.name} colorName={l.colorName} size={l.size} sizeLabel={dict.common.size} quantity={l.quantity} total={l.price * l.quantity} />
-            ))}
+            )) : <li className="py-4"><Skeleton className="h-[4.5rem] w-full" /></li>}
           </ul>
           <PriceSummary className="mt-4 border-t border-line pt-4" locale={locale} subtotal={subtotal} shipping={fee} total={subtotal + fee} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }} />
           {topError && <p role="alert" className="mt-6 border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
-          <Button ref={submitRef} type="submit" loading={pending} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
+          <Button ref={submitRef} type="submit" loading={pending} disabled={!hydrated} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
           <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
         </aside>
       </form>
-      <StickyBar watch={submitRef} above={false}>
+      <StickyBar watch={mobileSubmitRef} above={false} suspended={typing}>
         <div className="flex items-center gap-4">
           <div className="min-w-0 flex-1">
             <p className="caps-xs text-stone">{dict.common.total}</p>
             <Price amount={subtotal + fee} locale={locale} className="text-lg text-green" />
           </div>
-          <Button type="submit" form="checkout-form" loading={pending} className="px-6">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
+          <Button type="submit" form="checkout-form" loading={pending} disabled={!hydrated} className="px-6">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
         </div>
       </StickyBar>
     </section>

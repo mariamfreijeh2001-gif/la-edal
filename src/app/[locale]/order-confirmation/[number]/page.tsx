@@ -44,7 +44,7 @@ export default async function ConfirmationPage({ params }: Props) {
             <h1 className="display-lg mt-4 text-ivory">{d.confirmation.title}</h1>
             <p className="mx-auto mt-5 max-w-lg text-base text-ivory/80 sm:text-lg">{fmt(d.confirmation.body, { email: order.email })}</p>
             <p className="mt-8 inline-flex items-center gap-3 border border-gold/60 px-6 py-3">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-gold-soft [dir=rtl]_&:tracking-normal">{d.confirmation.orderNumber}</span>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-gold-soft rtl:tracking-normal">{d.confirmation.orderNumber}</span>
               <span className="font-latin text-lg text-ivory">{order.number}</span>
               {order.isTest && <span className="rounded-sm bg-gold/20 px-2 py-0.5 text-[10px] uppercase tracking-wider text-gold-soft">{d.confirmation.testBadge}</span>}
             </p>

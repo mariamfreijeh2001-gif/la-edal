@@ -12,8 +12,9 @@ export async function GET(request: Request) {
   if (q.length < 2) return NextResponse.json([]);
   if (!(await rateLimit("search", 300))) return NextResponse.json([], { status: 429 });
   const provider = await getProvider();
-  const products = await provider.listProducts();
-  const hits = searchProducts(products, q).slice(0, 9).map((p) => ({
+  const [products, categories] = await Promise.all([provider.listProducts(), provider.listCategories()]);
+  const categoryNames = Object.fromEntries(categories.map((c) => [c.slug, [c.name.en, c.name.ar]]));
+  const hits = searchProducts(products, q, { categoryNames }).slice(0, 9).map((p) => ({
     slug: p.slug,
     name: p.name[locale],
     color: p.color.name[locale],

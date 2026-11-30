@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CloseIcon, ZoomIcon } from "@/components/icons";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { cn } from "@/lib/utils";
-import { useEscapeKey, useScrollLock } from "@/hooks";
+import { useBackToClose, useEscapeKey, useScrollLock } from "@/hooks";
 import { SnapCarousel } from "@/components/mobile/SnapCarousel";
 import type { ProductImage } from "@/types/index";
 
@@ -16,7 +16,9 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
   const img = images[active] ?? images[0];
 
   useScrollLock(zoom);
-  useEscapeKey(zoom, () => setZoom(false));
+  const closeZoom = useCallback(() => setZoom(false), []);
+  useEscapeKey(zoom, closeZoom);
+  useBackToClose(zoom, closeZoom);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") setActive((a) => (a + 1) % images.length);
@@ -34,7 +36,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
   return (
     <>
     {/* Phones: swipe through every view; the first frame shares the desktop image's `sizes` so it is downloaded once. */}
-    <div className="relative lg:hidden">
+    <div className="relative -mx-5 lg:hidden">
       <SnapCarousel
         label={dict.product.zoom}
         items={images.map((i, idx) => (
@@ -43,7 +45,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
           </div>
         ))}
       />
-      {sampleNote && <span aria-hidden className="pointer-events-none absolute bottom-9 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone [dir=rtl]_&:tracking-normal">{sampleNote}</span>}
+      {sampleNote && <span aria-hidden className="pointer-events-none absolute bottom-9 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone rtl:tracking-normal">{sampleNote}</span>}
     </div>
     <div className="hidden flex-col gap-3 lg:flex lg:flex-row-reverse lg:gap-4">
       <div className="relative w-full">
@@ -62,7 +64,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
         </div>
         <span className="pointer-events-none absolute end-4 top-4 rounded-full bg-ivory/80 p-2 text-green opacity-0 transition-opacity group-hover:opacity-100"><ZoomIcon className="h-4 w-4" /></span>
       </div>
-      {sampleNote && <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone [dir=rtl]_&:tracking-normal">{sampleNote}</span>}
+      {sampleNote && <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-stone rtl:tracking-normal">{sampleNote}</span>}
       </div>
       <ul className="flex gap-3 overflow-x-auto no-scrollbar lg:w-20 lg:flex-col">
         {images.map((i, idx) => (

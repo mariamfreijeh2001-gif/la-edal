@@ -38,6 +38,7 @@ export const en = {
     home: "Home",
     shop: "Shop",
     bagShort: "Bag",
+    recentSearches: "Recent searches",
     customerCare: "Customer care",
   },
   common: {

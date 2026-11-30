@@ -10,7 +10,7 @@ export function ProductView({ product, categoryName, whatsapp, sampleNote, child
   const [colorSlug, setColorSlug] = useState(product.colorways[0]?.slug ?? product.color.slug);
   const colorway = getColorway(product, colorSlug);
   return (
-    <section className="container-edel grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12 xl:gap-24">
+    <section className="container-edel grid gap-8 pb-8 pt-2 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12 xl:gap-24">
       <div className="lg:sticky lg:top-24 lg:self-start">
         <Gallery key={colorway.slug} images={colorway.images} sampleNote={sampleNote} />
       </div>

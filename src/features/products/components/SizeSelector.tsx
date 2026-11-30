@@ -22,7 +22,7 @@ export function SizeSelector({ product, colorSlug, value, onChange, error }: { p
               aria-label={out ? `${size} — ${dict.common.soldOut}` : low ? `${size} — ${dict.common.lowStock}` : size}
               onClick={() => onChange(size)}
               className={cn(
-                "relative min-w-12 border px-4 py-2.5 font-latin text-sm transition-colors",
+                "relative min-h-11 min-w-12 border px-4 py-2.5 font-latin text-sm transition-colors",
                 selected ? "border-green bg-green text-ivory" : "border-line text-green hover:border-green",
                 out && "cursor-not-allowed text-stone/60 line-through hover:border-line",
               )}

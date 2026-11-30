@@ -5,7 +5,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Monogram } from "@/components/brand/Logo";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { getDictionary, href, numeral } from "@/lib/i18n";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, cn } from "@/lib/utils";
 import type { Category, Locale, Product } from "@/types/index";
 
 /* ── Signature marquee: a hairline band of brand phrases ──────────────── */
@@ -18,7 +18,7 @@ export function SignatureMarquee({ locale }: { locale: Locale }) {
         {[0, 1].map((k) => (
           <div key={k} className="flex shrink-0 items-center">
             {items.map((t, i) => (
-              <span key={`${k}-${i}`} className={`flex items-center gap-8 px-8 text-green ${i % 2 ? "accent text-lg normal-case tracking-normal" : "font-display text-[12px] uppercase tracking-[0.3em] [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm"}`}>
+              <span key={`${k}-${i}`} className={`flex items-center gap-8 px-8 text-green ${i % 2 ? "accent text-lg normal-case tracking-normal" : "font-display text-[12px] uppercase tracking-[0.3em] rtl:tracking-normal rtl:text-sm"}`}>
                 {t}<Monogram className="h-3.5 w-3.5 text-gold" />
               </span>
             ))}
@@ -35,7 +35,7 @@ export function BrandIntro({ locale }: { locale: Locale }) {
   return (
     <section className="texture-marble relative overflow-hidden">
       <Monogram className="watermark -start-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 text-green" />
-      <div className="container-edel relative py-24 lg:py-36">
+      <div className="container-edel relative py-14 md:py-24 lg:py-36">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,2fr)_1fr]">
           <ImageReveal className="hidden lg:block">
             <div className="arch relative mx-auto -mt-16 aspect-[3/4] w-52 overflow-hidden">
@@ -77,12 +77,12 @@ export function ShopByCollection({ locale, categories }: { locale: Locale; categ
   };
   return (
     <section className="texture-linen bg-green text-ivory">
-      <div className="container-edel py-20 lg:py-28">
+      <div className="container-edel py-12 md:py-20 lg:py-28">
         <Reveal className="mb-12 flex flex-col items-center text-center lg:mb-16">
           <p className="eyebrow text-gold-soft">{d.home.collectionsEyebrow}</p>
           <h2 className="display-md mt-4 text-ivory">{d.nav.dresses}</h2>
         </Reveal>
-        <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 lg:gap-10">
+        <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 lg:gap-10">
           {categories.map((c, i) => {
             const text = copy[c.slug] ?? { title: c.name[locale], body: c.description[locale], cta: d.common.exploreCollection };
             return (
@@ -97,7 +97,7 @@ export function ShopByCollection({ locale, categories }: { locale: Locale; categ
                     </div>
                   </ImageReveal>
                   <p className="mt-6 text-sm leading-relaxed text-ivory/75">{text.body}</p>
-                  <span className="link-underline mt-4 inline-block text-[11px] uppercase tracking-[0.2em] text-gold-soft [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm">{text.cta}</span>
+                  <span className="link-underline mt-4 inline-block text-[11px] uppercase tracking-[0.2em] text-gold-soft rtl:tracking-normal rtl:text-sm">{text.cta}</span>
                 </Link>
               </Reveal>
             );
@@ -114,7 +114,7 @@ export function DressForTheMoment({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
     <section className="bg-travertine/40">
-      <div className="container-edel py-20 lg:py-28">
+      <div className="container-edel py-12 md:py-20 lg:py-28">
         <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <p className="accent text-xl text-gold-ink">{d.home.momentsEyebrow}</p>
@@ -122,9 +122,9 @@ export function DressForTheMoment({ locale }: { locale: Locale }) {
           </Reveal>
           <Reveal delay={0.1}><p className="lede max-w-lg lg:ms-auto">{d.home.momentsBody}</p></Reveal>
         </div>
-        <ul className="mt-12 flex snap-x gap-5 overflow-x-auto pb-4 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-6">
+        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scroll-pl-5 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:px-0">
           {d.home.moments.map((m, i) => (
-            <Reveal key={m.title} as="li" delay={i * 0.08} className="w-[72vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
+            <Reveal key={m.title} as="li" delay={i * 0.08} className="w-[74vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
               <Link href={href(locale, m.href)} className="group block">
                 <div className="arch-sm relative aspect-[3/4] overflow-hidden bg-ivory-deep">
                   <Image src={momentImages[i]} alt={m.title} fill sizes="(max-width: 1024px) 72vw, 25vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.05]" />
@@ -145,21 +145,19 @@ export function DressForTheMoment({ locale }: { locale: Locale }) {
 }
 
 /* ── New arrivals: editorial grid with one signature piece ─────────────── */
-export function NewArrivals({ locale, products }: { locale: Locale; products: Product[] }) {
+export function NewArrivals({ locale, products, mobileRail = true }: { locale: Locale; products: Product[]; mobileRail?: boolean }) {
   const d = getDictionary(locale);
   const [featured, ...rest] = products;
   return (
     <section className="bg-ivory-deep/50">
-      <div className="container-edel py-20 lg:py-28">
+      <div className="container-edel py-12 md:py-20 lg:py-28">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">{d.home.newEyebrow}</p>
           <h2 className="display-lg mt-5 text-green">{d.home.newTitle}</h2>
           <p className="lede mt-5">{d.home.newBody}</p>
         </Reveal>
-        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:hidden">
-          {products.map((p, i) => <li key={p.id} className="w-[64vw] shrink-0 snap-start"><ProductCard product={p} index={i} /></li>)}
-        </ul>
-        <div className="mt-14 hidden grid-cols-2 gap-x-4 gap-y-10 md:grid lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14">
+        {mobileRail && <LatestRail products={products} />}
+        <div className={cn("mt-14 grid-cols-2 gap-x-4 gap-y-10 md:grid lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14", mobileRail ? "hidden" : "grid")}>
           {featured && (
             <Reveal className="group col-span-2 lg:row-span-2">
               <Link href={href(locale, `/products/${featured.slug}`)} className="block lg:h-full">
@@ -179,6 +177,24 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
         <Reveal className="mt-14 text-center"><Link href={href(locale, "/shop")} className="btn-primary">{d.common.viewAll}</Link></Reveal>
       </div>
     </section>
+  );
+}
+
+/** Phone rail of the newest dresses; on the home page it sits right under the hero so the first dress is one swipe away. */
+export function LatestRail({ products, title, locale }: { products: Product[]; title?: string; locale?: Locale }) {
+  const d = locale ? getDictionary(locale) : null;
+  return (
+    <div className="md:hidden">
+      {title && d && (
+        <div className="container-edel flex items-end justify-between pt-8">
+          <h2 className="font-display text-lg text-green">{title}</h2>
+          <Link href={href(locale!, "/new-arrivals")} className="caps-xs text-stone">{d.common.viewAll}</Link>
+        </div>
+      )}
+      <ul className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5">
+        {products.map((p, i) => <li key={p.id} className="w-[64vw] shrink-0 snap-start"><ProductCard product={p} index={i} /></li>)}
+      </ul>
+    </div>
   );
 }
 
@@ -217,7 +233,7 @@ export function DetailsReel({ locale }: { locale: Locale }) {
           <p className="lede mt-4">{d.home.detailsBody}</p>
         </Reveal>
       </div>
-      <ul className="no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-16 md:hidden" aria-label={d.home.detailsTitle}>
+      <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-12 scroll-pl-5 md:hidden" aria-label={d.home.detailsTitle}>
         {items.map((it, i) => (
           <li key={i} className="relative aspect-[3/4] w-[58vw] shrink-0 snap-start overflow-hidden">
             <Image src={it.img} alt={it.t} fill sizes="58vw" className="object-cover" />
@@ -248,7 +264,7 @@ export function Services({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
     <section className="bg-ivory">
-      <div className="container-edel py-20 lg:py-24">
+      <div className="container-edel py-12 md:py-20 lg:py-24">
         <Reveal className="max-w-xl">
           <p className="eyebrow">{d.home.servicesEyebrow}</p>
           <h2 className="display-md mt-4 text-green">{d.home.servicesTitle}</h2>
@@ -273,7 +289,7 @@ export function Philosophy({ locale }: { locale: Locale }) {
   return (
     <section className="texture-marble relative overflow-hidden">
       <Monogram className="watermark -end-32 -top-20 h-[460px] w-[460px] text-green" />
-      <div className="container-edel relative py-24 text-center lg:py-32">
+      <div className="container-edel relative py-14 text-center md:py-24 lg:py-32">
         <Reveal className="mx-auto max-w-3xl">
           <div className="mx-auto h-10 w-px bg-gold" />
           <h2 className="display-lg mt-8 text-green">{d.home.philosophyTitle}</h2>

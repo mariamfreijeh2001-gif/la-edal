@@ -60,7 +60,7 @@ export function PackagingReveal() {
           </div>
         </div>
       </button>
-      <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-gold-soft/80 [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{dict.home.packagingHint}</p>
+      <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-gold-soft/80 rtl:tracking-normal rtl:text-xs">{dict.home.packagingHint}</p>
     </div>
   );
 }

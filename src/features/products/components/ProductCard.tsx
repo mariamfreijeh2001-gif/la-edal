@@ -40,8 +40,8 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
             />
           )}
           <div className="absolute start-3 top-3 flex flex-col gap-1.5">
-            {product.newArrival && <span className="bg-ivory/90 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-green [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{dict.common.newBadge}</span>}
-            {!inStock && <span className="bg-ivory/90 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-bordeaux [dir=rtl]_&:tracking-normal">{dict.common.soldOut}</span>}
+            {product.newArrival && <span className="bg-ivory/90 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-green rtl:tracking-normal rtl:text-xs">{dict.common.newBadge}</span>}
+            {!inStock && <span className="bg-ivory/90 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-bordeaux rtl:tracking-normal">{dict.common.soldOut}</span>}
           </div>
           <div className="absolute end-2 top-2">
             <WishlistButton productId={product.id} className="h-11 w-11 justify-center rounded-full bg-ivory/80 backdrop-blur-sm lg:h-9 lg:w-9" />
@@ -49,7 +49,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); openQuickView(product); }}
-            className="absolute inset-x-0 bottom-0 translate-y-full bg-ivory/95 py-3 text-center [@media(hover:none)]:hidden text-[11px] uppercase tracking-[0.2em] text-green opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100 [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm"
+            className="absolute inset-x-0 bottom-0 translate-y-full bg-ivory/95 py-3 text-center [@media(hover:none)]:hidden text-[11px] uppercase tracking-[0.2em] text-green opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100 rtl:tracking-normal rtl:text-sm"
           >
             {dict.common.quickView}
           </button>

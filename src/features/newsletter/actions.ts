@@ -11,11 +11,11 @@ const schema = z.object({
   locale: z.string(),
 });
 
-export type NewsletterState = { status: "idle" | "success" | "error"; message?: string };
+export type NewsletterState = { status: "idle" | "success" | "error"; message?: string; email?: string };
 
 export async function subscribeNewsletter(_prev: NewsletterState, formData: FormData): Promise<NewsletterState> {
   const parsed = schema.safeParse({ email: formData.get("email"), consent: formData.get("consent"), locale: formData.get("locale") });
-  if (!parsed.success) return { status: "error" };
+  if (!parsed.success) return { status: "error", email: String(formData.get("email") ?? "").slice(0, 254) };
   const locale = isLocale(parsed.data.locale) ? parsed.data.locale : "en";
   if (!(await rateLimit("newsletter", 5))) return { status: "success" };
   try {

@@ -74,11 +74,11 @@ export function Header({ categories }: { categories: Category[] }) {
     <>
       <header
         className={cn(
-          "sticky top-0 z-header border-b border-line/80 bg-ivory/95 md:backdrop-blur transition-[padding,box-shadow] duration-500",
+          "sticky top-0 z-header border-b border-line/80 bg-ivory transition-[padding,box-shadow] duration-500 md:bg-ivory/95 md:backdrop-blur",
           "",
         )}
       >
-        <div className={cn("container-edel grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-0 transition-[height] duration-500", scrolled ? "h-16 lg:h-[72px]" : "h-[72px] lg:h-24")}>
+        <div className={cn("container-edel grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-0 transition-[height] duration-500", scrolled ? "h-14 lg:h-[72px]" : "h-16 lg:h-24")}>
           {/* Left: menu (mobile) / nav (desktop) */}
           <div className="flex items-center gap-2">
             <button type="button" aria-label={dict.nav.menu} className={cn(iconBtn, "lg:hidden -ms-2")} onClick={() => setMenuOpen(true)}>

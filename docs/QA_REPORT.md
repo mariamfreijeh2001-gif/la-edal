@@ -51,17 +51,24 @@ Four read-only reviews ran against the production build (`docs/reviews/`). Every
 
 The phone experience was redesigned as its own product after the desktop delivery (`docs/MOBILE_STUDY.md`): tab bar, bottom sheets, sticky commerce bars, swipe gallery, snap rails, collapsible checkout summary, static responsive image pipeline.
 
-| Page (Lighthouse mobile, local production build) | Perf | A11y | Best practices | LCP | CLS |
-|---|---|---|---|---|---|
-| Home `/en` | 96 | 100 | 100 | 1.1 s | 0 |
-| Home `/ar` | 78 (bimodal, see note in §2) | 100 | 100 | 4.8 s / 1.1 s | 0 |
-| Shop `/en/shop` | 99 | 100 | 100 | 1.1 s | 0 |
-| Product `/en/products/elodie-dress` | 100 | 100 | 100 | 0.9 s | 0 |
-| Checkout `/en/checkout` | 83 before the hydration skeleton (CLS 0.16); re-measured after the fix below | 100 | 100 | 3.3 s | see below |
+| Page (Lighthouse mobile, local production build, final) | Perf | A11y | Best practices | LCP | CLS | Transfer |
+|---|---|---|---|---|---|---|
+| Home `/en` | 99 | 100 | 100 | 1.2 s | 0 | 775 KB |
+| Home `/ar` | 77–99 across runs (bimodal, see note in §2) | 100 | 100 | 1.2 s or 5.0 s | 0 | 896 KB |
+| Shop `/en/shop` | 99 | 100 | 100 | 1.2 s | 0 | 502 KB |
+| Product `/en/products/elodie-dress` | 88–100 across runs | 100 | 100 | 0.9–3.6 s (the simulation sometimes picks the H1, painted after hydration, as the LCP element) | 0 | 439 KB |
+| Checkout `/en/checkout` (empty bag) | 92 | 98 | 100 | 3.2 s | 0 | 312 KB |
 
-Phone e2e journey (Playwright, iPhone/Pixel profile): tab bar present, size sheet from the sticky bar adds to the bag, filter sheet leaves a removable chip, checkout summary toggles, sticky place-order submits to the confirmation page.
+Measured with a Playwright layout-shift observer on a Pixel 7 profile, the checkout with an item in the bag has CLS 0.000 (the line items wait for hydration behind a same-height skeleton).
 
-Independent phone reviews (design director, customer journey) and their resolution are listed in `docs/reviews/MOBILE_*_REVIEW.md` and summarised below once complete.
+Phone e2e journey (Playwright, iPhone/Pixel profile): tab bar present, size sheet from the sticky bar adds to the bag, filter sheet leaves a removable chip, Back closes a sheet, checkout summary toggles, sticky place-order submits to the confirmation page. The suite resets the demo store before each run (`tests/e2e/global-setup.ts`) so repeated test orders never sell the catalogue out.
+
+### Phone reviews and resolution
+
+| Review | Findings | Fixed | Deferred |
+|---|---|---|---|
+| Mobile design director (`MOBILE_DESIGN_REVIEW.md`) | 1 blocker, 11 major, 13 minor, 5 polish | Drawers portalled to `<body>` (the sheet was positioned against the blurred toolbar); tab-bar active state; the invalid `[dir=rtl]_&:` variant replaced by `rtl:` in 18 files (every Arabic override written that way had been a no-op); Arabic typography moved out of the base layer so it wins over `font-display`; header 64 px and one-line announcement bar; hero 82 svh so the next chapter peeks; listing header shows products on the first screen; home chapter rhythm tightened; sticky bar only after the control has scrolled past, inert while hidden, hidden while typing; 44 px floor on size chips, filter and sort controls, chips, stepper, menu links, card hearts; 16 px inputs on phones; toast moved to the top on phones; bag as a bottom sheet with grabber; size-sheet CTA disabled until a size is chosen; search field in the body face with a submit button and safe-area padding; full-bleed gallery; rails aligned to the gutter | Sort as a sheet; swipe-down to dismiss sheets; price in Cormorant; still-image reveal fallback; share and counter on the product page; landscape product layout |
+| Mobile customer (`MOBILE_CUSTOMER_REVIEW.md`) | 1 blocker, 11 major, 22 minor | Filter sheet (blocker); Back closes sheets, drawers, the search overlay and the lightbox; newest dresses one swipe under the hero; products on the first screen of listings; search synonyms, recent searches, category names in the index, hamza-insensitive Arabic matching, query chip; newsletter keeps the typed email; price facet hidden while every price is equal; visible in-flow total and place-order block on phones; 16 px inputs | Typo tolerance in search; pinch-zoom in the lightbox; Arabic-Indic dates on the confirmation; dismissible announcement bar; express payment and a progress line in checkout (payments are not connected) |
 
 ## 5. Known limitations
 

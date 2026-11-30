@@ -51,7 +51,7 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
             </FooterGroup>
           ))}
           <div>
-            <h3 className="font-body text-[11px] uppercase tracking-[0.22em] text-gold [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-[13px]">{d.footer.world}</h3>
+            <h2 className="font-body text-[11px] uppercase tracking-[0.22em] text-gold rtl:tracking-normal rtl:text-[13px]">{d.footer.world}</h2>
             <ul className="mt-5 space-y-3">
               {world.map(([label, to, show]) =>
                 !show ? null : to.startsWith("http") ? (
@@ -63,7 +63,7 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
             </ul>
           </div>
           <div>
-            <h3 className="font-body text-[11px] uppercase tracking-[0.22em] text-gold [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-[13px]">{d.footer.legal}</h3>
+            <h2 className="font-body text-[11px] uppercase tracking-[0.22em] text-gold rtl:tracking-normal rtl:text-[13px]">{d.footer.legal}</h2>
             <ul className="mt-5 space-y-3">
               <li><Link href={href(locale, "/privacy")} className={linkCls}>{d.footer.privacy}</Link></li>
               <li><Link href={href(locale, "/terms")} className={linkCls}>{d.footer.terms}</Link></li>

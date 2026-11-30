@@ -12,12 +12,8 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  [dir="rtl"] body, [dir="rtl"]:not(html):not(body) { font-family: var(--font-arabic); font-weight: 400; font-size: 17px; line-height: 1.9; }
   h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; line-height: 1.15; }
-  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] .font-display { font-family: var(--font-arabic); letter-spacing: 0; line-height: 1.4; }
   /* The Latin wordmark and prices stay in their Latin faces in both languages */
-  [dir="rtl"] .font-latin { font-family: var(--font-body); font-size: 0.92em; }
-  [dir="rtl"] .font-latin-display { font-family: var(--font-display); letter-spacing: 0.02em; }
   ::selection { background: var(--color-gold-soft); color: var(--color-green-deep); }
   :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
   img { color: transparent; }
@@ -150,3 +146,13 @@
   [dir="rtl"] .caps-sm { letter-spacing: 0; font-size: 13px; text-transform: none; }
   [dir="rtl"] .caps-md { letter-spacing: 0; font-size: 14px; text-transform: none; }
 }
+
+/* ── Arabic typography, unlayered so it wins over Tailwind utilities such as `font-display` ── */
+[dir="rtl"] body, [dir="rtl"]:not(html):not(body) { font-family: var(--font-arabic); font-weight: 400; font-size: 17px; line-height: 1.9; }
+[dir="rtl"] :is(h1, h2, h3, h4, .font-display, .display-xl, .display-lg, .display-md) { font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+[dir="rtl"] .font-latin { font-family: var(--font-body); font-size: 0.92em; }
+[dir="rtl"] .font-latin-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+[dir="rtl"] :is(.btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost, .caps-xs, .caps-sm) { letter-spacing: 0; text-transform: none; }
+[dir="rtl"] :is(.btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost) { font-size: 14px; }
+/* Phones: 16px inputs so iOS does not zoom on focus */
+@media (max-width: 1023px) { .field, input.field, textarea.field, select.field { font-size: 16px; } }

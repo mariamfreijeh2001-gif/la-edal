@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  */
 export function ChapterMark({ number, title, tone = "light", className }: { number: string; title: string; tone?: "light" | "dark"; className?: string }) {
   return (
-    <div className={cn("container-edel flex items-center gap-4 pt-10 lg:pt-14", className)} aria-hidden>
+    <div className={cn("container-edel flex items-center gap-4 pt-6 md:pt-10 lg:pt-14", className)} aria-hidden>
       <span className={cn("numeral text-lg", tone === "dark" ? "text-gold-soft" : "text-gold-ink")}>{number}</span>
       <span className={cn("h-px flex-1", tone === "dark" ? "bg-ivory/20" : "bg-line")} />
       <span className={cn("caps-xs", tone === "dark" ? "text-ivory/60" : "text-stone")}>{title}</span>

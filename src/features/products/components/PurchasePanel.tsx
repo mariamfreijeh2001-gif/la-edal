@@ -9,7 +9,7 @@ import { fmt } from "@/lib/i18n";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { useRecentlyViewed } from "@/features/products/store/recently-viewed";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, cn } from "@/lib/utils";
 import type { Product, Size } from "@/types/index";
 import { SizeSelector } from "@/features/products/components/SizeSelector";
 import { ColorSelector } from "@/features/products/components/ColorSelector";
@@ -115,18 +115,18 @@ export function PurchasePanel({ product, categoryName, whatsapp, colorSlug, onCo
       </div>
 
       {/* Phone: the buy action follows the customer once the panel scrolls away; the size picker rises as a sheet. */}
-      <StickyBar watch={addRef}>
+      <StickyBar watch={addRef} when="passed">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-sm text-green">{product.name[locale]}</p>
             <p className="text-xs text-stone"><Price amount={product.price} locale={locale} className="text-green" />{size ? <> · {dict.common.size} <span className="font-latin">{size}</span></> : null}</p>
           </div>
-          <button type="button" onClick={() => setSheet(true)} className="btn-outline px-4 py-2.5 text-[11px]">{size ? <span className="font-latin">{size}</span> : dict.common.size}</button>
-          <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary px-5 py-2.5 text-[11px]">{inStock ? dict.common.addToBag : dict.common.soldOut}</button>
+          <button type="button" onClick={() => setSheet(true)} className="btn-outline min-h-11 px-4 py-2.5 text-[11px] rtl:text-[13px]">{size ? <span className="font-latin">{size}</span> : dict.common.size}</button>
+          <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary min-h-11 px-5 py-2.5 text-[11px] rtl:text-[13px]">{inStock ? dict.common.addToBag : dict.common.soldOut}</button>
         </div>
       </StickyBar>
       <Drawer open={sheet} onClose={() => setSheet(false)} side="bottom" label={dict.common.size} closeLabel={dict.nav.close} title={dict.common.size}
-        footer={<button type="button" onClick={() => { setSheet(false); if (size) onAdd(); }} disabled={!inStock} className="btn-primary w-full">{size ? dict.common.addToBag : dict.product.selectSize}</button>}>
+        footer={<button type="button" onClick={() => { setSheet(false); onAdd(); }} disabled={!inStock || !size} className={cn("w-full", size ? "btn-primary" : "btn-outline")}>{size ? dict.common.addToBag : dict.product.selectSize}</button>}>
         <div className="space-y-5">
           <ColorSelector product={product} value={colorSlug} size={size} onChange={selectColor} />
           <SizeSelector product={product} colorSlug={colorSlug} value={size} onChange={(s) => { setSize(s); setError(null); setQty(1); }} error={error} />

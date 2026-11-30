@@ -33,7 +33,7 @@ export function WishlistGrid() {
   }
   return (
     <>
-      <p className="text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{fmt(dict.wishlist.count, { count: ids.length })}</p>
+      <p className="text-[11px] uppercase tracking-[0.18em] text-stone rtl:tracking-normal rtl:text-xs">{fmt(dict.wishlist.count, { count: ids.length })}</p>
       <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
         {products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
       </div>

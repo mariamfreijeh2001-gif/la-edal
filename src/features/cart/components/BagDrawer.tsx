@@ -8,16 +8,18 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n";
 import { useCart, selectCount, selectSubtotal } from "@/features/cart/store";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export function BagDrawer() {
   const { locale, dict } = useI18n();
   const { isOpen, close, lines, setQuantity, remove } = useCart();
   const count = useCart(selectCount);
   const subtotal = useCart(selectSubtotal);
+  const wide = useMediaQuery("(min-width: 1024px)", true);
 
   return (
     <Drawer
-      open={isOpen} onClose={close} label={dict.bag.title} closeLabel={dict.nav.close}
+      open={isOpen} onClose={close} side={wide ? "end" : "bottom"} heightClass="max-h-[90svh]" label={dict.bag.title} closeLabel={dict.nav.close}
       title={<>{dict.bag.title} <span className="font-body text-sm text-stone">({count === 1 ? dict.bag.item : fmt(dict.bag.items, { count })})</span></>}
       footer={lines.length > 0 && (
         <>

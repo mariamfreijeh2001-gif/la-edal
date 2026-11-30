@@ -39,6 +39,7 @@ export const ar: Dictionary = {
     home: "الرئيسية",
     shop: "المتجر",
     bagShort: "الحقيبة",
+    recentSearches: "عمليات البحث الأخيرة",
     shopByCollection: "تسوّقي حسب المجموعة",
     customerCare: "خدمة العملاء",
   },

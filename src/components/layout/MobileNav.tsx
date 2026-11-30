@@ -38,7 +38,7 @@ export function MobileNav({ open, onClose, categories, switchHref, onSwitch }: {
         </ul>
         <div className="my-8 h-px bg-gold/50" />
         <ul className="space-y-3.5">
-          {secondary.map((l) => <li key={l.to}><Link href={l.to} onClick={onClose} className="nav-link">{l.label}</Link></li>)}
+          {secondary.map((l) => <li key={l.to}><Link href={l.to} onClick={onClose} className="nav-link block py-2">{l.label}</Link></li>)}
         </ul>
       </nav>
     </Drawer>

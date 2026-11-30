@@ -26,18 +26,20 @@ export function TabBar() {
   const openSearch = useOverlays((s) => s.openSearch);
   if (path.startsWith("/checkout") || path.startsWith("/order-confirmation")) return null;
 
-  const item = "flex h-14 flex-1 flex-col items-center justify-center gap-1 text-[10px] uppercase tracking-[0.12em] text-stone transition-colors [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-[11px]";
+  const item = "flex h-14 flex-1 flex-col items-center justify-center gap-1 text-[10px] uppercase tracking-[0.12em] transition-colors rtl:normal-case rtl:tracking-normal rtl:text-[12px]";
   const on = "text-green";
+  const off = "text-stone";
+  const tone = (active: boolean) => (active ? on : off);
   const isShop = /^\/(shop|new-arrivals|evening-dresses|occasion-dresses|everyday-elegance|products)/.test(path);
   const badge = "absolute -end-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-bordeaux px-1 font-latin text-[10px] leading-none text-ivory";
   return (
     <nav aria-label={dict.nav.menu} className="fixed inset-x-0 bottom-0 z-header border-t border-line bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden">
       <ul className="flex">
-        <li className="flex-1"><Link href={href(locale, "/")} className={cn(item, path === "/" && on)} aria-current={path === "/" ? "page" : undefined}><HomeIcon className="h-5 w-5" />{dict.nav.home}</Link></li>
-        <li className="flex-1"><Link href={href(locale, "/shop")} className={cn(item, isShop && on)} aria-current={isShop ? "page" : undefined}><ShopIcon className="h-5 w-5" />{dict.nav.shop}</Link></li>
-        <li className="flex-1"><button type="button" onClick={openSearch} className={cn(item, "w-full")}><SearchIcon className="h-5 w-5" />{dict.nav.search}</button></li>
-        <li className="flex-1"><Link href={href(locale, "/wishlist")} className={cn(item, path === "/wishlist" && on)} aria-current={path === "/wishlist" ? "page" : undefined}><span className="relative"><HeartIcon className="h-5 w-5" />{hydrated && wishCount > 0 && <span className={badge}>{wishCount}</span>}</span>{dict.nav.wishlist}</Link></li>
-        <li className="flex-1"><button type="button" onClick={openBag} className={cn(item, "w-full")}><span className="relative"><BagIcon className="h-5 w-5" />{hydrated && bagCount > 0 && <span className={badge}>{bagCount}</span>}</span>{dict.nav.bagShort}</button></li>
+        <li className="flex-1"><Link href={href(locale, "/")} className={cn(item, tone(path === "/"))} aria-current={path === "/" ? "page" : undefined}><HomeIcon className="h-5 w-5" />{dict.nav.home}</Link></li>
+        <li className="flex-1"><Link href={href(locale, "/shop")} className={cn(item, tone(isShop))} aria-current={isShop ? "page" : undefined}><ShopIcon className="h-5 w-5" />{dict.nav.shop}</Link></li>
+        <li className="flex-1"><button type="button" onClick={openSearch} className={cn(item, off, "w-full")}><SearchIcon className="h-5 w-5" />{dict.nav.search}</button></li>
+        <li className="flex-1"><Link href={href(locale, "/wishlist")} className={cn(item, tone(path === "/wishlist"))} aria-current={path === "/wishlist" ? "page" : undefined}><span className="relative"><HeartIcon className="h-5 w-5" />{hydrated && wishCount > 0 && <span className={badge}>{wishCount}</span>}</span>{dict.nav.wishlist}</Link></li>
+        <li className="flex-1"><button type="button" onClick={openBag} className={cn(item, off, "w-full")}><span className="relative"><BagIcon className="h-5 w-5" />{hydrated && bagCount > 0 && <span className={badge}>{bagCount}</span>}</span>{dict.nav.bagShort}</button></li>
       </ul>
     </nav>
   );

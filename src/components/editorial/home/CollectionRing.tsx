@@ -117,7 +117,7 @@ export function CollectionRing({ products }: { products: Product[] }) {
             <p className="mt-1 text-sm text-ivory/70">{current.color.name[locale]} · <span className="font-latin">{formatPrice(current.price, locale)}</span></p>
           </Link>
         )}
-        <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-gold-soft/70 [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{dict.home.ringHint}</p>
+        <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-gold-soft/70 rtl:tracking-normal rtl:text-xs">{dict.home.ringHint}</p>
       </div>
     </section>
   );

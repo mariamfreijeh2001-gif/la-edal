@@ -23,7 +23,7 @@ export function SnapCarousel({ items, peek = false, dots = true, className, item
   }, [items.length, dots]);
   return (
     <div className={cn("relative", className)}>
-      <ul ref={track} aria-label={label} className={cn("no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth", peek ? "px-5" : "")}>
+      <ul ref={track} aria-label={label} className={cn("no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth", peek ? "px-5 scroll-pl-5" : "")}>
         {items.map((it, i) => (
           <li key={i} data-index={i} className={cn("shrink-0 snap-start", peek ? "w-[78vw]" : "w-full", itemClassName)}>{it}</li>
         ))}

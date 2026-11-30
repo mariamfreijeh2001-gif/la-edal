@@ -30,8 +30,8 @@ export default async function SizeGuidePage({ params }: Props) {
             <table className="w-full text-sm">
               <thead className="bg-green text-ivory">
                 <tr>
-                  <th className="px-5 py-4 text-start text-[11px] font-normal uppercase tracking-[0.18em] [dir=rtl]_&:tracking-normal">{d.sizeGuide.sizeHeader}</th>
-                  {[d.sizeGuide.bust, d.sizeGuide.waist, d.sizeGuide.hips].map((h) => <th key={h} className="px-5 py-4 text-start text-[11px] font-normal uppercase tracking-[0.18em] [dir=rtl]_&:tracking-normal">{h} <span className="normal-case tracking-normal text-gold-soft">({d.sizeGuide.cm})</span></th>)}
+                  <th className="px-5 py-4 text-start text-[11px] font-normal uppercase tracking-[0.18em] rtl:tracking-normal">{d.sizeGuide.sizeHeader}</th>
+                  {[d.sizeGuide.bust, d.sizeGuide.waist, d.sizeGuide.hips].map((h) => <th key={h} className="px-5 py-4 text-start text-[11px] font-normal uppercase tracking-[0.18em] rtl:tracking-normal">{h} <span className="normal-case tracking-normal text-gold-soft">({d.sizeGuide.cm})</span></th>)}
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

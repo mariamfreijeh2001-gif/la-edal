@@ -34,7 +34,7 @@ export function HeroFrames({ frames }: { frames: Frame[] }) {
             <img src={f.src} srcSet={f.srcSet} sizes="100vw" alt="" decoding="async" fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} />
           </picture>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-green-deep/90 via-green-deep/30 to-green-deep/10 md:bg-gradient-to-r md:from-green-deep/85 md:via-green-deep/35 md:to-transparent [dir=rtl]_&:md:bg-gradient-to-l" />
+        <div className="absolute inset-0 bg-gradient-to-t from-green-deep/90 via-green-deep/30 to-green-deep/10 md:bg-gradient-to-r md:from-green-deep/85 md:via-green-deep/35 md:to-transparent rtl:md:bg-gradient-to-l" />
       </div>
       {frames.length > 1 && (
         <div className="absolute bottom-8 end-8 z-10 hidden items-center gap-5 md:flex" role="group" aria-label={dict.home.heroViews}>

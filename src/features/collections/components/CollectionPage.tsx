@@ -46,19 +46,19 @@ export async function CollectionPage(props: CollectionPageProps) {
     <>
       {/* Ivory editorial header: the first row of dresses is the image. */}
       <section className="bg-ivory">
-        <div className="container-edel pt-8 pb-4 lg:pt-10 lg:pb-6">
-          <Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} />
-          <Reveal className="mt-10 max-w-2xl lg:mt-14">
+        <div className="container-edel pt-4 pb-2 lg:pt-10 lg:pb-6">
+          <div className="max-md:hidden"><Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} /></div>
+          <Reveal className="mt-2 max-w-2xl md:mt-10 lg:mt-14">
             <p className="eyebrow">{props.eyebrow}</p>
-            <h1 className="display-lg mt-4 text-green">{filters.q ? fmt(d.shop.searchFor, { query: filters.q }) : props.title}</h1>
-            {props.body && !filters.q && <p className="lede mt-5 max-w-xl">{props.body}</p>}
+            <h1 className="display-lg mt-2 text-green md:mt-4">{filters.q ? fmt(d.shop.searchFor, { query: filters.q }) : props.title}</h1>
+            {props.body && !filters.q && <p className="lede mt-3 max-w-xl max-md:line-clamp-2 max-md:text-[15px] md:mt-5">{props.body}</p>}
           </Reveal>
         </div>
       </section>
 
-      <section className="container-edel py-10 lg:py-16">
-        <div className="sticky top-[72px] z-10 -mx-5 flex items-center justify-between border-b border-line bg-ivory/95 px-5 py-3 backdrop-blur-sm sm:mx-0 sm:px-0 lg:static lg:bg-transparent lg:pb-5 lg:pt-0 lg:backdrop-blur-none">
-          <p className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-stone [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{countLabel}</p>
+      <section className="container-edel py-4 lg:py-16">
+        <div className="sticky top-16 z-10 -mx-5 flex items-center justify-between border-b border-line bg-ivory/95 px-5 py-3 backdrop-blur-sm sm:mx-0 sm:px-0 lg:static lg:bg-transparent lg:pb-5 lg:pt-0 lg:backdrop-blur-none">
+          <p className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-stone max-[360px]:hidden rtl:tracking-normal rtl:text-xs">{countLabel}</p>
           <div className="flex items-center gap-5 sm:gap-8">
             <Suspense><FilterDrawerButton {...filterProps} /></Suspense>
             <Suspense><SortSelect /></Suspense>

@@ -63,7 +63,7 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
         </div>
       </div>
 
-      <div className="absolute bottom-8 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex [dir=rtl]_&:translate-x-1/2" aria-hidden>
+      <div className="absolute bottom-8 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex rtl:translate-x-1/2" aria-hidden>
         <span className="text-[10px] uppercase tracking-[0.3em] text-ivory/60">{dict.home.scroll}</span>
         <span className="h-10 w-px bg-gradient-to-b from-gold to-gold/0" />
       </div>

@@ -32,7 +32,7 @@ export function Toaster() {
     return () => clearTimeout(t);
   }, [toasts, dismiss]);
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-lightbox flex flex-col items-center gap-2 px-4" aria-live="polite">
+    <div className="pointer-events-none fixed inset-x-0 z-lightbox flex flex-col items-center gap-2 px-4 max-lg:top-[calc(4rem+env(safe-area-inset-top))] lg:bottom-6" aria-live="polite">
       {toasts.map((t) => (
         <div key={t.id} role={t.tone === "danger" ? "alert" : undefined} className={cn("pointer-events-auto flex animate-fade-up items-center gap-3 border px-4 py-3 text-sm shadow-drawer", toneClass[t.tone ?? "success"])}>
           {t.tone === "danger" ? <CloseIcon className="h-4 w-4 text-bordeaux" /> : t.tone === "info" ? <Monogram className="h-4 w-4 text-gold" /> : <CheckIcon className="h-4 w-4 text-gold" />}

@@ -44,7 +44,7 @@ Open <http://localhost:3000> — you are redirected to `/en` or `/ar` based on y
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Unit tests (vitest) |
-| `npm run test:e2e` | Playwright smoke suite against a production build (`npm run build && npm start` first, or let the config start it) |
+| `npm run test:e2e` | Playwright smoke suite against a production build (`npm run build && npm start` first, or let the config start it); resets the demo store first unless `E2E_KEEP_STORE=1` |
 | `npm run images` | Generate responsive WebP variants for `public/assets` (runs automatically before `dev` and `build`) |
 | `npm run db:seed` | Seed Supabase with the sample catalogue, settings and content |
 
