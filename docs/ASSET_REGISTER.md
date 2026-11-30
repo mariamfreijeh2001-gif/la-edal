@@ -58,7 +58,7 @@ Twelve dresses × three frames (`01` front, `02`/`03` details), 960×1280 WebP, 
 |---|---|---|
 | PDF-derived vectors and packaging crops | Client-owned artwork supplied for this project | None, keep as is |
 | Generated imagery (campaigns, products, hero) | Created for layout demonstration; no model releases, not real products | Replace with brand photography; delete generated files; remove `sample` labels |
-| Fonts (Castoro Titling, Jost, Amiri, Cormorant) | SIL Open Font License, self-hosted in `src/styles/fonts/` | None |
+| Fonts (Castoro Titling, Jost, Amiri, Cormorant) | SIL Open Font License, self-hosted in `src/styles/fonts/`; Cormorant subset to Latin, Amiri to Arabic + basic Latin with `pyftsubset` (OFL permits subsetting) | None |
 
 ## Adding an asset
 

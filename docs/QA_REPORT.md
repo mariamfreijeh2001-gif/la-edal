@@ -18,12 +18,14 @@ Mobile (default throttling) · Desktop preset. SEO is capped by the intentional 
 
 | Page | Perf mobile | Perf desktop | A11y | Best practices | LCP mobile | CLS |
 |---|---|---|---|---|---|---|
-| Home `/en` | 88–99 (3 runs, median 99) | 98 | 100 | 100 | 1.1 s (one run 3.5 s) | 0 |
-| Home `/ar` | 96 | 99 | 100 | 100 | 1.1 s | 0.006 |
-| Shop `/en/shop` | 92 | 99 | 100 | 100 | 3.3 s | 0 |
+| Home `/en` | 88–99 across runs (final run 95) | 99 | 100 | 100 | 1.1 s (some runs 3.5–4 s, see note) | 0 |
+| Home `/ar` | 77–95 across runs (bimodal) | 99 | 100 | 100 | 1.1 s or 4.4–4.7 s (see note) | 0 |
+| Shop `/en/shop` | 99 | 99 | 100 | 100 | 0.9 s | 0 |
 | Product `/en/products/elodie-dress` | 100 | 100 | 100 | 100 | 0.9 s | 0 |
 
-Total transfer on the mobile home page: 463 KB (was 544 KB before the font subset and hero-frame fixes). Scripts: 136 KB; three.js never loads on phones.
+Note on the bimodal home-page result: the LCP element is the hero image in every run and its measured request timings total under 0.5 s. Lighthouse's simulated throttling places the image paint either before or after the hydration task in the trace, which the simulation reports as 1.1 s or about 4.5 s. Real-device Core Web Vitals (field data) should be used as the acceptance measure once the site is live; the remaining lever is reducing hydration work on the home page (the collection ring and hero depth planes are the largest client components).
+
+Total transfer on the mobile home page: 463 KB English, 682 KB Arabic (Amiri, subset to Arabic and basic Latin, 118 KB). Scripts: 136 KB; three.js never loads on phones.
 
 ## 3. Manual verification
 
