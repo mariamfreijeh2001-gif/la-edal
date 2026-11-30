@@ -12,10 +12,10 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { Monogram } from "@/components/brand/Logo";
-import { PackagingReveal } from "@/components/home/PackagingReveal";
+import { PackagingReveal } from "@/components/editorial/PackagingReveal";
 import { cn } from "@/lib/utils";
 
-const PackagingScene = dynamic(() => import("./PackagingScene").then((m) => m.PackagingScene), { ssr: false, loading: () => null });
+const PackagingScene = dynamic(() => import("@/components/three/PackagingScene").then((m) => m.PackagingScene), { ssr: false, loading: () => null });
 
 type Step = { at: number; title: string; body: string };
 

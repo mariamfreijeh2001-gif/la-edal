@@ -1,24 +1,15 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { ContactForm } from "@/components/content/ContactForm";
+import { PageHeader } from "@/components/editorial/PageHeader";
+import { ContactForm } from "@/features/contact/components/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { WhatsAppIcon, InstagramIcon } from "@/components/icons";
-import { getProvider } from "@/lib/data/provider";
-import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { getProvider } from "@/services/data/provider";
+import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/contact", title: d.contact.eyebrow, description: d.contact.body });
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/contact", title: d.contact.eyebrow, description: d.contact.body }));
 
 export default async function ContactPage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   const d = getDictionary(locale);
   const s = await (await getProvider()).getSettings();
   const hasDetails = s.business.email || s.business.whatsapp || s.business.addressLine || s.social.instagram;

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { requireAdmin } from "@/lib/admin-session";
-import { getProvider } from "@/lib/data/provider";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { Badge, LinkButton, PageTitle, Table, Td, money } from "@/components/admin/ui";
-import { setProductStatus } from "@/app/admin/actions";
+import { requireAdmin } from "@/features/admin/session";
+import { getProvider } from "@/services/data/provider";
+import { AdminShell } from "@/features/admin/components/AdminShell";
+import { Badge, LinkButton, PageTitle, Table, Td, money } from "@/features/admin/components/primitives";
+import { setProductStatus } from "@/features/admin/actions";
 
 export default async function AdminProducts({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const session = await requireAdmin();

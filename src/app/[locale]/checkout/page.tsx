@@ -1,20 +1,11 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { CheckoutForm } from "@/components/checkout/CheckoutForm";
-import { getProvider } from "@/lib/data/provider";
-import { getDictionary, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { CheckoutForm } from "@/features/checkout/components/CheckoutForm";
+import { getProvider } from "@/services/data/provider";
+import { localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return { ...pageMetadata({ locale, path: "/checkout", title: d.checkout.title, description: d.checkout.guest }), robots: { index: false } };
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/checkout", title: d.checkout.title, description: d.checkout.guest, noindex: true }));
 export default async function Page({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  await resolveLocale(params);
   const settings = await (await getProvider()).getSettings();
   return <CheckoutForm settings={settings} />;
 }

@@ -1,32 +1,23 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal, ImageReveal } from "@/components/motion/Reveal";
 import { Monogram } from "@/components/brand/Logo";
-import { PackagingReveal } from "@/components/home/PackagingReveal";
-import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { PackagingReveal } from "@/components/editorial/PackagingReveal";
+import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/experience", title: d.nav.experience, description: d.experience.body, image: "/packaging/collection.webp" });
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/experience", title: d.nav.experience, description: d.experience.body, image: "/assets/packaging/collection.webp" }));
 
 export default async function ExperiencePage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   const d = getDictionary(locale);
   const pieces = [
-    { img: "/packaging/reveal.webp", title: d.experience.pBox, body: d.experience.pBoxBody, span: "md:col-span-2" },
-    { img: "/packaging/bags.webp", title: d.experience.pBag, body: d.experience.pBagBody },
-    { img: "/packaging/paper-details.webp", title: d.experience.pTissue, body: d.experience.pTissueBody },
-    { img: "/packaging/wax-seals.webp", title: d.experience.pCard, body: d.experience.pCardBody },
-    { img: "/packaging/garment-bag.webp", title: d.experience.pGarment, body: d.experience.pGarmentBody },
+    { img: "/assets/packaging/reveal.webp", title: d.experience.pBox, body: d.experience.pBoxBody, span: "md:col-span-2" },
+    { img: "/assets/packaging/bags.webp", title: d.experience.pBag, body: d.experience.pBagBody },
+    { img: "/assets/packaging/paper-details.webp", title: d.experience.pTissue, body: d.experience.pTissueBody },
+    { img: "/assets/packaging/wax-seals.webp", title: d.experience.pCard, body: d.experience.pCardBody },
+    { img: "/assets/packaging/garment-bag.webp", title: d.experience.pGarment, body: d.experience.pGarmentBody },
   ];
   const elements = [d.experience.e1, d.experience.e2, d.experience.e3, d.experience.e4, d.experience.e5, d.experience.e6];
   return (

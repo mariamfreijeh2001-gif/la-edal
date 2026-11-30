@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getProvider } from "@/lib/data/provider";
+import { getProvider } from "@/services/data/provider";
 import { isLocale } from "@/lib/i18n/config";
-import { searchProducts } from "@/lib/catalogue";
+import { searchProducts } from "@/features/products/catalogue";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

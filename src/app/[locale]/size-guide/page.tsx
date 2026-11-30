@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageHeader } from "@/components/editorial/PageHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { RulerIcon } from "@/components/icons";
-import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { SIZES } from "@/lib/types";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
+import { SIZES } from "@/types/index";
 
 /** General reference chart (cm). Final garment measurements to be confirmed with production. */
 const chart: Record<string, { bust: string; waist: string; hips: string }> = {
@@ -18,15 +15,9 @@ const chart: Record<string, { bust: string; waist: string; hips: string }> = {
 };
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/size-guide", title: d.footer.sizeGuide, description: d.sizeGuide.body });
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/size-guide", title: d.footer.sizeGuide, description: d.sizeGuide.body }));
 export default async function SizeGuidePage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   const d = getDictionary(locale);
   const how = [[d.sizeGuide.bust, d.sizeGuide.bustHow], [d.sizeGuide.waist, d.sizeGuide.waistHow], [d.sizeGuide.hips, d.sizeGuide.hipsHow], [d.sizeGuide.length, d.sizeGuide.lengthHow]];
   return (

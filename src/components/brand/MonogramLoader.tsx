@@ -1,4 +1,4 @@
-import { Monogram } from "./Logo";
+import { Monogram } from "@/components/brand/Logo";
 
 /** Signature loading state: the LE monogram breathing in gold. */
 export function MonogramLoader({ label = "LA EDEL is loading" }: { label?: string }) {

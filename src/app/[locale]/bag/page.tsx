@@ -1,18 +1,9 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { BagPage } from "@/components/checkout/BagPage";
-import { getDictionary, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { BagPage } from "@/features/cart/components/BagPage";
+import { localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return { ...pageMetadata({ locale, path: "/bag", title: d.bag.title, description: d.bag.note }), robots: { index: false } };
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/bag", title: d.bag.title, description: d.bag.note, noindex: true }));
 export default async function Page({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  await resolveLocale(params);
   return <BagPage />;
 }

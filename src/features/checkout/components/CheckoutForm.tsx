@@ -1,0 +1,141 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
+import { placeOrder, type CheckoutState } from "@/features/checkout/actions";
+import { useI18n } from "@/components/providers/I18nProvider";
+import { href } from "@/lib/i18n/config";
+import { useCart, selectSubtotal } from "@/features/cart/store";
+import type { SiteSettings } from "@/types/index";
+import { Input, Textarea, ChoiceCard } from "@/components/ui/Field";
+import { Button } from "@/components/ui/Button";
+import { Price } from "@/components/ui/Typography";
+import { EmptyState } from "@/components/ui/States";
+import { CheckIcon } from "@/components/icons";
+
+/** Numbered checkout section (module-level so React never remounts its children). */
+function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <section className="border-t border-line pt-8 first:border-t-0 first:pt-0">
+      <h2 className="flex items-center gap-3 font-display text-xl text-green"><span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold font-body text-[11px] text-gold">{n}</span>{title}</h2>
+      <div className="mt-6">{children}</div>
+    </section>
+  );
+}
+
+export function CheckoutForm({ settings }: { settings: SiteSettings }) {
+  const { locale, dict } = useI18n();
+  const router = useRouter();
+  const { lines, hydrated, clear } = useCart();
+  const subtotal = useCart(selectSubtotal);
+  const [state, action, pending] = useActionState<CheckoutState, FormData>(placeOrder, { status: "idle" });
+  const shippingMethods = settings.shippingMethods.filter((m) => m.enabled).sort((a, b) => a.sortOrder - b.sortOrder);
+  const paymentMethods = settings.paymentMethods.filter((m) => m.enabled).sort((a, b) => a.sortOrder - b.sortOrder);
+  const [shipping, setShipping] = useState(shippingMethods[0]?.id ?? "");
+  const [payment, setPayment] = useState(paymentMethods[0]?.type ?? "cod");
+  const method = shippingMethods.find((m) => m.id === shipping);
+  const fee = method ? (settings.freeShippingThreshold !== null && subtotal >= settings.freeShippingThreshold ? 0 : method.fee) : 0;
+
+  useEffect(() => {
+    if (state.status === "success") { clear(); router.push(href(locale, `/order-confirmation/${state.number}`)); }
+  }, [state, clear, router, locale]);
+
+  if (!hydrated) return <div className="container-edel py-24" />;
+  if (lines.length === 0 && state.status !== "success") {
+    return <section className="container-edel"><EmptyState title={dict.bag.empty} hint={dict.bag.emptyHint} action={<Button href={href(locale, "/shop")}>{dict.common.discoverCollection}</Button>} /></section>;
+  }
+
+  const fieldError = (k: string) => {
+    if (state.status !== "error" || !state.fieldErrors?.[k]) return null;
+    const code = state.fieldErrors[k] as keyof typeof dict.checkout.fields;
+    return dict.checkout.fields[code] ?? dict.checkout.fields.requiredField;
+  };
+  const topError = state.status === "error" ? (state.code === "STOCK" ? dict.checkout.errorStock : state.code === "EMPTY" ? dict.checkout.errorEmpty : dict.checkout.errorGeneric) : null;
+  const optional = dict.common.optional;
+
+  return (
+    <section className="container-edel py-12 lg:py-16">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+        <div>
+          <h1 className="display-md text-green">{dict.checkout.title}</h1>
+          <p className="mt-2 text-sm text-stone">{dict.checkout.guest}</p>
+        </div>
+        <p className="caps-sm inline-flex items-center gap-2 text-green"><CheckIcon className="h-4 w-4 text-gold" />{dict.checkout.secure}</p>
+      </div>
+      <div className="mt-4 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{dict.checkout.testMode}</div>
+
+      <form action={action} className="mt-10 grid gap-14 lg:grid-cols-[1fr_400px] lg:gap-16" noValidate>
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="lines" value={JSON.stringify(lines.map((l) => ({ productId: l.productId, variantId: l.variantId, slug: l.slug, colorSlug: l.colorSlug, size: l.size, quantity: l.quantity })))} />
+        <input type="hidden" name="shippingMethodId" value={shipping} />
+        <input type="hidden" name="paymentMethod" value={payment} />
+
+        <div className="space-y-10">
+          {topError && <p role="alert" className="border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
+          <Section n={1} title={dict.checkout.contact}>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Input id="co-email" name="email" type="email" autoComplete="email" required label={dict.checkout.email} error={fieldError("email")} />
+              <Input id="co-phone" name="phone" type="tel" autoComplete="tel" required label={dict.checkout.phone} hint={dict.checkout.phoneHint} placeholder="+974" error={fieldError("phone")} />
+            </div>
+          </Section>
+          <Section n={2} title={dict.checkout.delivery}>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Input id="co-fullName" name="fullName" autoComplete="name" required label={dict.checkout.fullName} error={fieldError("fullName")} className="sm:col-span-2" />
+              <Input id="co-area" name="area" autoComplete="address-level2" required label={dict.checkout.area} placeholder={dict.checkout.areaPlaceholder} error={fieldError("area")} />
+              <Input id="co-zone" name="zone" label={dict.checkout.zone} optionalLabel={optional} error={fieldError("zone")} />
+              <Input id="co-street" name="street" autoComplete="address-line1" required label={dict.checkout.street} error={fieldError("street")} />
+              <Input id="co-building" name="building" autoComplete="address-line2" required label={dict.checkout.building} error={fieldError("building")} />
+              <Input id="co-apartment" name="apartment" label={dict.checkout.apartment} optionalLabel={optional} className="sm:col-span-2" />
+              <Textarea id="co-notes" name="notes" rows={3} label={dict.checkout.notes} optionalLabel={optional} className="sm:col-span-2" />
+            </div>
+          </Section>
+          <Section n={3} title={dict.checkout.deliveryMethod}>
+            <div className="grid gap-3">
+              {shippingMethods.map((m) => (
+                <ChoiceCard key={m.id} name="_ship" value={m.id} selected={shipping === m.id} onSelect={() => setShipping(m.id)}
+                  title={m.name[locale]} description={`${m.description[locale]} · ${m.estimate[locale]}`}
+                  trailing={m.fee === 0 ? dict.common.free : <Price amount={m.fee} locale={locale} />} />
+              ))}
+            </div>
+          </Section>
+          <Section n={4} title={dict.checkout.paymentMethod}>
+            <div className="grid gap-3">
+              {paymentMethods.map((m) => (
+                <ChoiceCard key={m.id} name="_pay" value={m.type} selected={payment === m.type} onSelect={() => setPayment(m.type)}
+                  title={m.name[locale]} description={<>{m.description[locale]}{!m.live && m.type !== "cod" && <span className="mt-1 block text-bordeaux">{dict.checkout.onlinePayment}</span>}</>} />
+              ))}
+            </div>
+          </Section>
+        </div>
+
+        <aside className="h-fit border border-line bg-white/50 p-7 lg:sticky lg:top-28">
+          <h2 className="font-display text-xl text-green">{dict.bag.summary}</h2>
+          <ul className="mt-6 divide-y divide-line">
+            {lines.map((l) => (
+              <li key={l.variantId} className="flex gap-4 py-4">
+                <div className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden bg-ivory-deep"><Image src={l.image} alt="" fill sizes="56px" className="object-cover" /></div>
+                <div className="flex-1 text-sm">
+                  <p className="font-display text-green">{l.name[locale]}</p>
+                  <p className="text-xs text-stone">{l.colorName[locale]} · {l.size} · ×<span className="font-latin">{l.quantity}</span></p>
+                </div>
+                <Price amount={l.price * l.quantity} locale={locale} className="text-sm text-green" />
+              </li>
+            ))}
+          </ul>
+          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
+            <div className="flex justify-between"><dt className="text-stone">{dict.common.subtotal}</dt><dd><Price amount={subtotal} locale={locale} /></dd></div>
+            <div className="flex justify-between"><dt className="text-stone">{dict.common.shipping}</dt><dd>{fee === 0 ? dict.common.free : <Price amount={fee} locale={locale} />}</dd></div>
+          </dl>
+          <div className="my-5 h-px bg-gold/50" />
+          <div className="flex items-baseline justify-between">
+            <span className="caps-sm text-green">{dict.common.total}</span>
+            <Price amount={subtotal + fee} locale={locale} className="text-2xl text-green" />
+          </div>
+          <Button type="submit" loading={pending} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
+          <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
+        </aside>
+      </form>
+    </section>
+  );
+}

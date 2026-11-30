@@ -1,7 +1,7 @@
-import { requireAdmin } from "@/lib/admin-session";
-import { getProvider } from "@/lib/data/provider";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { PageTitle, Table, Td, when } from "@/components/admin/ui";
+import { requireAdmin } from "@/features/admin/session";
+import { getProvider } from "@/services/data/provider";
+import { AdminShell } from "@/features/admin/components/AdminShell";
+import { PageTitle, Table, Td, when } from "@/features/admin/components/primitives";
 
 export default async function AdminSubscribers() {
   const session = await requireAdmin();

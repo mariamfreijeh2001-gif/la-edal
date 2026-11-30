@@ -1,18 +1,9 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { PolicyPage } from "@/components/content/PolicyPage";
-import { getDictionary, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { PolicyPage } from "@/components/editorial/PolicyPage";
+import { localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/terms", title: d.policies.terms.title, description: d.policies.draftNotice });
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/terms", title: d.policies.terms.title, description: d.policies.draftNotice }));
 export default async function Page({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   return <PolicyPage locale={locale} kind="terms" />;
 }

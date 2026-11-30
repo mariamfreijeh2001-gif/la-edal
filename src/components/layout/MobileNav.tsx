@@ -4,7 +4,7 @@ import { Drawer } from "@/components/ui/Drawer";
 import { Wordmark } from "@/components/brand/Logo";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href, otherLocale } from "@/lib/i18n/config";
-import type { Category } from "@/lib/types";
+import type { Category } from "@/types/index";
 
 export function MobileNav({ open, onClose, categories, switchHref }: { open: boolean; onClose: () => void; categories: Category[]; switchHref: string }) {
   const { locale, dict } = useI18n();

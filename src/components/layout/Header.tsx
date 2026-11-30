@@ -5,15 +5,15 @@ import { Wordmark } from "@/components/brand/Logo";
 import { BagIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown } from "@/components/icons";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href, otherLocale, stripLocale } from "@/lib/i18n/config";
-import { useCart, selectCount } from "@/lib/store/cart";
-import { useWishlist } from "@/lib/store/wishlist";
+import { useCart, selectCount } from "@/features/cart/store";
+import { useWishlist } from "@/features/wishlist/store";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import type { Category } from "@/lib/types";
+import type { Category } from "@/types/index";
 import dynamic from "next/dynamic";
 
-const MobileNav = dynamic(() => import("./MobileNav").then((m) => m.MobileNav), { ssr: false });
-const SearchOverlay = dynamic(() => import("./SearchOverlay").then((m) => m.SearchOverlay), { ssr: false });
+const MobileNav = dynamic(() => import("@/components/layout/MobileNav").then((m) => m.MobileNav), { ssr: false });
+const SearchOverlay = dynamic(() => import("@/components/layout/SearchOverlay").then((m) => m.SearchOverlay), { ssr: false });
 
 function Dropdown({ open, items }: { open: boolean; items: { label: string; to: string }[] }) {
   return (

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { LAST_ORDER_COOKIE } from "@/lib/constants";
-import { OrderSummary } from "@/components/checkout/OrderSummary";
+import { LAST_ORDER_COOKIE } from "@/constants/index";
+import { OrderSummary } from "@/features/orders/components/OrderSummary";
 import { Monogram } from "@/components/brand/Logo";
 import { Reveal } from "@/components/motion/Reveal";
-import { getProvider } from "@/lib/data/provider";
+import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, isLocale, fmt } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string; number: string }> };

@@ -1,25 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal, ImageReveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { Monogram, Wordmark } from "@/components/brand/Logo";
-import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/about", title: locale === "ar" ? "قصّتنا — عالم من الأناقة الخالدة" : "Our Story — A World of Timeless Elegance", description: d.about.p1, image: "/campaign/campaign-rose.webp" });
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/about", title: locale === "ar" ? "قصّتنا — عالم من الأناقة الخالدة" : "Our Story — A World of Timeless Elegance", description: d.about.p1, image: "/assets/campaigns/campaign-rose.webp" }));
 
 export default async function AboutPage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   const d = getDictionary(locale);
   const pillars = [
     { title: d.about.visionTitle, body: d.about.visionBody, tone: "bg-green text-ivory" },
@@ -30,7 +21,7 @@ export default async function AboutPage({ params }: Props) {
     <>
       <section className="relative overflow-hidden bg-green-deep text-ivory">
         <Parallax className="absolute inset-0" amount={60}>
-          <Image src="/campaign/campaign-rose.webp" alt="" fill priority sizes="100vw" className="scale-110 object-cover object-[center_20%] opacity-60" />
+          <Image src="/assets/campaigns/campaign-rose.webp" alt="" fill priority sizes="100vw" className="scale-110 object-cover object-[center_20%] opacity-60" />
         </Parallax>
         <div className="absolute inset-0 bg-gradient-to-t from-green-deep via-green-deep/50 to-green-deep/20" />
         <div className="container-edel relative flex min-h-[70vh] flex-col justify-end py-16 lg:py-24">
@@ -52,7 +43,7 @@ export default async function AboutPage({ params }: Props) {
           <p className="lede">{d.about.p3}</p>
           <div className="gold-rule" />
           <ImageReveal className="relative aspect-[4/5] overflow-hidden">
-            <Image src="/campaign/campaign-gold.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-top" />
+            <Image src="/assets/campaigns/campaign-gold.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-top" />
           </ImageReveal>
         </Reveal>
       </section>

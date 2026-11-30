@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getProvider } from "@/lib/data/provider";
+import { getProvider } from "@/services/data/provider";
 
 /** Lightweight product lookup by slugs — used by "recently viewed" and the wishlist page. */
 export async function GET(request: Request) {

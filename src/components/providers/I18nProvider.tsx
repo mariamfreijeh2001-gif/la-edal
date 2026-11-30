@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { Locale } from "@/lib/types";
-import type { Dictionary } from "@/lib/i18n/en";
+import type { Locale } from "@/types/index";
+import type { Dictionary } from "@/messages/en";
 
 type Ctx = { locale: Locale; dict: Dictionary; dir: "rtl" | "ltr" };
 

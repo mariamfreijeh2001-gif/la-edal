@@ -1,27 +1,18 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getProvider } from "@/lib/data/provider";
-import { getDictionary, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
-import { Hero } from "@/components/home/Hero";
-import { Newsletter } from "@/components/home/Newsletter";
-import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee } from "@/components/home/HomeSections";
-import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
-import { CollectionRing } from "@/components/home/CollectionRing";
+import { getProvider } from "@/services/data/provider";
+import { localeMetadata, resolveLocale } from "@/lib/i18n";
+import { Hero } from "@/components/editorial/home/Hero";
+import { Newsletter } from "@/features/newsletter/components/Newsletter";
+import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee } from "@/components/editorial/home/HomeSections";
+import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
+import { CollectionRing } from "@/components/editorial/home/CollectionRing";
 import { PackagingExperience } from "@/components/three/PackagingExperience";
 
 type Params = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/", title: d.meta.homeTitle, description: d.meta.homeDescription, noSuffix: true });
-}
+export const generateMetadata = ({ params }: Params) => localeMetadata(params, (_, d) => ({ path: "/", title: d.meta.homeTitle, description: d.meta.homeDescription, noSuffix: true }));
 
 export default async function HomePage({ params }: Params) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   const provider = await getProvider();
   const [content, categories, newArrivals] = await Promise.all([
     provider.getContent(),

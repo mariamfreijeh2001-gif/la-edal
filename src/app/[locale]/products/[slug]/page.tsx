@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Accordion } from "@/components/ui/Accordion";
-import { ProductView } from "@/components/product/ProductView";
-import { ProductCard } from "@/components/product/ProductCard";
-import { RecentlyViewed } from "@/components/product/RecentlyViewed";
-import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
+import { ProductView } from "@/features/products/components/ProductView";
+import { ProductCard } from "@/features/products/components/ProductCard";
+import { RecentlyViewed } from "@/features/products/components/RecentlyViewed";
+import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
 import { Reveal } from "@/components/motion/Reveal";
-import { getProvider } from "@/lib/data/provider";
-import { findCategory } from "@/lib/data/categories";
+import { getProvider } from "@/services/data/provider";
+import { findCategory } from "@/services/data/seed/categories";
 import { getDictionary, href, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { jsonLdString } from "@/lib/url";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
-import { products as seedProducts } from "@/lib/data/products";
+import { products as seedProducts } from "@/services/data/seed/products";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 

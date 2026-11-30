@@ -1,7 +1,7 @@
-import { LoginForm } from "@/components/admin/LoginForm";
+import { LoginForm } from "@/features/admin/components/LoginForm";
 import { Monogram, Wordmark } from "@/components/brand/Logo";
-import { isSupabaseConfigured } from "@/lib/data/provider";
-import { demoAdminPassword } from "@/lib/admin-auth";
+import { isSupabaseConfigured } from "@/services/data/provider";
+import { demoAdminPassword } from "@/features/admin/auth";
 
 export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;

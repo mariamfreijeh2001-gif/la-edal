@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/types";
+import type { Locale } from "@/types/index";
 import { getDictionary } from "@/lib/i18n";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
@@ -19,7 +19,7 @@ export function pageMetadata(opts: {
   const title = opts.noSuffix ? opts.title : `${opts.title}${d.meta.titleSuffix}`;
   const path = opts.path === "/" ? "" : opts.path;
   const canonical = `${SITE_URL}/${opts.locale}${path}`;
-  const image = opts.image ? (opts.image.startsWith("http") ? opts.image : `${SITE_URL}${opts.image}`) : `${SITE_URL}/og-default.jpg`;
+  const image = opts.image ? (opts.image.startsWith("http") ? opts.image : `${SITE_URL}${opts.image}`) : `${SITE_URL}/assets/brand/og-default.jpg`;
   return {
     title,
     description: opts.description,

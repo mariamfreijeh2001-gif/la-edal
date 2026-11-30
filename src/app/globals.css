@@ -56,9 +56,9 @@
   .gold-frame { @apply relative before:pointer-events-none before:absolute before:inset-3 before:border before:border-gold/60; }
   .texture-linen { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .wordmark, .monogram { display: inline-block; background-color: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
-  .wordmark { mask-image: url("/brand/wordmark.svg"); -webkit-mask-image: url("/brand/wordmark.svg"); aspect-ratio: 138 / 18.5; }
-  .monogram { mask-image: url("/brand/monogram.svg"); -webkit-mask-image: url("/brand/monogram.svg"); aspect-ratio: 1 / 1; }
-  .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/brand/tissue-tile.svg"); background-size: 96px 96px; }
+  .wordmark { mask-image: url("/assets/brand/wordmark.svg"); -webkit-mask-image: url("/assets/brand/wordmark.svg"); aspect-ratio: 138 / 18.5; }
+  .monogram { mask-image: url("/assets/brand/monogram.svg"); -webkit-mask-image: url("/assets/brand/monogram.svg"); aspect-ratio: 1 / 1; }
+  .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/assets/brand/tissue-tile.svg"); background-size: 96px 96px; }
   .skeleton { @apply bg-[linear-gradient(90deg,#efe9df_25%,#f7f3ec_50%,#efe9df_75%)] bg-[length:200%_100%] animate-shimmer; }
   /* Scroll reveals (IntersectionObserver adds .is-visible) */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-luxe), transform 0.9s var(--ease-luxe); will-change: opacity, transform; }

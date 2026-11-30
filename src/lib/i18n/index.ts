@@ -1,9 +1,9 @@
-import type { Locale, Localized } from "@/lib/types";
-import { en, type Dictionary } from "./en";
-import { ar } from "./ar";
+import type { Locale, Localized } from "@/types/index";
+import { en, type Dictionary } from "@/messages/en";
+import { ar } from "@/messages/ar";
 
 export type { Dictionary };
-export * from "./config";
+export * from "@/lib/i18n/config";
 
 const dictionaries: Record<Locale, Dictionary> = { en, ar };
 
@@ -21,3 +21,4 @@ export function L(value: Localized | undefined | null, locale: Locale): string {
 export function fmt(template: string, vars: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 }
+export { resolveLocale, localeMetadata } from "./route";

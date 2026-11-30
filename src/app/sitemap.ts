@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getProvider } from "@/lib/data/provider";
+import { getProvider } from "@/services/data/provider";
 import { locales } from "@/lib/i18n/config";
 import { SITE_URL } from "@/lib/seo/metadata";
 

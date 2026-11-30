@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/admin-session";
-import { getProvider } from "@/lib/data/provider";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { Badge, Card, PageTitle, money, orderTone, when } from "@/components/admin/ui";
-import { SubmitButton } from "@/components/admin/SubmitButton";
-import { updateOrderStatus } from "@/app/admin/actions";
+import { requireAdmin } from "@/features/admin/session";
+import { getProvider } from "@/services/data/provider";
+import { AdminShell } from "@/features/admin/components/AdminShell";
+import { Badge, Card, PageTitle, money, orderTone, when } from "@/features/admin/components/primitives";
+import { SubmitButton } from "@/features/admin/components/SubmitButton";
+import { updateOrderStatus } from "@/features/admin/actions";
 
 const statuses = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"];
 const payStatuses = ["", "unpaid", "test", "authorised", "paid", "refunded", "failed"];

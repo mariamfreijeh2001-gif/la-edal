@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/admin-session";
-import { getProvider } from "@/lib/data/provider";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { PageTitle } from "@/components/admin/ui";
-import { ProductForm } from "@/components/admin/ProductForm";
+import { requireAdmin } from "@/features/admin/session";
+import { getProvider } from "@/services/data/provider";
+import { AdminShell } from "@/features/admin/components/AdminShell";
+import { PageTitle } from "@/features/admin/components/primitives";
+import { ProductForm } from "@/features/admin/components/ProductForm";
 
 export default async function EditProduct({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
   const session = await requireAdmin();

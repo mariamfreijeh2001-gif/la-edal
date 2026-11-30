@@ -1,23 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageHeader } from "@/components/editorial/PageHeader";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal } from "@/components/motion/Reveal";
-import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 import { jsonLdString } from "@/lib/url";
 
 type Props = { params: Promise<{ locale: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const d = getDictionary(locale);
-  return pageMetadata({ locale, path: "/faq", title: d.footer.faqs, description: d.faq.body });
-}
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (locale, d) => ({ path: "/faq", title: d.footer.faqs, description: d.faq.body }));
 export default async function FaqPage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await resolveLocale(params);
   const d = getDictionary(locale);
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
   return (

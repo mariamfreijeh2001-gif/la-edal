@@ -1,8 +1,8 @@
-import { requireAdmin } from "@/lib/admin-session";
-import { getProvider } from "@/lib/data/provider";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { Badge, PageTitle, when } from "@/components/admin/ui";
-import { setEnquiryStatus } from "@/app/admin/actions";
+import { requireAdmin } from "@/features/admin/session";
+import { getProvider } from "@/services/data/provider";
+import { AdminShell } from "@/features/admin/components/AdminShell";
+import { Badge, PageTitle, when } from "@/features/admin/components/primitives";
+import { setEnquiryStatus } from "@/features/admin/actions";
 
 export default async function AdminEnquiries() {
   const session = await requireAdmin();

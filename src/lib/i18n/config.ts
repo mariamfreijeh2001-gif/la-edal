@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/types";
+import type { Locale } from "@/types/index";
 
 export const locales: Locale[] = ["en", "ar"];
 export const defaultLocale: Locale = "en";

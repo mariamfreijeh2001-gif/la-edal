@@ -232,7 +232,7 @@ Bridal & Henna (`/bridal-henna`): "Bridal & Henna Night Dresses in Doha | LA EDE
 
 FAQ (`/faq`): "Delivery, Returns & Sizing in Qatar — FAQ | LA EDEL" / "الأسئلة الشائعة: التوصيل والإرجاع والمقاسات في قطر | لا إيدل". Each question is an H2 written as the customer types it: "How long does delivery take in Doha?" / "كم يستغرق التوصيل داخل الدوحة؟"; "Do you offer cash on delivery?" / "هل يتوفّر الدفع عند الاستلام؟"; "Can I exchange a dress for another size?" / "هل يمكنني استبدال الفستان بمقاس آخر؟"; "Do you alter hems?" / "هل تقدّمون خدمة تقصير الطول؟".
 
-Product pages (`/products/{slug}`): title "The {Name} Dress in {Colour} | {Category singular} | LA EDEL" / "فستان {الاسم} باللون {اللون} | {الفئة} | لا إيدل". Meta: "{Fabric}, {neckline or defining cut}, {length}. {One-line occasion}. QAR {price}, sizes S–L, delivery across Qatar." / "{القماش}، {القصّة}، {الطول}. {المناسبة في جملة}. {السعر} ر.ق، المقاسات S–L، التوصيل إلى كلّ قطر." Colourway variants share one canonical URL (see section 4).
+Product pages (`/assets/products/{slug}`): title "The {Name} Dress in {Colour} | {Category singular} | LA EDEL" / "فستان {الاسم} باللون {اللون} | {الفئة} | لا إيدل". Meta: "{Fabric}, {neckline or defining cut}, {length}. {One-line occasion}. QAR {price}, sizes S–L, delivery across Qatar." / "{القماش}، {القصّة}، {الطول}. {المناسبة في جملة}. {السعر} ر.ق، المقاسات S–L، التوصيل إلى كلّ قطر." Colourway variants share one canonical URL (see section 4).
 
 ---
 
@@ -283,8 +283,8 @@ Product pages (`/products/{slug}`): title "The {Name} Dress in {Colour} | {Categ
 6. Register Google Search Console (domain property) and Bing Webmaster Tools now; submit nothing yet. Create the Google Business Profile (Doha address or service-area business, category "Women's clothing store", both language names) and the Merchant Center account (country QA, currency QAR) so they are verified before the switch.
 7. Run the hreflang checks on staging with a crawler: each pair must be reciprocal, each page must list itself, each hreflang URL must be a 200 and self-canonical, and no `noindex` page may be referenced as an alternate once indexing is on.
 8. Confirm trailing-slash and case consistency (Next.js default: no trailing slash). All internal links must use the canonical form so no 308 chains exist.
-9. Query-parameter policy: filter and sort parameters (`?color=`, `?size=`, `?sort=`, `?page=` beyond page 1) render with the clean-path canonical and `noindex,follow` when they produce thin or duplicate grids; colourway selection on a product page (`?color=midnight-blue`) canonicalises to `/products/elodie-dress`. The internal search page (`/api/search` consumer) stays `noindex`.
-10. Check that every page has unique title and meta in both languages (no fallback to the home strings), that Arabic pages render Arabic titles, and that OG images exist (`/og-default.jpg` fallback plus one per category and edit).
+9. Query-parameter policy: filter and sort parameters (`?color=`, `?size=`, `?sort=`, `?page=` beyond page 1) render with the clean-path canonical and `noindex,follow` when they produce thin or duplicate grids; colourway selection on a product page (`?color=midnight-blue`) canonicalises to `/assets/products/elodie-dress`. The internal search page (`/api/search` consumer) stays `noindex`.
+10. Check that every page has unique title and meta in both languages (no fallback to the home strings), that Arabic pages render Arabic titles, and that OG images exist (`/assets/brand/og-default.jpg` fallback plus one per category and edit).
 11. 404 page returns a real 404 status; out-of-stock products stay live with `availability: OutOfStock` rather than being deleted; discontinued products 301 to their category.
 12. Core Web Vitals on a mid-range Android over 4G: LCP under 2.5 s on category and product pages (hero image preloaded, WebP already in use), CLS near zero with reserved image boxes, font loading with `display: swap`. Qatar is a mobile market.
 
@@ -351,7 +351,7 @@ What luxury copy does: it tells the truth about the garment with precision, and 
 
 Each entry gives the on-page description (EN then AR), the details list, and the title/meta to use. Items marked `[confirm]` need confirmation from the atelier before publishing.
 
-#### 1. The Élodie Gown — Emerald (`/products/elodie-dress`, Evening Dresses)
+#### 1. The Élodie Gown — Emerald (`/assets/products/elodie-dress`, Evening Dresses)
 
 English
 
@@ -378,7 +378,7 @@ Meta EN: A floor-length emerald evening gown with a draped cowl neckline and a f
 Title AR: فستان إيلودي باللون الزمرّدي | فستان سهرة | لا إيدل
 Meta AR: فستان سهرة زمرّدي بطول الأرض، بفتحة عنق منسدلة وتنّورة انسيابية، لأمسيات الدوحة وأعراسها. [السعر] ر.ق، المقاسات S–L، التوصيل إلى كلّ قطر.
 
-#### 2. The Amélie Dress — Champagne (`/products/amelie-dress`, Occasion Dresses)
+#### 2. The Amélie Dress — Champagne (`/assets/products/amelie-dress`, Occasion Dresses)
 
 English
 
@@ -401,7 +401,7 @@ Meta EN: A champagne satin occasion dress with a cowl neckline, fine straps and 
 Title AR: فستان أميلي باللون الشامبانيا | فستان مناسبات | لا إيدل
 Meta AR: فستان مناسبات من الساتان بلون الشامبانيا، بفتحة عنق منسدلة وحمّالات رفيعة وتنّورة A ناعمة، للخطوبة وليالي الحنّاء في الدوحة. [السعر] ر.ق.
 
-#### 3. The Victoria Dress — Black (`/products/victoria-dress`, Evening Dresses)
+#### 3. The Victoria Dress — Black (`/assets/products/victoria-dress`, Evening Dresses)
 
 English
 
@@ -424,7 +424,7 @@ Meta EN: A black matte-crepe column with a boat neckline and long sleeves, cut f
 Title AR: فستان فيكتوريا الأسود | فستان سهرة بأكمام طويلة | لا إيدل
 Meta AR: فستان أسود بقصّة مستقيمة من الكريب المطفأ، بفتحة عنق قاربية وأكمام طويلة، للعشاء الرسمي والحفلات في الدوحة. [السعر] ر.ق، المقاسات S–L.
 
-#### 4. The Rosalie Dress — Dusty Rose (`/products/rosalie-dress`, Occasion Dresses)
+#### 4. The Rosalie Dress — Dusty Rose (`/assets/products/rosalie-dress`, Occasion Dresses)
 
 English
 
@@ -447,7 +447,7 @@ Meta EN: A dusty-rose pleated chiffon dress with flutter sleeves and a defined w
 Title AR: فستان روزالي باللون الوردي الباهت | فستان شيفون | لا إيدل
 Meta AR: فستان شيفون وردي باهت بطيّات رقيقة وأكمام مرفرفة وخصر محدّد، للأعراس النهارية وحفلات التخرّج وصباح العيد في الدوحة. [السعر] ر.ق.
 
-#### 5. The Sofia Dress — Sand Beige (`/products/sofia-dress`, Everyday Elegance)
+#### 5. The Sofia Dress — Sand Beige (`/assets/products/sofia-dress`, Everyday Elegance)
 
 English
 

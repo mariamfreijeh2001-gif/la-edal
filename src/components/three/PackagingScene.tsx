@@ -17,7 +17,7 @@ import { Environment, Lightformer, ContactShadows, RoundedBox } from "@react-thr
 import { Suspense, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 
-import { BRAND } from "@/lib/constants";
+import { BRAND } from "@/constants/index";
 const { green: GREEN, greenDeep: GREEN_DEEP, bordeaux: BORDEAUX, gold: GOLD } = BRAND;
 
 /* scene units: 1 unit = 100 mm */
@@ -49,7 +49,7 @@ function GoldFrame({ w, d, inset, line, y }: { w: number; d: number; inset: numb
 }
 
 function WaxSeal({ position, rotation = [0, 0, 0] as [number, number, number], scale = 1 }: { position: [number, number, number]; rotation?: [number, number, number]; scale?: number }) {
-  const mono = useSvgTexture("/brand/monogram-green.svg");
+  const mono = useSvgTexture("/assets/brand/monogram-green.svg");
   const shape = useMemo(() => {
     // slightly irregular wax edge
     const s = new THREE.Shape();
@@ -77,11 +77,11 @@ function WaxSeal({ position, rotation = [0, 0, 0] as [number, number, number], s
 }
 
 function Box({ progress }: { progress: MutableRefObject<number> }) {
-  const wordmark = useSvgTexture("/brand/wordmark-gold.svg");
-  const tissue = useSvgTexture("/brand/tissue-texture.svg");
+  const wordmark = useSvgTexture("/assets/brand/wordmark-gold.svg");
+  const tissue = useSvgTexture("/assets/brand/tissue-texture.svg");
   tissue.wrapS = tissue.wrapT = THREE.RepeatWrapping;
   tissue.repeat.set(5.5, 4.2);
-  const monogramGold = useSvgTexture("/brand/monogram-gold.svg");
+  const monogramGold = useSvgTexture("/assets/brand/monogram-gold.svg");
 
   const group = useRef<THREE.Group>(null);
   const lid = useRef<THREE.Group>(null);

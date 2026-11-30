@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/admin-session";
-import { getProvider } from "@/lib/data/provider";
-import { AdminShell } from "@/components/admin/AdminShell";
-import { Badge, PageTitle, Table, Td, money, orderTone, when } from "@/components/admin/ui";
-import type { OrderStatus } from "@/lib/types";
+import { requireAdmin } from "@/features/admin/session";
+import { getProvider } from "@/services/data/provider";
+import { AdminShell } from "@/features/admin/components/AdminShell";
+import { Badge, PageTitle, Table, Td, money, orderTone, when } from "@/features/admin/components/primitives";
+import type { OrderStatus } from "@/types/index";
 
 const statuses: Array<OrderStatus | "all"> = ["all", "pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"];
 

@@ -3,14 +3,14 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { getDictionary, isLocale, dirOf, locales } from "@/lib/i18n";
-import { getProvider } from "@/lib/data/provider";
+import { getProvider } from "@/services/data/provider";
 import { I18nProvider } from "@/components/providers/I18nProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { LazyBagDrawer as BagDrawer } from "@/components/layout/LazyBagDrawer";
+import { LazyBagDrawer as BagDrawer } from "@/features/cart/components/LazyBagDrawer";
 import { pageMetadata, SITE_URL } from "@/lib/seo/metadata";
-import { BRAND } from "@/lib/constants";
+import { BRAND } from "@/constants/index";
 import { organisationJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
 import { jsonLdString } from "@/lib/url";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     ...pageMetadata({ locale, path: "/", title: d.meta.homeTitle, description: d.meta.homeDescription, noSuffix: true }),
     applicationName: "LA EDEL",
-    icons: { icon: "/icon.svg" },
+    icons: { icon: "/assets/icons/icon.svg" },
   };
 }
 

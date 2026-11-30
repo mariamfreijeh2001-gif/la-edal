@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/lib/types";
+import type { Locale } from "@/types/index";
 import { formatPrice } from "@/lib/utils";
 
 /** Section heading: eyebrow (or italic accent), display title, optional lede. */

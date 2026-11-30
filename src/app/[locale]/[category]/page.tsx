@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CollectionPage } from "@/components/shop/CollectionPage";
-import { findCategory, activeCategories } from "@/lib/data/categories";
+import { CollectionPage } from "@/features/collections/components/CollectionPage";
+import { findCategory, activeCategories } from "@/services/data/seed/categories";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string; category: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 const heroes: Record<string, string> = {
-  "evening-dresses": "/campaign/campaign-gold.webp",
-  "occasion-dresses": "/campaign/campaign-rose.webp",
-  "everyday-elegance": "/products/isabelle/01.webp",
+  "evening-dresses": "/assets/campaigns/campaign-gold.webp",
+  "occasion-dresses": "/assets/campaigns/campaign-rose.webp",
+  "everyday-elegance": "/assets/products/isabelle/01.webp",
 };
 const seoTitles: Record<string, { en: string; ar: string }> = {
   "evening-dresses": { en: "Evening Dresses in Qatar — Elegant Evening Gowns", ar: "فساتين سهرة في قطر — فساتين سهرة أنيقة" },

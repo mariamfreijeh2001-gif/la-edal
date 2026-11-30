@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark, Monogram } from "@/components/brand/Logo";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 import { getDictionary, href, fmt } from "@/lib/i18n";
-import type { Locale, SiteSettings } from "@/lib/types";
+import type { Locale, SiteSettings } from "@/types/index";
 
 export function Footer({ locale, settings }: { locale: Locale; settings: SiteSettings }) {
   const d = getDictionary(locale);

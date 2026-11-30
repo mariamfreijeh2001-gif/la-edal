@@ -1,5 +1,5 @@
-import type { Locale, Product, SiteSettings } from "@/lib/types";
-import { SITE_URL, ALLOW_INDEXING } from "./metadata";
+import type { Locale, Product, SiteSettings } from "@/types/index";
+import { SITE_URL, ALLOW_INDEXING } from "@/lib/seo/metadata";
 
 export function organisationJsonLd(settings: SiteSettings) {
   const sameAs = [settings.social.instagram, settings.social.tiktok, settings.social.snapchat, settings.social.pinterest].filter(Boolean);

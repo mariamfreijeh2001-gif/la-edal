@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, defaultLocale, isLocale } from "@/lib/i18n/config";
-import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-auth";
+import { ADMIN_COOKIE, verifyAdminToken } from "@/features/admin/auth";
 
 const PUBLIC_FILE = /\.(.*)$/;
 
