@@ -19,11 +19,12 @@ export function PackagingReveal() {
   return (
     <div className="flex flex-col items-center">
       <button
-        type="button" aria-pressed={open} aria-label={dict.home.packagingHint}
+        type="button" aria-pressed={open}
         onClick={() => setOpen((v) => !v)} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
         className="group relative w-full max-w-[520px] focus:outline-none focus-visible:outline-2 focus-visible:outline-gold"
         style={{ perspective: "1600px" }}
       >
+        <span className="sr-only">{dict.home.packagingHint}</span>
         <div className="relative aspect-[45/35] w-full">
           <div className="absolute inset-0 bg-green-deep shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]" />
           <div className="tissue-pattern absolute inset-[6%] overflow-hidden shadow-inner">

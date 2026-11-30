@@ -58,14 +58,15 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           <div className="min-w-0">
             <h3 className="font-display text-[15px] leading-snug text-green">{product.name[locale]}</h3>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone">
-              <span className="flex items-center gap-1.5" role="group" aria-label={dict.common.colour}>
+              <span className="-ms-1 flex items-center" role="group" aria-label={dict.common.colour}>
                 {product.colorways.slice(0, 5).map((c) => (
                   <button
                     key={c.slug} type="button" aria-label={c.name[locale]} aria-pressed={c.slug === colorway.slug}
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPreview(c.slug); }}
-                    className={cn("h-3.5 w-3.5 rounded-full border-2 transition-transform hover:scale-110", c.slug === colorway.slug ? "border-green" : "border-ivory shadow-[0_0_0_1px_var(--color-line)]", !colorwayInStock(product, c.slug) && "opacity-50")}
-                    style={{ backgroundColor: c.hex }}
-                  />
+                    className="flex h-6 w-6 items-center justify-center"
+                  >
+                    <span aria-hidden className={cn("block h-3.5 w-3.5 rounded-full border-2 transition-transform group-hover/swatch:scale-110", c.slug === colorway.slug ? "border-green" : "border-ivory shadow-[0_0_0_1px_var(--color-line)]", !colorwayInStock(product, c.slug) && "opacity-50")} style={{ backgroundColor: c.hex }} />
+                  </button>
                 ))}
               </span>
               <span>{colorway.name[locale]}</span>

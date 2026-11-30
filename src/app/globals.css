@@ -62,7 +62,7 @@
   .entrance { display: none; position: fixed; inset: 0; z-index: var(--z-loader); place-items: center; background: var(--color-ivory); pointer-events: none; animation: entrance-lift 0.7s var(--ease-luxe) 0.9s forwards; }
   html[data-entrance="1"] .entrance { display: grid; }
   .entrance-mark { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; animation: entrance-mark 0.9s var(--ease-luxe) both; }
-  .entrance-rule { display: block; height: 1px; width: 0; background: var(--color-gold); animation: entrance-rule 0.7s var(--ease-luxe) 0.25s forwards; }
+  .entrance-rule { display: block; height: 1px; width: 4rem; background: var(--color-gold); transform: scaleX(0); animation: entrance-rule 0.7s var(--ease-luxe) 0.25s forwards; }
   .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/assets/brand/tissue-tile.svg"); background-size: 96px 96px; }
   .skeleton { @apply bg-[linear-gradient(90deg,#efe9df_25%,#f7f3ec_50%,#efe9df_75%)] bg-[length:200%_100%] animate-shimmer; }
   /* Scroll reveals (IntersectionObserver adds .is-visible) */

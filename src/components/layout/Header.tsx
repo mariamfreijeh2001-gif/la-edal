@@ -70,7 +70,7 @@ export function Header({ categories }: { categories: Category[] }) {
     <>
       <header
         className={cn(
-          "sticky top-0 z-header border-b border-line/80 bg-ivory/95 backdrop-blur transition-[padding,box-shadow] duration-500",
+          "sticky top-0 z-header border-b border-line/80 bg-ivory/95 md:backdrop-blur transition-[padding,box-shadow] duration-500",
           scrolled ? "shadow-drawer" : "",
         )}
       >
@@ -108,7 +108,7 @@ export function Header({ categories }: { categories: Category[] }) {
 
           {/* Right: utilities */}
           <div className="flex items-center justify-end gap-0.5 sm:gap-1">
-            <Link href={switchHref} hrefLang={otherLocale(locale)} aria-label={dict.nav.languageLabel} className={cn("hidden h-10 items-center px-2 text-[12px] text-green transition-colors hover:text-bordeaux sm:inline-flex", locale === "en" ? "font-arabic text-[15px]" : "font-body uppercase tracking-[0.18em]")}>
+            <Link href={switchHref} hrefLang={otherLocale(locale)} aria-label={dict.nav.languageLabel} className={cn("hidden h-10 items-center px-2 text-[12px] text-green transition-colors hover:text-bordeaux sm:inline-flex", locale === "en" ? "font-[system-ui] text-[15px]" : "font-body uppercase tracking-[0.18em]")}>
               {dict.nav.language}
             </Link>
             <span className="caps-sm hidden h-10 items-center px-2 font-body text-stone md:inline-flex" aria-label={dict.nav.currency}>{dict.nav.currency}</span>

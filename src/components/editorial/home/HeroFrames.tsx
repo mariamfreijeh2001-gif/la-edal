@@ -4,6 +4,7 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { cn } from "@/lib/utils";
 
 type Frame = { srcSet: string; src: string; label: string; portraitSrcSet?: string };
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const ROMAN = ["I", "II", "III", "IV", "V"];
 
 /**
@@ -28,6 +29,8 @@ export function HeroFrames({ frames }: { frames: Frame[] }) {
         {frames.map((f, i) => (
           <picture key={f.src} className={cn(i === active && "is-active")}>
             {i === 0 && f.portraitSrcSet && <source media="(max-width: 767px)" srcSet={f.portraitSrcSet} sizes="100vw" />}
+            {/* The cross-fade is desktop-only, so phones never download the secondary views. */}
+            {i > 0 && <source media="(max-width: 767px)" srcSet={BLANK} />}
             <img src={f.src} srcSet={f.srcSet} sizes="100vw" alt="" decoding="async" fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} />
           </picture>
         ))}
@@ -37,7 +40,7 @@ export function HeroFrames({ frames }: { frames: Frame[] }) {
         <div className="absolute bottom-8 end-8 z-10 hidden items-center gap-5 md:flex" role="group" aria-label={dict.home.heroViews}>
           {frames.map((f, i) => (
             <button
-              key={f.src} type="button" aria-pressed={i === active} aria-label={f.label}
+              key={f.src} type="button" aria-pressed={i === active} aria-label={`${ROMAN[i]} · ${f.label}`}
               onClick={() => { setActive(i); setManual(true); }}
               className={cn("numeral text-lg transition-colors", i === active ? "text-gold" : "text-ivory/50 hover:text-ivory")}
             >

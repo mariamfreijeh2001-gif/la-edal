@@ -33,7 +33,12 @@ export function CollectionRing({ products }: { products: Product[] }) {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, last = performance.now(), lastActive = -1;
+    let raf = 0, last = performance.now(), lastActive = -1, visible = false;
+    const fronts: boolean[] = [];
+    // The ring is the only continuous animation on the page, so it runs
+    // only while on screen, touches the DOM once per card per frame
+    // (compositor-friendly opacity; no filter), and writes the
+    // accessibility attributes only when a card crosses the front.
     const paint = () => {
       const s = state.current;
       if (ringRef.current) ringRef.current.style.transform = `translate(-50%, -50%) rotateX(-6deg) rotateY(${s.angle}deg)`;
@@ -41,13 +46,14 @@ export function CollectionRing({ products }: { products: Product[] }) {
         if (!el) return;
         const rel = (((i * step + s.angle) % 360) + 360) % 360;
         const depth = Math.cos((rel * Math.PI) / 180);
-        const k = (depth + 1) / 2;
-        el.style.opacity = String(0.35 + 0.65 * k);
-        el.style.filter = `brightness(${0.55 + 0.45 * k})`;
+        el.style.opacity = (0.3 + 0.7 * ((depth + 1) / 2)).toFixed(3);
         const front = depth > 0.75;
-        el.style.pointerEvents = front ? "auto" : "none";
-        el.tabIndex = front ? 0 : -1;
-        el.setAttribute("aria-hidden", front ? "false" : "true");
+        if (fronts[i] !== front) {
+          fronts[i] = front;
+          el.style.pointerEvents = front ? "auto" : "none";
+          el.tabIndex = front ? 0 : -1;
+          el.setAttribute("aria-hidden", front ? "false" : "true");
+        }
       });
       const idx = ((Math.round(-s.angle / step) % n) + n) % n;
       if (idx !== lastActive) { lastActive = idx; setActive(idx); }
@@ -57,11 +63,17 @@ export function CollectionRing({ products }: { products: Product[] }) {
       if (!s.paused && !s.drag && !reduce) s.angle -= ((now - last) / 1000) * 6;
       last = now;
       paint();
-      raf = requestAnimationFrame(tick);
+      raf = visible ? requestAnimationFrame(tick) : 0;
     };
     paint();
-    if (!reduce) raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const el = ringRef.current?.parentElement;
+    const io = new IntersectionObserver(([e]) => {
+      visible = Boolean(e?.isIntersecting);
+      if (visible && !raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }, { rootMargin: "100px 0px" });
+    if (el) io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [n, step]);
 
   const onDown = (e: React.PointerEvent) => { state.current.drag = { x: e.clientX, a: state.current.angle }; (e.currentTarget as Element).setPointerCapture?.(e.pointerId); };
@@ -88,7 +100,7 @@ export function CollectionRing({ products }: { products: Product[] }) {
             <Link
               key={p.id} href={href(locale, `/products/${p.slug}`)} draggable={false}
               ref={(el) => { cardRefs.current[i] = el; }}
-              className="absolute block overflow-hidden border border-gold/40 bg-green shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]"
+              className="absolute block overflow-hidden border border-gold/40 bg-green shadow-stage will-change-[transform,opacity]"
               style={{ width: w, height: h, marginLeft: -w / 2, marginTop: -h / 2, transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}
               aria-label={p.name[locale]}
             >

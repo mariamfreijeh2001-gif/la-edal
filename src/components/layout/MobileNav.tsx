@@ -25,7 +25,7 @@ export function MobileNav({ open, onClose, categories, switchHref }: { open: boo
   return (
     <Drawer open={open} onClose={onClose} side="start" label={dict.nav.menu} closeLabel={dict.nav.close} widthClass="w-[86vw] max-w-sm"
       title={<Wordmark className="h-3.5 w-auto text-green" />}
-      footer={<Link href={switchHref} hrefLang={otherLocale(locale)} onClick={onClose} className={locale === "en" ? "font-arabic text-lg text-green" : "nav-link"}>{dict.nav.language}</Link>}
+      footer={<Link href={switchHref} hrefLang={otherLocale(locale)} onClick={onClose} className={locale === "en" ? "font-[system-ui] text-lg text-green" : "nav-link"}>{dict.nav.language}</Link>}
     >
       <nav>
         <p className="eyebrow mb-4">{dict.nav.dresses}</p>
