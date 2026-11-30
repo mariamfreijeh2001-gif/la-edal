@@ -1,0 +1,119 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   LA EDEL design tokens — the single source of truth for colour, type,
+   spacing, radius, shadow, z-index and motion. Tailwind v4 reads this
+   @theme block, so every token is also a utility (bg-green, text-gold-ink,
+   font-display, duration-luxe, z-drawer, …). Do not hardcode values in
+   components; add a token here instead.
+   Source: LA EDEL Packaging System v1.0 (colour p.10, typography p.11).
+   ───────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand colours (70 % green · 20 % Bordeaux · 10 % gold) */
+  --color-green: #1f3f34;        /* Edel Green — Pantone 5535 C */
+  --color-green-deep: #16302a;
+  --color-green-soft: #2a5245;
+  --color-green-mist: #e9eeeb;
+  --color-bordeaux: #6b2131;     /* Bordeaux — Pantone 7421 C */
+  --color-bordeaux-deep: #521826;
+  --color-bordeaux-soft: #8a3a4b;
+  --color-gold: #c2a062;         /* Gold — digital fallback for hot foil */
+  --color-gold-soft: #d9c293;
+  --color-gold-deep: #a98849;
+  --color-gold-ink: #7f6230;     /* gold for small text on light surfaces (≥ 4.5:1) */
+
+  /* Neutral canvas (digital-only additions; the brand document stays three-colour) */
+  --color-ivory: #f7f3ec;
+  --color-ivory-deep: #efe9df;
+  --color-ivory-dark: #e5ddcf;
+  --color-marble: #f4efe6;
+  --color-travertine: #e9e1d3;
+  --color-ink: #1e1e1c;
+  --color-stone: #655f57;        /* secondary text, ≥ 5:1 on ivory */
+  --color-line: #ddd5c6;
+
+  /* Semantic */
+  --color-success: #2f6b4f;
+  --color-warning: #a98849;
+  --color-danger: #8a2b3a;
+  --color-info: #2a5245;
+
+  /* Typography */
+  --font-display: var(--font-castoro), "Castoro Titling", Georgia, serif;
+  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", serif;
+  --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+
+  --text-2xs: 0.625rem;   /* 10px — hairline labels */
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  --text-8xl: 5.25rem;
+
+  --tracking-brand: 0.3em;      /* wordmark spacing (+300) */
+  --tracking-eyebrow: 0.22em;
+  --tracking-nav: 0.2em;
+  --tracking-label: 0.18em;
+
+  --leading-display: 1.1;
+  --leading-arabic: 1.85;
+
+  /* Layout */
+  --container-edel: 1440px;
+  --breakpoint-xs: 390px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Spacing scale additions (rem) */
+  --spacing-gutter: 1.25rem;
+  --spacing-section: 5rem;
+  --spacing-section-lg: 7rem;
+
+  /* Borders and radius: the brand is rectilinear; arches are the only curve */
+  --radius-none: 0;
+  --radius-hairline: 1px;
+  --radius-pill: 999px;
+
+  /* Shadows: soft, green-tinted, never heavy */
+  --shadow-card: 0 30px 60px -30px rgb(31 63 52 / 0.45);
+  --shadow-drawer: 0 20px 40px -20px rgb(31 63 52 / 0.35);
+  --shadow-stage: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+
+  /* Z-index */
+  --z-header: 40;
+  --z-drawer: 50;
+  --z-modal: 50;
+  --z-lightbox: 60;
+  --z-loader: 100;
+
+  /* Motion */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 200ms;
+  --duration-base: 500ms;
+  --duration-slow: 900ms;
+  --duration-cinematic: 1400ms;
+
+  --animate-fade-up: fade-up 0.9s var(--ease-luxe) both;
+  --animate-page-enter: fade-up 0.6s var(--ease-luxe) backwards;
+  --animate-fade-in: fade-in 0.5s ease both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-hero-zoom: hero-zoom 2.4s var(--ease-luxe) both;
+  --animate-breathe: breathe 2.2s ease-in-out infinite;
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+  @keyframes hero-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @keyframes breathe { 0%, 100% { opacity: 0.35; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1); } }
+}

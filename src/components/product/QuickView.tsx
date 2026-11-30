@@ -1,17 +1,19 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { CloseIcon } from "@/components/icons";
+import { useCallback, useEffect, useState } from "react";
+import { Dialog } from "@/components/ui/Dialog";
+import { Button } from "@/components/ui/Button";
+import { Price } from "@/components/ui/Typography";
+import { useToast } from "@/components/ui/Toast";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
+import { fmt } from "@/lib/i18n";
 import { useQuickView } from "@/lib/store/quick-view";
-import { formatPrice } from "@/lib/utils";
-import type { Size } from "@/lib/types";
+import { getColorway, stockFor } from "@/lib/catalogue";
+import type { Product, Size } from "@/lib/types";
 import { SizeSelector } from "./SizeSelector";
 import { ColorSelector } from "./ColorSelector";
-import { getColorway, stockFor } from "@/lib/catalogue";
 import { WishlistButton } from "./WishlistButton";
 import { useAddToBag } from "./useAddToBag";
 
@@ -19,67 +21,59 @@ export function QuickView() {
   const { locale, dict } = useI18n();
   const { product, close } = useQuickView();
   const addToBag = useAddToBag();
+  const toast = useToast((s) => s.push);
   const [size, setSize] = useState<Size | null>(null);
-  const [color, setColor] = useState<string>("");
+  const [color, setColor] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // keep the last product while the dialog animates closed
+  const [shown, setShown] = useState<Product | null>(null);
+  useEffect(() => { if (product) { setShown(product); setSize(null); setError(null); setColor(product.colorways[0]?.slug ?? ""); } }, [product]);
+  const onClose = useCallback(() => close(), [close]);
 
-  useEffect(() => { setSize(null); setError(null); setColor(product?.colorways[0]?.slug ?? ""); document.body.style.overflow = product ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [product]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [close]);
-
+  const p = shown;
+  const colorway = p ? getColorway(p, color) : null;
   const submit = () => {
-    if (!product) return;
+    if (!p) return;
     if (!size) { setError(dict.product.selectSize); return; }
-    if (addToBag(product, color || product.colorways[0].slug, size)) close();
+    if (addToBag(p, color || p.colorways[0].slug, size)) { toast(fmt(dict.common.addedToBag, { name: p.name[locale] })); close(); }
   };
 
   return (
-    <AnimatePresence>
-      {product && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <button aria-label={dict.nav.close} className="absolute inset-0 bg-green-deep/60 backdrop-blur-[2px]" onClick={close} />
-          <motion.div
-            role="dialog" aria-modal="true" aria-label={product.name[locale]}
-            initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="gold-frame relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-ivory sm:grid-cols-2"
-          >
-            <button type="button" aria-label={dict.nav.close} onClick={close} className="absolute end-3 top-3 z-10 rounded-full bg-ivory/80 p-2 text-green"><CloseIcon className="h-5 w-5" /></button>
-            <div className="relative aspect-[3/4] max-h-[45vh] bg-ivory-deep sm:max-h-none">
-              <Image key={color} src={getColorway(product, color).images[0]?.url ?? ""} alt={getColorway(product, color).images[0]?.alt[locale] ?? ""} fill sizes="(max-width: 640px) 100vw, 448px" className="animate-fade-in object-cover" />
-            </div>
-            <div className="flex flex-col p-6 sm:p-10">
-              <p className="eyebrow">{dict.common.quickView}</p>
-              <h2 className="mt-2 font-display text-2xl text-green">{product.name[locale]}</h2>
-              <p className="mt-1 text-sm text-stone">{getColorway(product, color).name[locale]}</p>
-              <p className="mt-3 font-latin text-lg text-green">{formatPrice(product.price, locale)}</p>
-              <p className="mt-5 text-sm leading-relaxed text-stone">{product.description[locale]}</p>
-              {product.colorways.length > 1 && (
-                <div className="mt-6">
-                  <span className="field-label">{dict.common.colour}</span>
-                  <ColorSelector compact product={product} value={color || product.colorways[0].slug} size={size} onChange={(slug) => { setColor(slug); if (size && stockFor(product, slug, size) <= 0) { setSize(null); setError(dict.product.notInSizeHint.replace("{size}", size)); } else setError(null); }} />
-                </div>
-              )}
+    <Dialog open={Boolean(product)} onClose={onClose} label={p?.name[locale] ?? dict.common.quickView} closeLabel={dict.nav.close} className="grid max-h-[92vh] grid-cols-1 overflow-y-auto sm:grid-cols-2">
+      {p && colorway && (
+        <>
+          <div className="relative aspect-[3/4] max-h-[45vh] bg-ivory-deep sm:max-h-none">
+            <Image key={colorway.slug} src={colorway.images[0]?.url ?? ""} alt={colorway.images[0]?.alt[locale] ?? ""} fill sizes="(max-width: 640px) 100vw, 448px" className="animate-fade-in object-cover" />
+          </div>
+          <div className="flex flex-col p-6 sm:p-10">
+            <p className="eyebrow">{dict.common.quickView}</p>
+            <h2 className="mt-2 font-display text-2xl text-green">{p.name[locale]}</h2>
+            <p className="mt-1 text-sm text-stone">{colorway.name[locale]}</p>
+            <Price amount={p.price} locale={locale} className="mt-3 text-lg text-green" />
+            <p className="mt-5 text-sm leading-relaxed text-stone">{p.description[locale]}</p>
+            {p.colorways.length > 1 && (
               <div className="mt-6">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="field-label mb-0">{dict.common.size}</span>
-                  <Link href={href(locale, "/size-guide")} onClick={close} className="text-xs text-stone underline underline-offset-4 hover:text-bordeaux">{dict.product.sizeGuide}</Link>
-                </div>
-                <SizeSelector product={product} colorSlug={color || product.colorways[0].slug} value={size} onChange={(s) => { setSize(s); setError(null); }} error={error} />
+                <span className="field-label">{dict.common.colour}</span>
+                <ColorSelector compact product={p} value={color || p.colorways[0].slug} size={size} onChange={(slug) => { setColor(slug); if (size && stockFor(p, slug, size) <= 0) { setSize(null); setError(dict.product.notInSizeHint.replace("{size}", size)); } else setError(null); }} />
               </div>
-              <div className="mt-auto flex flex-col gap-3 pt-8">
-                <button type="button" onClick={submit} className="btn-primary w-full">{dict.common.addToBag}</button>
-                <div className="flex items-center justify-between">
-                  <Link href={href(locale, `/products/${product.slug}`)} onClick={close} className="link-underline text-xs uppercase tracking-[0.18em] text-green [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-sm">{dict.common.learnMore}</Link>
-                  <WishlistButton productId={product.id} labelled />
-                </div>
+            )}
+            <div className="mt-6">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="field-label mb-0">{dict.common.size}</span>
+                <Link href={href(locale, "/size-guide")} onClick={close} className="text-xs text-stone underline underline-offset-4 hover:text-bordeaux">{dict.product.sizeGuide}</Link>
+              </div>
+              <SizeSelector product={p} colorSlug={color || p.colorways[0].slug} value={size} onChange={(s) => { setSize(s); setError(null); }} error={error} />
+            </div>
+            <div className="mt-auto flex flex-col gap-3 pt-8">
+              <Button onClick={submit} full>{dict.common.addToBag}</Button>
+              <div className="flex items-center justify-between">
+                <Link href={href(locale, `/products/${p.slug}`)} onClick={close} className="link-underline caps-sm text-green">{dict.common.learnMore}</Link>
+                <WishlistButton productId={p.id} labelled />
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </>
       )}
-    </AnimatePresence>
+    </Dialog>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { CartLine, Size } from "@/lib/types";
+import type { CartLine } from "@/lib/types";
 
 export interface BagLine extends CartLine {
   name: { en: string; ar: string };
@@ -64,4 +64,3 @@ export const useCart = create<CartState>()(
 
 export const selectCount = (s: CartState) => s.lines.reduce((n, l) => n + l.quantity, 0);
 export const selectSubtotal = (s: CartState) => s.lines.reduce((n, l) => n + l.quantity * l.price, 0);
-export const sizeLabel = (size: Size) => size;

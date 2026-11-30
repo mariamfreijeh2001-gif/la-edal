@@ -11,6 +11,7 @@ import { defaultContent, defaultSettings } from "./settings";
 import { buildOrderItems, computeTotals, generateOrderNumber } from "./order-utils";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters } from "./provider";
 import { generateId } from "@/lib/utils";
+import { logger } from "@/lib/logger";
 
 interface StoreShape {
   version: 1;
@@ -53,7 +54,7 @@ function load(): StoreShape {
     }
   } catch (err) {
     if (memory) return memory;
-    console.warn("[la-edel] Could not read demo store, starting fresh:", err);
+    logger.warn("store.read_failed", { message: String(err) });
   }
   if (!memory) memory = emptyStore();
   return memory;
@@ -70,7 +71,7 @@ function save() {
   } catch (err) {
     // Read-only filesystems (e.g. serverless): keep data in memory for the process lifetime.
     persistable = false;
-    console.warn("[la-edel] Demo store is in-memory only:", (err as Error).message);
+    logger.warn("store.in_memory_only", { message: (err as Error).message });
   }
 }
 
@@ -190,9 +191,11 @@ export function createDemoProvider(): DataProvider {
       if (!payment) return { ok: false, code: "PAYMENT" };
 
       const now = new Date().toISOString();
+      let number = generateOrderNumber();
+      while (store.orders.some((o) => o.number === number)) number = generateOrderNumber();
       const order: Order = {
         id: generateId("ord_"),
-        number: generateOrderNumber(),
+        number,
         status: "pending",
         paymentStatus: payment.live ? "unpaid" : "test",
         paymentMethod: input.paymentMethod,
@@ -221,6 +224,7 @@ export function createDemoProvider(): DataProvider {
       }
       store.orders.unshift(order);
       save();
+      logger.info("order.created", { number: order.number, items: order.items.length, total: order.total, provider: "demo" });
       return { ok: true, order };
     },
     async getOrderByNumber(number, email) {

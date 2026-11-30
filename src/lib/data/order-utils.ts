@@ -1,4 +1,4 @@
-import type { CartLine, Locale, Order, OrderItem, Product, SiteSettings } from "@/lib/types";
+import type { CartLine, OrderItem, Product, SiteSettings } from "@/lib/types";
 
 export function generateOrderNumber() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -59,8 +59,4 @@ export function computeTotals(items: OrderItem[], settings: SiteSettings, shippi
   const threshold = settings.freeShippingThreshold;
   const shippingFee = threshold !== null && subtotal >= threshold ? 0 : method.fee;
   return { subtotal, shippingFee, total: subtotal + shippingFee, method };
-}
-
-export function orderLocaleName(order: Order, locale: Locale) {
-  return order.shippingMethodName[locale] || order.shippingMethodName.en;
 }

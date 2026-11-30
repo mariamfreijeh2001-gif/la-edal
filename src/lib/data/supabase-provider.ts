@@ -9,6 +9,7 @@ import { defaultContent, defaultSettings } from "./settings";
 import { buildOrderItems, computeTotals, generateOrderNumber } from "./order-utils";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters } from "./provider";
 import { generateId } from "@/lib/utils";
+import { logger } from "@/lib/logger";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Row = Record<string, any>;
@@ -81,6 +82,18 @@ function toOrder(row: Row): Order {
 
 const PRODUCT_SELECT = "*, categories(slug), product_variants(*), product_images(*)";
 
+/** Unwraps a PostgREST response, logging and throwing on error so callers never render stale or empty data silently. */
+function must<T>(res: { data: T; error: { message: string; code?: string } | null }, op: string): T {
+  if (res.error) {
+    logger.error(`supabase.${op}`, res.error, { code: res.error.code });
+    throw new Error(`Database error during ${op}`);
+  }
+  return res.data;
+}
+
+/** PostgREST filter values must not contain reserved characters. */
+const sanitiseSearch = (q: string) => q.replace(/[,.()"'\\%]/g, " ").trim().slice(0, 60);
+
 export function createSupabaseProvider(): DataProvider {
   const db = () => supabaseAdmin();
 
@@ -89,8 +102,7 @@ export function createSupabaseProvider(): DataProvider {
     if (!opts.includeInactive) q = q.eq("status", "active");
     if (opts.newArrivals) q = q.eq("new_arrival", true);
     if (opts.featured) q = q.eq("featured", true);
-    const { data, error } = await q;
-    if (error) throw error;
+    const data = must(await q, "listProducts");
     let list = (data ?? []).map(toProduct);
     if (opts.category) list = list.filter((p) => p.categorySlug === opts.category);
     return list.sort((a, b) => Number(b.featured) - Number(a.featured) || a.createdAt.localeCompare(b.createdAt));
@@ -102,11 +114,11 @@ export function createSupabaseProvider(): DataProvider {
     async getProductBySlug(slug, includeInactive = false) {
       let q = db().from("products").select(PRODUCT_SELECT).eq("slug", slug);
       if (!includeInactive) q = q.eq("status", "active");
-      const { data } = await q.maybeSingle();
+      const data = must(await q.maybeSingle(), "getProductBySlug");
       return data ? toProduct(data) : null;
     },
     async getProductById(id) {
-      const { data } = await db().from("products").select(PRODUCT_SELECT).eq("id", id).maybeSingle();
+      const data = must(await db().from("products").select(PRODUCT_SELECT).eq("id", id).maybeSingle(), "getProductById");
       return data ? toProduct(data) : null;
     },
     async upsertProduct(p) {
@@ -118,32 +130,32 @@ export function createSupabaseProvider(): DataProvider {
         seo_title: p.seo.title, seo_description: p.seo.description,
       });
       if (error) throw error;
-      await db().from("product_variants").delete().eq("product_id", p.id).not("id", "in", `(${p.variants.map((v) => `"${v.id}"`).join(",")})`);
-      await db().from("product_variants").upsert(p.variants.map((v) => ({ id: v.id, product_id: p.id, sku: v.sku, color_slug: v.colorSlug, size: v.size, stock: v.stock })));
-      await db().from("product_images").delete().eq("product_id", p.id);
-      if (p.images.length) await db().from("product_images").insert(p.images.map((i) => ({ id: i.id, product_id: p.id, url: i.url, alt: i.alt, kind: i.kind, sort_order: i.sortOrder })));
+      must(await db().from("product_variants").delete().eq("product_id", p.id).not("id", "in", `(${p.variants.map((v) => `"${v.id}"`).join(",")})`), "upsertProduct.variants.delete");
+      must(await db().from("product_variants").upsert(p.variants.map((v) => ({ id: v.id, product_id: p.id, sku: v.sku, color_slug: v.colorSlug, size: v.size, stock: v.stock }))), "upsertProduct.variants");
+      must(await db().from("product_images").delete().eq("product_id", p.id), "upsertProduct.images.delete");
+      if (p.images.length) must(await db().from("product_images").insert(p.images.map((i) => ({ id: i.id, product_id: p.id, url: i.url, alt: i.alt, kind: i.kind, sort_order: i.sortOrder }))), "upsertProduct.images");
       return (await this.getProductById(p.id))!;
     },
     async setProductStatus(id, status) {
-      await db().from("products").update({ status }).eq("id", id);
+      must(await db().from("products").update({ status }).eq("id", id), "setProductStatus");
     },
     async setVariantStock(_productId, variantId, stock) {
-      await db().from("product_variants").update({ stock: Math.max(0, Math.floor(stock)) }).eq("id", variantId);
+      must(await db().from("product_variants").update({ stock: Math.max(0, Math.floor(stock)) }).eq("id", variantId), "setVariantStock");
     },
 
     async listCategories() {
-      const { data } = await db().from("categories").select("*").eq("is_active", true).order("sort_order");
+      const data = must(await db().from("categories").select("*").eq("is_active", true).order("sort_order"), "listCategories");
       return (data ?? []).map((c: Row): Category => ({ id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image ?? "", sortOrder: c.sort_order, isActive: c.is_active }));
     },
     async listCollections() {
-      const { data } = await db().from("collections").select("*, collection_products(product_id)").eq("is_active", true);
+      const data = must(await db().from("collections").select("*, collection_products(product_id)").eq("is_active", true), "listCollections");
       return (data ?? []).map((c: Row): Collection => ({ id: c.id, slug: c.slug, name: c.name, description: c.description, image: c.image ?? "", productIds: (c.collection_products ?? []).map((x: Row) => x.product_id), isActive: c.is_active }));
     },
 
     async createOrder(input: CreateOrderInput): Promise<CreateOrderResult> {
       const settings = await this.getSettings();
       const ids = Array.from(new Set(input.lines.map((l) => l.productId)));
-      const { data } = await db().from("products").select(PRODUCT_SELECT).in("id", ids);
+      const data = must(await db().from("products").select(PRODUCT_SELECT).in("id", ids), "createOrder.products");
       const products = new Map((data ?? []).map(toProduct).map((p) => [p.id, p]));
       const built = buildOrderItems(input.lines, products);
       if (!built.ok) return built;
@@ -154,54 +166,58 @@ export function createSupabaseProvider(): DataProvider {
 
       const now = new Date().toISOString();
       const id = generateId("ord_");
-      // Reserve stock atomically per variant; roll back on failure.
-      const reserved: Array<{ variantId: string; quantity: number }> = [];
-      for (const item of built.items) {
-        const { data: ok } = await db().rpc("reserve_stock", { p_variant_id: item.variantId, p_quantity: item.quantity, p_order_id: null });
-        if (!ok) {
-          for (const r of reserved) await db().rpc("reserve_stock", { p_variant_id: r.variantId, p_quantity: -r.quantity, p_order_id: null });
-          return { ok: false, code: "STOCK", detail: item.sku };
-        }
-        reserved.push({ variantId: item.variantId, quantity: item.quantity });
-      }
-      const order: Order = {
-        id, number: generateOrderNumber(), status: "pending", paymentStatus: payment.live ? "unpaid" : "test",
+      const base: Omit<Order, "number"> = {
+        id, status: "pending", paymentStatus: payment.live ? "unpaid" : "test",
         paymentMethod: input.paymentMethod, paymentReference: null, customerId: null, email: input.email.trim().toLowerCase(),
         locale: input.locale, shippingAddress: input.shippingAddress, shippingMethodId: totals.method.id,
         shippingMethodName: totals.method.name, items: built.items, subtotal: totals.subtotal, shippingFee: totals.shippingFee,
         total: totals.total, currency: "QAR", isTest: !payment.live, notes: input.notes,
         timeline: [{ at: now, status: "created" }, { at: now, status: "pending" }], createdAt: now, updatedAt: now,
       };
-      const { error } = await db().from("orders").insert({
-        id: order.id, number: order.number, email: order.email, locale: order.locale, status: order.status,
-        payment_status: order.paymentStatus, payment_method: order.paymentMethod, shipping_address: order.shippingAddress,
-        shipping_method_id: order.shippingMethodId, shipping_method_name: order.shippingMethodName, subtotal: order.subtotal,
-        shipping_fee: order.shippingFee, total: order.total, is_test: order.isTest, notes: order.notes ?? null, timeline: order.timeline,
-      });
-      if (error) throw error;
-      await db().from("order_items").insert(order.items.map((i) => ({
-        id: `${order.id}-${i.id}`, order_id: order.id, product_id: i.productId, variant_id: i.variantId, sku: i.sku, slug: i.slug,
-        name: i.name, color_name: i.colorName, size: i.size, quantity: i.quantity, unit_price: i.unitPrice, line_total: i.lineTotal, image: i.image,
-      })));
-      await db().from("payments").insert({ order_id: order.id, provider: payment.provider || payment.type, method: payment.type, status: order.paymentStatus, amount: order.total });
-      return { ok: true, order };
+      // The create_order() function reserves stock and writes order, items and payment atomically.
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const number = generateOrderNumber();
+        const { error } = await db().rpc("create_order", {
+          p_order: {
+            id, number, email: base.email, locale: base.locale, status: base.status, payment_status: base.paymentStatus,
+            payment_method: base.paymentMethod, shipping_address: base.shippingAddress, shipping_method_id: base.shippingMethodId,
+            shipping_method_name: base.shippingMethodName, subtotal: base.subtotal, shipping_fee: base.shippingFee, total: base.total,
+            is_test: base.isTest, notes: base.notes ?? null, timeline: base.timeline,
+          },
+          p_items: base.items.map((i) => ({
+            id: `${id}-${i.id}`, product_id: i.productId, variant_id: i.variantId, sku: i.sku, slug: i.slug, name: i.name,
+            color_name: i.colorName, size: i.size, quantity: i.quantity, unit_price: i.unitPrice, line_total: i.lineTotal, image: i.image,
+          })),
+          p_payment: { provider: payment.provider || payment.type, method: payment.type, status: base.paymentStatus, amount: base.total },
+        });
+        if (!error) {
+          logger.info("order.created", { number, items: base.items.length, total: base.total, provider: "supabase" });
+          return { ok: true, order: { ...base, number } };
+        }
+        if (error.message.includes("OUT_OF_STOCK")) return { ok: false, code: "STOCK", detail: error.message.split(":")[1] };
+        if (error.code === "23505") continue; // order number collision — try another
+        logger.error("supabase.createOrder", error);
+        throw new Error("Database error during createOrder");
+      }
+      throw new Error("Could not allocate an order number");
     },
     async getOrderByNumber(number, email) {
       let q = db().from("orders").select("*, order_items(*)").eq("number", number.trim().toUpperCase());
       if (email) q = q.eq("email", email.trim().toLowerCase());
-      const { data } = await q.maybeSingle();
+      const data = must(await q.maybeSingle(), "getOrderByNumber");
       return data ? toOrder(data) : null;
     },
     async listOrders(filters: OrderFilters = {}) {
       let q = db().from("orders").select("*, order_items(*)").order("created_at", { ascending: false });
       if (filters.status && filters.status !== "all") q = q.eq("status", filters.status);
-      if (filters.query) q = q.or(`number.ilike.%${filters.query}%,email.ilike.%${filters.query}%`);
+      const term = filters.query ? sanitiseSearch(filters.query) : "";
+      if (term) q = q.or(`number.ilike.%${term}%,email.ilike.%${term}%`);
       if (filters.limit) q = q.limit(filters.limit);
-      const { data } = await q;
+      const data = must(await q, "listOrders");
       return (data ?? []).map(toOrder);
     },
     async updateOrder(id, patch) {
-      const { data: existing } = await db().from("orders").select("*, order_items(*)").eq("id", id).maybeSingle();
+      const existing = must(await db().from("orders").select("*, order_items(*)").eq("id", id).maybeSingle(), "updateOrder.read");
       if (!existing) return null;
       const order = toOrder(existing);
       const now = new Date().toISOString();
@@ -216,7 +232,7 @@ export function createSupabaseProvider(): DataProvider {
         update.timeline = [...order.timeline, { at: now, status: "note", note: patch.note }];
       }
       if (patch.paymentStatus) update.payment_status = patch.paymentStatus;
-      const { data } = await db().from("orders").update(update).eq("id", id).select("*, order_items(*)").single();
+      const data = must(await db().from("orders").update(update).eq("id", id).select("*, order_items(*)").single(), "updateOrder.write");
       return data ? toOrder(data) : null;
     },
 
@@ -232,7 +248,7 @@ export function createSupabaseProvider(): DataProvider {
       return Array.from(map.values());
     },
     async getCustomerOrders(email) {
-      const { data } = await db().from("orders").select("*, order_items(*)").eq("email", email.trim().toLowerCase()).order("created_at", { ascending: false });
+      const data = must(await db().from("orders").select("*, order_items(*)").eq("email", email.trim().toLowerCase()).order("created_at", { ascending: false }), "getCustomerOrders");
       return (data ?? []).map(toOrder);
     },
 
@@ -243,7 +259,7 @@ export function createSupabaseProvider(): DataProvider {
       return { ok: true };
     },
     async listSubscribers() {
-      const { data } = await db().from("newsletter_subscribers").select("*").order("created_at", { ascending: false });
+      const data = must(await db().from("newsletter_subscribers").select("*").order("created_at", { ascending: false }), "listSubscribers");
       return (data ?? []).map((s: Row): NewsletterSubscriber => ({ id: s.id, email: s.email, locale: s.locale, consent: s.consent, createdAt: s.created_at }));
     },
 
@@ -255,31 +271,31 @@ export function createSupabaseProvider(): DataProvider {
       return { ...input, id: data.id, status: "new", createdAt: data.created_at };
     },
     async listEnquiries() {
-      const { data } = await db().from("contact_enquiries").select("*").order("created_at", { ascending: false });
+      const data = must(await db().from("contact_enquiries").select("*").order("created_at", { ascending: false }), "listEnquiries");
       return (data ?? []).map((e: Row): ContactEnquiry => ({ id: e.id, fullName: e.full_name, email: e.email, phone: e.phone, subject: e.subject, orderNumber: e.order_number ?? undefined, message: e.message, locale: e.locale, status: e.status, createdAt: e.created_at }));
     },
     async updateEnquiryStatus(id, status) {
-      await db().from("contact_enquiries").update({ status }).eq("id", id);
+      must(await db().from("contact_enquiries").update({ status }).eq("id", id), "updateEnquiryStatus");
     },
 
     async getSettings() {
-      const { data } = await db().from("site_settings").select("data").eq("id", 1).maybeSingle();
+      const data = must(await db().from("site_settings").select("data").eq("id", 1).maybeSingle(), "getSettings");
       return (data?.data as SiteSettings) ?? defaultSettings;
     },
     async updateSettings(patch) {
       const current = await this.getSettings();
       const next: SiteSettings = { ...current, ...patch, updatedAt: new Date().toISOString() };
-      await db().from("site_settings").upsert({ id: 1, data: next });
+      must(await db().from("site_settings").upsert({ id: 1, data: next }), "updateSettings");
       return next;
     },
     async getContent() {
-      const { data } = await db().from("site_content").select("data").eq("id", 1).maybeSingle();
+      const data = must(await db().from("site_content").select("data").eq("id", 1).maybeSingle(), "getContent");
       return (data?.data as SiteContent) ?? defaultContent;
     },
     async updateContent(patch) {
       const current = await this.getContent();
       const next = { ...current, ...patch };
-      await db().from("site_content").upsert({ id: 1, data: next });
+      must(await db().from("site_content").upsert({ id: 1, data: next }), "updateContent");
       return next;
     },
 
@@ -287,7 +303,8 @@ export function createSupabaseProvider(): DataProvider {
       const orders = await this.listOrders();
       const products = await fetchProducts({ includeInactive: false });
       const enquiries = await this.listEnquiries();
-      const { count } = await db().from("newsletter_subscribers").select("*", { count: "exact", head: true });
+      const { count, error } = await db().from("newsletter_subscribers").select("*", { count: "exact", head: true });
+      if (error) logger.warn("supabase.countSubscribers", { message: error.message });
       const live = orders.filter((o) => o.status !== "cancelled" && o.status !== "refunded");
       const statusIs = (s: OrderStatus[]) => orders.filter((o) => s.includes(o.status)).length;
       return {

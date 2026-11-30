@@ -8,7 +8,6 @@ import { TruckIcon, UserIcon, CheckIcon, HeartIcon } from "@/components/icons";
 import { getDictionary, href } from "@/lib/i18n";
 import { formatPrice } from "@/lib/utils";
 import type { Category, Locale, Product } from "@/lib/types";
-import { PackagingReveal } from "./PackagingReveal";
 
 /* ── Signature marquee: a hairline band of brand phrases ──────────────── */
 export function SignatureMarquee({ locale }: { locale: Locale }) {
@@ -227,36 +226,6 @@ export function DetailsReel({ locale }: { locale: Locale }) {
                 </figure>
               ))}
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── Signature packaging ───────────────────────────────────────────────── */
-export function SignaturePackaging({ locale }: { locale: Locale }) {
-  const d = getDictionary(locale);
-  return (
-    <section className="texture-linen bg-green-deep text-ivory">
-      <div className="container-edel py-20 lg:py-28">
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <p className="eyebrow text-gold-soft">{d.home.packagingEyebrow}</p>
-            <h2 className="display-lg mt-5 text-ivory">{d.home.packagingTitle}</h2>
-            <div className="gold-rule mt-7" />
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{d.home.packagingP1}</p>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{d.home.packagingP2}</p>
-            <Link href={href(locale, "/experience")} className="btn-gold mt-10">{d.common.discoverExperience}</Link>
-            <p className="mt-6 text-xs text-ivory/60">{d.home.packagingNote}</p>
-          </Reveal>
-          <Reveal delay={0.15} className="lg:px-6"><PackagingReveal /></Reveal>
-        </div>
-        <div className="mt-20 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">
-          {[["/packaging/collection.webp", "The LA EDEL packaging collection"], ["/packaging/reveal.webp", "The dress box opened: Bordeaux tissue, gold seal and thank-you card"], ["/packaging/paper-details.webp", "Monogram tissue, envelope, thank-you card, hang tag and velvet ribbon"]].map(([src, alt], i) => (
-            <ImageReveal key={src} delay={i * 0.1} className={`relative aspect-[3/2] overflow-hidden ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}>
-              <Image src={src} alt={alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" />
-            </ImageReveal>
           ))}
         </div>
       </div>

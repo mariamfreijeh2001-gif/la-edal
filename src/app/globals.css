@@ -1,65 +1,6 @@
 @import "tailwindcss";
 
-@theme {
-  /* LA EDEL brand palette — from the Packaging System, page 10 */
-  --color-green: #1f3f34;
-  --color-green-deep: #16302a;
-  --color-green-soft: #2a5245;
-  --color-green-mist: #e9eeeb;
-  --color-bordeaux: #6b2131;
-  --color-bordeaux-deep: #521826;
-  --color-bordeaux-soft: #8a3a4b;
-  --color-gold: #c2a062;
-  --color-gold-soft: #d9c293;
-  --color-gold-deep: #a98849;
-  --color-ivory: #f7f3ec;
-  --color-ivory-deep: #efe9df;
-  --color-ivory-dark: #e5ddcf;
-  --color-ink: #1e1e1c;
-  --color-stone: #655f57;
-  --color-gold-ink: #7f6230;
-  --color-line: #ddd5c6;
-
-  --font-display: var(--font-castoro), "Castoro Titling", Georgia, serif;
-  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
-  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", serif;
-  --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --color-travertine: #e9e1d3;
-  --color-marble: #f4efe6;
-
-  --tracking-brand: 0.3em;
-  --tracking-eyebrow: 0.22em;
-
-  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-fade-up: fade-up 0.9s var(--ease-luxe) both;
-  --animate-shimmer: shimmer 2.4s linear infinite;
-  --animate-hero-zoom: hero-zoom 2.4s var(--ease-luxe) both;
-  /* "backwards" so no transform lingers on the page wrapper (keeps position:fixed children viewport-relative) */
-  --animate-page-enter: fade-up 0.6s var(--ease-luxe) backwards;
-  --animate-breathe: breathe 2.2s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.5s ease both;
-
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes shimmer {
-    from { background-position: -200% 0; }
-    to { background-position: 200% 0; }
-  }
-  @keyframes hero-zoom {
-    from { transform: scale(1.06); }
-    to { transform: scale(1); }
-  }
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes breathe {
-    0%, 100% { opacity: 0.35; transform: scale(0.96); }
-    50% { opacity: 1; transform: scale(1); }
-  }
-}
+@import "../styles/tokens.css";
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -182,3 +123,14 @@
 .hero-frames > picture { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease-luxe); }
 .hero-frames > picture.is-active { opacity: 1; }
 .hero-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Typographic utilities shared by the component library ───────────────── */
+@layer components {
+  /* Small capitals labels: tracked in Latin, untracked and slightly larger in Arabic */
+  .caps-xs { @apply text-[10px] uppercase tracking-[0.18em]; }
+  .caps-sm { @apply text-[11px] uppercase tracking-[0.2em]; }
+  .caps-md { @apply text-[12px] uppercase tracking-[0.2em]; }
+  [dir="rtl"] .caps-xs { letter-spacing: 0; font-size: 12px; text-transform: none; }
+  [dir="rtl"] .caps-sm { letter-spacing: 0; font-size: 13px; text-transform: none; }
+  [dir="rtl"] .caps-md { letter-spacing: 0; font-size: 14px; text-transform: none; }
+}

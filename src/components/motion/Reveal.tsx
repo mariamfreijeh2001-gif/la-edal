@@ -21,7 +21,7 @@ function useInView(amount: number) {
 }
 
 /** Editorial fade-up reveal driven by IntersectionObserver and CSS transitions (no animation library). */
-export function Reveal({ children, className, delay = 0, as = "div", amount = 0.15 }: { children: ReactNode; className?: string; delay?: number; as?: Tag; amount?: number; once?: boolean }) {
+export function Reveal({ children, className, delay = 0, as = "div", amount = 0.15 }: { children: ReactNode; className?: string; delay?: number; as?: Tag; amount?: number }) {
   const { ref, shown } = useInView(amount);
   return createElement(as, { ref, className: cn("reveal", shown && "is-visible", className), style: delay ? { transitionDelay: `${delay}s` } : undefined }, children);
 }

@@ -19,13 +19,3 @@ export function Monogram({ className, label = "LA EDEL monogram" }: Props) {
     <span role="img" aria-label={label} className={cn("monogram", className)} />
   );
 }
-
-/** Monogram above the wordmark, as on the closing page of the brand document. */
-export function Lockup({ className }: { className?: string }) {
-  return (
-    <span className={cn("inline-flex flex-col items-center gap-3", className)}>
-      <Monogram className="h-16 w-16" />
-      <Wordmark className="h-4 w-auto" />
-    </span>
-  );
-}

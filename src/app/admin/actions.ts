@@ -8,12 +8,29 @@ import { requireAdmin } from "@/lib/admin-session";
 import { getProvider, isSupabaseConfigured } from "@/lib/data/provider";
 import { SIZES, type Product, type OrderStatus, type PaymentStatus, type SiteSettings, type Size } from "@/lib/types";
 import { slugify } from "@/lib/utils";
+import { safeHttpUrl, safeImageSrc } from "@/lib/url";
+import { logger } from "@/lib/logger";
+import { BRAND } from "@/lib/constants";
 
 export type ActionState = { status: "idle" | "success" | "error"; message?: string };
 
 /* ───────────── Auth ───────────── */
+const attempts = new Map<string, { count: number; until: number }>();
+function throttled(key: string) {
+  const a = attempts.get(key);
+  return a ? a.count >= 5 && Date.now() < a.until : false;
+}
+function recordFailure(key: string) {
+  const a = attempts.get(key) ?? { count: 0, until: 0 };
+  a.count += 1;
+  if (a.count >= 5) a.until = Date.now() + 15 * 60 * 1000;
+  attempts.set(key, a);
+}
+
 export async function adminLogin(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const key = email || "demo";
+  if (throttled(key)) return { status: "error", message: "Too many attempts. Please try again in 15 minutes." };
   const password = String(formData.get("password") ?? "");
   const next = String(formData.get("next") ?? "/admin");
   let session: { sub: string; name: string; mode: "demo" | "supabase" } | null = null;
@@ -23,22 +40,27 @@ export async function adminLogin(_prev: ActionState, formData: FormData): Promis
     const { supabaseAdmin } = await import("@/lib/supabase/admin");
     const sb = await supabaseServer();
     const { data, error } = await sb!.auth.signInWithPassword({ email, password });
-    if (error || !data.user) return { status: "error", message: "Invalid email or password." };
+    if (error || !data.user) { recordFailure(key); return { status: "error", message: "Invalid email or password." }; }
     const { data: profile } = await supabaseAdmin().from("profiles").select("role, full_name").eq("id", data.user.id).maybeSingle();
     if (profile?.role !== "admin") { await sb!.auth.signOut(); return { status: "error", message: "This account does not have administrator access." }; }
     session = { sub: data.user.id, name: profile.full_name || email, mode: "supabase" };
   } else {
     const demo = demoAdminPassword();
     if (!demo) return { status: "error", message: "Admin access is not configured. Set ADMIN_DEMO_PASSWORD or Supabase credentials." };
-    if (password !== demo) return { status: "error", message: "Invalid password." };
+    if (password !== demo) { recordFailure(key); return { status: "error", message: "Invalid password." }; }
     session = { sub: "demo-admin", name: email || "Demo administrator", mode: "demo" };
   }
+  attempts.delete(key);
+  logger.info("admin.login", { mode: session.mode });
   const token = await signAdminToken(session);
   (await cookies()).set(ADMIN_COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 12 });
   redirect(next.startsWith("/admin") ? next : "/admin");
 }
 
 export async function adminLogout() {
+  if (isSupabaseConfigured() && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    try { const { supabaseServer } = await import("@/lib/supabase/server"); await (await supabaseServer())?.auth.signOut(); } catch (err) { logger.warn("admin.logout.supabase", { message: String(err) }); }
+  }
   (await cookies()).delete(ADMIN_COOKIE);
   redirect("/admin/login");
 }
@@ -84,8 +106,8 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
       const nameEn = str(`cw_${i}_name_en`);
       if (!nameEn) return null;
       const slug = slugify(str(`cw_${i}_slug`) || nameEn);
-      const hex = /^#[0-9a-fA-F]{6}$/.test(str(`cw_${i}_hex`)) ? str(`cw_${i}_hex`) : "#1F3F34";
-      const images = str(`cw_${i}_images`).split("\n").map((l) => l.trim()).filter(Boolean)
+      const hex = /^#[0-9a-fA-F]{6}$/.test(str(`cw_${i}_hex`)) ? str(`cw_${i}_hex`) : BRAND.green;
+      const images = str(`cw_${i}_images`).split("\n").map((l) => safeImageSrc(l)).filter(Boolean)
         .map((url, k) => ({ id: `${id}-${slug}-img-${k + 1}`, url, kind: (k === 0 ? "front" : "detail") as "front" | "detail", sortOrder: k + 1, alt: { en: `${d.name_en} in ${nameEn} — view ${k + 1}`, ar: `${d.name_ar} بلون ${str(`cw_${i}_name_ar`) || nameEn} — صورة ${k + 1}` } }));
       return { slug, name: { en: nameEn, ar: str(`cw_${i}_name_ar`) || nameEn }, hex, images, stock: SIZES.map((size) => Math.max(0, Number(formData.get(`cw_${i}_stock_${size}`) ?? 0) || 0)) };
     })
@@ -109,7 +131,12 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
     seo: { title: localized(formData, "seoTitle"), description: localized(formData, "seoDescription") },
     createdAt: existing?.createdAt ?? now, updatedAt: now,
   };
-  await provider.upsertProduct(product);
+  try {
+    await provider.upsertProduct(product);
+  } catch (err) {
+    logger.error("admin.product.failed", err, { id });
+    return { status: "error", message: "The product could not be saved. Please try again." };
+  }
   revalidatePath("/", "layout");
   redirect(`/admin/products/${product.id}?saved=1`);
 }
@@ -122,13 +149,20 @@ export async function setProductStatus(id: string, status: Product["status"]) {
 }
 
 /* ───────────── Orders ───────────── */
+const orderUpdateSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"]),
+  paymentStatus: z.enum(["", "unpaid", "test", "authorised", "paid", "refunded", "failed"]).optional(),
+  note: z.string().trim().max(1000).optional(),
+});
+
 export async function updateOrderStatus(formData: FormData) {
-  await requireAdmin();
-  const id = String(formData.get("id"));
-  const status = String(formData.get("status")) as OrderStatus;
-  const paymentStatus = String(formData.get("paymentStatus") || "") as PaymentStatus | "";
-  const note = String(formData.get("note") ?? "").trim();
-  await (await getProvider()).updateOrder(id, { status, paymentStatus: paymentStatus || undefined, note: note || undefined });
+  const admin = await requireAdmin();
+  const parsed = orderUpdateSchema.safeParse({ id: formData.get("id"), status: formData.get("status"), paymentStatus: formData.get("paymentStatus") ?? "", note: formData.get("note") ?? "" });
+  if (!parsed.success) { logger.warn("admin.order.invalid", { issues: parsed.error.issues.length }); return; }
+  const { id, status, paymentStatus, note } = parsed.data;
+  await (await getProvider()).updateOrder(id, { status: status as OrderStatus, paymentStatus: (paymentStatus || undefined) as PaymentStatus | undefined, note: note || undefined });
+  logger.info("admin.order.updated", { id, status, by: admin.sub });
   revalidatePath(`/admin/orders/${id}`);
   revalidatePath("/admin/orders");
   revalidatePath("/admin");
@@ -137,7 +171,9 @@ export async function updateOrderStatus(formData: FormData) {
 /* ───────────── Enquiries ───────────── */
 export async function setEnquiryStatus(formData: FormData) {
   await requireAdmin();
-  await (await getProvider()).updateEnquiryStatus(String(formData.get("id")), String(formData.get("status")) as "new" | "read" | "replied" | "closed");
+  const parsed = z.object({ id: z.string().min(1), status: z.enum(["new", "read", "replied", "closed"]) }).safeParse({ id: formData.get("id"), status: formData.get("status") });
+  if (!parsed.success) return;
+  await (await getProvider()).updateEnquiryStatus(parsed.data.id, parsed.data.status);
   revalidatePath("/admin/enquiries");
 }
 
@@ -146,10 +182,13 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
   await requireAdmin();
   const provider = await getProvider();
   const current = await provider.getSettings();
-  const num = (k: string) => { const n = Number(formData.get(k)); return Number.isFinite(n) ? n : 0; };
   const str = (k: string) => String(formData.get(k) ?? "").trim();
+  const money = z.coerce.number().min(0).max(100000);
+  const num = (k: string) => { const r = money.safeParse(str(k) || "0"); return r.success ? r.data : 0; };
+  const url = (k: string) => safeHttpUrl(str(k));
+  const threshold = str("freeShippingThreshold") ? money.safeParse(str("freeShippingThreshold")) : null;
   const patch: Partial<SiteSettings> = {
-    freeShippingThreshold: str("freeShippingThreshold") ? num("freeShippingThreshold") : null,
+    freeShippingThreshold: threshold && threshold.success ? threshold.data : null,
     shippingMethods: current.shippingMethods.map((m) => ({
       ...m,
       fee: num(`ship_${m.id}_fee`),
@@ -167,11 +206,16 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
       legalName: str("legalName"), tradeName: str("tradeName") || "LA EDEL", email: str("email"), phone: str("phone"), whatsapp: str("whatsapp"),
       addressLine: str("addressLine"), city: str("city") || "Doha", country: str("country") || "Qatar", crNumber: str("crNumber"), vatNumber: str("vatNumber"),
     },
-    social: { instagram: str("instagram"), tiktok: str("tiktok"), snapchat: str("snapchat"), pinterest: str("pinterest") },
-    seo: { allowIndexing: formData.get("allowIndexing") === "on", siteUrl: str("siteUrl") || current.seo.siteUrl },
+    social: { instagram: url("instagram"), tiktok: url("tiktok"), snapchat: url("snapchat"), pinterest: url("pinterest") },
+    seo: { allowIndexing: formData.get("allowIndexing") === "on", siteUrl: url("siteUrl") || current.seo.siteUrl },
     announcement: { en: str("announcement_en"), ar: str("announcement_ar") },
   };
-  await provider.updateSettings(patch);
+  try {
+    await provider.updateSettings(patch);
+  } catch (err) {
+    logger.error("admin.settings.failed", err);
+    return { status: "error", message: "Settings could not be saved. Please try again." };
+  }
   revalidatePath("/", "layout");
   return { status: "success", message: "Settings saved." };
 }
@@ -189,9 +233,9 @@ export async function saveContent(_prev: ActionState, formData: FormData): Promi
     title: { en: str("hero_title_en"), ar: str("hero_title_ar") },
     body: { en: str("hero_body_en"), ar: str("hero_body_ar") },
     ctaLabel: { en: str("hero_cta_en"), ar: str("hero_cta_ar") },
-    ctaHref: str("hero_href") || "/shop",
-    image: str("hero_image") || banner.image,
-    imagePortrait: str("hero_image_portrait") || banner.imagePortrait,
+    ctaHref: /^\/[a-z0-9\-\/?=&,]*$/i.test(str("hero_href")) ? str("hero_href") : "/shop",
+    image: safeImageSrc(str("hero_image")) || banner.image,
+    imagePortrait: safeImageSrc(str("hero_image_portrait")) || banner.imagePortrait,
   }, ...current.banners.slice(1)] : current.banners;
   const policies = { ...current.policies };
   for (const k of ["shipping", "returns", "privacy", "terms"] as const) {
@@ -203,7 +247,12 @@ export async function saveContent(_prev: ActionState, formData: FormData): Promi
       updatedAt: new Date().toISOString(),
     };
   }
-  await provider.updateContent({ banners, policies });
+  try {
+    await provider.updateContent({ banners, policies });
+  } catch (err) {
+    logger.error("admin.content.failed", err);
+    return { status: "error", message: "Content could not be saved. Please try again." };
+  }
   revalidatePath("/", "layout");
   return { status: "success", message: "Content saved." };
 }

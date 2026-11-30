@@ -5,9 +5,10 @@ import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Hero } from "@/components/home/Hero";
 import { Newsletter } from "@/components/home/Newsletter";
-import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee, SignaturePackaging } from "@/components/home/HomeSections";
+import { BrandIntro, Campaign, DetailsReel, DressForTheMoment, NewArrivals, Philosophy, Services, ShopByCollection, SignatureMarquee } from "@/components/home/HomeSections";
 import { LazyQuickView as QuickView } from "@/components/product/LazyQuickView";
 import { CollectionRing } from "@/components/home/CollectionRing";
+import { PackagingExperience } from "@/components/three/PackagingExperience";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -41,7 +42,7 @@ export default async function HomePage({ params }: Params) {
       <NewArrivals locale={locale} products={newArrivals.slice(0, 5)} />
       <Campaign locale={locale} />
       <DetailsReel locale={locale} />
-      <SignaturePackaging locale={locale} />
+      <PackagingExperience />
       <Services locale={locale} />
       <Philosophy locale={locale} />
       <Newsletter />

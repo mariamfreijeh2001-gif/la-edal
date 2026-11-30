@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { MinusIcon, PlusIcon } from "@/components/icons";
+import { QuantityStepper } from "@/components/ui/QuantityStepper";
+import { EmptyState } from "@/components/ui/States";
+import { Button } from "@/components/ui/Button";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n";
 import { useCart, selectCount, selectSubtotal } from "@/lib/store/cart";
 import { formatPrice } from "@/lib/utils";
-import { Monogram } from "@/components/brand/Logo";
 
 export function BagPage() {
   const { locale, dict } = useI18n();
@@ -19,12 +20,7 @@ export function BagPage() {
 
   if (lines.length === 0) {
     return (
-      <section className="container-edel flex flex-col items-center py-24 text-center lg:py-32">
-        <Monogram className="h-14 w-14 text-gold" />
-        <h1 className="display-md mt-8 text-green">{dict.bag.empty}</h1>
-        <p className="lede mt-4 max-w-md">{dict.bag.emptyHint}</p>
-        <Link href={href(locale, "/shop")} className="btn-primary mt-10">{dict.common.discoverCollection}</Link>
-      </section>
+      <section className="container-edel"><EmptyState title={dict.bag.empty} hint={dict.bag.emptyHint} action={<Button href={href(locale, "/shop")}>{dict.common.discoverCollection}</Button>} /></section>
     );
   }
 
@@ -52,11 +48,7 @@ export function BagPage() {
                   <p className="font-latin text-base text-green">{formatPrice(l.price * l.quantity, locale)}</p>
                 </div>
                 <div className="mt-auto flex items-center justify-between pt-4">
-                  <div className="inline-flex items-center border border-line">
-                    <button type="button" aria-label="−" className="p-2.5 text-green hover:text-bordeaux" onClick={() => setQuantity(l.variantId, l.quantity - 1)}><MinusIcon className="h-3.5 w-3.5" /></button>
-                    <span className="w-9 text-center font-latin text-sm">{l.quantity}</span>
-                    <button type="button" aria-label="+" disabled={l.quantity >= l.maxQty} className="p-2.5 text-green hover:text-bordeaux disabled:opacity-40" onClick={() => setQuantity(l.variantId, l.quantity + 1)}><PlusIcon className="h-3.5 w-3.5" /></button>
-                  </div>
+                  <QuantityStepper size="sm" value={l.quantity} max={l.maxQty} onChange={(v) => setQuantity(l.variantId, v)} decreaseLabel={dict.common.decrease} increaseLabel={dict.common.increase} />
                   <button type="button" onClick={() => remove(l.variantId)} className="text-[11px] uppercase tracking-[0.15em] text-stone underline-offset-4 hover:text-bordeaux hover:underline [dir=rtl]_&:tracking-normal [dir=rtl]_&:text-xs">{dict.common.remove}</button>
                 </div>
               </div>

@@ -1,32 +1,47 @@
-import { Castoro_Titling, Jost, Amiri, Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 
-export const castoro = Castoro_Titling({
+/**
+ * Brand typefaces, self-hosted (SIL Open Font License) so builds never depend
+ * on Google's servers. Files live in src/styles/fonts.
+ *   Castoro Titling — wordmark, monogram, titles
+ *   Jost — body, navigation, prices, interface
+ *   Amiri — Arabic
+ *   Cormorant Garamond italic — editorial accent phrases and numerals
+ */
+export const castoro = localFont({
+  src: "../styles/fonts/castoro-titling-400.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-castoro",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-export const jost = Jost({
-  weight: ["300", "400", "500"],
-  subsets: ["latin"],
+export const jost = localFont({
+  src: [
+    { path: "../styles/fonts/jost-300.woff2", weight: "300", style: "normal" },
+    { path: "../styles/fonts/jost-400.woff2", weight: "400", style: "normal" },
+    { path: "../styles/fonts/jost-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-jost",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-export const amiri = Amiri({
-  weight: ["400", "700"],
-  subsets: ["arabic", "latin"],
+export const amiri = localFont({
+  src: [
+    { path: "../styles/fonts/amiri-400.woff2", weight: "400", style: "normal" },
+    { path: "../styles/fonts/amiri-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-amiri",
   display: "swap",
   preload: false, // loaded on demand by Arabic pages only
 });
 
-/** Italian editorial accent: an italic serif for whispered phrases and numerals. */
-export const cormorant = Cormorant_Garamond({
-  weight: ["400", "500"],
-  style: ["italic"],
-  subsets: ["latin"],
+export const cormorant = localFont({
+  src: [
+    { path: "../styles/fonts/cormorant-garamond-italic-400.woff2", weight: "400", style: "italic" },
+    { path: "../styles/fonts/cormorant-garamond-italic-500.woff2", weight: "500", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
   preload: false,

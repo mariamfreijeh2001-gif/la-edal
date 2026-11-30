@@ -6,6 +6,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Reveal } from "@/components/motion/Reveal";
 import { getDictionary, href, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { jsonLdString } from "@/lib/url";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -21,7 +22,7 @@ export default async function FaqPage({ params }: Props) {
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }} />
       <PageHeader eyebrow={d.faq.eyebrow} title={d.faq.title} body={d.faq.body} crumbs={[{ label: d.common.home, href: href(locale, "/") }, { label: d.footer.faqs }]} />
       <section className="container-edel py-12 lg:py-20">
         <div className="mx-auto max-w-3xl">

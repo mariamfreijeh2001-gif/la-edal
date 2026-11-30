@@ -11,6 +11,7 @@ import { getProvider } from "@/lib/data/provider";
 import { findCategory } from "@/lib/data/categories";
 import { getDictionary, href, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { jsonLdString } from "@/lib/url";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
 import { products as seedProducts } from "@/lib/data/products";
 
@@ -48,8 +49,8 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs.filter((c) => c.href).map((c) => ({ name: c.label, url: c.href! })))) }} />
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd(crumbs.filter((c) => c.href).map((c) => ({ name: c.label, url: c.href! })))) }} />
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>

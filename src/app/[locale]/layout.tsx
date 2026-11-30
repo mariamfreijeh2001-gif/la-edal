@@ -10,10 +10,13 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LazyBagDrawer as BagDrawer } from "@/components/layout/LazyBagDrawer";
 import { pageMetadata, SITE_URL } from "@/lib/seo/metadata";
+import { BRAND } from "@/lib/constants";
 import { organisationJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
+import { jsonLdString } from "@/lib/url";
+import { Toaster } from "@/components/ui/Toast";
 
-export const viewport: Viewport = { themeColor: "#1F3F34", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: BRAND.green, width: "device-width", initialScale: 1 };
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -41,14 +44,15 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} dir={dirOf(locale)} className={cn(fontVariables)} suppressHydrationWarning>
       <body className="min-h-screen bg-ivory text-ink">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd(settings)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organisationJsonLd(settings)) }} />
         <I18nProvider locale={locale} dict={dict}>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:bg-green focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-loader focus:bg-green focus:px-4 focus:py-2 focus:text-ivory">{dict.common.skipToContent}</a>
           <AnnouncementBar text={settings.announcement[locale] || dict.announcement} />
           <Header categories={categories.filter((c) => c.kind === "dresses")} />
           <main id="main">{children}</main>
           <Footer locale={locale} settings={settings} />
           <BagDrawer />
+          <Toaster />
         </I18nProvider>
       </body>
     </html>

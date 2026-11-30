@@ -2,7 +2,8 @@
 import { useActionState } from "react";
 import { sendEnquiry, type ContactState } from "@/app/actions/contact";
 import { useI18n } from "@/components/providers/I18nProvider";
-import { cn } from "@/lib/utils";
+import { Input, Select, Textarea } from "@/components/ui/Field";
+import { Button } from "@/components/ui/Button";
 import { Monogram } from "@/components/brand/Logo";
 
 export function ContactForm() {
@@ -19,34 +20,21 @@ export function ContactForm() {
       </div>
     );
   }
-  const F = ({ name, label, type = "text", required = true, as = "input", children }: { name: string; label: string; type?: string; required?: boolean; as?: "input" | "textarea" | "select"; children?: React.ReactNode }) => {
-    const e = err(name);
-    const cls = cn("field", e && "border-bordeaux");
-    return (
-      <div className={as === "textarea" || name === "subject" || name === "orderNumber" ? "" : ""}>
-        <label htmlFor={`ct-${name}`} className="field-label">{label}{!required && <span className="ms-2 normal-case tracking-normal text-stone">({dict.common.optional})</span>}</label>
-        {as === "textarea" ? <textarea id={`ct-${name}`} name={name} rows={6} required={required} className={cn(cls, "resize-none")} />
-          : as === "select" ? <select id={`ct-${name}`} name={name} required={required} className={cls} defaultValue="">{children}</select>
-          : <input id={`ct-${name}`} name={name} type={type} required={required} className={cls} />}
-        {e && <p className="mt-1.5 text-xs text-bordeaux">{e}</p>}
-      </div>
-    );
-  };
   return (
     <form action={action} noValidate className="grid gap-5 sm:grid-cols-2">
       <input type="hidden" name="locale" value={locale} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      <F name="fullName" label={dict.contact.fullName} />
-      <F name="email" label={dict.contact.email} type="email" />
-      <F name="phone" label={dict.contact.phone} type="tel" />
-      <F name="subject" label={dict.contact.subject} as="select">
+      <Input id="ct-fullName" name="fullName" required label={dict.contact.fullName} error={err("fullName")} />
+      <Input id="ct-email" name="email" type="email" required label={dict.contact.email} error={err("email")} />
+      <Input id="ct-phone" name="phone" type="tel" required label={dict.contact.phone} error={err("phone")} />
+      <Select id="ct-subject" name="subject" required label={dict.contact.subject} error={err("subject")} defaultValue="">
         <option value="" disabled>—</option>
         {subjects.map(([k, v]) => <option key={k} value={v}>{v}</option>)}
-      </F>
-      <div className="sm:col-span-2"><F name="orderNumber" label={dict.contact.orderNumber} required={false} /></div>
-      <div className="sm:col-span-2"><F name="message" label={dict.contact.message} as="textarea" /></div>
+      </Select>
+      <Input id="ct-orderNumber" name="orderNumber" label={dict.contact.orderNumber} optionalLabel={dict.common.optional} className="sm:col-span-2" />
+      <Textarea id="ct-message" name="message" rows={6} required label={dict.contact.message} error={err("message")} className="sm:col-span-2" />
       {state.status === "error" && <p role="alert" className="text-sm text-bordeaux sm:col-span-2">{dict.contact.error}</p>}
-      <div className="sm:col-span-2"><button type="submit" disabled={pending} className="btn-primary">{pending ? dict.contact.sending : dict.contact.send}</button></div>
+      <div className="sm:col-span-2"><Button type="submit" loading={pending}>{pending ? dict.contact.sending : dict.contact.send}</Button></div>
     </form>
   );
 }
