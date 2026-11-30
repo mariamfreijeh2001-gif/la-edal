@@ -265,6 +265,8 @@ export const en = {
     arrivesItems: ["Edel Green box with a gold frame", "Bordeaux velvet band and wax seal", "Monogram tissue and a thank-you card", "Garment bag on a silk cord"],
     arrivesLink: "Discover the signature packaging",
     maxInBag: "Your bag already holds all we have of this size.",
+    askWhatsApp: "Ask about this dress on WhatsApp",
+    whatsappMessage: "Hello LA EDEL, I am interested in {name} in {colour}, size {size}. {url}",
     onlyLeft: "Only {count} left",
   },
   bag: {

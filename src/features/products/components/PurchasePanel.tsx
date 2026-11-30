@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { RulerIcon, TruckIcon, CheckIcon } from "@/components/icons";
+import { RulerIcon, TruckIcon, CheckIcon, WhatsAppIcon } from "@/components/icons";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useToast } from "@/components/ui/Toast";
 import { fmt } from "@/lib/i18n";
@@ -13,14 +13,15 @@ import { formatPrice } from "@/lib/utils";
 import type { Product, Size } from "@/types/index";
 import { SizeSelector } from "@/features/products/components/SizeSelector";
 import { ColorSelector } from "@/features/products/components/ColorSelector";
-import { stockFor, colorwayInStock } from "@/features/products/catalogue";
+import { stockFor, colorwayInStock, getColorway } from "@/features/products/catalogue";
 import { WishlistButton } from "@/features/wishlist/components/WishlistButton";
 import { useAddToBag } from "@/features/cart/hooks/useAddToBag";
+import { SITE_URL } from "@/config/site";
 import { StickyBar } from "@/components/mobile/StickyBar";
 import { Drawer } from "@/components/ui/Drawer";
 import { Price } from "@/components/ui/Typography";
 
-export function PurchasePanel({ product, categoryName, colorSlug, onColorChange }: { product: Product; categoryName: string; colorSlug: string; onColorChange: (slug: string) => void }) {
+export function PurchasePanel({ product, categoryName, whatsapp, colorSlug, onColorChange }: { product: Product; categoryName: string; whatsapp?: string; colorSlug: string; onColorChange: (slug: string) => void }) {
   const { locale, dict } = useI18n();
   const router = useRouter();
   const addToBag = useAddToBag();
@@ -98,6 +99,16 @@ export function PurchasePanel({ product, categoryName, colorSlug, onColorChange 
         <WishlistButton productId={product.id} labelled className="mt-2 justify-center" />
       </div>
 
+      {whatsapp && (
+        // A quiet hand-off to a human, prefilled with the dress, colour and size; shown only once the business has published a number.
+        <a
+          href={`https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(fmt(dict.product.whatsappMessage, { name: product.name[locale], colour: getColorway(product, colorSlug).name[locale], size: size ?? "—", url: `${SITE_URL}${href(locale, `/products/${product.slug}`)}` }))}`}
+          target="_blank" rel="noreferrer"
+          className="mt-6 flex min-h-11 items-center gap-3 border-y border-gold/40 py-3 text-sm text-green hover:text-bordeaux"
+        >
+          <WhatsAppIcon className="h-4 w-4 shrink-0 text-gold" />{dict.product.askWhatsApp}
+        </a>
+      )}
       <div className="mt-8 flex items-start gap-3 border-t border-line pt-6 text-xs text-stone">
         <TruckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
         <p>{dict.product.deliveryNote}</p>

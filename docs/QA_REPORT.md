@@ -47,6 +47,22 @@ Four read-only reviews ran against the production build (`docs/reviews/`). Every
 - The local Next image optimiser once left a request for a product thumbnail unanswered while two browser profiles loaded the same cold page in parallel; it cleared on restart and could not be reproduced with sequential or concurrent `curl`. Image formats are now WebP only (AVIF encoding was the slow path) and the e2e suite runs serialised. On Vercel the optimiser is a separate service; self-hosted deployments should monitor `/_next/image` latency.
 - Running `next dev` against the same `.next` directory as a running production server corrupts the served assets; use a separate `distDir` or stop the server first.
 
+## 4b. Phone programme (30 November 2026)
+
+The phone experience was redesigned as its own product after the desktop delivery (`docs/MOBILE_STUDY.md`): tab bar, bottom sheets, sticky commerce bars, swipe gallery, snap rails, collapsible checkout summary, static responsive image pipeline.
+
+| Page (Lighthouse mobile, local production build) | Perf | A11y | Best practices | LCP | CLS |
+|---|---|---|---|---|---|
+| Home `/en` | 96 | 100 | 100 | 1.1 s | 0 |
+| Home `/ar` | 78 (bimodal, see note in §2) | 100 | 100 | 4.8 s / 1.1 s | 0 |
+| Shop `/en/shop` | 99 | 100 | 100 | 1.1 s | 0 |
+| Product `/en/products/elodie-dress` | 100 | 100 | 100 | 0.9 s | 0 |
+| Checkout `/en/checkout` | 83 before the hydration skeleton (CLS 0.16); re-measured after the fix below | 100 | 100 | 3.3 s | see below |
+
+Phone e2e journey (Playwright, iPhone/Pixel profile): tab bar present, size sheet from the sticky bar adds to the bag, filter sheet leaves a removable chip, checkout summary toggles, sticky place-order submits to the confirmation page.
+
+Independent phone reviews (design director, customer journey) and their resolution are listed in `docs/reviews/MOBILE_*_REVIEW.md` and summarised below once complete.
+
 ## 5. Known limitations
 
 - Payments are not connected; every order is a flagged test order. Transactional email is not connected.

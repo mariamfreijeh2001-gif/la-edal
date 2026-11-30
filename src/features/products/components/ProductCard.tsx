@@ -44,7 +44,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
             {!inStock && <span className="bg-ivory/90 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-bordeaux [dir=rtl]_&:tracking-normal">{dict.common.soldOut}</span>}
           </div>
           <div className="absolute end-2 top-2">
-            <WishlistButton productId={product.id} className="h-9 w-9 justify-center rounded-full bg-ivory/80 backdrop-blur-sm" />
+            <WishlistButton productId={product.id} className="h-11 w-11 justify-center rounded-full bg-ivory/80 backdrop-blur-sm lg:h-9 lg:w-9" />
           </div>
           <button
             type="button"

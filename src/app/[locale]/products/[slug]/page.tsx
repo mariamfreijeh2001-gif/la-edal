@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: Props) {
   const product = await provider.getProductBySlug(slug);
   if (!product) notFound();
   const d = getDictionary(locale);
-  const category = await provider.getCategoryBySlug(product.categorySlug);
+  const [category, settings] = await Promise.all([provider.getCategoryBySlug(product.categorySlug), provider.getSettings()]);
   const related = (await provider.listProducts({ category: product.categorySlug })).filter((p) => p.id !== product.id).slice(0, 4);
   const more = related.length < 4 ? (await provider.listProducts()).filter((p) => p.id !== product.id && !related.some((r) => r.id === p.id)).slice(0, 4 - related.length) : [];
   const jsonLd = productJsonLd(product, locale);
@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>
-      <ProductView product={product} categoryName={category?.name[locale] ?? ""} sampleNote={SHOW_SAMPLE_NOTICES ? d.common.sampleBadge : ""}>
+      <ProductView product={product} categoryName={category?.name[locale] ?? ""} whatsapp={settings.business.whatsapp} sampleNote={SHOW_SAMPLE_NOTICES ? d.common.sampleBadge : ""}>
         <div className="mt-10">
           <Accordion
             items={[

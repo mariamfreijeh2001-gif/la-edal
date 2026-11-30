@@ -26,7 +26,7 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
   const delay = (s: number) => ({ animationDelay: `${s}s` });
 
   return (
-    <HeroDepth className="hero-3d relative min-h-[92svh] overflow-hidden bg-green-deep text-ivory lg:min-h-[94vh]">
+    <HeroDepth className="hero-3d relative min-h-[82svh] overflow-hidden bg-green-deep text-ivory md:min-h-[92svh] lg:min-h-[94vh]">
       {frames[0].portraitSrcSet && <link rel="preload" as="image" media="(max-width: 767px)" imageSrcSet={frames[0].portraitSrcSet} imageSizes="100vw" fetchPriority="high" />}
       <link rel="preload" as="image" media="(min-width: 768px)" imageSrcSet={frames[0].srcSet} imageSizes="100vw" fetchPriority="high" />
 
@@ -39,7 +39,7 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
         </div>
       </div>
 
-      <div className="hero-plane hero-plane-text container-edel relative flex min-h-[92svh] items-end pb-24 pt-28 md:items-center md:pb-24 lg:min-h-[94vh]">
+      <div className="hero-plane hero-plane-text container-edel relative flex min-h-[82svh] items-end pb-16 pt-28 md:min-h-[92svh] md:items-center md:pb-24 lg:min-h-[94vh]">
         <div className="max-w-2xl">
           <p className="animate-fade-up motion-reduce:animate-none" style={delay(0.3)}>
             <span className="eyebrow text-gold-soft">{banner.eyebrow[locale] || dict.home.heroEyebrow}</span>
