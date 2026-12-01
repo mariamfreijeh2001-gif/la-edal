@@ -88,6 +88,8 @@ Gates after the reform: typecheck 0 errors, lint 0 warnings, vitest 9/9, Playwri
 
 The owner asked for heroes at the level of the best houses, modern and interactive, with 3D, and sent a scroll-driven product hero as the reference. Built: the home hero as a three-act scroll stage with the gown turning in the round on a WebGL plane (drag, scroll, pause, view labels, reduced-motion poster, no-WebGL fallback), the collection ring and the scroll-driven 3D packaging reveal back on the home page, photograph heroes on shop, category and about pages, a hover lens on product galleries, pointer labels and magnetic buttons on fine pointers, and CSS scroll-driven reveals. Verified in headless Chromium with WebGL: the stage reaches act 03 at 81 % scroll on desktop and the callouts are clickable; no console errors; vitest 9/9, Playwright 9/9. Lighthouse figures for this build are in §4e.
 
+The three-act hero was then withdrawn the same day at the owner's request ("no need for three, one is good; generate one that fits"): the home hero is now a single photograph generated for the frame (wide for desktop, tall for phones), with only a scroll push-in and pointer drift. Gates after that change: typecheck 0, lint 0, vitest 9/9, Playwright 9/9, `next build` pass.
+
 ## 4e. Lighthouse after the reform (mobile, local production build)
 
 | Page | Perf | A11y | Best practices | Simulated LCP | Observed LCP (trace) | CLS | Transfer |

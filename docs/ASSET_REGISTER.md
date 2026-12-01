@@ -37,7 +37,9 @@ The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry foll
 | File | Size | Prompt intent | Used by |
 |---|---|---|---|
 | `dress-front.webp`, `dress-profile.webp`, `dress-back.webp` | 1536×864 | Emerald silk-satin gown on a linen dress-form mannequin (brass stand) in a grand Italian atelier-boutique: stone arches, marble floor, late-afternoon light; front, three-quarter profile and back views | Homepage hero (views I/II/III cross-fade). Regenerated 1 Dec 2026 at higher quality; text sits in the empty left third |
-| `dress-portrait.webp` | 900×1350 | Portrait crop of the same scene | Homepage hero below 768 px |
+| `hero-wide.webp` | 1792×768 | The hero photograph: the gown in the right third of a 21:9 frame with calm wall and floor on the left for the headline | Homepage hero from 768 px |
+| `hero-tall.webp` | 1024×1280 | The same scene composed tall, the gown in the upper two thirds | Homepage hero below 768 px |
+| `dress-portrait.webp`, `dress-portrait-front/profile/back.webp` | 900×1350, 900×1200 | Portrait crops of the three views | Kept for the product and about pages; no longer in the hero |
 | `hero.webp`, `hero-portrait.webp` | 1536×864, 900×1350 | Earlier hero variant (model in Edel Green) | Kept for the admin banner picker; not on the homepage |
 | `campaign-gold.webp` | 1024×1536 | Gold evening gown, editorial | Evening category hero, Shop by collection card I |
 | `campaign-rose.webp` | 1024×1536 | Rose occasion dress | Occasion category hero, Shop by collection card II |
