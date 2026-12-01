@@ -48,7 +48,12 @@ export function PurchasePanel({ product, categoryName, whatsapp, colorSlug, onCo
   useEffect(() => { push(product.slug); }, [product.slug, push]);
 
   const onAdd = () => {
-    if (!size) { setError(dict.product.selectSize); if (window.matchMedia("(max-width: 1023px)").matches) setSheet(true); return; }
+    if (!size) {
+      // On phones the sheet asks for the size itself, so it opens clean; the error line is for the in-flow panel on wide screens.
+      if (window.matchMedia("(max-width: 1023px)").matches) setSheet(true);
+      else setError(dict.product.selectSize);
+      return;
+    }
     const r = addToBag(product, colorSlug, size, 1);
     if (r === "added") { setAdded(true); toast(fmt(dict.common.addedToBag, { name: product.name[locale] })); setTimeout(() => setAdded(false), 2200); }
     else if (r === "max") toast(dict.product.maxInBag, "info");

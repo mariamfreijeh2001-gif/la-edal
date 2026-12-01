@@ -72,18 +72,15 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           {(product.newArrival || !inStock) && (
             <p className={cn("caps-xs mb-1", inStock ? "text-stone" : "text-bordeaux")}>{inStock ? dict.common.newBadge : dict.common.soldOut}</p>
           )}
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-body text-[13px] font-normal normal-case leading-snug tracking-normal text-green">{product.name[locale]}</h3>
-            <p className="shrink-0 font-latin text-[13px] text-ink sm:text-sm">{formatPrice(product.price, locale)}</p>
-          </div>
-          <div className="mt-1 flex items-baseline justify-between gap-3 text-xs text-stone">
-            <p>
-              {colours > 1 ? `${colours} ${dict.product.colours}` : product.color.name[locale]}
-              {low && inStock && <span className="text-bordeaux"> · {dict.common.lowStock}</span>}
-            </p>
-            {/* Touch screens have no hover: a plain link opens the quick view with its size picker. */}
-            {inStock && <button type="button" onClick={(e) => { e.preventDefault(); openQuickView(product); }} className="caps-xs shrink-0 text-green underline underline-offset-4 [@media(hover:hover)]:hidden">{dict.common.addToBag}</button>}
-          </div>
+          {/* A stacked caption, the same on every screen: the name, then the price with the colour count, then the action on touch screens. */}
+          <h3 className="font-body text-[13px] font-normal normal-case leading-snug tracking-normal text-green">{product.name[locale]}</h3>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-stone">
+            <span className="font-latin text-[13px] text-ink sm:text-sm">{formatPrice(product.price, locale)}</span>
+            <span>{colours > 1 ? `${colours} ${dict.product.colours}` : product.color.name[locale]}</span>
+            {low && inStock && <span className="text-bordeaux">{dict.common.lowStock}</span>}
+          </p>
+          {/* Touch screens have no hover: a plain link opens the quick view with its size picker. */}
+          {inStock && <button type="button" onClick={(e) => { e.preventDefault(); openQuickView(product); }} className="caps-xs mt-2.5 inline-block min-h-6 text-green underline underline-offset-4 [@media(hover:hover)]:hidden">{dict.common.addToBag}</button>}
         </div>
       </Link>
     </article>

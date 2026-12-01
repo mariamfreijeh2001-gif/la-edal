@@ -107,3 +107,7 @@ The home and shop figures are the simulation artefact already described in §2: 
 - Product photography, prices, fabrics, policies, delivery fees and contact details are placeholders awaiting the business (flagged in the interface as sample or "to be confirmed").
 - Eid and Wedding Guest seasonal edits from the SEO strategy are specified but not built.
 - Supabase row types are hand-written from the migrations; regenerate with `supabase gen types` once a project is linked.
+
+### 4f. Phone pass on the components (1 December 2026)
+
+Every home component and the shop, product, menu, search, filter sheet, size sheet, bag, checkout and about pages were walked at 390 px. Four changes came out of it: the product card caption is a left-aligned stack (name, then price with the colour count, then "Add to bag" on touch screens) instead of four items fighting in a narrow column; the size sheet on a product page opens clean, with the "please select a size" line reserved for the in-flow panel on wide screens; the four services stack as a compact icon list on phones instead of four tall boxes; and all four footer groups collapse the same way, with no grid gap between them. The collections rail, the occasion cards, the campaign, the green box, the newsletter and the menu were left as they were.

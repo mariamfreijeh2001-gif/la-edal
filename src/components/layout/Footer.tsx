@@ -23,13 +23,12 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
     [d.footer.tiktok, settings.social.tiktok, Boolean(settings.social.tiktok)],
   ];
   const linkCls = "text-[13px] text-ivory/80 transition-colors duration-150 hover:text-ivory";
-  const headCls = "font-body text-[11px] uppercase tracking-[0.12em] text-ivory/70 rtl:tracking-normal rtl:text-[13px]";
 
   return (
     <footer className="bg-green text-ivory">
       <div className="container-edel py-14 lg:py-20">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-4">
+        <div className="grid gap-y-0 sm:gap-10 lg:grid-cols-12 lg:gap-6">
+          <div className="pb-10 sm:pb-0 lg:col-span-4">
             <Wordmark className="h-4 w-auto text-gold" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/75">{d.brand.statement}</p>
           </div>
@@ -45,23 +44,25 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
             </div>
           ))}
           <div className="lg:col-span-2">
-            <h2 className={headCls}>{d.footer.world}</h2>
-            <ul className="mt-4 space-y-2.5">
-              {world.map(([label, to, show]) =>
-                !show ? null : to.startsWith("http") ? (
-                  <li key={label}><a href={to} target="_blank" rel="noreferrer" className={linkCls}>{label}</a></li>
-                ) : (
-                  <li key={label}><Link href={href(locale, to)} className={linkCls}>{label}</Link></li>
-                ),
-              )}
-            </ul>
+            <FooterGroup title={d.footer.world}>
+              <ul className="space-y-2.5">
+                {world.map(([label, to, show]) =>
+                  !show ? null : to.startsWith("http") ? (
+                    <li key={label}><a href={to} target="_blank" rel="noreferrer" className={linkCls}>{label}</a></li>
+                  ) : (
+                    <li key={label}><Link href={href(locale, to)} className={linkCls}>{label}</Link></li>
+                  ),
+                )}
+              </ul>
+            </FooterGroup>
           </div>
           <div className="lg:col-span-2">
-            <h2 className={headCls}>{d.footer.legal}</h2>
-            <ul className="mt-4 space-y-2.5">
-              <li><Link href={href(locale, "/privacy")} className={linkCls}>{d.footer.privacy}</Link></li>
-              <li><Link href={href(locale, "/terms")} className={linkCls}>{d.footer.terms}</Link></li>
-            </ul>
+            <FooterGroup title={d.footer.legal}>
+              <ul className="space-y-2.5">
+                <li><Link href={href(locale, "/privacy")} className={linkCls}>{d.footer.privacy}</Link></li>
+                <li><Link href={href(locale, "/terms")} className={linkCls}>{d.footer.terms}</Link></li>
+              </ul>
+            </FooterGroup>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/75 sm:flex-row sm:justify-between">

@@ -169,7 +169,8 @@ export function Packaging({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── Services: the hairline grid from the first build, centred, a gold-ringed line icon, the title in the text serif ── */
+/* ── Services: the hairline grid from the first build, centred, a gold-ringed line icon, the title in the text serif;
+   on phones the four stack as a compact list, icon beside the words ── */
 const serviceIcons = [TruckIcon, RulerIcon, GiftIcon, ExchangeIcon];
 export function Services({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
@@ -184,10 +185,12 @@ export function Services({ locale }: { locale: Locale }) {
           {d.home.services.map((s, i) => {
             const Icon = serviceIcons[i % serviceIcons.length];
             return (
-              <li key={s.title} className="bg-ivory px-8 py-10 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold text-gold-ink"><Icon className="h-5 w-5" /></span>
-                <h3 className="mt-5 font-serif text-[20px] font-normal normal-case leading-snug tracking-normal text-green">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone">{s.body}</p>
+              <li key={s.title} className="flex items-start gap-4 bg-ivory px-5 py-5 sm:block sm:px-8 sm:py-10 sm:text-center">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold text-gold-ink sm:mx-auto sm:h-12 sm:w-12"><Icon className="h-5 w-5" /></span>
+                <div className="min-w-0">
+                  <h3 className="font-serif text-[18px] font-normal normal-case leading-snug tracking-normal text-green sm:mt-5 sm:text-[20px]">{s.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-stone sm:mt-2">{s.body}</p>
+                </div>
               </li>
             );
           })}
