@@ -44,7 +44,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           {front && (
             <Image
               src={front.url} alt={front.alt[locale]} fill priority={priority} decoding={priority ? "sync" : "async"}
-              sizes="(max-width: 640px) 66vw, (max-width: 1024px) 44vw, 25vw"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 44vw, 25vw"
               className={cn("object-cover transition-opacity duration-500", second && "group-hover:opacity-0")}
             />
           )}

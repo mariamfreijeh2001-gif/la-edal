@@ -144,6 +144,7 @@ html.has-cursor-label, html.has-cursor-label * { cursor: none !important; }
 /* ── Arches: the one curve, an Italian device used as an image mask ──────── */
 .arch { border-radius: 999px 999px 0 0 / 60% 60% 0 0; }
 .arch-sm { border-radius: 999px 999px 0 0 / 40% 40% 0 0; }
+@media (min-width: 768px) { .arch-md { border-radius: 999px 999px 0 0 / 60% 60% 0 0; } }
 .hero-frames { position: absolute; inset: 0; }
 .hero-frames > picture { position: absolute; inset: 0; opacity: 0; transition: opacity var(--duration-cinematic) var(--ease-luxe); }
 .hero-frames > picture.is-active { opacity: 1; }
