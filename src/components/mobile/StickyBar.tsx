@@ -13,12 +13,23 @@ export function StickyBar({ watch, children, className, when = "hidden", suspend
   useEffect(() => {
     const el = watch.current;
     if (!el) return;
+    const apply = (next: boolean) => { if (next !== shown.current) { shown.current = next; setShow(next); } };
     const io = new IntersectionObserver(([e]) => {
-      const next = when === "passed" ? !e.isIntersecting && e.boundingClientRect.top < 0 : !e.isIntersecting;
-      if (next !== shown.current) { shown.current = next; setShow(next); }
+      apply(when === "passed" ? !e.isIntersecting && e.boundingClientRect.top < 0 : !e.isIntersecting);
     }, { threshold: 0 });
     io.observe(el);
-    return () => io.disconnect();
+    // The observer only reports crossings; a jump straight past the control (a deep link, a restored
+    // scroll position, a fast fling) never crosses it, so the position is also checked on scroll.
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const off = r.bottom <= 0 || r.top >= window.innerHeight;
+      apply(when === "passed" ? r.bottom <= 0 : off);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [watch, when]);
   return (
     <div
