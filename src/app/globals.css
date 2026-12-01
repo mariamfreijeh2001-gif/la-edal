@@ -134,7 +134,7 @@
 .hero-stage { --push: 0; --mx: 0; --my: 0; }
 .hero-scene { position: absolute; inset: 0; transform: scale(calc(1 + var(--push) * 0.06)) translate3d(0, calc(var(--push) * 6%), 0); transform-origin: 70% 55%; will-change: transform; }
 .hero-shade { background: linear-gradient(to top, rgb(22 48 42 / 0.82), rgb(22 48 42 / 0.16) 48%, rgb(22 48 42 / 0.04)); }
-@media (min-width: 768px) { .hero-shade { background: linear-gradient(to right, rgb(22 48 42 / 0.62), rgb(22 48 42 / 0.10) 46%, transparent 68%); } [dir="rtl"] .hero-shade { background: linear-gradient(to left, rgb(22 48 42 / 0.62), rgb(22 48 42 / 0.10) 46%, transparent 68%); } }
+@media (min-width: 768px) { .hero-shade { background: linear-gradient(to right, rgb(22 48 42 / 0.62), rgb(22 48 42 / 0.10) 46%, transparent 68%); } }
 .hero-copy { opacity: calc(1 - var(--push) * 0.9); transform: translate3d(calc(var(--mx) * 8px), calc(var(--push) * -40px + var(--my) * 5px), 0); transition: transform 0.6s var(--ease-luxe); will-change: transform, opacity; }
 @media (prefers-reduced-motion: reduce) { .hero-scene, .hero-copy { transform: none; opacity: 1; } }
 

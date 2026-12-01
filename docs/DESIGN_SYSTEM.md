@@ -132,10 +132,9 @@ Evidence: `MOBILE_UX §2`, `§4`, `§6`, `§8`, `§9`; `MOBILE_AUDIT §1` to `§
 
 ## 7. Motion
 
-Three set pieces carry the house's interaction; everything else is quiet.
+Two set pieces carry the house's interaction; everything else is quiet.
 
 - **The hero** (`src/components/editorial/home/HeroStory.tsx`). One photograph composed for the frame (the gown in the right third, calm wall and floor on the left for the headline; a tall composition of the same scene for phones), the title, a line, one button. The photograph eases in a few per cent as the page starts to scroll and the copy drifts a few pixels with the pointer; reduced motion removes both. The three-view scroll stage built earlier the same day was withdrawn at the owner's request ("no need for three, one is good"); its scripts remain in git history.
-- **The collection ring** (`CollectionRing.tsx`): eight dresses on a 3D ring that turns slowly, pauses on hover, drags, and only runs while on screen.
 - **The green box** (`src/components/three/PackagingExperience.tsx`): the scroll-driven 3D reveal of the packaging, with a layered CSS fallback on small or weak devices.
 
 Everything else:
@@ -192,7 +191,7 @@ Not yet built, because the plan's MCP tool-call quota was reached mid-session: H
 | Hero planes, `HeroDepth`, hero zoom | The scroll stage in the round (§7) | Pointer-driven depth planes read as a template effect; the turn is the subject itself. |
 | Splash entrance, `BrandEntrance`, loader curtain | Pages render at once | Feedback under a second is noise (`MOBILE_UX §7`). |
 | Phone tab bar | One header, `StickyBar` where needed | A 636 px letterbox (`MOBILE_AUDIT §1`); no peer uses one (`MOBILE_UX §2`). |
-| Collection ring (first version) | The ring returns as one of three set pieces (§7), without gold frames | Kept at the owner's request as the interactive moment between new arrivals and the collections. |
+| Collection ring | The three collections under their arches on green | Rebuilt once more on 1 December and withdrawn the same day at the owner's request. |
 | Card pills, discs and colour dots; product-page stepper and "Buy now" | 10 px label, colour count as text; one button | Four signals per card, five stacked controls (`MOBILE_UX §8` item 4, `MOBILE_AUDIT §1`). |
 | Shimmer, breathe, 500 to 1400 ms durations | Flat skeleton; 150 / 300 / 600 ms | Feedback 100 to 200 ms, reveals 500 to 700 (`ANTI_GENERIC §2.5`). |
 | Tracking at 0.18 to 0.22em | 0.12em and 0.14em | Luxury tracking is 0.5 to 2 px (`LUXURY §3`, Type). |

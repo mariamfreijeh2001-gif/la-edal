@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { getDictionary, href } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { TruckIcon, RulerIcon, GiftIcon, ExchangeIcon } from "@/components/icons";
 import type { Category, Locale, Product } from "@/types/index";
 
 /* The home page is five short sections after the hero. Each one shows a thing
@@ -45,7 +46,7 @@ const collectionImages: Record<string, string> = {
   "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
-/* ── The three collections: an asymmetric 5/7 split, photographs with a caption, no cards ── */
+/* ── The three collections: arched photographs side by side on Edel Green, the Italian device the house keeps ── */
 export function Collections({ locale, categories }: { locale: Locale; categories: Category[] }) {
   const d = getDictionary(locale);
   const copy: Record<string, { title: string; body: string }> = {
@@ -53,41 +54,28 @@ export function Collections({ locale, categories }: { locale: Locale; categories
     "occasion-dresses": { title: d.home.occasionTitle, body: d.home.occasionBody },
     "everyday-elegance": { title: d.home.everydayTitle, body: d.home.everydayBody },
   };
-  const [first, ...rest] = categories;
-  if (!first) return null;
   const text = (c: Category) => copy[c.slug] ?? { title: c.name[locale], body: c.description[locale] };
   return (
-    <section className="bg-ivory">
-      <div className="container-edel py-16 md:py-24 lg:py-32">
-        <Opener label={d.home.collectionsEyebrow} title={d.nav.dresses} />
-        <div className="mt-8 grid gap-10 md:mt-12 lg:grid-cols-12 lg:gap-x-6">
-          <Link href={href(locale, `/${first.slug}`)} className="group block lg:col-span-7">
-            <div className="sd-clip sd-photo relative aspect-[4/5] overflow-hidden bg-ivory-deep lg:aspect-[5/6]" data-cursor={d.common.viewAll}>
-              <Image src={collectionImages[first.slug] ?? first.image} alt={text(first).title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-top" />
-            </div>
-            <div className="mt-4 flex items-baseline justify-between gap-6 border-t border-line pt-4">
-              <h3 className="display-md text-green">{text(first).title}</h3>
-              <span className="caps-sm shrink-0 text-stone group-hover:text-bordeaux">{d.common.viewAll}</span>
-            </div>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-stone">{text(first).body}</p>
-          </Link>
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:self-end">
-            {rest.map((c) => (
-              <Link key={c.id} href={href(locale, `/${c.slug}`)} className="group block">
-                <div className="flex items-end gap-5">
-                  <div className="sd-clip relative aspect-[3/4] w-[42%] shrink-0 overflow-hidden bg-ivory-deep lg:w-[38%]">
-                    <Image src={collectionImages[c.slug] ?? c.image} alt={text(c).title} fill sizes="(max-width: 640px) 42vw, 22vw" className="object-cover object-top" />
-                  </div>
-                  <div className="min-w-0 border-t border-line pt-4">
-                    <h3 className="display-sm text-green">{text(c).title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone">{text(c).body}</p>
-                    <span className="caps-xs mt-3 inline-block text-stone group-hover:text-bordeaux">{d.common.viewAll}</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+    <section className="bg-green text-ivory">
+      <div className="container-edel py-16 md:py-24 lg:py-28">
+        <div className="sd-rise flex flex-col items-center text-center">
+          <p className="eyebrow text-ivory/60">{d.home.collectionsEyebrow}</p>
+          <h2 className="display-lg mt-3 text-ivory">{d.nav.dresses}</h2>
         </div>
+        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 lg:gap-10">
+          {categories.map((c) => (
+            <li key={c.id} className="w-[74vw] shrink-0 snap-start sm:w-[48vw] md:w-auto">
+              <Link href={href(locale, `/${c.slug}`)} className="group block">
+                <div className="arch sd-clip relative aspect-[4/5] overflow-hidden bg-green-deep">
+                  <Image src={collectionImages[c.slug] ?? c.image} alt={text(c).title} fill sizes="(max-width: 768px) 74vw, 33vw" className="object-cover object-[center_12%] transition-opacity duration-500 group-hover:opacity-90" />
+                </div>
+                <h3 className="display-sm mt-6 text-ivory">{text(c).title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/75">{text(c).body}</p>
+                <span className="link-underline caps-sm mt-4 inline-block text-ivory">{d.common.viewAll}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -160,26 +148,29 @@ export function Packaging({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── Service: hairline rows, no icons, every line still hedged until confirmed ── */
+/* ── Services: four cards on ivory, a hairline each, a line drawing at the top; every line still hedged until confirmed ── */
+const serviceIcons = [TruckIcon, RulerIcon, GiftIcon, ExchangeIcon];
 export function Services({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
     <section className="border-t border-line bg-ivory">
-      <div className="container-edel py-14 md:py-20">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="eyebrow">{d.home.servicesEyebrow}</p>
-            <h2 className="display-md mt-3 text-green">{d.home.servicesTitle}</h2>
-          </div>
-          <ul className="divide-y divide-line border-t border-line lg:col-span-8">
-            {d.home.services.map((s) => (
-              <li key={s.title} className="grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-8">
-                <h3 className="font-body text-[15px] font-normal normal-case tracking-normal text-green">{s.title}</h3>
-                <p className="text-sm leading-relaxed text-stone">{s.body}</p>
-              </li>
-            ))}
-          </ul>
+      <div className="container-edel py-16 md:py-20 lg:py-24">
+        <div className="sd-rise flex flex-col items-center text-center">
+          <p className="eyebrow">{d.home.servicesEyebrow}</p>
+          <h2 className="display-md mt-3 text-green">{d.home.servicesTitle}</h2>
         </div>
+        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4 lg:gap-6">
+          {d.home.services.map((s, i) => {
+            const Icon = serviceIcons[i % serviceIcons.length];
+            return (
+              <li key={s.title} className="w-[72vw] shrink-0 snap-start border border-line bg-white px-7 py-8 sm:w-[44vw] md:w-auto">
+                <Icon className="h-6 w-6 text-green" />
+                <h3 className="display-sm mt-6 text-green">{s.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-stone">{s.body}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

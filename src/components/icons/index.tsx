@@ -81,3 +81,18 @@ export function HomeIcon({ className }: { className?: string }) {
 export function ShopIcon({ className }: { className?: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={className} aria-hidden><path d="M4 9.5 5.2 4h13.6L20 9.5" /><path d="M4 9.5h16v10H4z" /><path d="M9 13.5h6" /></svg>;
 }
+
+/** A gift box: lid, ribbon, base. One stroke weight, no fill. */
+export const GiftIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    <path d="M3.5 10.5h17v10h-17z" /><path d="M2.5 6.5h19v4h-19z" /><path d="M12 6.5v14" />
+    <path d="M12 6.5c-1.5-2.5-4.5-3-5-1.5S9.5 6.5 12 6.5Zm0 0c1.5-2.5 4.5-3 5-1.5S14.5 6.5 12 6.5Z" />
+  </svg>
+);
+
+/** Two arrows turning: an exchange. */
+export const ExchangeIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    <path d="M4 9h13l-3-3" /><path d="M20 15H7l3 3" />
+  </svg>
+);
