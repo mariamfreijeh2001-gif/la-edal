@@ -1,10 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ProductCard } from "@/features/products/components/ProductCard";
-import { CollectionIndex } from "@/components/editorial/home/CollectionIndex";
-import { getDictionary, href } from "@/lib/i18n";
+import { getDictionary, href, fmt } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { TruckIcon, RulerIcon, GiftIcon, ExchangeIcon } from "@/components/icons";
+import { TruckIcon, RulerIcon, GiftIcon, ExchangeIcon, ArrowRight } from "@/components/icons";
 import type { Category, Locale, Product } from "@/types/index";
 
 /* The home page is five short sections after the hero. Each one shows a thing
@@ -47,8 +46,9 @@ const collectionPreviews: Record<string, string> = {
   "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
-/* ── The three collections as a typographic index: large titles on hairline rows, the number of dresses,
-   an arrow, and a small photograph that follows the pointer. Not a grid, not cards. ── */
+/* ── The three collections as three mounted photographs: a hairline frame with a mat of deeper ivory,
+   the number and the count above the picture, the title and a line below, the middle one set lower on
+   desktop so the row has a rhythm. A rail on phones. ── */
 export function Collections({ locale, categories, counts }: { locale: Locale; categories: Category[]; counts: Record<string, number> }) {
   const d = getDictionary(locale);
   const copy: Record<string, { title: string; body: string }> = {
@@ -56,46 +56,64 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
     "occasion-dresses": { title: d.home.occasionTitle, body: d.home.occasionBody },
     "everyday-elegance": { title: d.home.everydayTitle, body: d.home.everydayBody },
   };
-  const entries = categories.map((c) => ({ slug: c.slug, title: (copy[c.slug] ?? { title: c.name[locale] }).title, body: (copy[c.slug] ?? { body: c.description[locale] }).body, count: counts[c.slug] ?? 0, image: collectionPreviews[c.slug] ?? c.image }));
+  const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
   return (
     <section className="border-t border-line bg-ivory" aria-label={d.nav.dresses}>
       <div className="container-edel py-16 md:py-24 lg:py-28">
-        <div className="sd-rise flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow">{d.home.collectionsEyebrow}</p>
-            <h2 className="display-lg mt-3 text-green">{d.nav.dresses}</h2>
-          </div>
-          <Link href={href(locale, "/shop")} className="link-underline caps-sm shrink-0 text-green">{d.nav.shopAll}</Link>
-        </div>
-        <div className="mt-10 md:mt-14">
-          <CollectionIndex entries={entries} />
-        </div>
+        <Opener label={d.home.collectionsEyebrow} title={d.nav.dresses} href={href(locale, "/shop")} linkLabel={d.nav.shopAll} />
+        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mt-12 lg:mx-0 lg:grid lg:grid-cols-3 lg:items-start lg:gap-6 lg:px-0 xl:gap-8">
+          {categories.map((c, i) => {
+            const t = copy[c.slug] ?? { title: c.name[locale], body: c.description[locale] };
+            const n = counts[c.slug] ?? 0;
+            return (
+              <li key={c.id} className={cn("w-[78vw] shrink-0 snap-start sm:w-[48vw] lg:w-auto", i === 1 && "lg:mt-20")}>
+                <Link href={href(locale, `/${c.slug}`)} className="group block border border-line bg-ivory-deep p-3 transition-colors duration-300 hover:border-green/40 md:p-4">
+                  <div className="flex items-baseline justify-between px-1 pb-3">
+                    <span className="numeral text-sm text-stone">0{i + 1}</span>
+                    <span className="caps-xs text-stone">{countLabel(n)}</span>
+                  </div>
+                  <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory">
+                    <Image src={collectionPreviews[c.slug] ?? c.image} alt={t.title} fill sizes="(max-width: 640px) 78vw, (max-width: 1024px) 48vw, 32vw" className="object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="px-1 pb-2 pt-5">
+                    <h3 className="display-sm text-green">{t.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-stone">{t.body}</p>
+                    <span className="caps-xs mt-4 inline-flex items-center gap-2 text-green transition-colors group-hover:text-bordeaux">
+                      {d.common.viewAll}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-luxe)] group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
 }
 
-/* ── Occasions: four photographs in a row, a title and a line each, for the Doha calendar ── */
-const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
+/* ── Occasions: the Doha calendar as a timeline in type only. One hairline runs across the four
+   columns with a mark at each (down the side on phones); a number, a title, a line and a link. No
+   photographs here, so it reads differently from the rails above and the campaign below. ── */
 export function Occasions({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
-    <section className="bg-ivory">
+    <section className="border-t border-line bg-ivory-deep">
       <div className="container-edel py-16 md:py-24 lg:py-28">
         <Opener label={d.home.momentsEyebrow} title={d.home.momentsTitle} aside={d.home.momentsBody} />
-        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mt-12 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:px-0">
+        <ol className="sd-rise mt-10 grid gap-10 md:mt-14 lg:grid-cols-4 lg:gap-0">
           {d.home.moments.map((m, i) => (
-            <li key={m.title} className="w-[58vw] shrink-0 snap-start sm:w-[36vw] lg:w-auto">
-              <Link href={href(locale, m.href)} className="group block">
-                <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory-deep">
-                  <Image src={momentImages[i]} alt={m.title} fill sizes="(max-width: 1024px) 58vw, 25vw" className="object-cover transition-opacity duration-500 group-hover:opacity-90" />
-                </div>
-                <h3 className="display-sm mt-4 text-green">{m.title}</h3>
-                <p className="mt-1 text-sm text-stone">{m.body}</p>
-              </Link>
+            <li key={m.title} className="relative ps-6 lg:flex lg:flex-col lg:pe-8 lg:ps-0 lg:pt-8">
+              <span aria-hidden className="absolute inset-y-0 start-0 w-px bg-green/30 lg:inset-x-0 lg:bottom-auto lg:top-0 lg:h-px lg:w-auto" />
+              <span aria-hidden className="absolute start-0 top-2 h-2 w-2 -translate-x-1/2 rounded-full bg-green rtl:translate-x-1/2 lg:top-0 lg:translate-x-0 lg:-translate-y-1/2 rtl:lg:translate-x-0" />
+              <span className="numeral text-sm text-stone">0{i + 1}</span>
+              <h3 className="display-sm mt-3 text-green">{m.title}</h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-stone">{m.body}</p>
+              <Link href={href(locale, m.href)} className="link-underline caps-xs mt-5 inline-block self-start text-green lg:mt-auto lg:pt-5">{d.footer.discover}</Link>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );
