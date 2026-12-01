@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ProductCard } from "@/features/products/components/ProductCard";
+import { CollectionIndex } from "@/components/editorial/home/CollectionIndex";
 import { getDictionary, href } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { TruckIcon, RulerIcon, GiftIcon, ExchangeIcon } from "@/components/icons";
@@ -40,49 +41,36 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
   );
 }
 
-const collectionBands: Record<string, { image: string; side: "start" | "end" }> = {
-  "evening-dresses": { image: "/assets/campaigns/collection-evening.webp", side: "start" },
-  "occasion-dresses": { image: "/assets/campaigns/collection-occasion.webp", side: "end" },
-  "everyday-elegance": { image: "/assets/campaigns/collection-day.webp", side: "start" },
+const collectionPreviews: Record<string, string> = {
+  "evening-dresses": "/assets/products/victoria/01.webp",
+  "occasion-dresses": "/assets/products/rosalie/01.webp",
+  "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
-/* ── The three collections as editorial rows on ivory: photograph beside the text, alternating sides,
-   a hairline between rows. Neither a grid nor a band. ── */
-export function Collections({ locale, categories }: { locale: Locale; categories: Category[] }) {
+/* ── The three collections as a typographic index: large titles on hairline rows, the number of dresses,
+   an arrow, and a small photograph that follows the pointer. Not a grid, not cards. ── */
+export function Collections({ locale, categories, counts }: { locale: Locale; categories: Category[]; counts: Record<string, number> }) {
   const d = getDictionary(locale);
   const copy: Record<string, { title: string; body: string }> = {
     "evening-dresses": { title: d.home.eveningTitle, body: d.home.eveningBody },
     "occasion-dresses": { title: d.home.occasionTitle, body: d.home.occasionBody },
     "everyday-elegance": { title: d.home.everydayTitle, body: d.home.everydayBody },
   };
-  const text = (c: Category) => copy[c.slug] ?? { title: c.name[locale], body: c.description[locale] };
+  const entries = categories.map((c) => ({ slug: c.slug, title: (copy[c.slug] ?? { title: c.name[locale] }).title, body: (copy[c.slug] ?? { body: c.description[locale] }).body, count: counts[c.slug] ?? 0, image: collectionPreviews[c.slug] ?? c.image }));
   return (
     <section className="border-t border-line bg-ivory" aria-label={d.nav.dresses}>
-      <div className="container-edel pt-16 md:pt-24">
-        <p className="eyebrow">{d.home.collectionsEyebrow}</p>
-        <h2 className="display-lg mt-3 text-green">{d.nav.dresses}</h2>
+      <div className="container-edel py-16 md:py-24 lg:py-28">
+        <div className="sd-rise flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">{d.home.collectionsEyebrow}</p>
+            <h2 className="display-lg mt-3 text-green">{d.nav.dresses}</h2>
+          </div>
+          <Link href={href(locale, "/shop")} className="link-underline caps-sm shrink-0 text-green">{d.nav.shopAll}</Link>
+        </div>
+        <div className="mt-10 md:mt-14">
+          <CollectionIndex entries={entries} />
+        </div>
       </div>
-      <ul className="container-edel mt-10 divide-y divide-line border-y border-line md:mt-14">
-        {categories.map((c, i) => {
-          const band = collectionBands[c.slug] ?? { image: c.image, side: i % 2 ? "end" : "start" };
-          const flip = band.side === "end";
-          return (
-            <li key={c.id} className="py-8 md:py-10 lg:py-12">
-              <Link href={href(locale, `/${c.slug}`)} className="group grid items-center gap-6 md:grid-cols-12 md:gap-8">
-                <div className={cn("sd-clip relative aspect-[16/10] overflow-hidden bg-ivory-deep md:col-span-7", flip && "md:order-2 md:col-start-6")}>
-                  <Image src={band.image} alt={text(c).title} fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover transition-opacity duration-500 group-hover:opacity-90" />
-                </div>
-                <div className={cn("md:col-span-4", flip ? "md:order-1 md:col-start-1" : "md:col-start-9")}>
-                  <p className="numeral text-sm text-stone">0{i + 1}</p>
-                  <h3 className="display-md mt-3 text-green">{text(c).title}</h3>
-                  <p className="prose-edel mt-4 text-stone">{text(c).body}</p>
-                  <span className="link-underline caps-sm mt-6 inline-block text-green group-hover:text-bordeaux">{d.common.viewAll}</span>
-                </div>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
     </section>
   );
 }
@@ -154,7 +142,7 @@ export function Packaging({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── Services: four plain cards, an icon, the title and the note; every line still hedged until confirmed ── */
+/* ── Services: the hairline grid from the first build, centred, a gold-ringed line icon, the title in the text serif ── */
 const serviceIcons = [TruckIcon, RulerIcon, GiftIcon, ExchangeIcon];
 export function Services({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
@@ -165,14 +153,14 @@ export function Services({ locale }: { locale: Locale }) {
           <p className="eyebrow">{d.home.servicesEyebrow}</p>
           <h2 className="display-md mt-3 text-green">{d.home.servicesTitle}</h2>
         </div>
-        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4 lg:gap-6">
+        <ul className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {d.home.services.map((s, i) => {
             const Icon = serviceIcons[i % serviceIcons.length];
             return (
-              <li key={s.title} className="w-[72vw] shrink-0 snap-start border border-line bg-white px-7 pb-8 pt-7 transition-colors duration-150 hover:border-green sm:w-[44vw] md:w-auto">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-green"><Icon className="h-5 w-5" /></span>
-                <h3 className="display-sm mt-6 text-green">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone">{s.body}</p>
+              <li key={s.title} className="bg-ivory px-8 py-10 text-center">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold text-gold-ink"><Icon className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-serif text-[20px] font-normal normal-case leading-snug tracking-normal text-green">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone">{s.body}</p>
               </li>
             );
           })}

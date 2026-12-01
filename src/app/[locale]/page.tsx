@@ -18,11 +18,14 @@ export const generateMetadata = ({ params }: Params) => localeMetadata(params, (
 export default async function HomePage({ params }: Params) {
   const locale = await resolveLocale(params);
   const provider = await getProvider();
-  const [content, categories, newArrivals] = await Promise.all([
+  const [content, categories, newArrivals, allProducts] = await Promise.all([
     provider.getContent(),
     provider.listCategories(),
     provider.listProducts({ newArrivals: true }),
+    provider.listProducts(),
   ]);
+  const counts: Record<string, number> = {};
+  for (const p of allProducts) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const banner = content.banners.find((b) => b.active) ?? content.banners[0];
   const dressCategories = categories.filter((c) => c.kind === "dresses");
 
@@ -30,7 +33,7 @@ export default async function HomePage({ params }: Params) {
     <>
       <Hero banner={banner} locale={locale} />
       <NewArrivals locale={locale} products={newArrivals} />
-      <Collections locale={locale} categories={dressCategories} />
+      <Collections locale={locale} categories={dressCategories} counts={counts} />
       <Occasions locale={locale} />
       <Campaign locale={locale} />
       <PackagingExperience />
