@@ -86,15 +86,17 @@ export function Header({ categories }: { categories: Category[] }) {
             <nav aria-label={dict.common.mainNavigation} className="hidden items-center gap-8 lg:flex">
               <Link href={href(locale, "/new-arrivals")} className="nav-link link-underline">{dict.nav.newArrivals}</Link>
               <div className="relative" onMouseEnter={() => setDressesOpen(true)} onMouseLeave={() => setDressesOpen(false)}>
-                <button type="button" className="nav-link inline-flex items-center gap-1 py-4" aria-expanded={dressesOpen} onClick={() => setDressesOpen((v) => !v)}>
-                  {dict.nav.dresses}<ChevronDown className="h-3.5 w-3.5" />
-                </button>
+                <span className="inline-flex items-center gap-1 py-4">
+                  <Link href={href(locale, "/shop")} className="nav-link link-underline" onFocus={() => setDressesOpen(true)}>{dict.nav.dresses}</Link>
+                  <button type="button" aria-label={`${dict.nav.dresses} ${dict.nav.menu}`} aria-expanded={dressesOpen} onClick={() => setDressesOpen((v) => !v)} className="inline-flex h-6 w-6 items-center justify-center text-green"><ChevronDown className="h-3.5 w-3.5" /></button>
+                </span>
                 <Dropdown open={dressesOpen} items={dressLinks} />
               </div>
               <div className="relative" onMouseEnter={() => setCollectionsOpen(true)} onMouseLeave={() => setCollectionsOpen(false)}>
-                <button type="button" className="nav-link inline-flex items-center gap-1 py-4" aria-expanded={collectionsOpen} onClick={() => setCollectionsOpen((v) => !v)}>
-                  {dict.nav.collections}<ChevronDown className="h-3.5 w-3.5" />
-                </button>
+                <span className="inline-flex items-center gap-1 py-4">
+                  <Link href={href(locale, "/collections")} className="nav-link link-underline" onFocus={() => setCollectionsOpen(true)}>{dict.nav.collections}</Link>
+                  <button type="button" aria-label={`${dict.nav.collections} ${dict.nav.menu}`} aria-expanded={collectionsOpen} onClick={() => setCollectionsOpen((v) => !v)} className="inline-flex h-6 w-6 items-center justify-center text-green"><ChevronDown className="h-3.5 w-3.5" /></button>
+                </span>
                 <Dropdown open={collectionsOpen} items={collectionLinks} />
               </div>
               <Link href={href(locale, "/about")} className="nav-link link-underline">{dict.nav.ourStory}</Link>

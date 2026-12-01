@@ -4,7 +4,7 @@ import { locales } from "@/lib/i18n/config";
 import { SITE_URL, CONTENT_UPDATED } from "@/config/site";
 
 /** Indexable static routes only: noindex pages (size guide, tracking, bag, account…) are left out. */
-const staticPaths = ["", "/shop", "/new-arrivals", "/about", "/experience", "/contact", "/faq", "/shipping", "/returns", "/privacy", "/terms"];
+const staticPaths = ["", "/shop", "/new-arrivals", "/collections", "/about", "/experience", "/contact", "/faq", "/shipping", "/returns", "/privacy", "/terms"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const provider = await getProvider();
