@@ -23,7 +23,7 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
     [d.footer.tiktok, settings.social.tiktok, Boolean(settings.social.tiktok)],
   ];
   const linkCls = "text-[13px] text-ivory/80 transition-colors duration-150 hover:text-ivory";
-  const headCls = "font-body text-[11px] uppercase tracking-[0.12em] text-ivory/60 rtl:tracking-normal rtl:text-[13px]";
+  const headCls = "font-body text-[11px] uppercase tracking-[0.12em] text-ivory/70 rtl:tracking-normal rtl:text-[13px]";
 
   return (
     <footer className="bg-green text-ivory">
@@ -64,7 +64,7 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
             </ul>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/55 sm:flex-row sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/75 sm:flex-row sm:justify-between">
           <p>{fmt(d.footer.copyright, { year: new Date().getFullYear() })}</p>
           {SHOW_SAMPLE_NOTICES && <p>{d.footer.demoNotice}</p>}
         </div>
