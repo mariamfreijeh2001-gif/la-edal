@@ -1,105 +1,216 @@
-# LA EDEL — Design System
+# LA EDEL design system v2
 
-The system has one source of truth for tokens (`src/styles/tokens.css`, read by Tailwind v4 as `@theme`), one place for shared CSS components (`src/app/globals.css`), and React primitives under `src/components/ui`, `src/components/commerce`, `src/components/motion` and `src/components/three`. The internal preview page at `/en/design-system` (and `/ar/design-system`, `noindex`) renders every primitive in every state and is the reference when something looks off.
+Version 2, December 2026, written after the research programme under `docs/research/`. Tokens live in `src/styles/tokens.css` (read by Tailwind v4 as `@theme`), shared CSS components in `src/app/globals.css`, React primitives under `src/components/`. The internal preview at `/en/design-system` and `/ar/design-system` (`noindex`) renders every token, role and component in its states; compare with it before touching code.
 
 ## 1. Principles
 
-- **Quiet luxury, Italian register.** Hairlines, arches, marble and travertine surfaces, Cormorant italic accents. No rounded cards, gradients used only as photographic vignettes, no glassmorphism, no heavy shadows.
-- **Three colours in proportion.** Edel Green ~70 %, Bordeaux ~20 %, Gold ~10 %. Gold is an accent: hairlines, numerals, the seal, small labels. Never fill large areas with gold.
-- **Rectilinear.** `--radius-none` everywhere except pills (swatches, avatars) and the arch mask (`.arch`, `.arch-sm`).
-- **Bilingual by construction.** Every component takes strings from the dictionaries, uses logical properties (`ms-`, `pe-`, `start-`, `end-`) and the `.caps-*` utilities, which drop letter-spacing in Arabic.
-- **Motion is editorial.** Slow, eased (`--ease-luxe`), triggered by scroll or intent, and always has a reduced-motion path. See `MOTION_GUIDELINES.md`.
+1. **Type carries the identity; effects do not.** Every house studied owns two or three faces and sets the serif light at large sizes (Cucinelli, Ounass, Valentino: `docs/research/ANTI_GENERIC_DESIGN_RESEARCH.md §2.1`); Burberry's 2018 sans wordmark was reverted in 2023 (`§2.2`). So: no gradients, glows, textures or watermarks.
+2. **Small, light interface text.** The Row, Khaite and Ounass set body at 13 px and card names at 11 to 12 px, weight 300 to 400 (`docs/research/LUXURY_DESIGN_RESEARCH.md §2.1` item 1). Desktop body is 14 px; phones keep 15 px for Apple's and Google's floors (`docs/research/MOBILE_UX_RESEARCH.md §6`).
+3. **One accent, used for state.** Cucinelli, Ounass and Valentino are near-black on off-white and let the photography bring colour; the accent marks hover, sale and error, never decoration (`ANTI_GENERIC §2.4`). Ours is Bordeaux.
+4. **Hairlines, not boxes.** Ounass divides panels with a 1 px line and a 4 % shadow (`ANTI_GENERIC §2.4`); none of fourteen sites shadows a card and radius is 0 on all but two (`LUXURY §2.1` items 4 to 5).
+5. **Asymmetry signals a decision.** Centred stacks of equal cards are the template sequence (`ANTI_GENERIC §1`, layout); the counter is a twelve-column grid at 5/7 and 7/5 splits, spacing scaled by section weight (`§2.3`).
+6. **Hover swaps the image; nothing else moves.** Elie Saab, Zimmermann, The Row and Ounass cross-fade to a second photograph and never scale it (`LUXURY §2.1` item 8). Feedback is 120 to 200 ms, reveals 500 to 700 ms, nothing loops (`ANTI_GENERIC §2.5`).
+7. **One header on phones, one contextual action.** No luxury mobile site observed carries a tab bar, and a tab bar is for navigation, not actions (`MOBILE_UX §2`, `§8` items 1 to 2).
+8. **Copy names a thing.** Fabric, silhouette, one detail, fit, model line (`ANTI_GENERIC §2.6`, `§4`); headlines name a dress, a place or an occasion, never a virtue (`docs/research/MOBILE_AUDIT.md §3` item 7).
 
-## 2. Tokens (`src/styles/tokens.css`)
+## 2. Type system
 
-### Colour
+Five self-hosted faces (`src/lib/fonts.ts`), three of them Latin, the ceiling real houses keep to (`ANTI_GENERIC §2.1`, `§3.2`).
 
-| Token | Hex | Role |
+| Token | Face | Weights | Role |
+|---|---|---|---|
+| `--font-display` | Castoro Titling | 400 | Capitals only: wordmark, titles, product names; 20 px and above, never sentences (`ANTI_GENERIC §3.2`). |
+| `--font-serif` | Castoro | 400, italic | The same designer's text face: `.lede`, `.prose-edel`, `.accent`. |
+| `--font-body` | Jost | 300, 400, 500 | Everything functional: body, navigation, labels, prices, forms. |
+| `--font-arabic` | Amiri | 400, 700 | Arabic paragraphs and interface text (Naskh for text, `§3.4`). |
+| `--font-arabic-display` | Noto Kufi Arabic | 400, 500 | Arabic headings and labels, never letter-spaced (`§3.4`). |
+
+Cormorant Garamond and `--font-accent` are gone; the italic comes from Castoro.
+
+### Roles and sizes
+
+Display sizes follow the measured 24 to 64 px range at one light weight (`LUXURY §3`, Type); phone H1s are 28 px so they hold to two lines (`MOBILE_UX §9` item 9, `MOBILE_AUDIT §1`).
+
+| Class | Phone | ≥ 640 | ≥ 1024 | ≥ 1280 | Notes |
+|---|---|---|---|---|---|
+| `.display-xl` | 28 | 36 | 48 | 56 | Castoro Titling, line-height 1.1 |
+| `.display-lg` | 24 | 30 | 40 | | line-height 1.15 |
+| `.display-md` | 20 | 24 | 30 | | line-height 1.2 |
+| `.display-sm` | 16 | 18 | 20 | | the smallest heading role |
+| `.lede` | 17 | | 19 | | Castoro, line-height 1.6 |
+| `.prose-edel` | 16 | | 17 | | Castoro, line-height 1.7 |
+| body | 15 | | 14 | | Jost 400, line-height 1.6, tabular figures |
+| `.eyebrow` | 11 | | | | caps, tracking 0.12em, stone |
+| `.caps-xs` / `-sm` / `-md` | 10 / 11 / 12 | | | | caps, tracking 0.12em |
+| `.nav-link` | 12 | | | | caps, tracking 0.14em |
+| `.btn-*` | 12 | | | | caps, 0.12em, 48 px tall |
+| `.field` | 16 | | 15 | | 16 px on phones so iOS does not zoom |
+| `.accent` | inherits | | | | Castoro italic, no tracking |
+| `.numeral` | inherits | | | | Castoro, tabular lining figures, 0.04em |
+
+### Tracking
+
+Opened in two places: the wordmark (`--tracking-brand` 0.3em) and caps labels at 10 to 12 px (`--tracking-label` 0.12em, `--tracking-nav` 0.14em). Castoro Titling at display sizes takes 0.02em. Body, editorial serif and Arabic are never tracked; Ounass tokenises exactly this split (`ANTI_GENERIC §2.4`, `§3.2`).
+
+### Arabic
+
+- `[dir="rtl"]` sets Amiri at 16 px, line-height 1.8 (about 1.07 times the Latin; Arabic reads smaller at equal nominal size, `ANTI_GENERIC §3.4`, `MOBILE_UX §6`).
+- Headings and `.display-*` switch to Noto Kufi at line-height 1.45, no uppercase, no tracking.
+- `.btn-*`, `.caps-*`, `.eyebrow`, `.field-label` and `.nav-link` drop tracking and uppercase and grow a step (caps 12 / 13 / 14 px, buttons 13 px, labels 12 px).
+- Real weights only: Amiri 700, Noto Kufi 500. The grid mirrors through logical properties; photography does not.
+- `.font-latin` keeps Jost at 0.94em inside Arabic for prices and sizes; `.font-latin-display` keeps the wordmark in Castoro Titling.
+
+### Numerals
+
+Western digits in both languages, as Ounass Qatar does (`LUXURY §2.3`): `QAR 1,250` in English, `1,250 ر.ق` in Arabic, no decimals on whole amounts. `tabular-nums lining-nums` is set on `body`.
+
+## 3. Colour
+
+Three brand colours in the proportion 70 / 20 / 10, each with one job.
+
+- **Green is the surface.** `green` #1F3F34 (Pantone 5535 C) for the primary button, footer and campaign band; `green-deep` hover, `green-soft` tinted dark surfaces, `green-mist` selection and light tints.
+- **Bordeaux is a state.** `bordeaux` #6B2131 (Pantone 7421 C) for link and navigation hover, "Sold out", "Only a few left", form errors, danger toasts. Never a fill behind content.
+- **Gold is a mark.** `gold` #C2A062 on the wordmark on green, the seal and the tissue. Not a fill, a rule or a button. `gold-ink` #7F6230 for the rare gold word on ivory (4.5:1); `gold-soft` for the wordmark on Bordeaux.
+
+Neutrals are digital additions: `ivory` #F7F3EC canvas, `ivory-deep` placeholders and skeletons, `white` for fields; `marble` and `travertine` remain as flat tints. Text is `ink` #1E1E1C, never pure black (`LUXURY §3`, Colour), `stone` #655F57 for secondary text at 5:1, `line` #DDD5C6 for every hairline. Semantic: `success`, `warning`, `danger`, `info`.
+
+Contrast: ink and stone on ivory and white; ivory on green; Bordeaux text at 12 px or above. Focus is a 1 px green outline offset 3 px.
+
+## 4. Layout
+
+- **Container.** `.container-edel`: 1440 px, gutters 1.25 rem on phones, 2 rem from 640 px, 3 rem from 1024 px.
+- **Grid.** Twelve columns at 1440 with a 1.5 rem gap. Splits are asymmetric: 5/7 for the campaign and packaging, 7/5 for the collections, 7 plus 4 with a spacer column on the product page, 4 plus 8 for service rows (`ANTI_GENERIC §2.3`).
+- **Section rhythm.** `--spacing-section-sm` 4 rem for product rows, `--spacing-section` 6 rem for editorial, `--spacing-section-lg` 8 rem for a campaign story; weight sets the space (`ANTI_GENERIC §1`, layout).
+- **Listing grid.** Two columns on phones with a 1 rem gap, three from 768 px, four from 1536 px; row gaps 2.5 to 3.5 rem (the study's extremes, `LUXURY §2.1` item 6, assume a larger catalogue).
+- **Phone grid (390 px).** Two columns, 1.25 rem gutter, 1 rem gap. Rails align to the gutter and show 66 vw of the first card. The hero is 78 svh, never `100vh`.
+- **Breakpoints.** xs 390, sm 640, md 768, lg 1024, xl 1280, 2xl 1536; sidebar layouts switch on at `lg`.
+- **Radius and elevation.** 0 everywhere, `--radius-pill` on swatches, the arch mask for editorial imagery only. `--shadow-hairline` and `--shadow-card` are 4 % black; `--shadow-drawer` (6 % ring, 8 % cast) for sheets only; `--shadow-stage` for the packaging scene.
+
+## 5. Components
+
+| Component | File | States |
 |---|---|---|
-| `green` | #1F3F34 | Edel Green, primary surfaces and type (Pantone 5535 C) |
-| `green-deep` / `green-soft` / `green-mist` | #16302A / #2A5245 / #E9EEEB | Depth, hover, tinted backgrounds |
-| `bordeaux` | #6B2131 | Secondary, velvet band, danger-adjacent emphasis (Pantone 7421 C) |
-| `bordeaux-deep` / `bordeaux-soft` | #521826 / #8A3A4B | |
-| `gold` | #C2A062 | Accent on dark surfaces; hairlines, numerals |
-| `gold-soft` / `gold-deep` | #D9C293 / #A98849 | Gold on green; pressed gold |
-| `gold-ink` | #7F6230 | Gold for small text on ivory (≥ 4.5:1) |
-| `ivory` / `ivory-deep` / `ivory-dark` | #F7F3EC / #EFE9DF / #E5DDCF | Canvas, alternating sections, borders |
-| `marble` / `travertine` | #F4EFE6 / #E9E1D3 | Textured section surfaces |
-| `ink` / `stone` / `line` | #1E1E1C / #655F57 / #DDD5C6 | Body text, secondary text (≥ 5:1), hairlines |
-| `success` / `warning` / `danger` / `info` | #2F6B4F / #A98849 / #8A2B3A / #2A5245 | Semantic states |
+| `Button` | `src/components/ui/Button.tsx` | `primary` (green), `outline`, `outline-light` (on green), `ghost` (text, Bordeaux hover); `gold` and `bordeaux` still compile but render as primary. `href` renders a link; `loading`, `disabled` (50 %), `full`, sizes `sm`/`md`/`lg`. 48 px tall, 12 px tracked label. |
+| `TextLink`, `.link-underline` | `ui/TextLink.tsx` | Hairline underline drawn on hover; tones green, gold (on green), ivory. |
+| `Input`, `Textarea`, `Select`, `Checkbox`, `ChoiceCard` | `ui/Field.tsx` | Label above, hint, error (Bordeaux border, `role="alert"`), optional, required, disabled, `dir`. 48 px, hairline, green on focus. |
+| `Drawer` | `ui/Drawer.tsx` | `side="start"` (menu, filters), `"end"` (bag), `"bottom"` (phone sheet with grabber and safe-area inset). Scroll lock, focus trap, Escape and Back close it. |
+| `Dialog` | `ui/Dialog.tsx` | Centred modal, bottom-aligned on phones, same locking. |
+| `Toaster`, `useToast` | `ui/Toast.tsx` | One at a time; `success`, `info`, `danger`; dismisses after 2.8 s. |
+| `Skeleton`, `ProductCardSkeleton`, `EmptyState`, `ErrorState`, `Badge`, `Tooltip` | `ui/States.tsx` | Flat `ivory-deep` skeleton, no shimmer; states as a sentence and a link. |
+| `QuantityStepper` | `ui/QuantityStepper.tsx` | 44 px targets on touch; ends disable at min and max; bag only. |
+| `Accordion` | `ui/Accordion.tsx` | Hairline rows, one open, plus rotates to a cross; `defaultOpen` index or `null`. |
+| `Breadcrumbs` | `ui/Breadcrumbs.tsx` | Full trail from `md`, parent link on phones; `light` on green. |
+| `SectionHeading`, `Eyebrow`, `Price` | `ui/Typography.tsx` | Eyebrow, `display-lg`, optional lede; `Price` keeps Latin digits. |
+| `PageHeader` | `src/components/editorial/PageHeader.tsx` | Crumbs, eyebrow, `display-lg`, body; `tone` ivory or green. |
+| `LineItem`, `PriceSummary` | `src/components/commerce/` | Densities `sm` (drawer) and `md` (bag page); delivery `null` (note), `0` (free) or a fee; extra rows as children. |
+| `ProductCard` | `src/features/products/components/ProductCard.tsx` | 3:4 photograph, name and price on one line, colour count as text, "New" and "Sold out" as 10 px labels, low stock in Bordeaux, second photograph on hover, quick view on pointer devices only. |
+| `SizeSelector`, `ColorSelector` | `features/products/components/` | 44 by 48 px size buttons, selected green, out of stock struck, Bordeaux dot for one or two left. Swatches with the colour name written; a colour lacking the chosen size is struck. |
+| `PurchasePanel` | `features/products/components/PurchasePanel.tsx` | Eyebrow, `display-md`, price, colour, size with guide link, one green button, wishlist as a text link, optional WhatsApp hand-off. On phones a `StickyBar` once the panel has passed; the size sheet rises if no size is chosen. |
+| `Gallery` | `features/products/components/Gallery.tsx` | Phones: `SnapCarousel` with a "1 / 3" counter. Desktop: views stacked, first full width then two-up; click opens full height. Nothing zooms on hover. |
+| `FilterSidebar`, `FilterDrawerButton`, `ActiveFilterChips`, `SortSelect` | `src/features/collections/components/FilterPanel.tsx` | Desktop sidebar; phone sheet with "Show N dresses"; applied filters as removable text. |
+| `Header` | `src/components/layout/Header.tsx` | Sticky, hairline, 56 px phone and 72 px desktop, wordmark centred, text links with dropdowns, language as a word, bag count. |
+| `MobileNav` | `layout/MobileNav.tsx` | Start drawer: shop links in 56 px rows, house links in caps below a hairline, language in the footer, no staggered motion. |
+| `AnnouncementBar` | `layout/AnnouncementBar.tsx` | One line of 11 px caps on green. |
+| `Footer`, `FooterGroup` | `layout/Footer.tsx` | Green, hairline-ruled twelve-column grid; groups collapse on phones; gold on the wordmark only. |
+| `StickyBar` | `src/components/mobile/StickyBar.tsx` | The one fixed action a phone page may add; `when="hidden"` or `"passed"`; `suspended` while a keyboard is up. |
+| `SnapCarousel` | `mobile/SnapCarousel.tsx` | Native scroll-snap, `peek`, `counter` (the rule) or `dots` (rails only). |
+| `Hero`, `HomeSections` | `src/components/editorial/home/` | One photograph, one line, one link; then arrivals, collections 7/5, occasions, campaign 5/7, packaging 5/7, service rows. |
 
-Contrast rules: body text is `ink` or `stone` on ivory; small gold text on light surfaces must use `gold-ink`; on green use `gold-soft` or `ivory/80`.
+## 6. Phone rules
 
-### Typography
+Evidence: `MOBILE_UX §2`, `§4`, `§6`, `§8`, `§9`; `MOBILE_AUDIT §1` to `§3`.
 
-| Role | Font | Utility |
+1. One sticky header: menu, wordmark, search, bag with count, language. No tab bar (`MOBILE_UX §9` item 1).
+2. One sticky action per page, on the product page only, shown once the in-flow button has scrolled away; it replaces the panel and never carries a second size control (`§9` item 4).
+3. Anything modal on desktop is a bottom sheet: `Drawer side="bottom"` with a grabber, `max-h-[88svh]`, safe-area padding, Back to close (`§9` items 7 and 13).
+4. Targets: 44 px minimum for rows, icons and buttons; size buttons 48 px with 8 px gaps (`§6`, `§9` item 10).
+5. Galleries show a counter, not dots (`§4`, `§9` item 11); rails may use dots as a secondary cue.
+6. Body 15 px, meta 13 px, H1 28 px, labels 11 px; Arabic body 16 px at 1.8; inputs 16 px.
+7. Cards are a photograph, a name and a price; no pills, discs or dot rows (`§8` item 4, `MOBILE_AUDIT §3` item 4).
+8. The home page is a hero and five short sections (`§9` item 5).
+9. `env(safe-area-inset-bottom)` on every fixed element, `svh` heights, never `maximum-scale=1` (`§9` item 16); hover-only affordances hidden under `@media (hover: none)`.
+
+## 7. Motion
+
+- Feedback (hover colour, borders): `--duration-fast` 150 ms, `--ease-soft`.
+- Drawers and sheets: 300 to 350 ms, `--ease-luxe` cubic-bezier(0.2, 0.6, 0.2, 1), transform and opacity only.
+- Reveals: `.reveal` is an 8 px rise and fade over 600 ms (`Reveal`, `src/components/motion/Reveal.tsx`); `.reveal-img` a 700 ms fade, no scale. Images never zoom.
+- The hero cross-fades three views every 7 s on desktop, stops when a view is chosen, and is off under reduced motion: the one timed motion on the site.
+- Nothing loops: no marquee, breathing mark or shimmer; the fade keyframes run once.
+- `prefers-reduced-motion: reduce` sets every animation and transition to 0.01 ms and `Reveal` renders visible: motion is removed, not slowed (`ANTI_GENERIC §2.5`).
+
+## 8. Copy rules
+
+Summarised from `ANTI_GENERIC §4`, which holds the full banned list and rewritten examples.
+
+- The garment is the subject. One to three sentences of 12 to 25 words: origin and fabric, silhouette and length, one construction detail, fit note, model line; then bullets for fibre, lining, closure, care, code, made in.
+- Headlines are six words or fewer and name a thing: a fabric, a colour, a place, an occasion.
+- Buttons are verbs in sentence case: "Add to bag", "Book a fitting". Not "Explore" or "Learn more".
+- Banned: the filler verbs and adjectives in `§4`, three adjectives in a row, "not just X but Y", false ranges, Title Case, exclamation marks, emoji, em-dash chains, rhetorical questions, round-number proof.
+- Arabic is written, not translated, in the same order with the same measurements. Prices read `QAR 1,250`; "Bag", not "Cart".
+
+## 9. Imagery rules
+
+From `ANTI_GENERIC §5` and `LUXURY §2.1` item 7.
+
+- Every product image is 3:4 (960 × 1280 or larger). Campaign full-bleeds may be wider; a grid never mixes ratios.
+- One background across the catalogue: the boutique-mannequin shoot (the gown on its form in the boutique, commit `80a4cad`), same room, same light, hem in frame, in the order front, profile, back, details. A replacement shoot keeps one tone and one order.
+- Five to seven views per dress in the same order on every page; height and size shown are recorded.
+- Renders must pass the Zalando reject list (skin, hands, reflections, shadows) and give way to photography before launch; the two campaign renders on green are the only colour-field images.
+- `next/image` with `sizes`; hero and first product image eager with `fetchpriority="high"`, the rest lazy, in aspect-ratio boxes.
+
+## 10. Figma library
+
+File "LA EDEL Design System": https://www.figma.com/design/aDJrBaW043WFd3dCPOn778. Three pages: **Foundations** (colour, type, spacing, radius, shadow, motion), **Components** (the primitives in §5 with their states) and **Screens** (home, listing, product, bag, checkout at 1440 and 390 in both languages). Variables mirror the CSS custom properties one for one and carry the CSS name as code syntax (`--color-green`, `--font-serif`, `--spacing-section`). A token added in `tokens.css` is added to the library in the same change, and the reverse.
+
+## 11. What was retired and why
+
+| Retired | Replaced by | Why |
 |---|---|---|
-| Display, wordmark, headings | Castoro Titling (self-hosted) | `font-display`, `.display-xl/lg/md` |
-| Body, UI | Jost 300/400/500 | `font-body` (default) |
-| Arabic | Amiri (loaded when `lang="ar"`) | `font-arabic`, applied by `[dir=rtl]` rules, `--leading-arabic: 1.85` |
-| Accent (italic captions, numerals) | Cormorant Garamond Italic | `.accent`, `.numeral` |
-| Latin digits in Arabic | Jost | `.font-latin` on every price and quantity |
+| Cormorant Garamond italic, `--font-accent` | Castoro italic (`.accent`) | Four Latin faces broke the two-to-three ceiling (`ANTI_GENERIC §2.1`, `§3.2`). |
+| Gold rules, `GoldRule`, `.gold-line-draw` | `.rule` in `line` | Decoration with no information (`MOBILE_UX §9` item 15); gold is a mark. |
+| Gold and Bordeaux buttons | `btn-primary`, `btn-outline` | One accent for state only (`ANTI_GENERIC §2.4`). |
+| Monogram watermark, chapter marks | Eyebrow, title, optional line | A 10,600 px home page (`MOBILE_AUDIT §1`); the brand-template tell (`MOBILE_UX §8` item 11). |
+| Marble and linen textures, tissue surfaces, gold frame | Flat ivory and green | Effect-led identity (`ANTI_GENERIC §2.1`). |
+| Marquee, `.word-rise`, staggered menu motion | None | Motion that communicates nothing (`ANTI_GENERIC §1`, motion). |
+| Hero planes, parallax, `HeroDepth`, hero zoom | One photograph, slow cross-fade of three views | Parallax and image scale are forbidden (`LUXURY §3`, Motion). |
+| Splash entrance, `BrandEntrance`, loader curtain | Pages render at once | Feedback under a second is noise (`MOBILE_UX §7`). |
+| Phone tab bar | One header, `StickyBar` where needed | A 636 px letterbox (`MOBILE_AUDIT §1`); no peer uses one (`MOBILE_UX §2`). |
+| Collection ring | Collections at 7/5 with captions | Equal radial tiles are a template layout (`ANTI_GENERIC §1`). |
+| Card pills, discs and colour dots; product-page stepper and "Buy now" | 10 px label, colour count as text; one button | Four signals per card, five stacked controls (`MOBILE_UX §8` item 4, `MOBILE_AUDIT §1`). |
+| Shimmer, breathe, 500 to 1400 ms durations | Flat skeleton; 150 / 300 / 600 ms | Feedback 100 to 200 ms, reveals 500 to 700 (`ANTI_GENERIC §2.5`). |
+| Tracking at 0.18 to 0.22em | 0.12em and 0.14em | Luxury tracking is 0.5 to 2 px (`LUXURY §3`, Type). |
+| 16 px desktop body | 14 px desktop, 15 px phone | 12 to 14 px measured on four sites (`LUXURY §2.1` item 1). |
 
-Scale: `text-2xs` (10 px hairline labels) through `text-8xl`; tracking tokens `brand 0.3em`, `eyebrow 0.22em`, `nav 0.2em`, `label 0.18em`. The `.caps-xs/.caps-sm/.caps-md` utilities set uppercase + tracking in Latin and reset both in RTL.
+Retired selectors stay in `globals.css` as inert rules; delete them once nothing references them.
 
-### Layout, borders, elevation, z-index, motion
+## 12. Reviewer checklist
 
-| Group | Tokens |
-|---|---|
-| Container | `container-edel` 1440 px, gutter 1.25 rem; `.container-edel` utility |
-| Breakpoints | xs 390 · sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536 |
-| Section rhythm | `spacing-section` 5 rem, `spacing-section-lg` 7 rem (`py-20 lg:py-28` in practice) |
-| Radius | `none` (default), `hairline` 1 px, `pill` 999 px |
-| Shadows | `shadow-card` (floating stamps), `shadow-drawer`, `shadow-stage` (3D stage only) |
-| Z-index | header 40 · drawer 50 · modal 50 · lightbox 60 · loader/entrance 100 |
-| Easing | `ease-luxe` cubic-bezier(.22,1,.36,1), `ease-soft` |
-| Durations | fast 200 ms · base 500 ms · slow 900 ms · cinematic 1400 ms |
-| Keyframes | fade-up, fade-in, shimmer, hero-zoom, breathe, entrance-mark/rule/lift |
+Adapted from `ANTI_GENERIC §6`. Run on every page; any yes in A blocks the merge.
 
-## 3. CSS components (`src/app/globals.css`)
+**A. Hard tells**
 
-Buttons `.btn-primary` (green), `.btn-gold`, `.btn-bordeaux`, `.btn-outline`, `.btn-outline-light`, `.btn-ghost`; text `.eyebrow`, `.lede`, `.display-*`, `.caps-*`, `.accent`, `.numeral`, `.link-underline`, `.nav-link`; surfaces `.texture-marble`, `.texture-linen`, `.tissue-pattern`, `.card-surface`, `.gold-frame`, `.gold-rule`, `.gold-line-draw`, `.arch`, `.arch-sm`, `.watermark`; forms `.field`, `.field-label`; overlays `.drawer-backdrop`, `.drawer-panel`, `.fade-overlay`; motion `.reveal`, `.reveal-img`, `.word-rise`, `.marquee`, `.float-stamp`, `.hero-3d` planes, `.entrance`; brand `.wordmark`, `.monogram` (CSS masks of the original vectors; take `currentColor`).
+- [ ] A gradient beyond the hero's text scrim; a glow; a blur panel; a texture or watermark
+- [ ] Three equal cards with icons; a centred hero stack; the same radius on everything
+- [ ] Castoro Titling under 20 px or in sentences; Jost as display; a fourth Latin face
+- [ ] Title Case; tracked body; all-caps paragraphs; tracked or uppercased Arabic
+- [ ] A banned word from `§4`; three adjectives; "not just… but"; an exclamation mark; an emoji
+- [ ] Placeholder names, round-number statistics, lorem; fade-up on every section; anything that loops; feedback over 200 ms; a parallax
+- [ ] Mixed ratios in one grid; a second background tone; render artefacts
+- [ ] A gold fill, rule or button; Bordeaux as decoration
+- [ ] A second fixed layer on a phone page; a tab bar; a size control in a sticky bar
 
-## 4. React primitives
+**B. House standards**
 
-| Component | File | States covered |
-|---|---|---|
-| `Button` | `ui/Button.tsx` | variants primary/gold/bordeaux/outline/outline-light/ghost · `href` renders a Link · `loading` · `disabled` · `full` |
-| `TextLink` | `ui/TextLink.tsx` | underline draw on hover, external |
-| `Input`, `Textarea`, `Select`, `Checkbox`, `ChoiceCard` | `ui/Field.tsx` | label, optional, hint, error (`aria-describedby`), required, `dir` override, selected/disabled cards |
-| `Drawer` | `ui/Drawer.tsx` | logical side, scroll lock, Escape, focus trap, footer slot |
-| `Dialog` | `ui/Dialog.tsx` | centred/bottom-sheet on mobile, scroll lock, Escape, focus trap |
-| `Toaster` + `useToast` | `ui/Toast.tsx` | polite live region, auto-dismiss |
-| `Skeleton`, `ProductCardSkeleton`, `EmptyState`, `ErrorState`, `Badge`, `Tooltip` | `ui/States.tsx` | loading, empty, error, tones |
-| `QuantityStepper` | `ui/QuantityStepper.tsx` | min/max, sizes |
-| `SectionHeading`, `Price`, `GoldRule`, `Eyebrow` | `ui/Typography.tsx` | light/dark tone, Latin-digit prices |
-| `Breadcrumbs`, `Accordion`, `PageHeader` | `ui/`, `editorial/` | light variant, default-open |
-| `LineItem`, `PriceSummary` | `commerce/` | bag/checkout/order densities, free shipping, "calculated at checkout" |
-| `ProductCard`, `QuickView`, `SizeSelector`, `ColorSelector`, `Gallery`, `WishlistButton`, `WhatArrives` | `features/products`, `features/wishlist` | in stock / low stock / sold out, colour×size interplay, zoom, labelled wishlist |
-| `Header`, `MobileNav`, `SearchOverlay`, `Footer`, `AnnouncementBar` | `layout/` | mega menu, drawer nav, live search |
-| `Reveal`, `ImageReveal`, `Parallax`, `HeroDepth` | `motion/` | IntersectionObserver reveals, rAF parallax, pointer depth |
-| `PackagingExperience`, `PackagingScene`, `PackagingReveal` | `three/`, `editorial/` | scroll-driven 3D, CSS fallback |
-| `BrandEntrance`, `MonogramLoader`, `Wordmark`, `Monogram` | `brand/` | once-per-session entrance, route loading, logo masks |
-
-## 5. Mobile system (phones, below `lg`)
-
-The phone experience is designed as its own product, app-like, and may differ from desktop wherever that serves one-thumb use (study and page specs: `docs/MOBILE_STUDY.md`).
-
-| Element | Component | Behaviour |
-|---|---|---|
-| Tab bar | `components/mobile/TabBar` | Home · Shop · Search · Wishlist · Bag; fixed, 56 px + safe-area inset; hidden from `lg` and on checkout/confirmation. The header keeps only menu, wordmark and language. |
-| Bottom sheet | `ui/Drawer side="bottom"` | Gold hairline handle, `max-h-[88svh]`, safe-area padding, focus trap and scroll lock. Used for size (with colour), filters, and anything that would be a modal on desktop. |
-| Sticky action bar | `components/mobile/StickyBar` | Duplicates the primary in-flow action once it is off screen: product (size + add to bag), bag (checkout), checkout (total + place order, replaces the tab bar). |
-| Snap rail | `components/mobile/SnapCarousel` | Scroll-snap, momentum, dots. Product gallery on phones; home rails for collections, the latest edit and details. |
-| Listing toolbar | `features/collections` | Sticky under the header; count · Filters · Sort; applied filters as removable chips. |
-| Footer | `layout/FooterGroup` | Link groups collapse on phones, always open from `sm`. |
-
-Rules: 44 × 44 px targets (swatches, chips, dots, tab items, sheet buttons); `svh` for viewport heights; `viewport-fit=cover` with `env(safe-area-inset-bottom)` on every fixed element; hover-only affordances hidden under `@media (hover: none)`; Arabic body 17 px and no tracking; rails align to the 20 px gutter and peek the next item; one sticky commerce action per page.
-
-## 6. Rules for new work
-
-1. Add a token before you add a value. No raw hex, `rgba()` or pixel z-index in components.
-2. Prefer a primitive over markup. If a primitive is missing a state, add the state there and show it on `/design-system`.
-3. Strings come from `src/messages/*`; both dictionaries must keep the same shape (`Dictionary = Widen<typeof en>` enforces it).
-4. Every interactive element: visible focus (`focus-visible:outline-gold`), 44 px touch target on mobile, logical properties for RTL.
-5. Images: `next/image` with `sizes`; 3:4 for products, arches only on editorial imagery.
+- [ ] Three Latin faces at most; serif light at display sizes; Jost for interface
+- [ ] Caps labels at 10 to 12 px only; tabular numerals; hairlines in `line`; shadows 4 % or under
+- [ ] Asymmetric splits; spacing scaled by weight; no card chrome around products
+- [ ] Bordeaux for state, green as surface, gold on the wordmark and seal only
+- [ ] Copy in the order fabric, cut, detail, fit, model line, then the bullets
+- [ ] Arabic: Amiri for paragraphs, Noto Kufi for headings, 16 px at 1.8, no tracking, real weights, written not translated
+- [ ] 3:4 images, one background, five to seven views in one order
+- [ ] 44 px targets, 48 px buttons and fields, 16 px inputs on phones, counter not dots
+- [ ] Reduced motion removes motion; the hero cross-fade stops on choice
+- [ ] Buttons are verbs; strings from `src/messages/*` in both languages with the same shape
+- [ ] The token exists before the value is used; no raw hex, `rgba()` or pixel z-index in a component
+- [ ] The state is shown on `/design-system` before it ships
