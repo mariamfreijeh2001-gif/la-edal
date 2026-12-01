@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { jsonLdString } from "@/lib/url";
 import { Toaster } from "@/components/ui/Toast";
 import { DocumentAttributes } from "@/components/providers/DocumentAttributes";
+import { Pointer } from "@/components/motion/Pointer";
 
 export const viewport: Viewport = { themeColor: BRAND.green, width: "device-width", initialScale: 1, viewportFit: "cover" };
 
@@ -64,6 +65,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Footer locale={locale} settings={settings} categories={categories} />
           <BagDrawer />
           <Toaster />
+          <Pointer />
         </I18nProvider>
         </div>
       </body>

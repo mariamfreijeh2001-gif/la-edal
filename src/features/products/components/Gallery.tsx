@@ -18,6 +18,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
   const { locale, dict } = useI18n();
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const [lens, setLens] = useState<{ i: number; x: number; y: number; px: number; py: number } | null>(null);
   const img = images[active] ?? images[0];
 
   useScrollLock(zoom);
@@ -54,8 +55,17 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
       <ul className="hidden gap-4 lg:grid lg:grid-cols-2">
         {images.map((i, idx) => (
           <li key={i.id} className={cn("relative", idx === 0 && "col-span-2")}>
-            <button type="button" aria-label={dict.product.zoom} onClick={() => { setActive(idx); setZoom(true); }} className="relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-ivory-deep">
+            <button
+              type="button" aria-label={dict.product.zoom} onClick={() => { setActive(idx); setZoom(true); }}
+              onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setLens({ i: idx, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, px: e.clientX - r.left, py: e.clientY - r.top }); }}
+              onMouseLeave={() => setLens(null)}
+              className="relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-ivory-deep"
+            >
               <Image src={i.url} alt={i.alt[locale]} fill priority={idx === 0} sizes={idx === 0 ? "58vw" : "29vw"} className="object-cover" />
+              {/* A magnifying lens follows the pointer: the fabric, closer, without leaving the page. */}
+              {lens && lens.i === idx && (
+                <span aria-hidden className="pointer-events-none absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ivory/80 shadow-drawer" style={{ left: lens.px, top: lens.py, backgroundImage: `url(${i.url})`, backgroundSize: "260%", backgroundPosition: `${lens.x}% ${lens.y}%` }} />
+              )}
             </button>
             {idx === 0 && note}
           </li>

@@ -116,6 +116,49 @@
 .hero-light, .hero-frame, .float-stamp, .entrance { display: none; }
 .gold-line-draw::after { content: none; }
 
+/* ── Scroll-driven motion (CSS only; browsers without animation-timeline see the resting state) ──
+   .sd-rise   text blocks lift 12 px and fade in as they enter
+   .sd-clip   photographs are revealed from the bottom edge as they enter
+   .sd-photo  an image inside an overflow-hidden frame drifts 6 % as the frame crosses the viewport */
+@keyframes sd-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes sd-clip { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sd-photo { from { transform: translateY(-5%) scale(1.1); } to { transform: translateY(5%) scale(1.1); } }
+@supports (animation-timeline: view()) {
+  .sd-rise { animation: sd-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .sd-clip { animation: sd-clip linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .sd-photo > img, .sd-photo > picture > img { animation: sd-photo linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; will-change: transform; }
+}
+@media (prefers-reduced-motion: reduce) { .sd-rise, .sd-clip, .sd-photo > img, .sd-photo > picture > img { animation: none !important; } }
+
+/* ── Hero story: a sticky stage driven by scroll (HeroStory sets the custom properties) ──
+   --progress 0..1 over the section · --title-out copy steps aside · --push the camera eases in ·
+   --finale / --note-n the collections settle around the gown · --mx/--my pointer drift */
+.hero-story { position: relative; height: 230svh; }
+.hero-story.is-reduced { height: auto; }
+.hero-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; --progress: 0; --title-out: 0; --push: 0; --finale: 0; --note-0: 0; --note-1: 0; --note-2: 0; --note-3: 0; --mx: 0; --my: 0; }
+.is-reduced .hero-stage { position: relative; height: 88svh; }
+.hero-scene, .hero-plane { position: absolute; inset: 0; transform: scale(calc(1 + var(--push) * 0.07)) translate3d(0, calc(var(--push) * -1.5%), 0); transform-origin: 62% 55%; will-change: transform; }
+.hero-shade { background: linear-gradient(to top, rgb(22 48 42 / 0.85), rgb(22 48 42 / 0.18) 45%, rgb(22 48 42 / 0.05)); }
+@media (min-width: 768px) { .hero-shade { background: linear-gradient(to right, rgb(22 48 42 / 0.70), rgb(22 48 42 / 0.12) 48%, transparent 70%); } [dir="rtl"] .hero-shade { background: linear-gradient(to left, rgb(22 48 42 / 0.70), rgb(22 48 42 / 0.12) 48%, transparent 70%); } }
+.hero-copy { pointer-events: none; opacity: calc(1 - var(--title-out)); transform: translate3d(calc(var(--mx) * 8px), calc(var(--title-out) * -70px + var(--my) * 5px), 0); will-change: transform, opacity; }
+.hero-word { display: inline-block; transform: translateY(calc(var(--title-out) * (-24px - var(--i, 0) * 10px))); transition: transform 0.2s linear; }
+.hero-note { position: absolute; display: flex; gap: 14px; align-items: flex-start; width: min(44%, 300px); opacity: var(--n); transform: translateY(calc((1 - var(--n)) * 22px)); will-change: transform, opacity; pointer-events: none; }
+.hero-stage[data-act="2"] .hero-note { pointer-events: auto; }
+.hero-note-rule { display: block; margin-top: 10px; height: 1px; width: 28px; flex: none; background: rgb(247 243 236 / 0.6); }
+.hero-note:hover strong { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.hero-note-0 { inset-inline-start: 5%; top: 40%; } .hero-note-1 { inset-inline-start: 5%; top: 56%; } .hero-note-2 { inset-inline-start: 53%; top: 40%; } .hero-note-3 { inset-inline-start: 53%; top: 56%; }
+.hero-veil { background: rgb(22 48 42 / 0.45); opacity: var(--finale); }
+@media (min-width: 1024px) { .hero-note { width: 300px; } .hero-note-0 { inset-inline-start: 3.3%; top: 36%; } .hero-note-1 { inset-inline-start: 3.3%; top: 56%; } .hero-note-2 { inset-inline-start: auto; inset-inline-end: 3.3%; top: 36%; } .hero-note-3 { inset-inline-start: auto; inset-inline-end: 3.3%; top: 56%; } }
+.hero-finale { opacity: var(--finale); transform: translateY(calc((1 - var(--finale)) * 16px)); pointer-events: none; }
+.hero-progress i { transform: scaleX(var(--progress)); }
+.hero-bottom { z-index: 5; }
+.is-reduced .hero-copy { opacity: 1; transform: none; }
+.is-reduced .hero-notes, .is-reduced .hero-progress, .is-reduced .hero-views { display: none; }
+.is-reduced .hero-scene, .is-reduced .hero-plane { transform: none; }
+
+/* ── Pointer label: the arrow gives way to a word over product photographs ── */
+html.has-cursor-label, html.has-cursor-label * { cursor: none !important; }
+
 /* ── Arches: the one curve, an Italian device used as an image mask ──────── */
 .arch { border-radius: 999px 999px 0 0 / 60% 60% 0 0; }
 .arch-sm { border-radius: 999px 999px 0 0 / 40% 40% 0 0; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductCard } from "@/features/products/components/ProductCard";
@@ -20,6 +21,8 @@ export interface CollectionPageProps {
   newArrivals?: boolean;
   searchParams: Record<string, string | string[] | undefined>;
   breadcrumb?: { label: string; href?: string };
+  /** Full-bleed photograph behind the title; omit for the quiet ivory header. */
+  heroImage?: string;
 }
 
 export async function CollectionPage(props: CollectionPageProps) {
@@ -44,17 +47,32 @@ export async function CollectionPage(props: CollectionPageProps) {
 
   return (
     <>
-      {/* Ivory editorial header: the first row of dresses is the image. */}
-      <section className="bg-ivory">
-        <div className="container-edel pt-4 pb-2 lg:pt-8 lg:pb-4">
-          <div className="max-md:hidden"><Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} /></div>
-          <Reveal className="mt-2 max-w-2xl md:mt-8 lg:mt-10">
-            <p className="eyebrow">{props.eyebrow}</p>
-            <h1 className="display-md mt-2 text-green md:mt-3">{filters.q ? fmt(d.shop.searchFor, { query: filters.q }) : props.title}</h1>
-            {props.body && !filters.q && <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone max-md:line-clamp-2 md:mt-4">{props.body}</p>}
-          </Reveal>
-        </div>
-      </section>
+      {props.heroImage && !filters.q ? (
+        /* Cinematic header: one photograph drifting under the title as the page scrolls. */
+        <section className="relative overflow-hidden bg-green-deep text-ivory">
+          <div className="sd-photo absolute inset-0">
+            <Image src={props.heroImage} alt="" fill priority sizes="100vw" className="object-cover object-[center_30%]" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/20 to-green-deep/10" aria-hidden />
+          <div className="container-edel relative flex min-h-[46svh] flex-col justify-end pb-8 pt-28 md:min-h-[52vh] lg:pb-12">
+            <div className="max-md:hidden"><Breadcrumbs light items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} /></div>
+            <p className="eyebrow mt-6 text-ivory/65">{props.eyebrow}</p>
+            <h1 className="display-lg mt-2 text-ivory">{props.title}</h1>
+            {props.body && <p className="prose-edel mt-3 max-w-xl text-ivory/85 max-md:line-clamp-2">{props.body}</p>}
+          </div>
+        </section>
+      ) : (
+        <section className="bg-ivory">
+          <div className="container-edel pt-4 pb-2 lg:pt-8 lg:pb-4">
+            <div className="max-md:hidden"><Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} /></div>
+            <Reveal className="mt-2 max-w-2xl md:mt-8 lg:mt-10">
+              <p className="eyebrow">{props.eyebrow}</p>
+              <h1 className="display-md mt-2 text-green md:mt-3">{filters.q ? fmt(d.shop.searchFor, { query: filters.q }) : props.title}</h1>
+              {props.body && !filters.q && <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone max-md:line-clamp-2 md:mt-4">{props.body}</p>}
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <section className="container-edel py-4 lg:py-10">
         <div className="sticky top-16 z-10 -mx-5 flex items-center justify-between border-b border-line bg-ivory/95 px-5 py-3 backdrop-blur-sm sm:mx-0 sm:px-0 lg:static lg:bg-transparent lg:pb-5 lg:pt-0 lg:backdrop-blur-none">

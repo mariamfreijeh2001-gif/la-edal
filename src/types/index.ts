@@ -238,6 +238,8 @@ export interface HomepageBanner {
   imagePortrait?: string;
   /** Optional additional views (e.g. profile, back) cross-faded in the hero. */
   frames?: Array<{ image: string; label: Localized }>;
+  /** Portrait crops of the same views, in the same order, for the turn on phones. */
+  portraitFrames?: string[];
   active: boolean;
 }
 

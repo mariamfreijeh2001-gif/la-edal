@@ -22,16 +22,17 @@ export default async function AboutPage({ params }: Props) {
   ];
   return (
     <>
-      <section className="container-edel pt-6 lg:pt-8">
-        <Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.ourStory }]} />
-        <div className="grid gap-10 pb-16 pt-10 lg:grid-cols-12 lg:gap-6 lg:pb-24 lg:pt-16">
-          <div className="lg:col-span-5">
-            <p className="eyebrow">{d.about.eyebrow}</p>
-            <h1 className="display-xl mt-4 text-green">{d.about.title}</h1>
-            <p className="lede mt-8 max-w-md">{d.about.p1}</p>
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden bg-ivory-deep lg:col-span-6 lg:col-start-7">
-            <Image src="/assets/campaigns/dress-portrait.webp" alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+      <section className="relative overflow-hidden bg-green-deep text-ivory">
+        <div className="sd-photo absolute inset-0">
+          <Image src="/assets/campaigns/dress-profile.webp" alt="" fill priority sizes="100vw" className="object-cover object-[center_25%]" />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/25 to-green-deep/10" aria-hidden />
+        <div className="container-edel relative flex min-h-[70svh] flex-col justify-end pb-12 pt-28 md:min-h-[78vh] lg:pb-16">
+          <Breadcrumbs light items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.ourStory }]} />
+          <div className="mt-8 max-w-2xl">
+            <p className="eyebrow text-ivory/65">{d.about.eyebrow}</p>
+            <h1 className="display-xl mt-4 text-ivory">{d.about.title}</h1>
+            <p className="lede mt-6 max-w-md text-ivory/85">{d.about.p1}</p>
           </div>
         </div>
       </section>
@@ -42,7 +43,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="prose-edel">{d.about.p2}</p>
             <p className="prose-edel">{d.about.p3}</p>
           </div>
-          <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep lg:col-span-3 lg:col-start-9">
+          <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory-deep lg:col-span-3 lg:col-start-9">
             <Image src="/assets/products/valentina/02.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 25vw" className="object-cover" />
           </div>
         </div>

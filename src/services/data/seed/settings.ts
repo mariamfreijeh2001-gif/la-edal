@@ -104,6 +104,7 @@ export const defaultContent: SiteContent = {
         { image: "/assets/campaigns/dress-profile.webp", label: { en: "Profile", ar: "من الجانب" } },
         { image: "/assets/campaigns/dress-back.webp", label: { en: "Back", ar: "من الخلف" } },
       ],
+      portraitFrames: ["/assets/campaigns/dress-portrait-front.webp", "/assets/campaigns/dress-portrait-profile.webp", "/assets/campaigns/dress-portrait-back.webp"],
       active: true,
     },
   ],

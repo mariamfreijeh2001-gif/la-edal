@@ -13,7 +13,7 @@ import type { Category, Locale, Product } from "@/types/index";
 function Opener({ label, title, aside, href: to, linkLabel, tone = "light" }: { label?: string; title: string; aside?: string; href?: string; linkLabel?: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="sd-rise flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         {label && <p className={cn("eyebrow", dark && "text-ivory/60")}>{label}</p>}
         <h2 className={cn("display-lg mt-3", dark ? "text-ivory" : "text-green")}>{title}</h2>
@@ -62,7 +62,7 @@ export function Collections({ locale, categories }: { locale: Locale; categories
         <Opener label={d.home.collectionsEyebrow} title={d.nav.dresses} />
         <div className="mt-8 grid gap-10 md:mt-12 lg:grid-cols-12 lg:gap-x-6">
           <Link href={href(locale, `/${first.slug}`)} className="group block lg:col-span-7">
-            <div className="relative aspect-[4/5] overflow-hidden bg-ivory-deep lg:aspect-[5/6]">
+            <div className="sd-clip sd-photo relative aspect-[4/5] overflow-hidden bg-ivory-deep lg:aspect-[5/6]" data-cursor={d.common.viewAll}>
               <Image src={collectionImages[first.slug] ?? first.image} alt={text(first).title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-top" />
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-6 border-t border-line pt-4">
@@ -75,7 +75,7 @@ export function Collections({ locale, categories }: { locale: Locale; categories
             {rest.map((c) => (
               <Link key={c.id} href={href(locale, `/${c.slug}`)} className="group block">
                 <div className="flex items-end gap-5">
-                  <div className="relative aspect-[3/4] w-[42%] shrink-0 overflow-hidden bg-ivory-deep lg:w-[38%]">
+                  <div className="sd-clip relative aspect-[3/4] w-[42%] shrink-0 overflow-hidden bg-ivory-deep lg:w-[38%]">
                     <Image src={collectionImages[c.slug] ?? c.image} alt={text(c).title} fill sizes="(max-width: 640px) 42vw, 22vw" className="object-cover object-top" />
                   </div>
                   <div className="min-w-0 border-t border-line pt-4">
@@ -105,7 +105,7 @@ export function Occasions({ locale }: { locale: Locale }) {
           {d.home.moments.map((m, i) => (
             <li key={m.title} className="w-[58vw] shrink-0 snap-start sm:w-[36vw] lg:w-auto">
               <Link href={href(locale, m.href)} className="group block">
-                <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
+                <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory-deep">
                   <Image src={momentImages[i]} alt={m.title} fill sizes="(max-width: 1024px) 58vw, 25vw" className="object-cover" />
                 </div>
                 <h3 className="display-sm mt-4 text-green">{m.title}</h3>
@@ -124,7 +124,7 @@ export function Campaign({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
     <section className="grid bg-green text-ivory lg:grid-cols-12">
-      <div className="relative order-1 aspect-[4/5] sm:aspect-[16/10] lg:order-2 lg:col-span-7 lg:aspect-auto lg:min-h-[640px]">
+      <div className="sd-photo relative order-1 aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:order-2 lg:col-span-7 lg:aspect-auto lg:min-h-[640px]">
         <Image src="/assets/campaigns/detail-bordeaux.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
       </div>
       <div className="order-2 flex items-center lg:order-1 lg:col-span-5">

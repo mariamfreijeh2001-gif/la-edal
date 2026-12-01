@@ -26,7 +26,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
   return (
     <article className="group relative" data-index={index}>
       <Link href={to} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
+        <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory-deep" data-cursor={dict.common.quickView}>
           {front && (
             <Image
               src={front.url} alt={front.alt[locale]} fill priority={priority} decoding={priority ? "sync" : "async"}
