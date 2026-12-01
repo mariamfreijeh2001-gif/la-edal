@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ProductCard } from "@/features/products/components/ProductCard";
+import { OccasionsList } from "@/components/editorial/home/OccasionsList";
 import { getDictionary, href } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { TruckIcon, RulerIcon, GiftIcon, ExchangeIcon } from "@/components/icons";
 import type { Category, Locale, Product } from "@/types/index";
 
 /* The home page is five short sections after the hero. Each one shows a thing
@@ -33,20 +33,21 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
       <div className="container-edel pt-10 md:pt-16 lg:pt-20">
         <Opener label={d.home.newEyebrow} title={d.home.newTitle} href={href(locale, "/new-arrivals")} linkLabel={d.common.viewAll} />
       </div>
-      <ul className="no-scrollbar -mx-0 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:px-8 md:mt-10 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible lg:px-12">
+      <ul className="no-scrollbar -mx-0 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-16 scroll-pl-5 sm:px-8 md:mt-10 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-24 lg:px-12 lg:pb-28">
         {products.slice(0, 4).map((p, i) => <li key={p.id} className="w-[66vw] shrink-0 snap-start sm:w-[44vw] md:w-auto"><ProductCard product={p} index={i} priority={i < 2} /></li>)}
       </ul>
     </section>
   );
 }
 
-const collectionImages: Record<string, string> = {
-  "evening-dresses": "/assets/products/victoria/01.webp",
-  "occasion-dresses": "/assets/products/rosalie/01.webp",
-  "everyday-elegance": "/assets/products/sofia/01.webp",
+const collectionBands: Record<string, { image: string; side: "start" | "end" }> = {
+  "evening-dresses": { image: "/assets/campaigns/collection-evening.webp", side: "start" },
+  "occasion-dresses": { image: "/assets/campaigns/collection-occasion.webp", side: "end" },
+  "everyday-elegance": { image: "/assets/campaigns/collection-day.webp", side: "start" },
 };
 
-/* ── The three collections: arched photographs side by side on Edel Green, the Italian device the house keeps ── */
+/* ── The three collections as full-width editorial bands: one wide photograph each, the title set into
+   the calm side of the frame, alternating left and right. Not a grid, not cards. ── */
 export function Collections({ locale, categories }: { locale: Locale; categories: Category[] }) {
   const d = getDictionary(locale);
   const copy: Record<string, { title: string; body: string }> = {
@@ -56,52 +57,48 @@ export function Collections({ locale, categories }: { locale: Locale; categories
   };
   const text = (c: Category) => copy[c.slug] ?? { title: c.name[locale], body: c.description[locale] };
   return (
-    <section className="bg-green text-ivory">
-      <div className="container-edel py-16 md:py-24 lg:py-28">
-        <div className="sd-rise flex flex-col items-center text-center">
-          <p className="eyebrow text-ivory/60">{d.home.collectionsEyebrow}</p>
-          <h2 className="display-lg mt-3 text-ivory">{d.nav.dresses}</h2>
-        </div>
-        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 lg:gap-10">
-          {categories.map((c) => (
-            <li key={c.id} className="w-[74vw] shrink-0 snap-start sm:w-[48vw] md:w-auto">
-              <Link href={href(locale, `/${c.slug}`)} className="group block">
-                <div className="arch sd-clip relative aspect-[4/5] overflow-hidden bg-green-deep">
-                  <Image src={collectionImages[c.slug] ?? c.image} alt={text(c).title} fill sizes="(max-width: 768px) 74vw, 33vw" className="object-cover object-[center_12%] transition-opacity duration-500 group-hover:opacity-90" />
+    <section className="bg-green-deep text-ivory" aria-label={d.nav.dresses}>
+      <div className="container-edel pb-6 pt-14 md:pt-20">
+        <p className="eyebrow text-ivory/60">{d.home.collectionsEyebrow}</p>
+        <h2 className="display-lg mt-3 text-ivory">{d.nav.dresses}</h2>
+      </div>
+      <ul>
+        {categories.map((c, i) => {
+          const band = collectionBands[c.slug] ?? { image: c.image, side: i % 2 ? "end" : "start" };
+          const atEnd = band.side === "end";
+          return (
+            <li key={c.id} className="border-t border-ivory/15">
+              <Link href={href(locale, `/${c.slug}`)} className="group relative block overflow-hidden">
+                <div className="sd-photo relative aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/8]">
+                  <Image src={band.image} alt={text(c).title} fill sizes="100vw" className="object-cover object-center transition-opacity duration-500 group-hover:opacity-95" />
                 </div>
-                <h3 className="display-sm mt-6 text-ivory">{text(c).title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ivory/75">{text(c).body}</p>
-                <span className="link-underline caps-sm mt-4 inline-block text-ivory">{d.common.viewAll}</span>
+                <div className={cn("pointer-events-none absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/25 to-transparent sm:bg-gradient-to-r sm:from-green-deep/75 sm:via-green-deep/25 sm:to-transparent", atEnd && "sm:bg-gradient-to-l rtl:sm:bg-gradient-to-r", !atEnd && "rtl:sm:bg-gradient-to-l")} aria-hidden />
+                <div className={cn("container-edel absolute inset-0 flex items-end pb-8 sm:items-center sm:pb-0", atEnd && "sm:justify-end")}>
+                  <div className="max-w-md">
+                    <p className="numeral text-sm text-ivory/60">0{i + 1}</p>
+                    <h3 className="display-lg mt-3 text-ivory">{text(c).title}</h3>
+                    <p className="prose-edel mt-4 max-w-sm text-ivory/85 max-sm:hidden">{text(c).body}</p>
+                    <span className="link-underline caps-sm mt-6 inline-block text-ivory">{d.common.viewAll}</span>
+                  </div>
+                </div>
               </Link>
             </li>
-          ))}
-        </ul>
-      </div>
+          );
+        })}
+      </ul>
     </section>
   );
 }
 
-/* ── Occasions: four quiet rows, a photograph each, for the Doha calendar ── */
+/* ── Occasions: an editorial list with one changing photograph, so it does not read as a third grid ── */
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 export function Occasions({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
     <section className="border-t border-line bg-ivory">
-      <div className="container-edel py-16 md:py-24">
+      <div className="container-edel py-16 md:py-24 lg:py-28">
         <Opener label={d.home.momentsEyebrow} title={d.home.momentsTitle} aside={d.home.momentsBody} />
-        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mt-12 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:px-0">
-          {d.home.moments.map((m, i) => (
-            <li key={m.title} className="w-[58vw] shrink-0 snap-start sm:w-[36vw] lg:w-auto">
-              <Link href={href(locale, m.href)} className="group block">
-                <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory-deep">
-                  <Image src={momentImages[i]} alt={m.title} fill sizes="(max-width: 1024px) 58vw, 25vw" className="object-cover" />
-                </div>
-                <h3 className="display-sm mt-4 text-green">{m.title}</h3>
-                <p className="mt-1 text-sm text-stone">{m.body}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <OccasionsList images={momentImages} />
       </div>
     </section>
   );
@@ -148,8 +145,8 @@ export function Packaging({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── Services: four cards on ivory, a hairline each, a line drawing at the top; every line still hedged until confirmed ── */
-const serviceIcons = [TruckIcon, RulerIcon, GiftIcon, ExchangeIcon];
+/* ── Services: four cards, a photograph each (the box, a fitting detail, the seal, the garment bag), the title and the note ── */
+const serviceImages = ["/assets/packaging/bags.webp", "/assets/products/elodie/02.webp", "/assets/packaging/wax-seals.webp", "/assets/packaging/garment-bag.webp"];
 export function Services({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (
@@ -160,16 +157,18 @@ export function Services({ locale }: { locale: Locale }) {
           <h2 className="display-md mt-3 text-green">{d.home.servicesTitle}</h2>
         </div>
         <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4 lg:gap-6">
-          {d.home.services.map((s, i) => {
-            const Icon = serviceIcons[i % serviceIcons.length];
-            return (
-              <li key={s.title} className="w-[72vw] shrink-0 snap-start border border-line bg-white px-7 py-8 sm:w-[44vw] md:w-auto">
-                <Icon className="h-6 w-6 text-green" />
-                <h3 className="display-sm mt-6 text-green">{s.title}</h3>
+          {d.home.services.map((s, i) => (
+            <li key={s.title} className="group w-[72vw] shrink-0 snap-start border border-line bg-white sm:w-[44vw] md:w-auto">
+              <div className="relative aspect-[4/3] overflow-hidden bg-ivory-deep">
+                <Image src={serviceImages[i % serviceImages.length]} alt="" fill sizes="(max-width: 768px) 72vw, 25vw" className="object-cover transition-opacity duration-500 group-hover:opacity-90" />
+              </div>
+              <div className="px-6 pb-7 pt-6">
+                <p className="numeral text-xs text-stone">0{i + 1}</p>
+                <h3 className="display-sm mt-3 text-green">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-stone">{s.body}</p>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

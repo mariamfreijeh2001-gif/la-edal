@@ -103,7 +103,7 @@ export function PurchasePanel({ product, categoryName, whatsapp, colorSlug, onCo
             <p className="truncate text-[13px] text-green">{product.name[locale]}</p>
             <p className="text-xs text-stone"><Price amount={product.price} locale={locale} className="text-ink" />{size ? <> · <span className="font-latin">{size}</span></> : null}</p>
           </div>
-          <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary min-h-11 px-6 py-2.5">{inStock ? dict.common.addToBag : dict.common.soldOut}</button>
+          <button type="button" data-testid="sticky-add" onClick={onAdd} disabled={!inStock} className="btn-primary min-h-11 px-6 py-2.5">{inStock ? dict.common.addToBag : dict.common.soldOut}</button>
         </div>
       </StickyBar>
       <Drawer open={sheet} onClose={() => setSheet(false)} side="bottom" label={dict.common.size} closeLabel={dict.nav.close} title={dict.common.size}

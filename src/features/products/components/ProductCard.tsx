@@ -5,7 +5,11 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { useQuickView } from "@/features/products/store/quick-view";
 import { formatPrice, cn } from "@/lib/utils";
-import { isInStock, isLowStock } from "@/features/products/catalogue";
+import { isInStock, isLowStock, stockFor } from "@/features/products/catalogue";
+import { useAddToBag } from "@/features/cart/hooks/useAddToBag";
+import { useToast } from "@/components/ui/Toast";
+import { fmt } from "@/lib/i18n";
+import { SIZES } from "@/types/index";
 import type { Product } from "@/types/index";
 
 /**
@@ -17,7 +21,17 @@ import type { Product } from "@/types/index";
 export function ProductCard({ product, index = 0, priority = false }: { product: Product; index?: number; priority?: boolean }) {
   const { locale, dict } = useI18n();
   const openQuickView = useQuickView((s) => s.open);
+  const addToBag = useAddToBag();
+  const toast = useToast((s) => s.push);
   const [front, second] = product.images;
+  const colorSlug = product.colorways[0]?.slug ?? product.color.slug;
+  const sizes = SIZES.filter((z) => product.variants.some((v) => v.size === z));
+  const quickAdd = (e: React.MouseEvent, size: (typeof SIZES)[number]) => {
+    e.preventDefault(); e.stopPropagation();
+    const r = addToBag(product, colorSlug, size);
+    if (r === "added") toast(fmt(dict.common.addedToBag, { name: product.name[locale] }));
+    else if (r === "max") toast(dict.product.maxInBag, "info");
+  };
   const inStock = isInStock(product);
   const low = isLowStock(product);
   const to = href(locale, `/products/${product.slug}`);
@@ -40,13 +54,19 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
               <Image src={second.url} alt="" fill loading="lazy" sizes="(max-width: 1024px) 44vw, 25vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             </div>
           )}
-          <button
-            type="button"
-            onClick={(e) => { e.preventDefault(); openQuickView(product); }}
-            className="absolute inset-x-0 bottom-0 translate-y-full bg-ivory/95 py-3 text-center text-[11px] uppercase tracking-[0.12em] text-green opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100 rtl:tracking-normal rtl:text-sm [@media(hover:none)]:hidden"
-          >
-            {dict.common.quickView}
-          </button>
+          {/* Quick add, on hover: the sizes in stock add the default colour straight to the bag; the quick view opens for anything else. */}
+          <div className="absolute inset-x-0 bottom-0 translate-y-full bg-ivory/95 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 [@media(hover:none)]:hidden">
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+              <span className="caps-xs text-stone">{inStock ? dict.common.addToBag : dict.common.soldOut}</span>
+              <span className="flex items-center gap-1" role="group" aria-label={dict.common.size}>
+                {sizes.map((z) => {
+                  const out = stockFor(product, colorSlug, z) <= 0;
+                  return <button key={z} type="button" disabled={out} aria-label={`${dict.common.addToBag} · ${z}`} onClick={(e) => quickAdd(e, z)} className={cn("min-h-9 min-w-9 border border-transparent px-2 font-latin text-xs text-green transition-colors duration-150 hover:border-green", out && "cursor-not-allowed text-stone/50 line-through hover:border-transparent")}>{z}</button>;
+                })}
+              </span>
+              <button type="button" onClick={(e) => { e.preventDefault(); openQuickView(product); }} className="caps-xs text-green underline-offset-4 hover:text-bordeaux hover:underline">{dict.common.quickView}</button>
+            </div>
+          </div>
         </div>
         <div className="mt-3.5">
           {(product.newArrival || !inStock) && (
@@ -56,10 +76,14 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
             <h3 className="font-body text-[13px] font-normal normal-case leading-snug tracking-normal text-green">{product.name[locale]}</h3>
             <p className="shrink-0 font-latin text-[13px] text-ink sm:text-sm">{formatPrice(product.price, locale)}</p>
           </div>
-          <p className="mt-1 text-xs text-stone">
-            {colours > 1 ? `${colours} ${dict.product.colours}` : product.color.name[locale]}
-            {low && inStock && <span className="text-bordeaux"> · {dict.common.lowStock}</span>}
-          </p>
+          <div className="mt-1 flex items-baseline justify-between gap-3 text-xs text-stone">
+            <p>
+              {colours > 1 ? `${colours} ${dict.product.colours}` : product.color.name[locale]}
+              {low && inStock && <span className="text-bordeaux"> · {dict.common.lowStock}</span>}
+            </p>
+            {/* Touch screens have no hover: a plain link opens the quick view with its size picker. */}
+            {inStock && <button type="button" onClick={(e) => { e.preventDefault(); openQuickView(product); }} className="caps-xs shrink-0 text-green underline underline-offset-4 [@media(hover:hover)]:hidden">{dict.common.addToBag}</button>}
+          </div>
         </div>
       </Link>
     </article>

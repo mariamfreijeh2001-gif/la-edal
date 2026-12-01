@@ -61,7 +61,7 @@ test.describe("storefront smoke", () => {
     // Scroll past the purchase panel: the single sticky bar appears; without a size it opens the sheet.
     await page.evaluate(() => window.scrollTo(0, 3200));
     await page.waitForTimeout(400);
-    await page.getByRole("button", { name: "Add to bag", exact: true }).last().click();
+    await page.getByTestId("sticky-add").click();
     const sheet = page.getByRole("dialog", { name: "Size" });
     await expect(sheet).toBeVisible();
     await sheet.getByRole("radiogroup", { name: "Size" }).locator("button:not([disabled])").first().click();
