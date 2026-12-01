@@ -4,7 +4,6 @@ import { ProductCard } from "@/features/products/components/ProductCard";
 import { getDictionary, href, fmt } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { TruckIcon, RulerIcon, GiftIcon, ExchangeIcon, ArrowRight } from "@/components/icons";
-import { OccasionShowcase } from "@/components/editorial/home/OccasionShowcase";
 import type { Category, Locale, Product } from "@/types/index";
 
 /* The home page is five short sections after the hero. Each one shows a thing
@@ -92,19 +91,36 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
   );
 }
 
-/* ── Occasions: one large photograph and the four occasions as a selector beside it; choosing one
-   changes the picture, the line and the link. Photographs from the collection, one per occasion. ── */
+/* ── Occasions: four cards, each a photograph with the title and the line set on its lower edge over
+   a green shade, the number in the corner and "Shop" with an arrow. Four across on desktop, two on
+   tablets, a rail on phones; the photographs are kept at 3:4 so the row stays a row. ── */
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 export function Occasions({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const items = d.home.moments.map((m, i) => ({ ...m, image: momentImages[i % momentImages.length] }));
   return (
     <section className="bg-ivory">
       <div className="container-edel py-16 md:py-24 lg:py-28">
         <Opener label={d.home.momentsEyebrow} title={d.home.momentsTitle} aside={d.home.momentsBody} />
-        <div className="mt-10 md:mt-14">
-          <OccasionShowcase items={items} />
-        </div>
+        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-8 md:mt-12 lg:mx-0 lg:grid-cols-4 lg:gap-6 lg:px-0">
+          {d.home.moments.map((m, i) => (
+            <li key={m.title} className="w-[70vw] shrink-0 snap-start sm:w-auto">
+              <Link href={href(locale, m.href)} className="group relative block aspect-[3/4] overflow-hidden bg-green-deep text-ivory">
+                <Image src={momentImages[i % momentImages.length]} alt="" fill sizes="(max-width: 640px) 70vw, (max-width: 1024px) 46vw, 24vw" className="sd-clip object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]" />
+                {/* The shade: dark at the foot for the title, clear above; a touch deeper on hover. */}
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/20 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+                <span className="numeral absolute start-4 top-4 bg-green-deep/70 px-2 py-0.5 text-xs text-ivory">0{i + 1}</span>
+                <span className="absolute inset-x-0 bottom-0 p-5 lg:p-6">
+                  <span className="font-display block text-[22px] uppercase leading-tight tracking-display lg:text-[24px]">{m.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ivory/80">{m.body}</span>
+                  <span className="caps-xs mt-4 inline-flex items-center gap-2 text-ivory">
+                    {d.footer.discover}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-luxe)] group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
