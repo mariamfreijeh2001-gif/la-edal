@@ -29,7 +29,7 @@ export function HeroFrames({ frames }: { frames: Frame[] }) {
           <picture key={f.src} className={cn(i === active && "is-active")}>
             {i === 0 && f.portraitSrcSet && <source media="(max-width: 767px)" srcSet={f.portraitSrcSet} sizes="100vw" />}
             {i > 0 && <source media="(max-width: 767px)" srcSet={BLANK} />}
-            <img src={f.src} srcSet={f.srcSet} sizes="100vw" alt="" decoding="async" fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} />
+            <img src={f.src} srcSet={f.srcSet} sizes="100vw" alt="" decoding={i === 0 ? "sync" : "async"} fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} />
           </picture>
         ))}
         {/* A quiet gradient only where the text sits, so the photograph stays a photograph */}

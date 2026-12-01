@@ -111,7 +111,7 @@ export function FilterSidebar(props: Props) {
     <aside className="hidden w-60 shrink-0 lg:block">
       <div className="sticky top-28">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-display text-lg text-green">{dict.shop.filters}</h2>
+          <h2 className="display-sm text-green">{dict.shop.filters}</h2>
           {active && <button type="button" onClick={clear} className="text-xs text-stone underline underline-offset-4 hover:text-bordeaux">{dict.shop.clearFilters}</button>}
         </div>
         <FilterGroups {...props} />

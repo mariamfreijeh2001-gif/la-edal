@@ -29,13 +29,16 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
         <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
           {front && (
             <Image
-              src={front.url} alt={front.alt[locale]} fill priority={priority}
+              src={front.url} alt={front.alt[locale]} fill priority={priority} decoding={priority ? "sync" : "async"}
               sizes="(max-width: 640px) 66vw, (max-width: 1024px) 44vw, 25vw"
               className={cn("object-cover transition-opacity duration-500", second && "group-hover:opacity-0")}
             />
           )}
+          {/* The second view exists only where hover exists: hidden wrappers are never fetched, so phones download one image per card. */}
           {second && (
-            <Image src={second.url} alt="" fill sizes="(max-width: 640px) 66vw, (max-width: 1024px) 44vw, 25vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="absolute inset-0 hidden [@media(hover:hover)]:block">
+              <Image src={second.url} alt="" fill loading="lazy" sizes="(max-width: 1024px) 44vw, 25vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            </div>
           )}
           <button
             type="button"
