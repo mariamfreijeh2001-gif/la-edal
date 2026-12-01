@@ -132,12 +132,19 @@ Evidence: `MOBILE_UX §2`, `§4`, `§6`, `§8`, `§9`; `MOBILE_AUDIT §1` to `§
 
 ## 7. Motion
 
-- Feedback (hover colour, borders): `--duration-fast` 150 ms, `--ease-soft`.
-- Drawers and sheets: 300 to 350 ms, `--ease-luxe` cubic-bezier(0.2, 0.6, 0.2, 1), transform and opacity only.
-- Reveals: `.reveal` is an 8 px rise and fade over 600 ms (`Reveal`, `src/components/motion/Reveal.tsx`); `.reveal-img` a 700 ms fade, no scale. Images never zoom.
-- The hero cross-fades three views every 7 s on desktop, stops when a view is chosen, and is off under reduced motion: the one timed motion on the site.
-- Nothing loops: no marquee, breathing mark or shimmer; the fade keyframes run once.
-- `prefers-reduced-motion: reduce` sets every animation and transition to 0.01 ms and `Reveal` renders visible: motion is removed, not slowed (`ANTI_GENERIC §2.5`).
+Three set pieces carry the house's interaction; everything else is quiet.
+
+- **The hero, in the round** (`src/components/editorial/home/HeroStory.tsx`, styles under "Hero story" in `globals.css`). A 230 svh scroll stage in three acts, after the owner's reference (`docs/research/INTERACTION_3D_RESEARCH.md`): 01 the photograph at rest with the title and one button; 02 the title steps aside and the gown turns on its form, front to profile to back, on a WebGL plane that dissolves one photograph into the next over a short band of scroll so the stage always rests on a photograph; a drag turns it by hand; 03 four collection callouts settle around the gown with a finale line, each a link. Persistent: stage index 01 to 03, a pause button for idle motion, the primary button, the view labels and a hairline progress rule. Reduced motion: the poster, copy and controls, no stage. No WebGL: the poster with the acts in CSS. three.js loads on idle, never before the LCP image. Phones use portrait crops of the same three views.
+- **The collection ring** (`CollectionRing.tsx`): eight dresses on a 3D ring that turns slowly, pauses on hover, drags, and only runs while on screen.
+- **The green box** (`src/components/three/PackagingExperience.tsx`): the scroll-driven 3D reveal of the packaging, with a layered CSS fallback on small or weak devices.
+
+Everything else:
+- Feedback (hover colour, borders): `--duration-fast` 150 ms, `--ease-soft`. Drawers and sheets: 300 to 350 ms, `--ease-luxe`, transform and opacity only.
+- Scroll-driven CSS (`.sd-rise`, `.sd-clip`, `.sd-photo`, `animation-timeline: view()`): a 12 px rise, a bottom-edge reveal of photographs, a 5 % drift of a photograph inside its frame. Browsers without the feature see the resting state.
+- Pointer-only touches on fine pointers (`src/components/motion/Pointer.tsx`): `[data-magnetic]` controls lean up to 6 px toward the pointer; `[data-cursor]` photographs show a word in place of the arrow.
+- Page heroes (shop, category, about): one photograph drifting under the title.
+- Product gallery: a magnifying lens follows the pointer on desktop; nothing scales on hover.
+- Nothing loops; `prefers-reduced-motion: reduce` removes motion rather than slowing it (`ANTI_GENERIC §2.5`).
 
 ## 8. Copy rules
 
@@ -182,10 +189,10 @@ Not yet built, because the plan's MCP tool-call quota was reached mid-session: H
 | Monogram watermark, chapter marks | Eyebrow, title, optional line | A 10,600 px home page (`MOBILE_AUDIT §1`); the brand-template tell (`MOBILE_UX §8` item 11). |
 | Marble and linen textures, tissue surfaces, gold frame | Flat ivory and green | Effect-led identity (`ANTI_GENERIC §2.1`). |
 | Marquee, `.word-rise`, staggered menu motion | None | Motion that communicates nothing (`ANTI_GENERIC §1`, motion). |
-| Hero planes, parallax, `HeroDepth`, hero zoom | One photograph, slow cross-fade of three views | Parallax and image scale are forbidden (`LUXURY §3`, Motion). |
+| Hero planes, `HeroDepth`, hero zoom | The scroll stage in the round (§7) | Pointer-driven depth planes read as a template effect; the turn is the subject itself. |
 | Splash entrance, `BrandEntrance`, loader curtain | Pages render at once | Feedback under a second is noise (`MOBILE_UX §7`). |
 | Phone tab bar | One header, `StickyBar` where needed | A 636 px letterbox (`MOBILE_AUDIT §1`); no peer uses one (`MOBILE_UX §2`). |
-| Collection ring | Collections at 7/5 with captions | Equal radial tiles are a template layout (`ANTI_GENERIC §1`). |
+| Collection ring (first version) | The ring returns as one of three set pieces (§7), without gold frames | Kept at the owner's request as the interactive moment between new arrivals and the collections. |
 | Card pills, discs and colour dots; product-page stepper and "Buy now" | 10 px label, colour count as text; one button | Four signals per card, five stacked controls (`MOBILE_UX §8` item 4, `MOBILE_AUDIT §1`). |
 | Shimmer, breathe, 500 to 1400 ms durations | Flat skeleton; 150 / 300 / 600 ms | Feedback 100 to 200 ms, reveals 500 to 700 (`ANTI_GENERIC §2.5`). |
 | Tracking at 0.18 to 0.22em | 0.12em and 0.14em | Luxury tracking is 0.5 to 2 px (`LUXURY §3`, Type). |

@@ -157,12 +157,19 @@ export function HeroStory({ frames, portraitFrames, copy, notes, children }: {
       draw(); setReady(true); el.dataset.renderer = "webgl"; wake();
       renderer.domElement.addEventListener("webglcontextlost", () => { turn?.dispose(); turn = null; setReady(false); el.dataset.renderer = "fallback"; }, { once: true });
     };
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    const begin = () => { loadTurn().catch(() => { el.dataset.renderer = "fallback"; }); };
-    if (w.requestIdleCallback) w.requestIdleCallback(begin, { timeout: 2500 }); else setTimeout(begin, 800);
+    // Act 01 is the still photograph, so the WebGL turn is not needed until the visitor moves: it loads on the
+    // first scroll, touch or pointer movement, or after the page has been idle for a while, never during the first paint.
+    let begun = false;
+    const begin = () => { if (begun || disposed) return; begun = true; loadTurn().catch(() => { el.dataset.renderer = "fallback"; }); };
+    const onFirstIntent = () => { begin(); };
+    window.addEventListener("scroll", onFirstIntent, { passive: true, once: true });
+    window.addEventListener("pointermove", onFirstIntent, { passive: true, once: true });
+    window.addEventListener("touchstart", onFirstIntent, { passive: true, once: true });
+    const idleTimer = window.setTimeout(() => { const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }; if (w.requestIdleCallback) w.requestIdleCallback(begin, { timeout: 4000 }); else begin(); }, 6000);
 
     return () => {
-      disposed = true; cancelAnimationFrame(raf); turn?.dispose();
+      disposed = true; cancelAnimationFrame(raf); turn?.dispose(); window.clearTimeout(idleTimer);
+      window.removeEventListener("scroll", onFirstIntent); window.removeEventListener("pointermove", onFirstIntent); window.removeEventListener("touchstart", onFirstIntent);
       hostEl.removeEventListener("pointerdown", onDown); hostEl.removeEventListener("pointermove", onMove); hostEl.removeEventListener("pointerup", onUp); hostEl.removeEventListener("pointercancel", onUp);
       window.removeEventListener("pointermove", onMove); window.removeEventListener("scroll", wake); window.removeEventListener("resize", measure); document.removeEventListener("visibilitychange", wake);
     };
