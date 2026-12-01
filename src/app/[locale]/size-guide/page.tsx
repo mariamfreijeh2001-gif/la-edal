@@ -4,14 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 import { SIZES } from "@/types/index";
 
-/** General reference chart (cm). Final garment measurements to be confirmed with production. */
-const chart: Record<string, { bust: string; waist: string; hips: string }> = {
-  XS: { bust: "80–84", waist: "62–66", hips: "86–90" },
-  S: { bust: "84–88", waist: "66–70", hips: "90–94" },
-  M: { bust: "88–92", waist: "70–74", hips: "94–98" },
-  L: { bust: "92–97", waist: "74–79", hips: "98–103" },
-  XL: { bust: "97–103", waist: "79–85", hips: "103–109" },
-};
+import { SIZE_CHART as chart } from "@/config/size-chart";
 
 type Props = { params: Promise<{ locale: string }> };
 /** noindex until real garment measurements replace the reference chart (docs/SEO_STRATEGY.md, 2.9). */

@@ -1,19 +1,32 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Wordmark } from "@/components/brand/Logo";
 import { ArrowRight } from "@/components/icons";
+import { SIZE_CHART } from "@/config/size-chart";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
+import { SIZES } from "@/types/index";
 
 type Props = { params: Promise<{ locale: string }> };
 export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/about", title: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-front.webp" }));
 
+/* The photographs that stand for each shape, fabric, colour and occasion, by index into the dictionary lists. */
+const shapeImages = ["/assets/products/amelie/01.webp", "/assets/products/rosalie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/celeste/01.webp"];
+const fabricImages = ["/assets/products/elodie/01.webp", "/assets/products/aurora/01.webp", "/assets/products/victoria/01.webp", "/assets/products/sofia/01.webp", "/assets/products/camille/01.webp"];
+const colourImages = ["/assets/packaging/garment-bag.webp", "/assets/campaigns/detail-bordeaux.webp", "/assets/packaging/wax-seals.webp"];
+const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
+const bands: Record<string, string> = {
+  "evening-dresses": "/assets/campaigns/collection-evening.webp",
+  "occasion-dresses": "/assets/campaigns/collection-occasion.webp",
+  "everyday-elegance": "/assets/campaigns/collection-day.webp",
+};
+
 /**
- * The house, told in chapters: a photograph and a title; one statement; the
- * house (a photograph, two paragraphs, what it makes); the shapes and the
- * fabrics as a specimen; the three colours as swatches; the fit; Doha's
- * calendar; the box; a close. Every chapter has a phone layout of its own.
+ * The house, told in chapters, each one photographic: a split hero with the
+ * whole gown in view; one statement; the house and what it makes; the shapes
+ * and the fabrics shown on dresses; the three colours as photographs; the fit
+ * as the chart; Doha's calendar as picture tiles; the box; a close.
  */
 export default async function AboutPage({ params }: Props) {
   const locale = await resolveLocale(params);
@@ -24,108 +37,116 @@ export default async function AboutPage({ params }: Props) {
   for (const p of products) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
   const dresses = categories.filter((c) => c.kind === "dresses");
-
-  // The hero photograph, art-directed: the profile for wide screens, the portrait for phones.
-  const wide = getImageProps({ alt: "", fill: true, sizes: "100vw", priority: true, src: "/assets/campaigns/dress-profile.webp" }).props;
-  const tall = getImageProps({ alt: "", fill: true, sizes: "100vw", priority: true, src: "/assets/campaigns/dress-portrait-profile.webp" }).props;
+  const overlay = "absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/15 to-transparent";
 
   return (
     <>
-      {/* ── 1. A photograph and a title ── */}
-      <section className="relative overflow-hidden bg-green-deep text-ivory">
-        <div className="sd-photo absolute inset-0">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={tall.srcSet} sizes="100vw" />
-            <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" alt="" decoding="sync" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[center_25%] max-md:object-[center_20%]" />
-          </picture>
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/25 to-green-deep/10" aria-hidden />
-        <div className="container-edel relative flex min-h-[72svh] flex-col justify-end pb-10 pt-28 md:min-h-[78vh] md:pb-16">
-          <Breadcrumbs light items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.ourStory }]} />
-          <div className="mt-8 max-w-2xl">
-            <p className="eyebrow text-ivory/65">{d.about.eyebrow}</p>
-            <h1 className="display-xl mt-4 text-ivory">{d.about.title}</h1>
+      {/* ── 1. The hero: the whole gown in a portrait frame beside the title, never cropped to fit ── */}
+      <section className="bg-ivory">
+        {/* From lg the photograph column is exactly one screen tall and the whole gown is contained in it, whatever the
+            screen's proportions; below lg it is a 4:5 (phones) or 5:4 (tablets) frame above the words. */}
+        <div className="grid lg:grid-cols-12">
+          <div className="relative order-1 aspect-[4/5] overflow-hidden bg-ivory-deep sm:aspect-[5/4] lg:order-2 lg:col-span-7 lg:aspect-auto lg:h-[min(calc(100svh-72px),960px)] lg:bg-ivory">
+            <Image src="/assets/campaigns/dress-portrait-profile.webp" alt="" fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-[center_20%] lg:object-contain lg:object-[100%_50%] rtl:lg:object-[0%_50%]" />
+          </div>
+          <div className="order-2 flex flex-col justify-end px-5 pb-12 pt-8 sm:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:px-12 lg:py-16 xl:px-16">
+            <Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.ourStory }]} />
+            <p className="eyebrow mt-8">{d.about.eyebrow}</p>
+            <h1 className="display-xl mt-3 text-green">{d.about.title}</h1>
+            <p className="lede mt-6 max-w-md text-stone">{d.about.p1}</p>
+            <Link href={href(locale, "/shop")} className="btn-primary mt-8 self-start">{d.common.discoverCollection}</Link>
           </div>
         </div>
       </section>
 
       {/* ── 2. One statement ── */}
-      <section className="bg-ivory">
-        <div className="container-edel flex flex-col items-center py-16 text-center md:py-24 lg:py-28">
+      <section className="border-t border-line bg-ivory">
+        <div className="container-edel flex flex-col items-center py-16 text-center md:py-24">
           <p className="eyebrow">{d.about.houseEyebrow}</p>
           <h2 className="display-lg mt-4 max-w-3xl text-green md:text-[44px] lg:text-[56px]">{d.about.statement}</h2>
-          <p className="lede mt-6 max-w-xl text-stone">{d.about.p1}</p>
+          <p className="prose-edel mt-6 max-w-2xl text-stone">{d.about.p2}</p>
+          <p className="prose-edel mt-4 max-w-2xl text-stone">{d.about.p3}</p>
         </div>
       </section>
 
-      {/* ── 3. The house: a photograph, two paragraphs, what it makes ── */}
-      <section className="border-t border-line bg-ivory">
-        <div className="container-edel grid gap-10 py-14 md:py-24 lg:grid-cols-12 lg:gap-6">
-          <div className="sd-clip relative aspect-[4/5] overflow-hidden bg-ivory-deep lg:col-span-5">
-            <Image src="/assets/campaigns/dress-front.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-top" />
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
-            <p className="prose-edel">{d.about.p2}</p>
-            <p className="prose-edel mt-5">{d.about.p3}</p>
-            <h3 className="eyebrow mt-10">{d.about.makeTitle}</h3>
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {dresses.map((c) => (
-                <li key={c.id}>
-                  <Link href={href(locale, `/${c.slug}`)} className="group flex items-center gap-4 py-4">
-                    <span className="display-sm flex-1 text-green">{c.name[locale]}</span>
-                    <span className="caps-xs text-stone">{countLabel(counts[c.slug] ?? 0)}</span>
-                    <ArrowRight className="h-4 w-4 text-green transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. The shapes and the fabrics, as a specimen ── */}
-      <section className="border-t border-line bg-ivory-deep">
-        <div className="container-edel grid gap-12 py-14 md:grid-cols-2 md:gap-10 md:py-24 lg:gap-16">
-          {[
-            { title: d.about.shapesTitle, items: d.about.shapes, note: d.about.lengths },
-            { title: d.about.fabricsTitle, items: d.about.fabrics },
-          ].map((col) => (
-            <div key={col.title}>
-              <h2 className="display-md text-green">{col.title}</h2>
-              <ol className="mt-6 divide-y divide-line border-y border-line">
-                {col.items.map((it, i) => (
-                  <li key={it} className="flex items-baseline gap-5 py-4 md:py-5">
-                    <span className="numeral w-8 shrink-0 text-sm text-stone">0{i + 1}</span>
-                    <span className="font-serif text-[20px] text-green md:text-[22px]">{it}</span>
-                  </li>
-                ))}
-              </ol>
-              {col.note && <p className="mt-4 text-sm text-stone">{col.note}</p>}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── 5. The three colours ── */}
-      <section className="border-t border-line bg-ivory">
-        <div className="container-edel py-14 md:py-24">
-          <h2 className="display-md text-green">{d.about.signatureTitle}</h2>
-          <ul className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
-            {d.about.colours.map((c) => (
-              <li key={c.hex} className="flex items-center gap-5 md:block">
-                <span aria-hidden className="h-20 w-20 shrink-0 border border-line md:aspect-[4/3] md:h-auto md:w-full" style={{ backgroundColor: c.hex }} />
-                <span className="md:mt-4 md:block">
-                  <span className="display-sm block text-green">{c.name}</span>
-                  <span className="numeral mt-1 block text-xs text-stone" dir="ltr">{c.hex}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-stone">{c.role}</span>
-                </span>
+      {/* ── 3. What we make: the three collections as wide photographs with the title on the picture ── */}
+      <section className="bg-ivory">
+        <div className="container-edel pb-16 md:pb-24">
+          <h2 className="display-md text-green">{d.about.makeTitle}</h2>
+          <ul className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-6">
+            {dresses.map((c) => (
+              <li key={c.id}>
+                <Link href={href(locale, `/${c.slug}`)} className="group relative block aspect-[16/9] overflow-hidden bg-green-deep text-ivory md:aspect-[4/5]">
+                  <Image src={bands[c.slug] ?? c.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="sd-clip object-cover object-[70%_50%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
+                  <span aria-hidden className={overlay} />
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                    <span>
+                      <span className="font-display block text-[22px] uppercase leading-tight tracking-display md:text-[24px]">{c.name[locale]}</span>
+                      <span className="caps-xs mt-1 block text-ivory/70">{countLabel(counts[c.slug] ?? 0)}</span>
+                    </span>
+                    <ArrowRight className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ── 6. The fit ── */}
+      {/* ── 4. The shapes and the fabrics, each shown on a dress ── */}
+      <section className="border-t border-line bg-ivory-deep">
+        <div className="container-edel py-14 md:py-24">
+          <h2 className="display-md text-green">{d.about.shapesTitle}</h2>
+          <p className="mt-2 text-sm text-stone">{d.about.lengths}</p>
+          <ul className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-4 md:gap-6">
+            {d.about.shapes.map((name, i) => (
+              <li key={name}>
+                <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory">
+                  <Image src={shapeImages[i % shapeImages.length]} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-top" />
+                </div>
+                <p className="mt-3 flex items-baseline gap-3"><span className="numeral text-xs text-stone">0{i + 1}</span><span className="font-serif text-[19px] text-green md:text-[21px]">{name}</span></p>
+              </li>
+            ))}
+          </ul>
+          <h2 className="display-md mt-14 text-green md:mt-20">{d.about.fabricsTitle}</h2>
+          <ul className="mt-6 grid grid-cols-3 gap-3 md:mt-8 md:grid-cols-5 md:gap-6">
+            {d.about.fabrics.map((name, i) => (
+              <li key={name}>
+                <div className="sd-clip relative aspect-square overflow-hidden bg-ivory">
+                  <Image src={fabricImages[i % fabricImages.length]} alt="" fill sizes="(max-width: 768px) 33vw, 20vw" className="scale-[1.6] object-cover object-[50%_32%]" />
+                </div>
+                <p className="mt-3 flex items-baseline gap-3"><span className="numeral text-xs text-stone">0{i + 1}</span><span className="font-serif text-[17px] text-green md:text-[21px]">{name}</span></p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 5. The three colours, each as a photograph with its swatch ── */}
+      <section className="border-t border-line bg-ivory">
+        <div className="container-edel py-14 md:py-24">
+          <h2 className="display-md text-green">{d.about.signatureTitle}</h2>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-3 md:mt-8 md:gap-6">
+            {d.about.colours.map((c, i) => (
+              <li key={c.hex}>
+                <div className="sd-clip relative aspect-[4/5] overflow-hidden bg-ivory-deep">
+                  <Image src={colourImages[i % colourImages.length]} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                </div>
+                <div className="mt-4 flex items-start gap-4">
+                  <span aria-hidden className="mt-1 block h-10 w-10 shrink-0 border border-line" style={{ backgroundColor: c.hex }} />
+                  <div className="min-w-0">
+                    <p className="display-sm text-green">{c.name}</p>
+                    <p className="numeral mt-0.5 text-xs text-stone" dir="ltr">{c.hex}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-stone">{c.role}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 6. The fit: the chart itself ── */}
       <section className="border-t border-line bg-ivory">
         <div className="container-edel grid gap-8 py-14 md:grid-cols-12 md:gap-6 md:py-24">
           <div className="md:col-span-4">
@@ -133,34 +154,55 @@ export default async function AboutPage({ params }: Props) {
             <p className="prose-edel mt-4 text-stone">{d.about.philosophyBody}</p>
             <Link href={href(locale, "/size-guide")} className="link-underline caps-sm mt-6 inline-block text-green">{d.common.findYourSize}</Link>
           </div>
-          <ul className="grid grid-cols-3 divide-x divide-line border-y border-line md:col-span-7 md:col-start-6 rtl:divide-x-reverse">
-            {["S", "M", "L"].map((z) => (
-              <li key={z} className="flex flex-col items-center py-8 md:py-12">
-                <span className="font-display text-[48px] leading-none text-green md:text-[72px]">{z}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm text-stone md:col-span-7 md:col-start-6">{d.about.fitMeasured}</p>
+          <div className="md:col-span-7 md:col-start-6">
+            <table className="w-full border-y border-line text-start">
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="caps-xs py-3 pe-4 text-start font-normal text-stone">{d.sizeGuide.sizeHeader}</th>
+                  {[d.sizeGuide.bust, d.sizeGuide.waist, d.sizeGuide.hips].map((h) => (
+                    <th key={h} scope="col" className="caps-xs py-3 pe-4 text-start font-normal text-stone">{h} <span className="normal-case tracking-normal">({d.sizeGuide.cm})</span></th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {SIZES.map((z) => (
+                  <tr key={z}>
+                    <th scope="row" className="font-display py-4 pe-4 text-start text-[26px] font-normal leading-none text-green md:text-[32px]">{z}</th>
+                    <td className="py-4 pe-4 font-latin text-sm text-ink">{SIZE_CHART[z].bust}</td>
+                    <td className="py-4 pe-4 font-latin text-sm text-ink">{SIZE_CHART[z].waist}</td>
+                    <td className="py-4 pe-4 font-latin text-sm text-ink">{SIZE_CHART[z].hips}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-xs text-stone">{d.sizeGuide.note}</p>
+          </div>
         </div>
       </section>
 
-      {/* ── 7. Doha's calendar ── */}
+      {/* ── 7. Doha's calendar as four wide picture tiles ── */}
       <section className="bg-green text-ivory">
-        <div className="container-edel grid gap-8 py-14 md:grid-cols-12 md:gap-6 md:py-24">
-          <div className="md:col-span-4">
-            <h2 className="display-md text-ivory">{d.about.calendarTitle}</h2>
-            <p className="prose-edel mt-4 text-ivory/80">{d.about.calendarBody}</p>
+        <div className="container-edel py-14 md:py-24">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <h2 className="display-md text-ivory">{d.about.calendarTitle}</h2>
+              <p className="prose-edel mt-3 text-ivory/80">{d.about.calendarBody}</p>
+            </div>
           </div>
-          <ul className="divide-y divide-ivory/15 border-y border-ivory/15 md:col-span-7 md:col-start-6">
+          <ul className="mt-8 grid gap-3 md:grid-cols-2 md:gap-6">
             {d.home.moments.map((m, i) => (
               <li key={m.title}>
-                <Link href={href(locale, m.href)} className="group flex items-center gap-4 py-5">
-                  <span className="numeral w-8 shrink-0 text-sm text-ivory/60">0{i + 1}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="display-sm block text-ivory">{m.title}</span>
-                    <span className="mt-1 block text-sm text-ivory/70">{m.body}</span>
+                <Link href={href(locale, m.href)} className="group relative block aspect-[16/9] overflow-hidden bg-green-deep">
+                  <Image src={momentImages[i % momentImages.length]} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="sd-clip object-cover object-[50%_30%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
+                  <span aria-hidden className={overlay} />
+                  <span className="numeral absolute start-4 top-4 bg-green-deep/70 px-2 py-0.5 text-xs text-ivory">0{i + 1}</span>
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                    <span className="min-w-0">
+                      <span className="font-display block text-[22px] uppercase leading-tight tracking-display md:text-[26px]">{m.title}</span>
+                      <span className="mt-1 block text-sm text-ivory/80">{m.body}</span>
+                    </span>
+                    <ArrowRight className="mb-1 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                   </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-ivory transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
               </li>
             ))}
