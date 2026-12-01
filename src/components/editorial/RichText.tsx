@@ -19,7 +19,7 @@ export function RichText({ body }: { body: string }) {
         b.startsWith("## ") ? (
           <h2 key={i} className="pt-4 font-display text-xl text-green first:pt-0">{b.slice(3)}</h2>
         ) : b.startsWith("[") && b.endsWith("]") ? (
-          <p key={i} className="border-s-2 border-gold/60 bg-gold/5 px-4 py-2 text-sm italic text-stone">{b}</p>
+          <p key={i} className="border-s border-line ps-4 text-sm text-stone">{b}</p>
         ) : (
           <p key={i}>{b}</p>
         ),

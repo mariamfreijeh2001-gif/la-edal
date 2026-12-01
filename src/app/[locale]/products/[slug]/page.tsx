@@ -7,7 +7,6 @@ import { ProductCard } from "@/features/products/components/ProductCard";
 import { RecentlyViewed } from "@/features/products/components/RecentlyViewed";
 import { WhatArrives } from "@/features/products/components/WhatArrives";
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
-import { Reveal } from "@/components/motion/Reveal";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -62,8 +61,8 @@ export default async function ProductPage({ params }: Props) {
               { title: d.product.description, content: <p>{product.description[locale]}</p> },
               { title: d.product.details, content: (
                 <ul className="space-y-2">
-                  {product.details.map((x, i) => <li key={i} className="flex items-start gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-gold" />{x[locale]}</li>)}
-                  <li className="flex items-start gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-gold" />{d.common.colour}: {product.colorways.map((c) => c.name[locale]).join(" · ")}</li>
+                  {product.details.map((x, i) => <li key={i}>{x[locale]}</li>)}
+                  <li>{d.common.colour}: {product.colorways.map((c) => c.name[locale]).join(" · ")}</li>
                 </ul>
               ) },
               { title: d.product.care, content: <p className="text-stone">{d.product.careNote}</p> },
@@ -75,13 +74,10 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </ProductView>
 
-      <section className="bg-ivory-deep/60">
+      <section className="border-t border-line bg-ivory">
         <div className="container-edel py-16 lg:py-24">
-          <Reveal className="text-center">
-            <p className="eyebrow">{d.common.youMayAlsoLove}</p>
-            <h2 className="display-md mt-3 text-green">{d.home.newTitle}</h2>
-          </Reveal>
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
+          <h2 className="display-md text-green">{d.common.youMayAlsoLove}</h2>
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6 lg:mt-10">
             {[...related, ...more].map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
           </div>
         </div>

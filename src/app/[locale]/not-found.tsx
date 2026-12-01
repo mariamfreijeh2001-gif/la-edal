@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Monogram } from "@/components/brand/Logo";
 import { getDictionary, href, isLocale } from "@/lib/i18n";
 import { cookies, headers } from "next/headers";
 import { LOCALE_COOKIE } from "@/lib/i18n/config";
@@ -14,8 +13,7 @@ export default async function NotFound() {
   const d = getDictionary(locale);
   return (
     <section className="container-edel flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
-      <Monogram className="h-14 w-14 text-gold" />
-      <h1 className="display-md mt-8 text-green">{d.errors.notFoundTitle}</h1>
+      <h1 className="display-md text-green">{d.errors.notFoundTitle}</h1>
       <p className="lede mt-4 max-w-md">{d.errors.notFoundBody}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link href={href(locale, "/shop")} className="btn-primary max-sm:w-full">{d.common.discoverCollection}</Link>

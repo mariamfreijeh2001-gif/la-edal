@@ -27,7 +27,7 @@ export function PriceSummary({ locale, subtotal, shipping, shippingNote, total, 
         </div>
         {children}
       </dl>
-      <div className="my-5 h-px bg-gold/50" />
+      <div className="my-5 h-px bg-line" />
       <div className="flex items-baseline justify-between">
         <span className="caps-sm text-green">{labels.total}</span>
         <Price amount={total} locale={locale} className="text-2xl text-green" />

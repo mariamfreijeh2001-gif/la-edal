@@ -5,7 +5,7 @@ import { ChevronRight } from "@/components/icons";
 export function Breadcrumbs({ items, light = false }: { items: Array<{ label: string; href?: string }>; light?: boolean }) {
   const parent = [...items].reverse().find((it, i) => i > 0 && it.href) ?? items.find((it) => it.href);
   const tone = light ? "text-ivory/70" : "text-stone";
-  const hover = light ? "hover:text-gold-soft" : "hover:text-bordeaux";
+  const hover = light ? "hover:text-ivory" : "hover:text-bordeaux";
   return (
     <nav aria-label="Breadcrumb" className={`text-[11px] uppercase tracking-[0.16em] rtl:tracking-normal rtl:text-xs ${tone}`}>
       {parent?.href && (

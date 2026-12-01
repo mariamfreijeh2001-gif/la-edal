@@ -15,7 +15,7 @@ export async function PolicyPage({ locale, kind }: { locale: Locale; kind: keyof
       <PageHeader eyebrow={meta.eyebrow} title={policy.title[locale] || meta.title} crumbs={[{ label: d.common.home, href: href(locale, "/") }, { label: meta.title }]} />
       <section className="container-edel py-12 lg:py-16">
         <div className="mx-auto max-w-3xl">
-          {!policy.approved && <p className="mb-8 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{d.policies.draftNotice}</p>}
+          {!policy.approved && <p className="mb-8 border-b border-line pb-4 text-xs text-stone">{d.policies.draftNotice}</p>}
           <RichText body={policy.body[locale]} />
           <p className="mt-10 border-t border-line pt-4 text-xs text-stone">{d.policies.lastUpdated}: {date}</p>
         </div>

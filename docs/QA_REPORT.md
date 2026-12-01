@@ -1,6 +1,6 @@
 # LA EDEL — QA Report
 
-Date: 2026-11-30 · Branch `claude/blissful-archimedes-nuimiz` · Production build (`next build`) measured locally.
+Date: 2026-12-01 · Branch `claude/blissful-archimedes-nuimiz` · Production build (`next build`) measured locally.
 
 ## 1. Automated gates
 
@@ -69,6 +69,20 @@ Phone e2e journey (Playwright, iPhone/Pixel profile): tab bar present, size shee
 |---|---|---|---|
 | Mobile design director (`MOBILE_DESIGN_REVIEW.md`) | 1 blocker, 11 major, 13 minor, 5 polish | Drawers portalled to `<body>` (the sheet was positioned against the blurred toolbar); tab-bar active state; the invalid `[dir=rtl]_&:` variant replaced by `rtl:` in 18 files (every Arabic override written that way had been a no-op); Arabic typography moved out of the base layer so it wins over `font-display`; header 64 px and one-line announcement bar; hero 82 svh so the next chapter peeks; listing header shows products on the first screen; home chapter rhythm tightened; sticky bar only after the control has scrolled past, inert while hidden, hidden while typing; 44 px floor on size chips, filter and sort controls, chips, stepper, menu links, card hearts; 16 px inputs on phones; toast moved to the top on phones; bag as a bottom sheet with grabber; size-sheet CTA disabled until a size is chosen; search field in the body face with a submit button and safe-area padding; full-bleed gallery; rails aligned to the gutter | Sort as a sheet; swipe-down to dismiss sheets; price in Cormorant; still-image reveal fallback; share and counter on the product page; landscape product layout |
 | Mobile customer (`MOBILE_CUSTOMER_REVIEW.md`) | 1 blocker, 11 major, 22 minor | Filter sheet (blocker); Back closes sheets, drawers, the search overlay and the lightbox; newest dresses one swipe under the hero; products on the first screen of listings; search synonyms, recent searches, category names in the index, hamza-insensitive Arabic matching, query chip; newsletter keeps the typed email; price facet hidden while every price is equal; visible in-flow total and place-order block on phones; 16 px inputs | Typo tolerance in search; pinch-zoom in the lightbox; Arabic-Indic dates on the confirmation; dismissible announcement bar; express payment and a progress line in checkout (payments are not connected) |
+
+## 4c. Design-system reform (1 December 2026)
+
+The owner judged the site "AI-looking" and the phone experience unacceptable. Three research reports (`docs/research/`) and a phone audit led to design system v2 and a reform of the storefront:
+
+- Shell: one header on every device (menu, wordmark, search, bag; wishlist and account in the menu on phones); the phone tab bar, the announcement bar's gold text and the splash loader are gone. Any page adds at most one sticky action.
+- Home: hero (one line, one link, three cross-fading views on desktop only), new arrivals, the three collections on a 7/5 split, occasions, one campaign image, the green box, service rows, newsletter band. About 6,500 px on a phone, down from 10,600.
+- Product: 7/5 split with a stacked gallery; name, price, named colour, size buttons with the size guide beside them, one Add to bag, wishlist as text, accordions, packaging as a small photograph and a line. Quantity moved to the bag; Buy now removed.
+- Cards: photograph, name, price, colour count. No pills, circular buttons or swatches.
+- Type: Castoro Titling for capitals ≥ 20 px, Castoro for editorial text, Jost at 14 px desktop / 15 px phone, Amiri 16 px / 1.8 and Noto Kufi Arabic for Arabic headings; tracking only on 11–12 px caps; tabular numerals.
+- Decoration retired: gold rules, gold frames, monogram watermarks and placeholders, textures, marquee, hero depth planes, collection ring, numbered chapters, staggered menu motion; shadows ≤ 4 %; feedback 150 ms, reveals 600 ms, nothing loops.
+- Copy rewritten in both languages against the banned-word list in `docs/research/ANTI_GENERIC_DESIGN_RESEARCH.md` §4: sentence case, fabrics and cuts named, buttons are verbs, hedges kept.
+
+Gates after the reform: typecheck 0 errors, lint 0 warnings, vitest 9/9, Playwright 9/9 (the phone journey now checks that no tab bar exists and that the single sticky bar opens the size sheet), `next build` pass. Lighthouse figures are in §4d.
 
 ## 5. Known limitations
 

@@ -12,12 +12,12 @@ export function Accordion({ items, defaultOpen = 0 }: { items: Array<{ title: st
         return (
           <div key={i}>
             <button type="button" aria-expanded={isOpen} aria-controls={`acc-${i}`} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between py-5 text-start">
-              <span className="font-display text-base text-green">{it.title}</span>
-              <PlusIcon className={cn("h-4 w-4 text-gold transition-transform duration-500", isOpen && "rotate-45")} />
+              <span className="display-sm text-green">{it.title}</span>
+              <PlusIcon className={cn("h-4 w-4 text-green transition-transform duration-300", isOpen && "rotate-45")} />
             </button>
-            <div id={`acc-${i}`} className="grid transition-[grid-template-rows] duration-500 ease-[var(--ease-luxe)]" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
+            <div id={`acc-${i}`} className="grid transition-[grid-template-rows] duration-300 ease-[var(--ease-luxe)]" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
-                <div className={cn("pb-6 text-sm leading-relaxed text-ink/80 transition-opacity duration-500", isOpen ? "opacity-100" : "opacity-0")}>{it.content}</div>
+                <div className={cn("pb-6 text-sm leading-relaxed text-ink/80 transition-opacity duration-300", isOpen ? "opacity-100" : "opacity-0")}>{it.content}</div>
               </div>
             </div>
           </div>

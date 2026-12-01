@@ -1,5 +1,7 @@
 # LA EDEL on the Phone — Mobile UX Study and Specification
 
+> **Superseded in part (1 December 2026).** The tab bar, the second sticky bar and the dots carousel described here were removed after the phone audit (`docs/research/MOBILE_AUDIT.md`) and the mobile UX study (`docs/research/MOBILE_UX_RESEARCH.md`). The current phone rules are in `docs/DESIGN_SYSTEM.md`.
+
 *Prepared 30 November 2026. Companion to `DOHA_MARKET_AND_DESIGN_STUDY.md`, `DESIGN_SYSTEM.md` and `MOTION_GUIDELINES.md`. Where this document and the desktop design disagree, this document wins on screens narrower than `lg` (1024 px).*
 
 How to read the evidence labels used throughout:

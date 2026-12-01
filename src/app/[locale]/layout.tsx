@@ -15,9 +15,7 @@ import { organisationJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
 import { jsonLdString } from "@/lib/url";
 import { Toaster } from "@/components/ui/Toast";
-import { BrandEntrance, entranceScript } from "@/components/brand/BrandEntrance";
 import { DocumentAttributes } from "@/components/providers/DocumentAttributes";
-import { TabBar } from "@/components/mobile/TabBar";
 
 export const viewport: Viewport = { themeColor: BRAND.green, width: "device-width", initialScale: 1, viewportFit: "cover" };
 
@@ -39,6 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+/**
+ * The storefront shell: one header, the page, the footer. On phones there is
+ * no tab bar and no splash loader; the header carries menu, wordmark and bag,
+ * and a page adds at most one contextual sticky action of its own.
+ */
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -48,20 +51,17 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 
   return (
     <html lang={locale} dir={dirOf(locale)} className={cn(fontVariables)} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: entranceScript }} /></head>
       <body className="min-h-screen bg-ivory text-ink">
         {/* lang/dir/fonts are repeated on this wrapper so the storefront shell stays styled when Next serves a 404 in its bare document. */}
         <div lang={locale} dir={dirOf(locale)} className={cn(fontVariables, "min-h-screen bg-ivory text-ink")}>
         <DocumentAttributes lang={locale} dir={dirOf(locale)} className={fontVariables} />
-        <BrandEntrance />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organisationJsonLd(settings)) }} />
         <I18nProvider locale={locale} dict={dict}>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-loader focus:bg-green focus:px-4 focus:py-2 focus:text-ivory">{dict.common.skipToContent}</a>
           <AnnouncementBar text={settings.announcement[locale] || dict.announcement} />
           <Header categories={categories.filter((c) => c.kind === "dresses")} />
-          <main id="main" className="pb-14 lg:pb-0">{children}</main>
+          <main id="main">{children}</main>
           <Footer locale={locale} settings={settings} categories={categories} />
-          <TabBar />
           <BagDrawer />
           <Toaster />
         </I18nProvider>

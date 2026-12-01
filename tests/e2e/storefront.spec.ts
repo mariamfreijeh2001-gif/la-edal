@@ -19,7 +19,7 @@ test.describe("storefront smoke", () => {
     await page.locator('a[href^="/en/products/"]').first().click();
     await expect(page).toHaveURL(/\/en\/products\//);
     // The in-flow button (the phone sticky bar duplicates it later in the DOM).
-    const addToBag = page.getByRole("button", { name: "Add to Bag", exact: true }).first();
+    const addToBag = page.getByRole("button", { name: "Add to bag", exact: true }).first();
     await addToBag.click();
     await expect(page.getByText("Please select a size").first()).toBeVisible();
     // Close the phone size sheet if it opened, then pick the first size still in stock.
@@ -52,22 +52,23 @@ test.describe("storefront smoke", () => {
     await expect(page.getByText("With love")).toBeVisible();
   });
 
-  test("phone shell: tab bar, size sheet with sticky bar, filter sheet, checkout summary and sticky place-order", async ({ page, isMobile }) => {
+  test("phone shell: one header, sticky buy bar opens the size sheet, filter sheet, checkout summary and sticky place-order", async ({ page, isMobile }) => {
     test.skip(!isMobile, "phone-only shell");
     await page.goto("/en/products/elodie-dress");
-    const tabBar = page.getByRole("navigation", { name: "Menu" });
-    await expect(tabBar).toBeVisible();
-    // Scroll past the purchase panel: the sticky bar appears and opens the size sheet.
+    // No tab bar: the header is the only chrome.
+    await expect(page.getByRole("navigation", { name: "Menu" })).toHaveCount(0);
+    await expect(page.getByRole("banner").getByRole("button", { name: "Bag" })).toBeVisible();
+    // Scroll past the purchase panel: the single sticky bar appears; without a size it opens the sheet.
     await page.evaluate(() => window.scrollTo(0, 3200));
     await page.waitForTimeout(400);
-    await page.getByRole("button", { name: "Size", exact: true }).last().click();
+    await page.getByRole("button", { name: "Add to bag", exact: true }).last().click();
     const sheet = page.getByRole("dialog", { name: "Size" });
     await expect(sheet).toBeVisible();
     await sheet.getByRole("radiogroup", { name: "Size" }).locator("button:not([disabled])").first().click();
-    await sheet.getByRole("button", { name: "Add to Bag" }).click();
+    await sheet.getByRole("button", { name: "Add to bag" }).click();
     await expect(page.getByRole("dialog", { name: /bag/i })).toBeVisible();
     await page.getByRole("dialog", { name: /bag/i }).getByRole("button", { name: "Close" }).first().click();
-    // Filters open as a bottom sheet and leave a removable chip.
+    // Filters open as a bottom sheet with one apply button and leave a removable applied filter.
     await page.goto("/en/shop");
     await page.getByRole("button", { name: /filters/i }).click();
     await page.getByRole("dialog", { name: "Filters" }).getByRole("button", { name: "M", exact: true }).click();
@@ -77,7 +78,6 @@ test.describe("storefront smoke", () => {
     await page.goto("/en/checkout");
     await page.getByRole("button", { name: /order summary/i }).click();
     await expect(page.locator("#checkout-summary")).toBeVisible();
-    await expect(tabBar).toBeHidden();
     await page.locator("#co-email").fill("phone@example.com");
     await page.locator("#co-phone").fill("55555555");
     await page.locator("#co-fullName").fill("Phone Customer");

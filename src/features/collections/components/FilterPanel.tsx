@@ -4,7 +4,7 @@ import { useCallback, useState, useTransition, type ReactNode } from "react";
 import { FilterIcon } from "@/components/icons";
 import { Drawer } from "@/components/ui/Drawer";
 import { Button } from "@/components/ui/Button";
-import { Price } from "@/components/ui/Typography";
+import { formatPrice } from "@/lib/utils";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { SIZES, type Category, type ProductColor } from "@/types/index";
 import { cn } from "@/lib/utils";
@@ -50,7 +50,7 @@ export function SortSelect() {
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="border-t border-line py-6 first:border-t-0 first:pt-0">
-      <legend className="eyebrow mb-4 text-green">{title}</legend>
+      <legend className="eyebrow mb-3">{title}</legend>
       {children}
     </fieldset>
   );
@@ -89,25 +89,14 @@ function FilterGroups({ categories, colors, showCategories, priceBounds }: Omit<
         </div>
       </Group>
       <Group title={dict.shop.colours}>
-        <div className="flex flex-wrap gap-2">
-          {colors.map((c) => {
-            const on = list("color").includes(c.slug);
-            return (
-              <button key={c.slug} type="button" aria-pressed={on} onClick={() => toggle("color", c.slug)} className={cn("inline-flex min-h-10 items-center gap-2 border px-3 py-1.5 text-xs transition-colors", on ? "border-green bg-green text-ivory" : "border-line text-green hover:border-green")}>
-                <span className="h-3 w-3 rounded-full border border-line/60" style={{ backgroundColor: c.hex }} aria-hidden />{c.name[locale]}
-              </button>
-            );
-          })}
-        </div>
+        {colors.map((c) => <Check key={c.slug} checked={list("color").includes(c.slug)} onChange={() => toggle("color", c.slug)} label={c.name[locale]} swatch={c.hex} />)}
       </Group>
       {min !== max && (
       <Group title={dict.shop.priceRange}>
-        <div className="flex flex-wrap gap-2">
-          {steps.map((v) => {
-            const on = currentMax === String(v);
-            return <button key={v} type="button" aria-pressed={on} onClick={() => set("max", on ? null : String(v))} className={cn("min-h-11 border px-3 py-2 text-xs transition-colors", on ? "border-green bg-green text-ivory" : "border-line text-green hover:border-green")}>{dict.shop.upTo} <Price amount={v} locale={locale} /></button>;
-          })}
-        </div>
+        {steps.map((v) => {
+          const on = currentMax === String(v);
+          return <Check key={v} checked={on} onChange={() => set("max", on ? null : String(v))} label={`${dict.shop.upTo} ${formatPrice(v, locale)}`} />;
+        })}
       </Group>
       )}
     </div>
@@ -141,7 +130,7 @@ export function FilterDrawerButton(props: Props) {
         <FilterIcon className="h-4 w-4" />{dict.shop.filters}
       </button>
       <Drawer open={open} onClose={() => setOpen(false)} side="bottom" heightClass="max-h-[86svh]" label={dict.shop.filters} closeLabel={dict.nav.close} title={dict.shop.filters}
-        footer={<div className="grid grid-cols-2 gap-3"><Button variant="outline" onClick={clear}>{dict.shop.clearFilters}</Button><Button onClick={() => setOpen(false)}>{fmt(dict.shop.showResults, { count: props.resultCount })}</Button></div>}>
+        footer={<div className="flex items-center gap-5"><button type="button" onClick={clear} className="caps-sm min-h-11 shrink-0 text-stone underline-offset-4 hover:text-bordeaux hover:underline">{dict.shop.clearFilters}</button><Button onClick={() => setOpen(false)} className="flex-1">{fmt(dict.shop.showResults, { count: props.resultCount })}</Button></div>}>
         <FilterGroups {...props} />
       </Drawer>
     </>
@@ -164,7 +153,7 @@ export function ActiveFilterChips({ categories, colors }: Pick<Props, "categorie
     <ul className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pt-4 sm:mx-0 sm:flex-wrap sm:px-0" aria-label={dict.shop.filters}>
       {chips.map((c) => (
         <li key={c.key} className="shrink-0">
-          <button type="button" onClick={c.remove} className="inline-flex min-h-11 items-center gap-2 border border-green/40 px-3 text-xs text-green">
+          <button type="button" onClick={c.remove} className="inline-flex min-h-11 items-center gap-2 text-xs text-green underline underline-offset-4 decoration-line hover:text-bordeaux">
             {c.label}<span aria-hidden className="text-stone">×</span>
           </button>
         </li>

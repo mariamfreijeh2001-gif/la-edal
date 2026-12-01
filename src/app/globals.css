@@ -2,157 +2,138 @@
 
 @import "../styles/tokens.css";
 
+/* ── Base ─────────────────────────────────────────────────────────────────── */
 @layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     background: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-body);
-    font-weight: 300;
+    font-weight: 400;
+    font-size: 15px;
     line-height: 1.6;
+    font-variant-numeric: tabular-nums lining-nums;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; line-height: 1.15; }
-  /* The Latin wordmark and prices stay in their Latin faces in both languages */
-  ::selection { background: var(--color-gold-soft); color: var(--color-green-deep); }
-  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  /* Luxury interface text is small on desktop (12–14 px measured on The Row, Khaite, Toteme, Ounass); phones keep 15 px for legibility */
+  @media (min-width: 1024px) { body { font-size: 14px; } }
+  /* Castoro Titling is capitals only: headings are set in it at 20 px and above, never for sentences */
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: var(--tracking-display); line-height: 1.15; text-transform: uppercase; }
+  ::selection { background: var(--color-green-mist); color: var(--color-green-deep); }
+  :focus-visible { outline: 1px solid var(--color-green); outline-offset: 3px; }
   img { color: transparent; }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
 
+/* ── Components ───────────────────────────────────────────────────────────── */
 @layer components {
   .container-edel { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply font-body text-[11px] font-normal uppercase tracking-[0.22em] text-gold-ink; }
-  [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 13px; }
-  .display-xl { @apply font-display text-[2.4rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-[4.25rem]; }
-  .display-lg { @apply font-display text-3xl leading-[1.15] sm:text-4xl lg:text-5xl; }
-  .display-md { @apply font-display text-2xl leading-[1.2] sm:text-3xl lg:text-4xl; }
-  .lede { @apply text-base leading-relaxed text-stone sm:text-lg; }
-  /* Arabic display: one face (Amiri regular) at its own, slightly smaller scale */
-  [dir="rtl"] .lede { @apply text-[17px] sm:text-[18px] leading-[1.9]; }
-  [dir="rtl"] .display-xl { @apply text-[2.1rem] sm:text-[2.6rem] lg:text-[3.3rem] xl:text-[3.75rem]; font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.35; }
-  [dir="rtl"] .display-lg { @apply text-[1.65rem] sm:text-[2rem] lg:text-[2.65rem]; font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
-  [dir="rtl"] .display-md { @apply text-[1.35rem] sm:text-[1.65rem] lg:text-[2rem]; font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.45; }
-  .gold-rule { @apply h-px w-16 bg-gold; }
+
+  /* Type roles. Display sizes follow the measured range of luxury sites (24–64 px, one light weight);
+     on phones the H1 is 28 px so it never wraps past two lines. */
+  .display-xl { @apply font-display text-[28px] leading-[1.1] sm:text-[36px] lg:text-[48px] xl:text-[56px]; }
+  .display-lg { @apply font-display text-[24px] leading-[1.15] sm:text-[30px] lg:text-[40px]; }
+  .display-md { @apply font-display text-[20px] leading-[1.2] sm:text-[24px] lg:text-[30px]; }
+  .display-sm { @apply font-display text-[16px] leading-[1.25] sm:text-[18px] lg:text-[20px]; }
+  /* Editorial paragraphs are set in the text serif; interface copy stays in Jost */
+  .lede { font-family: var(--font-serif); font-size: 17px; line-height: 1.6; color: var(--color-ink); }
+  @media (min-width: 1024px) { .lede { font-size: 19px; } }
+  .prose-edel { font-family: var(--font-serif); font-size: 16px; line-height: 1.7; }
+  @media (min-width: 1024px) { .prose-edel { font-size: 17px; } }
+  .eyebrow { @apply font-body text-[11px] font-normal uppercase tracking-[0.12em] text-stone; }
+  .accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .numeral { font-family: var(--font-serif); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.04em; }
+
+  /* Hairline rules replace boxes, gold rules and card chrome */
+  .rule { border-top: 1px solid var(--color-line); }
+  .rule-on-green { border-top: 1px solid rgb(247 243 236 / 0.18); }
+  .gold-rule { @apply h-px w-12 bg-line; }
+
+  /* Buttons: one height (48 px), small caps label, no radius. Primary is green; the outline is the secondary.
+     Gold and Bordeaux fills are retired (gold is a mark, Bordeaux is a state); the old class names map to primary. */
   .btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 border px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] transition-all duration-500 ease-[var(--ease-luxe)] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 border px-7 py-3 text-[12px] font-normal uppercase tracking-[0.12em] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
   }
-  [dir="rtl"] .btn, [dir="rtl"] .btn-primary, [dir="rtl"] .btn-gold, [dir="rtl"] .btn-bordeaux, [dir="rtl"] .btn-outline, [dir="rtl"] .btn-outline-light, [dir="rtl"] .btn-ghost { letter-spacing: 0; font-size: 14px; }
-  .btn-primary { @apply border-green bg-green text-ivory hover:bg-green-deep hover:border-green-deep; }
-  .btn-gold { @apply border-gold bg-gold text-green-deep hover:bg-gold-deep hover:border-gold-deep; }
-  .btn-bordeaux { @apply border-bordeaux bg-bordeaux text-ivory hover:bg-bordeaux-deep hover:border-bordeaux-deep; }
+  .btn-primary, .btn-gold, .btn-bordeaux { @apply border-green bg-green text-ivory hover:bg-green-deep hover:border-green-deep; }
   .btn-outline { @apply border-green text-green hover:bg-green hover:text-ivory; }
   .btn-outline-light { @apply border-ivory/70 text-ivory hover:bg-ivory hover:text-green; }
-  .btn-ghost { @apply border-transparent px-0 text-green hover:text-bordeaux disabled:text-stone disabled:line-through disabled:opacity-100; }
-  .link-underline { @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100; }
-  .nav-link { @apply text-[12px] uppercase tracking-[0.2em] text-green transition-colors hover:text-bordeaux; }
-  [dir="rtl"] .nav-link { letter-spacing: 0; font-size: 15px; }
-  .field { @apply w-full border border-line bg-white/70 px-4 py-3 text-sm text-ink placeholder:text-stone/70 transition-colors focus:border-green focus:bg-white focus:outline-none; }
-  .field-label { @apply mb-1.5 block text-[11px] uppercase tracking-[0.18em] text-green; }
-  [dir="rtl"] .field-label { letter-spacing: 0; font-size: 13px; }
-  .card-surface { @apply bg-white/60 border border-line; }
-  .gold-frame { @apply relative before:pointer-events-none before:absolute before:inset-3 before:border before:border-gold/60; }
-  .texture-linen { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .btn-ghost { @apply min-h-0 border-transparent px-0 py-0 text-green hover:text-bordeaux disabled:text-stone disabled:line-through disabled:opacity-100; }
+  .link-underline { @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100; }
+  .nav-link { @apply text-[12px] uppercase tracking-[0.14em] text-green transition-colors duration-150 hover:text-bordeaux; }
+
+  /* Forms: 48 px fields, hairline borders, green on focus */
+  .field { @apply min-h-12 w-full border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-stone/70 transition-colors duration-150 focus:border-green focus:outline-none; }
+  .field-label { @apply mb-2 block text-[11px] uppercase tracking-[0.12em] text-stone; }
+
+  /* Surfaces. Textures, watermarks and gold frames are retired: the photography carries the colour. */
+  .card-surface { @apply bg-white border border-line; }
+  .gold-frame { position: relative; }
+  .texture-linen, .texture-marble { background-color: var(--color-ivory); }
+  .watermark { display: none; }
   .wordmark, .monogram { display: inline-block; background-color: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
   .wordmark { mask-image: url("/assets/brand/wordmark.svg"); -webkit-mask-image: url("/assets/brand/wordmark.svg"); aspect-ratio: 138 / 18.5; }
   .monogram { mask-image: url("/assets/brand/monogram.svg"); -webkit-mask-image: url("/assets/brand/monogram.svg"); aspect-ratio: 1 / 1; }
-  /* Signature entrance curtain (see components/brand/BrandEntrance) */
-  .entrance { display: none; position: fixed; inset: 0; z-index: var(--z-loader); place-items: center; background: var(--color-ivory); pointer-events: none; animation: entrance-lift 0.7s var(--ease-luxe) 0.9s forwards; }
-  html[data-entrance="1"] .entrance { display: grid; }
-  .entrance-mark { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; animation: entrance-mark 0.9s var(--ease-luxe) both; }
-  .entrance-rule { display: block; height: 1px; width: 4rem; background: var(--color-gold); transform: scaleX(0); animation: entrance-rule 0.7s var(--ease-luxe) 0.25s forwards; }
   .tissue-pattern { background-color: var(--color-bordeaux); background-image: url("/assets/brand/tissue-tile.svg"); background-size: 96px 96px; }
-  .skeleton { @apply bg-[linear-gradient(90deg,#efe9df_25%,#f7f3ec_50%,#efe9df_75%)] bg-[length:200%_100%] animate-shimmer; }
-  /* Scroll reveals (IntersectionObserver adds .is-visible) */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-luxe), transform 0.9s var(--ease-luxe); will-change: opacity, transform; }
+  .skeleton { background: var(--color-ivory-deep); }
+
+  /* Reveals: one soft fade on entry, 600 ms, no scale. Images do not zoom in. */
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease-luxe), transform 0.6s var(--ease-luxe); }
   .reveal.is-visible { opacity: 1; transform: none; }
-  .reveal-img { opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--ease-luxe), transform 1.4s var(--ease-luxe); }
-  .reveal-img.is-visible { opacity: 1; transform: none; }
+  .reveal-img { opacity: 0; transition: opacity 0.7s var(--ease-luxe); }
+  .reveal-img.is-visible { opacity: 1; }
   .no-js .reveal, .no-js .reveal-img { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal, .reveal-img { opacity: 1; transform: none; transition: none; } }
-  /* Drawers and overlays without JS animation libraries */
-  /* Tailwind v4 has no z-index theme namespace, so the --z-* tokens are mapped to utilities here. */
+
+  /* Overlays */
   .z-header { z-index: var(--z-header); }
   .z-drawer { z-index: var(--z-drawer); }
   .z-modal { z-index: var(--z-modal); }
   .z-lightbox { z-index: var(--z-lightbox); }
   .z-loader, .focus\:z-loader:focus { z-index: var(--z-loader); }
-  .drawer-backdrop { @apply fixed inset-0 bg-green-deep/60 backdrop-blur-[2px] transition-opacity duration-500; z-index: var(--z-drawer); }
-  .drawer-panel { transition: transform 0.5s var(--ease-luxe), visibility 0s linear 0.5s; }
-  .drawer-panel.is-open { transition: transform 0.5s var(--ease-luxe), visibility 0s; visibility: visible; }
-  .fade-overlay { transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
-  .fade-overlay.is-open { transition: opacity 0.35s ease, visibility 0s; visibility: visible; }
+  .drawer-backdrop { @apply fixed inset-0 bg-ink/35 transition-opacity duration-300; z-index: var(--z-drawer); }
+  .drawer-panel { transition: transform 0.35s var(--ease-luxe), visibility 0s linear 0.35s; }
+  .drawer-panel.is-open { transition: transform 0.35s var(--ease-luxe), visibility 0s; visibility: visible; }
+  .fade-overlay { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+  .fade-overlay.is-open { transition: opacity 0.25s ease, visibility 0s; visibility: visible; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-}
 
-/* ── Homepage signatures ─────────────────────────────────────────────── */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes marquee-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
-@keyframes rise { from { transform: translateY(110%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); } 50% { transform: translate3d(0, -10px, 0) rotate(-3deg); } }
-.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-[dir="rtl"] .marquee-track { animation-name: marquee-rtl; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.word-rise { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.12em 0 0.1em; margin: -0.12em 0 -0.1em; }
-.word-rise > span { display: inline-block; animation: rise 1.1s var(--ease-luxe) both; }
-.hero-frame { position: absolute; inset: 1.25rem; border: 1px solid rgb(194 160 98 / 0.35); pointer-events: none; }
-@media (min-width: 1024px) { .hero-frame { inset: 1.75rem; } }
-.watermark { position: absolute; pointer-events: none; opacity: 0.06; }
-.gold-line-draw { position: relative; }
-.gold-line-draw::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -0.5rem; height: 1px; width: 100%; background: var(--color-gold); transform: scaleX(0); transform-origin: inline-start; transition: transform 0.8s var(--ease-luxe); }
-.group:hover .gold-line-draw::after { transform: scaleX(1); }
-.float-stamp { animation: drift 7s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .marquee-track, .float-stamp { animation: none; } .word-rise > span { animation: none; } }
-
-/* ── 3D hero planes (driven by --mx/--my from HeroDepth) ─────────────────── */
-.hero-3d { perspective: 1400px; }
-.hero-plane { will-change: transform; transition: transform 0.12s linear; }
-.hero-plane-photo { transform: scale(1.04) translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px), 0) rotateY(calc(var(--mx) * 1.2deg)) rotateX(calc(var(--my) * -1.2deg)); }
-.hero-plane-frame { transform: translate3d(calc(var(--mx) * 8px), calc(var(--my) * 8px), 0); }
-.hero-plane-seal { transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 22px), 60px) rotate(calc(var(--mx) * 6deg)); }
-.hero-plane-text { transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0); }
-.hero-light { background: radial-gradient(600px circle at calc(50% + var(--mx) * 30%) calc(50% + var(--my) * 30%), rgb(194 160 98 / 0.18), transparent 60%); mix-blend-mode: screen; }
-@media (prefers-reduced-motion: reduce) { .hero-plane { transform: none !important; transition: none; } .hero-light { display: none; } }
-
-/* ── Italian touch: accent italics, marble, arches ───────────────────────── */
-.accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0.01em; }
-[dir="rtl"] .accent { font-family: var(--font-arabic); font-style: normal; }
-.numeral { font-family: var(--font-accent); font-style: italic; letter-spacing: 0.08em; }
-.texture-marble {
-  background-color: var(--color-marble);
-  background-image:
-    radial-gradient(1200px 500px at 10% 0%, rgb(255 255 255 / 0.7), transparent 60%),
-    radial-gradient(900px 600px at 90% 100%, rgb(194 160 98 / 0.08), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-}
-.arch { border-radius: 999px 999px 0 0 / 60% 60% 0 0; }
-.arch-sm { border-radius: 999px 999px 0 0 / 40% 40% 0 0; }
-.hero-frames { position: absolute; inset: 0; }
-.hero-frames > picture { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease-luxe); }
-.hero-frames > picture.is-active { opacity: 1; }
-.hero-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-/* ── Typographic utilities shared by the component library ───────────────── */
-@layer components {
   /* Small capitals labels: tracked in Latin, untracked and slightly larger in Arabic */
-  .caps-xs { @apply text-[10px] uppercase tracking-[0.18em]; }
-  .caps-sm { @apply text-[11px] uppercase tracking-[0.2em]; }
-  .caps-md { @apply text-[12px] uppercase tracking-[0.2em]; }
+  .caps-xs { @apply text-[10px] uppercase tracking-[0.12em]; }
+  .caps-sm { @apply text-[11px] uppercase tracking-[0.12em]; }
+  .caps-md { @apply text-[12px] uppercase tracking-[0.12em]; }
   [dir="rtl"] .caps-xs { letter-spacing: 0; font-size: 12px; text-transform: none; }
   [dir="rtl"] .caps-sm { letter-spacing: 0; font-size: 13px; text-transform: none; }
   [dir="rtl"] .caps-md { letter-spacing: 0; font-size: 14px; text-transform: none; }
 }
 
-/* ── Arabic typography, unlayered so it wins over Tailwind utilities such as `font-display` ── */
-[dir="rtl"] body, [dir="rtl"]:not(html):not(body) { font-family: var(--font-arabic); font-weight: 400; font-size: 17px; line-height: 1.9; }
-[dir="rtl"] :is(h1, h2, h3, h4, .font-display, .display-xl, .display-lg, .display-md) { font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
-[dir="rtl"] .font-latin { font-family: var(--font-body); font-size: 0.92em; }
-[dir="rtl"] .font-latin-display { font-family: var(--font-display); letter-spacing: 0.02em; }
-[dir="rtl"] :is(.btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost, .caps-xs, .caps-sm) { letter-spacing: 0; text-transform: none; }
-[dir="rtl"] :is(.btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost) { font-size: 14px; }
+/* ── Retired signatures kept as inert selectors so older markup degrades to nothing ── */
+.marquee-track { display: flex; flex-wrap: wrap; }
+.word-rise, .word-rise > span { display: inline; }
+.hero-3d { perspective: none; }
+.hero-plane, .hero-plane-photo, .hero-plane-frame, .hero-plane-seal, .hero-plane-text { transform: none !important; transition: none; }
+.hero-light, .hero-frame, .float-stamp, .entrance { display: none; }
+.gold-line-draw::after { content: none; }
+
+/* ── Arches: the one curve, an Italian device used as an image mask ──────── */
+.arch { border-radius: 999px 999px 0 0 / 60% 60% 0 0; }
+.arch-sm { border-radius: 999px 999px 0 0 / 40% 40% 0 0; }
+.hero-frames { position: absolute; inset: 0; }
+.hero-frames > picture { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease-luxe); }
+.hero-frames > picture.is-active { opacity: 1; }
+.hero-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Arabic typography, unlayered so it wins over Tailwind utilities such as `font-display` ──
+   Naskh (Amiri) for paragraphs at 1.07× the Latin size with a taller line; Kufi for headings,
+   never letter-spaced, real weights only. */
+[dir="rtl"] body, [dir="rtl"]:not(html):not(body) { font-family: var(--font-arabic); font-weight: 400; font-size: 16px; line-height: 1.8; }
+[dir="rtl"] :is(h1, h2, h3, h4, .font-display, .display-xl, .display-lg, .display-md, .display-sm) { font-family: var(--font-arabic-display); font-weight: 400; letter-spacing: 0; line-height: 1.45; text-transform: none; }
+[dir="rtl"] :is(.lede, .prose-edel, .accent) { font-family: var(--font-arabic); font-style: normal; }
+[dir="rtl"] .font-latin { font-family: var(--font-body); font-size: 0.94em; }
+[dir="rtl"] .font-latin-display { font-family: var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; }
+[dir="rtl"] :is(.btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost, .caps-xs, .caps-sm, .eyebrow, .field-label, .nav-link) { letter-spacing: 0; text-transform: none; font-family: var(--font-arabic-display); }
+[dir="rtl"] :is(.btn, .btn-primary, .btn-gold, .btn-bordeaux, .btn-outline, .btn-outline-light, .btn-ghost) { font-size: 13px; }
+[dir="rtl"] :is(.eyebrow, .field-label, .nav-link) { font-size: 12px; }
 /* Phones: 16px inputs so iOS does not zoom on focus */
 @media (max-width: 1023px) { .field, input.field, textarea.field, select.field { font-size: 16px; } }

@@ -74,11 +74,10 @@ export function Header({ categories }: { categories: Category[] }) {
     <>
       <header
         className={cn(
-          "sticky top-0 z-header border-b border-line/80 bg-ivory transition-[padding,box-shadow] duration-500 md:bg-ivory/95 md:backdrop-blur",
-          "",
+          "sticky top-0 z-header border-b border-line bg-ivory",
         )}
       >
-        <div className={cn("container-edel grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-0 transition-[height] duration-500", scrolled ? "h-14 lg:h-[72px]" : "h-16 lg:h-24")}>
+        <div className={cn("container-edel grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-300", scrolled ? "h-14 lg:h-16" : "h-14 lg:h-[72px]")}>
           {/* Left: menu (mobile) / nav (desktop) */}
           <div className="flex items-center gap-2">
             <button type="button" aria-label={dict.nav.menu} className={cn(iconBtn, "lg:hidden -ms-2")} onClick={() => setMenuOpen(true)}>
@@ -104,16 +103,16 @@ export function Header({ categories }: { categories: Category[] }) {
 
           {/* Centre: the original wordmark */}
           <Link href={href(locale, "/")} aria-label="LA EDEL — home" className="flex justify-center text-green">
-            <Wordmark className={cn("w-auto transition-[height] duration-500", scrolled ? "h-[13px] sm:h-[15px] lg:h-4" : "h-[14px] sm:h-4 lg:h-5")} />
+            <Wordmark className={cn("w-auto transition-[height] duration-300", scrolled ? "h-[13px] lg:h-[15px]" : "h-[14px] lg:h-[18px]")} />
           </Link>
 
           {/* Right: utilities */}
           <div className="flex items-center justify-end gap-0 sm:gap-1">
-            <Link href={switchHref} hrefLang={otherLocale(locale)} aria-label={dict.nav.languageLabel} onClick={keepQuery} className={cn("inline-flex h-10 items-center px-1.5 text-[11px] text-green transition-colors hover:text-bordeaux sm:px-2 sm:text-[12px]", locale === "en" ? "font-[system-ui] text-[13px] sm:text-[15px]" : "font-body uppercase tracking-[0.12em] sm:tracking-[0.18em]")}>
+            <Link href={switchHref} hrefLang={otherLocale(locale)} aria-label={dict.nav.languageLabel} onClick={keepQuery} className={cn("hidden h-10 items-center px-2 text-[12px] text-green transition-colors hover:text-bordeaux sm:inline-flex", locale === "en" ? "font-[system-ui] text-[15px]" : "font-body uppercase tracking-[0.12em]")}>
               {dict.nav.language}
             </Link>
-            <span className="caps-sm hidden h-10 items-center px-2 font-body text-stone md:inline-flex" aria-label={dict.nav.currency}>{dict.nav.currency}</span>
-            <button type="button" aria-label={dict.nav.search} className={cn(iconBtn, "max-lg:hidden")} onClick={() => setSearchOpen(true)}>
+            <span className="caps-sm hidden h-10 items-center px-2 font-body text-stone lg:inline-flex" aria-label={dict.nav.currency}>{dict.nav.currency}</span>
+            <button type="button" aria-label={dict.nav.search} className={iconBtn} onClick={() => setSearchOpen(true)}>
               <SearchIcon className="h-5 w-5" />
             </button>
             <Link href={href(locale, "/account")} aria-label={dict.nav.account} className={cn(iconBtn, "max-sm:hidden")}>
@@ -123,7 +122,7 @@ export function Header({ categories }: { categories: Category[] }) {
               <HeartIcon className="h-5 w-5" />
               {hydrated && wishCount > 0 && <span className={badge}>{wishCount}</span>}
             </Link>
-            <button type="button" aria-label={dict.nav.bag} className={cn(iconBtn, "-me-2 max-lg:hidden")} onClick={openBag}>
+            <button type="button" aria-label={dict.nav.bag} className={cn(iconBtn, "-me-2")} onClick={openBag}>
               <BagIcon className="h-5 w-5" />
               {hydrated && count > 0 && <span className={badge}>{count}</span>}
             </button>

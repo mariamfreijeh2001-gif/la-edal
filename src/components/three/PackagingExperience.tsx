@@ -13,7 +13,6 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { numeral } from "@/lib/i18n";
 import { SHOW_SAMPLE_NOTICES } from "@/config/site";
-import { Monogram } from "@/components/brand/Logo";
 import { PackagingReveal } from "@/components/editorial/PackagingReveal";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +23,7 @@ type Step = { at: number; title: string; body: string };
 function ChapterLabel({ number, title }: { number: string; title: string }) {
   return (
     <p className="mb-6 flex items-center gap-3" aria-hidden>
-      <span className="numeral text-lg text-gold-soft">{number}</span>
+      <span className="numeral text-base text-ivory/60">{number}</span>
       <span className="h-px w-8 bg-ivory/30" />
       <span className="caps-xs text-ivory/60">{title}</span>
     </p>
@@ -102,16 +101,15 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
 
   if (mode === "fallback" || mode === "pending") {
     return (
-      <section className="texture-linen bg-green-deep text-ivory">
+      <section className="bg-green text-ivory">
         <div className="container-edel py-20 lg:py-28">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
               {chapter && <ChapterLabel {...chapter} />}
-              <p className="eyebrow text-gold-soft">{dict.home.packagingEyebrow}</p>
-              <Heading className="display-lg mt-5 text-ivory">{stageTitle}</Heading>
-              <div className="gold-rule mt-7" />
-              <p className="mt-7 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{dict.home.packagingP1}</p>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">{dict.home.packagingP2}</p>
+              <p className="eyebrow text-ivory/60">{dict.home.packagingEyebrow}</p>
+              <Heading className="display-lg mt-4 text-ivory">{stageTitle}</Heading>
+              <p className="prose-edel mt-7 max-w-lg text-ivory/85">{dict.home.packagingP1}</p>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">{dict.home.packagingP2}</p>
               <Link href={href(locale, showExperienceLink ? "/experience" : "/shop")} className="btn-outline-light mt-10">{showExperienceLink ? dict.common.discoverExperience : dict.common.discoverCollection}</Link>
               {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-ivory/60">{dict.home.packagingNote}</p>}
             </div>
@@ -123,7 +121,7 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
   }
 
   return (
-    <section ref={section} className="texture-linen relative bg-green-deep text-ivory" style={{ height: "340vh" }} aria-label={dict.home.packagingTitle}>
+    <section ref={section} className="relative bg-green-deep text-ivory" style={{ height: "340vh" }} aria-label={dict.home.packagingTitle}>
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* 3D stage */}
         <div className="absolute inset-0">
@@ -136,15 +134,15 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
         <div className="container-edel pointer-events-none relative flex h-full flex-col justify-between py-16 lg:py-20">
           <div className="max-w-md">
             {chapter && <ChapterLabel {...chapter} />}
-            <p className="eyebrow text-gold-soft">{dict.home.packagingEyebrow}</p>
+            <p className="eyebrow text-ivory/60">{dict.home.packagingEyebrow}</p>
             <Heading className="display-lg mt-4 text-ivory">{stageTitle}</Heading>
           </div>
           <div className="max-w-md">
             <ol className="relative min-h-[150px]">
               {steps.map((s, i) => (
                 <li key={i} className={cn("absolute inset-x-0 top-0 transition-all duration-700 ease-[var(--ease-luxe)]", i === step ? "translate-y-0 opacity-100" : i < step ? "-translate-y-4 opacity-0" : "translate-y-4 opacity-0")} aria-hidden={i !== step}>
-                  <p className="numeral text-xl text-gold-soft">{numeral(i, locale)}</p>
-                  <h3 className="mt-2 font-display text-2xl text-ivory">{s.title}</h3>
+                  <p className="numeral text-base text-ivory/60">{numeral(i, locale)}</p>
+                  <h3 className="display-md mt-2 text-ivory">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ivory/80">{s.body}</p>
                 </li>
               ))}
@@ -155,8 +153,8 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
             </div>
             {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-ivory/50">{dict.home.packagingNote}</p>}
           </div>
-          <div className="absolute bottom-6 end-6 flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-ivory/50" aria-hidden>
-            <Monogram className="h-4 w-4 text-gold" />{dict.home.revealHint}
+          <div className="absolute bottom-6 end-6 caps-xs text-ivory/50" aria-hidden>
+            {dict.home.revealHint}
           </div>
         </div>
       </div>

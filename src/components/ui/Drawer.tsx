@@ -35,11 +35,11 @@ export function Drawer({ open, onClose, side = "end", title, children, footer, l
       <aside
         ref={panel} tabIndex={-1}
         role="dialog" aria-modal="true" aria-label={label} aria-hidden={!open}
-        className={cn("drawer-panel fixed z-drawer flex flex-col bg-ivory shadow-drawer", sheet ? cn("inset-x-0 bottom-0 w-full rounded-t-2xl pb-[env(safe-area-inset-bottom)]", heightClass) : cn("inset-y-0", side === "end" ? "end-0" : "start-0", widthClass), open ? cn("is-open", sheet ? "translate-y-0" : "translate-x-0") : cn("invisible", closedTransform))}
+        className={cn("drawer-panel fixed z-drawer flex flex-col bg-ivory shadow-drawer", sheet ? cn("inset-x-0 bottom-0 w-full pb-[env(safe-area-inset-bottom)]", heightClass) : cn("inset-y-0", side === "end" ? "end-0" : "start-0", widthClass), open ? cn("is-open", sheet ? "translate-y-0" : "translate-x-0") : cn("invisible", closedTransform))}
       >
-        {sheet && <span aria-hidden className="mx-auto mt-2.5 block h-[5px] w-9 rounded-full bg-line" />}
+        {sheet && <span aria-hidden className="mx-auto mt-2.5 block h-[3px] w-9 bg-line" />}
         <div className={cn("flex items-center justify-between border-b border-line px-6", sheet ? "py-3.5" : "py-5")}>
-          <div className="font-display text-xl text-green">{title}</div>
+          <div className="display-sm text-green">{title}</div>
           <button type="button" aria-label={closeLabel} onClick={onClose} className="-me-2 flex h-11 w-11 items-center justify-center text-green transition-colors hover:text-bordeaux"><CloseIcon className="h-6 w-6" /></button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-6">{children}</div>

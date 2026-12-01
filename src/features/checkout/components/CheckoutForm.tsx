@@ -15,7 +15,6 @@ import { LineItem, PriceSummary } from "@/components/commerce";
 import { StickyBar } from "@/components/mobile/StickyBar";
 import { ChevronDown } from "@/components/icons";
 import { EmptyState, Skeleton } from "@/components/ui/States";
-import { CheckIcon } from "@/components/icons";
 
 /** Numbered checkout section (module-level so React never remounts its children). */
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
@@ -62,9 +61,9 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
           <h1 className="display-md text-green">{dict.checkout.title}</h1>
           <p className="mt-2 text-sm text-stone">{dict.checkout.guest}</p>
         </div>
-        <p className="caps-sm inline-flex items-center gap-2 text-green"><CheckIcon className="h-4 w-4 text-gold" />{dict.checkout.secure}</p>
+        <p className="caps-sm text-stone">{dict.checkout.secure}</p>
       </div>
-      <div className="mt-4 border border-gold/50 bg-gold/10 px-4 py-3 text-xs text-green">{dict.checkout.testMode}</div>
+      <p className="mt-4 text-xs text-stone">{dict.checkout.testMode}</p>
     </>
   );
   // Bag lines live in the browser: the form renders at once and only the line items wait for hydration, so nothing jumps.

@@ -3,15 +3,30 @@ import localFont from "next/font/local";
 /**
  * Brand typefaces, self-hosted (SIL Open Font License) so builds never depend
  * on Google's servers. Files live in src/styles/fonts.
- *   Castoro Titling — wordmark, monogram, titles
- *   Jost — body, navigation, prices, interface
- *   Amiri — Arabic
- *   Cormorant Garamond italic — editorial accent phrases and numerals
+ *
+ * Latin: three faces, which is the ceiling real houses keep to (see
+ * docs/research/ANTI_GENERIC_DESIGN_RESEARCH.md §2.1, §3.2).
+ *   Castoro Titling — capitals only: wordmark, section titles, product names, ≥ 20 px
+ *   Castoro         — its text companion (same designer, same proportions): editorial paragraphs, italics
+ *   Jost            — everything functional: navigation, labels, prices, forms, body on product pages
+ * Arabic: a Naskh for text and a Kufi for titles, the documented bilingual pairing.
+ *   Amiri           — Arabic paragraphs and interface text
+ *   Noto Kufi Arabic — Arabic headings and labels (never letter-spaced)
  */
 export const castoro = localFont({
   src: "../styles/fonts/castoro-titling-400.woff2",
   weight: "400",
   variable: "--font-castoro",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+
+export const castoroText = localFont({
+  src: [
+    { path: "../styles/fonts/castoro-400.woff2", weight: "400", style: "normal" },
+    { path: "../styles/fonts/castoro-italic-400.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-castoro-text",
   display: "swap",
   adjustFontFallback: "Times New Roman",
 });
@@ -37,14 +52,14 @@ export const amiri = localFont({
   preload: false, // loaded on demand by Arabic pages only
 });
 
-export const cormorant = localFont({
+export const notoKufi = localFont({
   src: [
-    { path: "../styles/fonts/cormorant-garamond-italic-400.woff2", weight: "400", style: "italic" },
-    { path: "../styles/fonts/cormorant-garamond-italic-500.woff2", weight: "500", style: "italic" },
+    { path: "../styles/fonts/noto-kufi-arabic-400.woff2", weight: "400", style: "normal" },
+    { path: "../styles/fonts/noto-kufi-arabic-500.woff2", weight: "500", style: "normal" },
   ],
-  variable: "--font-cormorant",
+  variable: "--font-kufi",
   display: "swap",
   preload: false,
 });
 
-export const fontVariables = `${castoro.variable} ${jost.variable} ${amiri.variable} ${cormorant.variable}`;
+export const fontVariables = `${castoro.variable} ${castoroText.variable} ${jost.variable} ${amiri.variable} ${notoKufi.variable}`;

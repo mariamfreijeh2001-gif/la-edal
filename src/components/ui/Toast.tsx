@@ -2,7 +2,6 @@
 import { create } from "zustand";
 import { useEffect } from "react";
 import { CheckIcon, CloseIcon } from "@/components/icons";
-import { Monogram } from "@/components/brand/Logo";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +17,7 @@ export const useToast = create<ToastState>((set) => ({
 }));
 
 const toneClass = {
-  success: "border-gold/50 bg-green text-ivory",
+  success: "border-green bg-green text-ivory",
   info: "border-line bg-ivory text-green",
   danger: "border-bordeaux/40 bg-ivory text-bordeaux",
 } as const;
@@ -34,8 +33,8 @@ export function Toaster() {
   return (
     <div className="pointer-events-none fixed inset-x-0 z-lightbox flex flex-col items-center gap-2 px-4 max-lg:top-[calc(4rem+env(safe-area-inset-top))] lg:bottom-6" aria-live="polite">
       {toasts.map((t) => (
-        <div key={t.id} role={t.tone === "danger" ? "alert" : undefined} className={cn("pointer-events-auto flex animate-fade-up items-center gap-3 border px-4 py-3 text-sm shadow-drawer", toneClass[t.tone ?? "success"])}>
-          {t.tone === "danger" ? <CloseIcon className="h-4 w-4 text-bordeaux" /> : t.tone === "info" ? <Monogram className="h-4 w-4 text-gold" /> : <CheckIcon className="h-4 w-4 text-gold" />}
+        <div key={t.id} role={t.tone === "danger" ? "alert" : undefined} className={cn("pointer-events-auto flex animate-fade-in items-center gap-3 border px-4 py-3 text-sm shadow-drawer", toneClass[t.tone ?? "success"])}>
+          {t.tone === "danger" ? <CloseIcon className="h-4 w-4 text-bordeaux" /> : t.tone === "info" ? null : <CheckIcon className="h-4 w-4 text-ivory" />}
           <span>{t.message}</span>
           <button type="button" aria-label={dict.nav.close} onClick={() => dismiss(t.id)} className="-me-1 p-1 opacity-70 hover:opacity-100"><CloseIcon className="h-4 w-4" /></button>
         </div>

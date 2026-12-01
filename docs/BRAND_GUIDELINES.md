@@ -1,5 +1,7 @@
 # LA EDEL — Brand Guidelines (digital application)
 
+> **Revised (1 December 2026).** Cormorant Garamond was replaced by Castoro (text) and Noto Kufi Arabic was added for Arabic headings; gold is reserved for the wordmark, the seal and hairlines on green, never a fill or a rule under headings. See `docs/DESIGN_SYSTEM.md`.
+
 Derived from the client's *Packaging System v1.0* (colour p.10, typography p.11, logo pp.9 and 19) and extended for screens. Where the packaging document is silent, this file records the digital decision.
 
 ## Identity

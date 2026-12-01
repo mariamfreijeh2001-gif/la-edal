@@ -8,7 +8,6 @@ import { useWishlist } from "@/features/wishlist/store";
 import type { Product } from "@/types/index";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
-import { Monogram } from "@/components/brand/Logo";
 
 export function WishlistGrid() {
   const { locale, dict } = useI18n();
@@ -24,8 +23,7 @@ export function WishlistGrid() {
   if (ids.length === 0) {
     return (
       <div className="flex flex-col items-center py-20 text-center">
-        <Monogram className="h-14 w-14 text-gold" />
-        <p className="display-md mt-8 text-green">{dict.wishlist.empty}</p>
+        <p className="display-md text-green">{dict.wishlist.empty}</p>
         <p className="lede mt-4 max-w-md">{dict.wishlist.emptyHint}</p>
         <Link href={href(locale, "/shop")} className="btn-primary mt-10">{dict.common.discoverCollection}</Link>
       </div>

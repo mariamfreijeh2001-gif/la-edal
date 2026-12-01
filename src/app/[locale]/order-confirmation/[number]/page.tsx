@@ -4,7 +4,6 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { LAST_ORDER_COOKIE } from "@/constants/index";
 import { OrderSummary } from "@/features/orders/components/OrderSummary";
-import { Monogram } from "@/components/brand/Logo";
 import { Reveal } from "@/components/motion/Reveal";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, isLocale, fmt } from "@/lib/i18n";
@@ -36,17 +35,16 @@ export default async function ConfirmationPage({ params }: Props) {
 
   return (
     <>
-      <section className="texture-linen bg-green text-ivory">
+      <section className="bg-green text-ivory">
         <div className="container-edel py-16 text-center lg:py-24">
           <Reveal>
-            <Monogram className="mx-auto h-16 w-16 text-gold" />
-            <p className="eyebrow mt-8 text-gold-soft">{d.confirmation.eyebrow}</p>
+            <p className="eyebrow text-ivory/60">{d.confirmation.eyebrow}</p>
             <h1 className="display-lg mt-4 text-ivory">{d.confirmation.title}</h1>
             <p className="mx-auto mt-5 max-w-lg text-base text-ivory/80 sm:text-lg">{fmt(d.confirmation.body, { email: order.email })}</p>
-            <p className="mt-8 inline-flex items-center gap-3 border border-gold/60 px-6 py-3">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-gold-soft rtl:tracking-normal">{d.confirmation.orderNumber}</span>
+            <p className="mt-8 inline-flex items-center gap-3 border border-ivory/40 px-6 py-3">
+              <span className="text-[11px] uppercase tracking-[0.12em] text-ivory/70 rtl:tracking-normal">{d.confirmation.orderNumber}</span>
               <span className="font-latin text-lg text-ivory">{order.number}</span>
-              {order.isTest && <span className="rounded-sm bg-gold/20 px-2 py-0.5 text-[10px] uppercase tracking-wider text-gold-soft">{d.confirmation.testBadge}</span>}
+              {order.isTest && <span className="border border-ivory/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-ivory/80">{d.confirmation.testBadge}</span>}
             </p>
           </Reveal>
         </div>

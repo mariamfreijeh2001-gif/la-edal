@@ -30,7 +30,7 @@ export default async function ContactPage({ params }: Props) {
           ) : (
             <p className="mt-4 text-sm leading-relaxed text-stone">{d.contact.detailsBody}</p>
           )}
-          <div className="mt-8 h-px bg-gold/50" />
+          <div className="mt-8 h-px bg-line" />
           <p className="mt-6 text-xs leading-relaxed text-stone">{d.contact.careNote}</p>
         </Reveal>
       </section>

@@ -9,7 +9,7 @@ export const categories: Category[] = [
     id: "cat_evening",
     slug: "evening-dresses",
     kind: "dresses",
-    name: { en: "Evening Dresses", ar: "فساتين السهرة" },
+    name: { en: "Evening dresses", ar: "فساتين السهرة" },
     description: {
       en: "Floor-length evening dresses in Doha for galas, weddings and dinners, cut in crepe, satin and chiffon. Priced in QAR, with delivery across Qatar.",
       ar: "فساتين سهرة طويلة في الدوحة لحفلات الغالا والأعراس والعشاء، من الكريب والساتان والشيفون. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
@@ -27,7 +27,7 @@ export const categories: Category[] = [
     id: "cat_occasion",
     slug: "occasion-dresses",
     kind: "dresses",
-    name: { en: "Occasion Dresses", ar: "فساتين المناسبات" },
+    name: { en: "Occasion dresses", ar: "فساتين المناسبات" },
     description: {
       en: "Occasion dresses in Qatar for engagements, henna nights, graduations and National Day. Midi and floor lengths in satin, chiffon and crepe, priced in QAR with delivery across the country.",
       ar: "فساتين مناسبات في قطر للخطوبة وليالي الحنّاء وحفلات التخرّج واليوم الوطني. أطوال ميدي وطويلة من الساتان والشيفون والكريب، بالريال القطري ومع التوصيل إلى كلّ أنحاء البلاد.",
@@ -45,7 +45,7 @@ export const categories: Category[] = [
     id: "cat_everyday",
     slug: "everyday-elegance",
     kind: "dresses",
-    name: { en: "Everyday Elegance", ar: "أناقة كلّ يوم" },
+    name: { en: "Day dresses", ar: "فساتين النهار" },
     description: {
       en: "Elegant everyday dresses for Doha's offices, brunches and travel: midi and day dresses in linen-look weaves and soft crepe, with modest lengths and sleeves. Priced in QAR, with delivery across Qatar.",
       ar: "فساتين يومية أنيقة لدوام الدوحة وفطورها المتأخّر وسفرها: فساتين ميدي ونهارية من أنسجة تشبه الكتّان والكريب الناعم، بأطوال وأكمام محتشمة. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
@@ -63,7 +63,7 @@ export const categories: Category[] = [
     id: "cat_kaftans",
     slug: "kaftans-jalabiyas",
     kind: "dresses",
-    name: { en: "Kaftans & Jalabiyas", ar: "قفاطين وجلابيات" },
+    name: { en: "Kaftans and jalabiyas", ar: "قفاطين وجلابيات" },
     description: {
       en: "Covered, graceful silhouettes for Ramadan evenings, Eid mornings and gatherings at home.",
       ar: "قصّات محتشمة رشيقة لأمسيات رمضان وصباحات العيد واللقاءات في البيت.",
@@ -76,7 +76,7 @@ export const categories: Category[] = [
     id: "cat_bridal",
     slug: "bridal-henna",
     kind: "dresses",
-    name: { en: "Bridal & Henna", ar: "العروس وليلة الحنّاء" },
+    name: { en: "Bridal and henna", ar: "العروس وليلة الحنّاء" },
     description: {
       en: "Pearl, ivory and gold for henna nights, engagements and women-only receptions.",
       ar: "لؤلؤي وعاجي وذهبي لليالي الحنّاء والخطوبة وحفلات الاستقبال النسائية.",

@@ -16,7 +16,7 @@ A bilingual (English / العربية) luxury fashion storefront and administrat
 | Validation | Zod (server actions) |
 | State | Zustand (bag, wishlist, recently viewed — persisted in the browser) |
 | Data | Supabase (Postgres, Auth, Storage) **or** a zero-config demo provider |
-| Fonts | Castoro Titling (headings / wordmark), Jost (body), Amiri (Arabic), Cormorant Garamond italic (accents), self-hosted via `next/font/local` |
+| Fonts | Castoro Titling (wordmark, titles, capitals only), Castoro (editorial text, italics), Jost (interface), Amiri (Arabic text), Noto Kufi Arabic (Arabic headings), self-hosted via `next/font/local` |
 | Deploy | Vercel-compatible |
 
 ## Quick start
@@ -118,7 +118,7 @@ docs/                    research, strategy, guidelines, reviews, QA report
 
 The hero shows the gown itself, floating in a sunlit Italian loggia, as a slow cross-fade between front, profile and back views (Roman numerals I · II · III on desktop; phones keep the portrait frame). Cursor movement separates the photograph, the warm light, the gold hairline frame, the wax-seal monogram and the headline into depth planes. Frames are configured on the hero banner in `src/services/data/seed/settings.ts` (`frames`), and the admin Content module edits the banner text and main images.
 
-Italian editorial cues: Cormorant Garamond italic for whispered phrases and numerals (`.accent`, `.numeral`), a marble texture for editorial sections (`.texture-marble`), travertine neutrals, and arched image frames (`.arch`, `.arch-sm`) on the collection and occasion cards. A draggable 3D "collection ring" presents the newest dresses in the round.
+Italian cues are kept to the arch (an image mask) and the Castoro italic; textures, watermarks, gold rules, numbered chapters and the splash loader were retired in the December 2026 reform (see `docs/research/` and `docs/DESIGN_SYSTEM.md`).
 
 ## Brand system
 
@@ -142,7 +142,8 @@ Locale lives in the URL (`/en/...`, `/ar/...`), is persisted in a cookie by the 
 | --- | --- |
 | `docs/MARKET_RESEARCH.md` | Live-site research across GCC, Italian and international luxury e-commerce |
 | `docs/SEO_STRATEGY.md` | Qatar/GCC search behaviour, keyword map, titles and metas (EN/AR), implementation status |
-| `docs/DESIGN_SYSTEM.md` · `/en/design-system` | Tokens, CSS components, React primitives and their states, mobile system |
+| `docs/DESIGN_SYSTEM.md` · `/en/design-system` | Design system v2: type, colour, layout, components, phone rules, motion, copy and imagery rules, the Figma library, the reviewer checklist |
+| `docs/research/` | December 2026 studies: luxury design systems (14 sites, live CSS), mobile commerce UX (Baymard, NN/g, Apple, Google), what makes a site look AI-made, and the phone audit that started the reform |
 | `docs/MOBILE_STUDY.md` | Phone research (benchmarks, principles, page-by-page spec, targets, QA checklist) |
 | `docs/BRAND_GUIDELINES.md` | Digital application of the Packaging System identity |
 | `docs/MOTION_GUIDELINES.md` | Motion principles, inventory and fallbacks |

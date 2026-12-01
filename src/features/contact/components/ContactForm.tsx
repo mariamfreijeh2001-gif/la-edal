@@ -4,7 +4,6 @@ import { sendEnquiry, type ContactState } from "@/features/contact/actions";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { Input, Select, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
-import { Monogram } from "@/components/brand/Logo";
 
 export function ContactForm() {
   const { locale, dict } = useI18n();
@@ -25,9 +24,8 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="flex animate-fade-up flex-col items-center border border-gold/50 bg-white/50 px-8 py-16 text-center motion-reduce:animate-none">
-        <Monogram className="h-12 w-12 text-gold" />
-        <p role="status" className="mt-6 font-display text-xl text-green">{dict.contact.success}</p>
+      <div className="flex flex-col items-center border-t border-line px-8 py-16 text-center">
+        <p role="status" className="display-sm text-green">{dict.contact.success}</p>
       </div>
     );
   }

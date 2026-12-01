@@ -1,5 +1,7 @@
 # LA EDEL — Motion Guidelines
 
+> **Revised (1 December 2026).** Durations are now 150 ms for feedback and 600 ms for reveals, nothing loops, images do not scale on hover, and the splash entrance, hero depth planes, marquee and staggered menu were retired. Where this document and `docs/DESIGN_SYSTEM.md` differ, the design system wins.
+
 Motion in this site is editorial: it reveals, it does not decorate. One animation library would be a dependency we do not need; everything is CSS transitions/keyframes plus two small IntersectionObserver/rAF helpers, and three.js for the packaging scene only.
 
 ## Principles

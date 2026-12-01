@@ -77,8 +77,8 @@ export const defaultSettings: SiteSettings = {
   social: { instagram: "", tiktok: "", snapchat: "", pinterest: "" },
   seo: { allowIndexing: false, siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000" },
   announcement: {
-    en: "Discover the world of LA EDEL — Timeless elegance awaits.",
-    ar: "اكتشفي عالم لا إيدل — أناقة خالدة بانتظارك.",
+    en: "Evening, occasion and day dresses from Doha. Delivery across Qatar, details to be confirmed.",
+    ar: "فساتين سهرة ومناسبات ونهار من الدوحة. التوصيل إلى كلّ أنحاء قطر، والتفاصيل قيد التأكيد.",
   },
   updatedAt: "2026-11-01T09:00:00.000Z",
 };
@@ -89,13 +89,13 @@ export const defaultContent: SiteContent = {
   banners: [
     {
       id: "banner_hero",
-      eyebrow: { en: "The LA EDEL Collection", ar: "مجموعة لا إيدل" },
-      title: { en: "Elegance in Every Detail.", ar: "الأناقة في كلّ تفصيل." },
+      eyebrow: { en: "Doha, Qatar", ar: "الدوحة، قطر" },
+      title: { en: "Evening dresses, from Doha.", ar: "فساتين سهرة، من الدوحة." },
       body: {
-        en: "Discover a world where timeless femininity meets modern sophistication. Explore dresses that express confidence, individuality and effortless elegance.",
-        ar: "اكتشفي عالم لا إيدل، حيث تلتقي الأنوثة الخالدة بالرقيّ المعاصر. تصاميم تعبّر عن ثقتكِ وتفرّدكِ، وتمنح كلّ لحظة لمسة من الأناقة.",
+        en: "Silk-satin, pleated chiffon and structured crepe, each dress shown on the form in three views. Sizes S, M and L.",
+        ar: "ساتان حريري، وشيفون مطوّي، وكريب متماسك، وكلّ فستان مصوّر على القالب من ثلاث زوايا. المقاسات S وM وL.",
       },
-      ctaLabel: { en: "Discover the Collection", ar: "اكتشفي المجموعة" },
+      ctaLabel: { en: "Shop the collection", ar: "تسوّقي المجموعة" },
       ctaHref: "/shop",
       image: "/assets/campaigns/dress-front.webp",
       imagePortrait: "/assets/campaigns/dress-portrait.webp",

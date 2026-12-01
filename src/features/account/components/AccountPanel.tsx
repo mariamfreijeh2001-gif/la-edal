@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { supabaseBrowser, isSupabaseBrowserConfigured } from "@/services/supabase/client";
-import { Monogram } from "@/components/brand/Logo";
 import { HeartIcon, TruckIcon, UserIcon } from "@/components/icons";
 
 export function AccountPanel() {
@@ -25,9 +24,8 @@ export function AccountPanel() {
   return (
     <section className="container-edel py-12 lg:py-20">
       <div className="grid gap-12 lg:grid-cols-[420px_1fr] lg:gap-20">
-        <div className="border border-line bg-white/50 p-8 lg:p-10">
-          <Monogram className="h-12 w-12 text-gold" />
-          <h2 className="mt-6 font-display text-2xl text-green">{dict.account.welcome}</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="display-md text-green">{dict.account.welcome}</h2>
           <p className="mt-3 text-sm leading-relaxed text-stone">{dict.account.body}</p>
           {configured ? (
             sent ? (
@@ -54,8 +52,8 @@ export function AccountPanel() {
             { icon: HeartIcon, title: dict.account.wishlist, body: dict.wishlist.emptyHint, to: "/wishlist" },
             { icon: UserIcon, title: dict.contact.detailsTitle, body: dict.contact.body, to: "/contact" },
           ].map((c) => (
-            <Link key={c.to} href={href(locale, c.to)} className="group border border-line p-6 transition-colors hover:border-green">
-              <c.icon className="h-6 w-6 text-gold" />
+            <Link key={c.to} href={href(locale, c.to)} className="group border-t border-line pt-6 transition-colors">
+              <c.icon className="h-5 w-5 text-green" />
               <h3 className="mt-5 font-display text-lg text-green">{c.title}</h3>
               <p className="mt-2 text-xs leading-relaxed text-stone">{c.body}</p>
             </Link>

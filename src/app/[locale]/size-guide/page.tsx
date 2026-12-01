@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/editorial/PageHeader";
 import { Reveal } from "@/components/motion/Reveal";
-import { RulerIcon } from "@/components/icons";
 import { getDictionary, href, localeMetadata, resolveLocale } from "@/lib/i18n";
 import { SIZES } from "@/types/index";
 
@@ -49,16 +48,16 @@ export default async function SizeGuidePage({ params }: Props) {
           <p className="mt-4 text-xs text-stone">{d.sizeGuide.note}</p>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="flex items-center gap-3 font-display text-2xl text-green"><RulerIcon className="h-6 w-6 text-gold" />{d.sizeGuide.howTo}</h2>
+          <h2 className="display-md text-green">{d.sizeGuide.howTo}</h2>
           <ol className="mt-8 space-y-6">
             {how.map(([t, b], i) => (
               <li key={t} className="flex gap-5 border-t border-line pt-6">
-                <span className="font-latin text-xs text-gold">0{i + 1}</span>
+                <span className="font-latin text-xs text-stone">0{i + 1}</span>
                 <div><p className="font-display text-base text-green">{t}</p><p className="mt-1 text-sm leading-relaxed text-stone">{b}</p></div>
               </li>
             ))}
           </ol>
-          <div className="mt-10 border border-gold/40 bg-gold/5 p-6 text-sm text-green">
+          <div className="mt-10 border-t border-line pt-6 text-sm text-ink">
             {d.sizeGuide.help} <Link href={href(locale, "/contact")} className="underline underline-offset-4 hover:text-bordeaux">{d.footer.contact}</Link>
           </div>
         </Reveal>
