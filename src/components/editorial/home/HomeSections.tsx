@@ -46,8 +46,9 @@ const collectionPreviews: Record<string, string> = {
   "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
-/* ── The three collections on Edel Green: three tall photographs with a hairline set just inside the
-   picture, the number and the count above, the title and a line below in ivory. A rail on phones. ── */
+/* ── The three collections on Edel Green as three arches side by side, the middle one set higher, the
+   way the first build had them: an arched photograph, the title and a line below in ivory, then the
+   link and the number of dresses. A rail on phones. ── */
 export function Collections({ locale, categories, counts }: { locale: Locale; categories: Category[]; counts: Record<string, number> }) {
   const d = getDictionary(locale);
   const copy: Record<string, { title: string; body: string }> = {
@@ -59,27 +60,28 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
   return (
     <section className="bg-green text-ivory" aria-label={d.nav.dresses}>
       <div className="container-edel py-16 md:py-24 lg:py-28">
-        <Opener label={d.home.collectionsEyebrow} title={d.nav.dresses} href={href(locale, "/shop")} linkLabel={d.nav.shopAll} tone="dark" />
-        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 lg:gap-8 xl:gap-10">
+        <div className="sd-rise flex flex-col items-center text-center">
+          <p className="eyebrow text-ivory/60">{d.home.collectionsEyebrow}</p>
+          <h2 className="display-lg mt-3 text-ivory">{d.nav.dresses}</h2>
+        </div>
+        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 scroll-pl-5 sm:-mx-8 sm:px-8 md:mx-0 md:mt-20 md:grid md:grid-cols-3 md:items-start md:gap-8 md:overflow-visible md:px-0 lg:mt-24 lg:gap-10 xl:gap-12">
           {categories.map((c, i) => {
             const t = copy[c.slug] ?? { title: c.name[locale], body: c.description[locale] };
             const n = counts[c.slug] ?? 0;
             return (
-              <li key={c.id} className="w-[76vw] shrink-0 snap-start sm:w-[48vw] md:w-auto">
+              <li key={c.id} className={cn("w-[74vw] shrink-0 snap-start sm:w-[48vw] md:w-auto", i === 1 && "md:-mt-10 lg:-mt-14")}>
                 <Link href={href(locale, `/${c.slug}`)} className="group block">
-                  <div className="flex items-baseline justify-between border-t border-ivory/20 pb-4 pt-3">
-                    <span className="numeral text-sm text-ivory/70">0{i + 1}</span>
-                    <span className="caps-xs text-ivory/70">{countLabel(n)}</span>
+                  <div className="arch sd-clip relative aspect-[4/5] overflow-hidden bg-green-deep">
+                    <Image src={collectionPreviews[c.slug] ?? c.image} alt={t.title} fill sizes="(max-width: 640px) 74vw, (max-width: 768px) 48vw, 33vw" className="object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
                   </div>
-                  <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-green-deep">
-                    <Image src={collectionPreviews[c.slug] ?? c.image} alt={t.title} fill sizes="(max-width: 640px) 76vw, (max-width: 768px) 48vw, 33vw" className="object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
-                    <span aria-hidden className="pointer-events-none absolute inset-3 border border-ivory/40 transition-colors duration-500 group-hover:border-ivory/70 md:inset-4" />
-                  </div>
-                  <h3 className="display-sm mt-5 text-ivory">{t.title}</h3>
+                  <h3 className="display-sm mt-6 text-ivory">{t.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ivory/70">{t.body}</p>
-                  <span className="caps-xs mt-4 inline-flex items-center gap-2 text-ivory">
-                    {d.common.viewAll}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-luxe)] group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  <span className="mt-4 flex items-center justify-between gap-4 border-t border-ivory/20 pt-4">
+                    <span className="caps-xs inline-flex items-center gap-2 text-ivory">
+                      {d.common.viewAll}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-luxe)] group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                    </span>
+                    <span className="caps-xs text-ivory/60">{countLabel(n)}</span>
                   </span>
                 </Link>
               </li>

@@ -12,10 +12,10 @@ export const generateMetadata = ({ params }: Params) => localeMetadata(params, (
 
 /**
  * Home: a photograph, then the dresses. Hero → new arrivals (a rail of
- * product cards, ivory) → the three collections (photographs on green) →
- * the occasions (a showcase with a selector, ivory) → one campaign story
- * (green) → services (ivory) → the green box (scroll-driven 3D reveal) →
- * newsletter. Ivory and green alternate, and no two neighbours share a shape.
+ * product cards, ivory) → the three collections (arches on green) →
+ * services (ivory) → the green box (scroll-driven 3D reveal) → the
+ * occasions (four cards, ivory) → one campaign story (green) → newsletter.
+ * Ivory and green alternate, and no two neighbours share a shape.
  */
 export default async function HomePage({ params }: Params) {
   const locale = await resolveLocale(params);
@@ -36,10 +36,10 @@ export default async function HomePage({ params }: Params) {
       <Hero banner={banner} locale={locale} />
       <NewArrivals locale={locale} products={newArrivals} />
       <Collections locale={locale} categories={dressCategories} counts={counts} />
-      <Occasions locale={locale} />
-      <Campaign locale={locale} />
       <Services locale={locale} />
       <PackagingExperience />
+      <Occasions locale={locale} />
+      <Campaign locale={locale} />
       <Newsletter />
       <QuickView />
     </>
