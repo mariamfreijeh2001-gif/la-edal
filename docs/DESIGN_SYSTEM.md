@@ -161,7 +161,16 @@ From `ANTI_GENERIC §5` and `LUXURY §2.1` item 7.
 
 ## 10. Figma library
 
-File "LA EDEL Design System": https://www.figma.com/design/aDJrBaW043WFd3dCPOn778. Three pages: **Foundations** (colour, type, spacing, radius, shadow, motion), **Components** (the primitives in §5 with their states) and **Screens** (home, listing, product, bag, checkout at 1440 and 390 in both languages). Variables mirror the CSS custom properties one for one and carry the CSS name as code syntax (`--color-green`, `--font-serif`, `--spacing-section`). A token added in `tokens.css` is added to the library in the same change, and the reverse.
+File "LA EDEL Design System": https://www.figma.com/design/aDJrBaW043WFd3dCPOn778. The account is on a Figma Starter plan, so the file has three pages (**Foundations**, **Components**, **Screens**) and one variable mode.
+
+Built on 1 December 2026 and checked by screenshot:
+
+- Variables: `Primitives` (20 colours, hidden from pickers), `Colour` (23 semantic aliases: surface, text, border, action, icon) and `Spacing` (space/1 to space/32 on a 4 px base, radius/none and radius/pill), each with WEB code syntax pointing at the CSS custom property in `src/styles/tokens.css`.
+- Text styles (20): Display XL/LG/MD/SM and the phone sizes in Castoro Titling, Serif lede/body/italic in Castoro, Body and Label styles in Jost, Arabic body in Amiri and Arabic heading in Amiri Bold (Noto Kufi Arabic is not installed in this Figma account; the code uses it).
+- Foundations page: Colour swatches bound to the variables, a type specimen in both languages, the spacing scale with the 1440/12 and 390/2 grids, and the written rules.
+- Components page: Button (4 styles × 3 states, 48 px, variable-bound), Field (4 states with label and hint) and Product card (default, sold out, new) with text properties.
+
+Not yet built, because the plan's MCP tool-call quota was reached mid-session: Header, Bottom sheet, Sticky action bar, Hairline row, Accordion row, Price and label chips, and the Screens page (four phone frames, two desktop frames). The state ledger with every node and variable ID, and the ready-to-run Header script, are kept in the session scratchpad under `figma-ds-state.json` and `figma-next-header.js`; the remaining sets follow the same pattern (fonts, variables by ID, `combineAsVariants`, text properties, grid). Until then, `/en/design-system` is the complete rendered reference.
 
 ## 11. What was retired and why
 

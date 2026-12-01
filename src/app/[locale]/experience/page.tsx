@@ -32,7 +32,7 @@ export default async function ExperiencePage({ params }: Props) {
               <p className="mt-6 max-w-lg text-sm leading-relaxed text-ivory/75">{d.experience.body}</p>
             </Reveal>
             <Reveal delay={0.15}>
-              <ImageReveal className="gold-frame relative aspect-[4/3] overflow-hidden bg-green">
+              <ImageReveal className="relative aspect-[4/3] overflow-hidden bg-green">
                 <Image src="/assets/packaging/collection.webp" alt={d.experience.pieces} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </ImageReveal>
             </Reveal>

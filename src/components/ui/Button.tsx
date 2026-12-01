@@ -27,7 +27,7 @@ type ButtonProps = BaseProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?
 type LinkProps = BaseProps & { href: string; target?: string; rel?: string; onClick?: () => void; prefetch?: boolean; disabled?: boolean };
 
 /**
- * The LA EDEL button: rectilinear, tracked capitals, 500 ms luxe easing.
+ * The LA EDEL button: rectilinear, tracked capitals, 150 ms feedback.
  * Renders a Next link when `href` is given. `loading` shows the monogram pulse
  * and disables interaction.
  */
@@ -35,7 +35,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkProps>(fun
   const { variant = "primary", size = "md", loading = false, full = false, className, children } = props;
   const cls = cn(variants[variant], sizes[size], full && "w-full", loading && "pointer-events-none opacity-70", className);
   const content = loading ? (
-    <span className="inline-flex items-center gap-2"><span className="h-3 w-3 animate-breathe rounded-full border border-current" aria-hidden />{children}</span>
+    <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full border border-current opacity-60" aria-hidden />{children}</span>
   ) : children;
   if ("href" in props && props.href) {
     const { href, target, rel, onClick, prefetch, disabled } = props as LinkProps;

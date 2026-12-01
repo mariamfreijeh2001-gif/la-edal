@@ -53,7 +53,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
             <p className={cn("caps-xs mb-1", inStock ? "text-stone" : "text-bordeaux")}>{inStock ? dict.common.newBadge : dict.common.soldOut}</p>
           )}
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-[13px] leading-snug text-green sm:text-[14px]">{product.name[locale]}</h3>
+            <h3 className="font-body text-[13px] font-normal normal-case leading-snug tracking-normal text-green">{product.name[locale]}</h3>
             <p className="shrink-0 font-latin text-[13px] text-ink sm:text-sm">{formatPrice(product.price, locale)}</p>
           </div>
           <p className="mt-1 text-xs text-stone">

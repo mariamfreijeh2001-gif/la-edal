@@ -100,7 +100,7 @@ export function PurchasePanel({ product, categoryName, whatsapp, colorSlug, onCo
       <StickyBar watch={addRef} when="passed">
         <div className="flex items-center gap-4">
           <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-[13px] text-green">{product.name[locale]}</p>
+            <p className="truncate text-[13px] text-green">{product.name[locale]}</p>
             <p className="text-xs text-stone"><Price amount={product.price} locale={locale} className="text-ink" />{size ? <> · <span className="font-latin">{size}</span></> : null}</p>
           </div>
           <button type="button" onClick={onAdd} disabled={!inStock} className="btn-primary min-h-11 px-6 py-2.5">{inStock ? dict.common.addToBag : dict.common.soldOut}</button>

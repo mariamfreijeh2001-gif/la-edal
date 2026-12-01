@@ -18,7 +18,9 @@ export function HeroFrames({ frames }: { frames: Frame[] }) {
   const [manual, setManual] = useState(false);
   useEffect(() => {
     if (manual || frames.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(min-width: 768px)").matches) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % frames.length), 7000);
+    // One pass through the views (front, profile, back, front), then the photograph rests.
+    let n = 0;
+    const id = setInterval(() => { n += 1; setActive(n % frames.length); if (n >= frames.length) clearInterval(id); }, 7000);
     return () => clearInterval(id);
   }, [manual, frames.length]);
 

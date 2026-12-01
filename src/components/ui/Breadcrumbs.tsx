@@ -7,7 +7,7 @@ export function Breadcrumbs({ items, light = false }: { items: Array<{ label: st
   const tone = light ? "text-ivory/70" : "text-stone";
   const hover = light ? "hover:text-ivory" : "hover:text-bordeaux";
   return (
-    <nav aria-label="Breadcrumb" className={`text-[11px] uppercase tracking-[0.16em] rtl:tracking-normal rtl:text-xs ${tone}`}>
+    <nav aria-label="Breadcrumb" className={`text-[11px] uppercase tracking-[0.12em] rtl:tracking-normal rtl:text-xs ${tone}`}>
       {parent?.href && (
         <Link href={parent.href} className={`inline-flex items-center gap-2 md:hidden ${hover}`}>
           <ChevronRight className="h-3 w-3 rotate-180 opacity-60 rtl:rotate-0" />{parent.label}

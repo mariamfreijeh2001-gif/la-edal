@@ -12,8 +12,8 @@ export function Dialog({ open, onClose, label, children, closeLabel = "Close", c
   useFocusTrap(panel, open);
   return (
     <div className={cn("fade-overlay fixed inset-0 z-modal flex items-end justify-center sm:items-center sm:p-6", open ? "is-open opacity-100" : "invisible opacity-0")} aria-hidden={!open}>
-      <button type="button" aria-label={closeLabel} tabIndex={-1} className="absolute inset-0 bg-green-deep/60 backdrop-blur-[2px]" onClick={onClose} />
-      <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={cn("gold-frame relative w-full max-w-4xl bg-ivory transition-transform duration-500 ease-[var(--ease-luxe)]", open ? "translate-y-0" : "translate-y-6", className)}>
+      <button type="button" aria-label={closeLabel} tabIndex={-1} className="absolute inset-0 bg-ink/35" onClick={onClose} />
+      <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={cn("relative w-full max-w-4xl bg-ivory transition-transform duration-300 ease-[var(--ease-luxe)]", open ? "translate-y-0" : "translate-y-6", className)}>
         <button type="button" aria-label={closeLabel} onClick={onClose} className="absolute end-3 top-3 z-10 rounded-full bg-ivory/80 p-2 text-green"><CloseIcon className="h-5 w-5" /></button>
         {children}
       </div>

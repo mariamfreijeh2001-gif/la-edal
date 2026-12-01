@@ -398,7 +398,7 @@ export default async function DesignSystemPage({ params }: Props) {
 
           {/* 09 ─────────────────────────────────────────────────────────── */}
           <Section id="phone" n="09" title="Phone" intro="One header, no tab bar, one contextual sticky action, sheets instead of modals, a counter instead of dots. Resize the window below 1024 px to see the sticky bar and the sheet in situ on a product page." rules={[
-            "One sticky header (menu, wordmark, search, bag with count, language); no bottom tab bar on the web; no announcement bar stacked under it. MOBILE_UX_RESEARCH §2, §9 item 1",
+            "One sticky header (menu, wordmark, search, bag with count, language); no bottom tab bar on the web. The research also asks for no announcement bar on phones; AnnouncementBar still renders at every width. MOBILE_UX_RESEARCH §2, §9 item 1",
             "One sticky buy bar, shown only once the panel has scrolled out, holding price, chosen size and the single primary button; never a second size control. MOBILE_UX_RESEARCH §9 item 4, MOBILE_AUDIT §1",
             "Filters and the size choice as a bottom sheet with a grabber, Show N dresses to apply, Back to close. MOBILE_UX_RESEARCH §3, §9 item 7",
             "44 px minimum for rows, icons and buttons; 48 px size buttons with 8 px gaps. MOBILE_UX_RESEARCH §6",

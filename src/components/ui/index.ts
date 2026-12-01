@@ -6,7 +6,7 @@ export { Dialog } from "@/components/ui/Dialog";
 export { Toaster, useToast } from "@/components/ui/Toast";
 export { Skeleton, ProductCardSkeleton, EmptyState, ErrorState, Badge, Tooltip } from "@/components/ui/States";
 export { QuantityStepper } from "@/components/ui/QuantityStepper";
-export { SectionHeading, Price, GoldRule, Eyebrow } from "@/components/ui/Typography";
+export { SectionHeading, Price, Eyebrow } from "@/components/ui/Typography";
 export { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 export { Accordion } from "@/components/ui/Accordion";
 export { PageHeader } from "@/components/editorial/PageHeader";

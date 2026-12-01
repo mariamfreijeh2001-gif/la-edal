@@ -21,9 +21,6 @@ export function Price({ amount, locale, className }: { amount: number; locale: L
   return <span className={cn("font-latin", className)}>{formatPrice(amount, locale)}</span>;
 }
 
-export function GoldRule({ className, center }: { className?: string; center?: boolean }) {
-  return <div className={cn("gold-rule", center && "mx-auto", className)} />;
-}
 
 export function Eyebrow({ children, tone = "light", className }: { children: ReactNode; tone?: "light" | "dark"; className?: string }) {
   return <p className={cn("eyebrow", tone === "dark" && "text-ivory/60", className)}>{children}</p>;

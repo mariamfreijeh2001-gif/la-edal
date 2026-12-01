@@ -9,7 +9,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   const demoHint = !supabase && !process.env.ADMIN_DEMO_PASSWORD && demoAdminPassword() ? demoAdminPassword() : null;
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="texture-linen hidden items-center justify-center bg-green text-ivory lg:flex">
+      <div className="hidden items-center justify-center bg-green text-ivory lg:flex">
         <div className="text-center"><Monogram className="mx-auto h-20 w-20 text-gold" /><Wordmark className="mx-auto mt-8 h-5 w-auto text-gold" /><p className="mt-4 text-[11px] uppercase tracking-[0.25em] text-ivory/60">Administration</p></div>
       </div>
       <div className="flex items-center justify-center px-6 py-16">

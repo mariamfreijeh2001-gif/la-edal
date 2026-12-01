@@ -20,7 +20,7 @@ export function WishlistButton({ productId, className, labelled = false }: { pro
       className={cn("inline-flex items-center gap-2 transition-colors", active ? "text-bordeaux" : "text-green hover:text-bordeaux", className)}
     >
       <HeartIcon className="h-5 w-5" filled={active} />
-      {labelled && <span className="text-[11px] uppercase tracking-[0.18em] rtl:tracking-normal rtl:text-sm">{label}</span>}
+      {labelled && <span className="caps-sm">{label}</span>}
     </button>
   );
 }

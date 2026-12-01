@@ -2,7 +2,7 @@
 import { create } from "zustand";
 
 /**
- * Global overlay state shared by the header and the phone tab bar, so the
+ * Global overlay state shared by the header and any page control, so the
  * search overlay can be opened from either place.
  */
 interface OverlayState { searchOpen: boolean; openSearch: () => void; closeSearch: () => void }

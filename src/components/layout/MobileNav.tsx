@@ -36,7 +36,7 @@ export function MobileNav({ open, onClose, categories, switchHref, onSwitch }: {
         <ul className="divide-y divide-line border-b border-line">
           {primary.map((l) => (
             <li key={l.to}>
-              <Link href={l.to} onClick={onClose} className="flex min-h-14 items-center font-display text-[18px] text-green">{l.label}</Link>
+              <Link href={l.to} onClick={onClose} className="flex min-h-14 items-center font-display text-[20px] text-green">{l.label}</Link>
             </li>
           ))}
         </ul>

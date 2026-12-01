@@ -12,7 +12,7 @@ export function Accordion({ items, defaultOpen = 0 }: { items: Array<{ title: st
         return (
           <div key={i}>
             <button type="button" aria-expanded={isOpen} aria-controls={`acc-${i}`} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between py-5 text-start">
-              <span className="display-sm text-green">{it.title}</span>
+              <span className="caps-sm text-green">{it.title}</span>
               <PlusIcon className={cn("h-4 w-4 text-green transition-transform duration-300", isOpen && "rotate-45")} />
             </button>
             <div id={`acc-${i}`} className="grid transition-[grid-template-rows] duration-300 ease-[var(--ease-luxe)]" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>

@@ -82,7 +82,18 @@ The owner judged the site "AI-looking" and the phone experience unacceptable. Th
 - Decoration retired: gold rules, gold frames, monogram watermarks and placeholders, textures, marquee, hero depth planes, collection ring, numbered chapters, staggered menu motion; shadows ≤ 4 %; feedback 150 ms, reveals 600 ms, nothing loops.
 - Copy rewritten in both languages against the banned-word list in `docs/research/ANTI_GENERIC_DESIGN_RESEARCH.md` §4: sentence case, fabrics and cuts named, buttons are verbs, hedges kept.
 
-Gates after the reform: typecheck 0 errors, lint 0 warnings, vitest 9/9, Playwright 9/9 (the phone journey now checks that no tab bar exists and that the single sticky bar opens the size sheet), `next build` pass. Lighthouse figures are in §4d.
+Gates after the reform: typecheck 0 errors, lint 0 warnings, vitest 9/9, Playwright 9/9 (the phone journey now checks that no tab bar exists and that the single sticky bar opens the size sheet), `next build` pass.
+
+## 4d. Lighthouse after the reform (mobile, local production build)
+
+| Page | Perf | A11y | Best practices | Simulated LCP | Observed LCP (trace) | CLS | Transfer |
+|---|---|---|---|---|---|---|---|
+| Home `/en` | 79–84 | 97 | 100 | 4.5 s | 0.53 s | 0 | 772 KB |
+| Home `/ar` | 75 | 97 | 100 | 4.9 s | not sampled | 0.003 | 1,084 KB |
+| Shop `/en/shop` | 80–82 | 96 | 100 | 4.8–5.2 s | 0.55 s | 0 | 798 KB |
+| Product `/en/products/elodie-dress` | 99 | 96 | 100 | 0.9 s | 0.9 s | 0 | 789 KB |
+
+The home and shop figures are the simulation artefact already described in §2: the trace shows the LCP image requested at about 50 ms, received at about 90 ms and painted at about 530 ms (an "element render delay" of 460 ms while the main thread hydrates), which the throttled simulation stretches to 4.5 s. A Playwright `PerformanceObserver` on an iPhone 13 profile measures the same pages at 0.56 s (home) and 0.20 s then 0.56 s (shop, first and final candidate). Two things were changed on the evidence: product cards no longer fetch their hover image on phones (one image per card, 1,242 KB to 798 KB on the shop page) and the first card image and hero frame decode synchronously. Accessibility dropped from 100 to 96–97 on three pages; the audits should be read and fixed in the next round. Field data remains the acceptance measure.
 
 ## 5. Known limitations
 

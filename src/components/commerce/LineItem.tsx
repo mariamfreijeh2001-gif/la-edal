@@ -39,8 +39,8 @@ export function LineItem({ locale, image, name, colorName, colorHex, size, sizeL
       <div className="flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div>
-            {href ? <Link href={href} onClick={onNavigate} className={cn("font-display text-green hover:text-bordeaux", density === "md" ? "text-lg" : "text-base")}>{name[locale]}</Link>
-              : <p className={cn("font-display text-green", density === "md" ? "text-lg" : "text-base")}>{name[locale]}</p>}
+            {href ? <Link href={href} onClick={onNavigate} className={cn("text-green hover:text-bordeaux", density === "md" ? "text-lg" : "text-base")}>{name[locale]}</Link>
+              : <p className={cn("text-green", density === "md" ? "text-[15px]" : "text-sm")}>{name[locale]}</p>}
             <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-stone">
               {colorHex && <span className="inline-block h-2.5 w-2.5 rounded-full shadow-[0_0_0_1px_var(--color-line)]" style={{ backgroundColor: colorHex }} aria-hidden />}
               <span>{colorName[locale]}</span><span className="whitespace-nowrap">· {sizeLabel} <span className="font-latin">{size}</span></span><span className="whitespace-nowrap">· ×<span className="font-latin">{quantity}</span></span>

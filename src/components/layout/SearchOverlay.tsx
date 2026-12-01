@@ -92,9 +92,9 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               <li key={h.slug}>
                 <Link href={href(locale, `/products/${h.slug}`)} onClick={onClose} className="group block">
                   <div className="relative aspect-[3/4] overflow-hidden bg-ivory-deep">
-                    <Image src={h.image} alt={h.name} fill sizes="(max-width: 640px) 50vw, 240px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={h.image} alt={h.name} fill sizes="(max-width: 640px) 50vw, 240px" className="object-cover" />
                   </div>
-                  <p className="mt-3 font-display text-sm text-green">{h.name}</p>
+                  <p className="mt-3 text-[13px] text-green">{h.name}</p>
                   <p className="text-xs text-stone">{h.color} · <Price amount={h.price} locale={locale} /></p>
                 </Link>
               </li>
