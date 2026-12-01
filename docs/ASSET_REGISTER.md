@@ -36,7 +36,7 @@ The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry foll
 
 | File | Size | Prompt intent | Used by |
 |---|---|---|---|
-| `dress-front.webp`, `dress-profile.webp`, `dress-back.webp` | 1536×864 | Ghost-mannequin emerald gown in a sunlit Italian loggia, three views | Homepage hero (views I/II/III cross-fade) |
+| `dress-front.webp`, `dress-profile.webp`, `dress-back.webp` | 1536×864 | Emerald silk-satin gown on a linen dress-form mannequin (brass stand) in a grand Italian atelier-boutique: stone arches, marble floor, late-afternoon light; front, three-quarter profile and back views | Homepage hero (views I/II/III cross-fade). Regenerated 1 Dec 2026 at higher quality; text sits in the empty left third |
 | `dress-portrait.webp` | 900×1350 | Portrait crop of the same scene | Homepage hero below 768 px |
 | `hero.webp`, `hero-portrait.webp` | 1536×864, 900×1350 | Earlier hero variant (model in Edel Green) | Kept for the admin banner picker; not on the homepage |
 | `campaign-gold.webp` | 1024×1536 | Gold evening gown, editorial | Evening category hero, Shop by collection card I |
@@ -45,7 +45,7 @@ The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry foll
 
 ## Product imagery — `public/assets/products/<slug>/` (all GEN or DERIVED, sample only)
 
-Twelve dresses × three frames (`01` front, `02`/`03` details), 960×1280 WebP, generated to the catalogue plan in `docs/CATALOGUE_PLAN.md`. Three products (Élodie, Celeste, Valentina) have additional colourways under `<slug>/<colour>/`; these are **DERIVED** recolours of the base frames made with the HSV mask script kept in the project scratchpad during development (hue shift on the garment mask only, background untouched). Alt text per frame lives on the product record.
+Twelve dresses × three frames (`01` full-length front, `02` three-quarter bodice detail, `03` full-length back with skirt), 960×1280 WebP, regenerated 1 Dec 2026 in one consistent world: each dress on a pale linen dress-form mannequin with a slim brass stand, in the same ivory-plaster, stone-arch, marble-floor boutique and the same warm afternoon light as the hero, so catalogue and campaign read as one shoot. Prompts follow the catalogue plan in `docs/CATALOGUE_PLAN.md`. Three products (Élodie, Celeste, Valentina) have additional colourways under `<slug>/<colour>/`; these are **DERIVED** recolours of the base frames made with the HSV mask script kept in the project scratchpad during development (hue shift on the garment mask only, background untouched). Alt text per frame lives on the product record.
 
 | Slug | Base colour | Extra colourways |
 |---|---|---|
