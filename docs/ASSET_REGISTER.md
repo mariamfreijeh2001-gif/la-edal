@@ -96,3 +96,5 @@ Wide photographs (1792 × 768) made for the listing headers, generated sample im
 | `banner-collections.webp` | Three dresses in three arches | Collections page |
 
 The evening, occasion and day bands (`collection-*.webp`) remain the category headers.
+
+`campaigns/dress-portrait-bordeaux.webp` (1024 × 1280, 2 December 2026): the Bordeaux silk-satin gown in profile with its train, generated sample imagery, the hero of the story page at the owner's ask.

@@ -11,7 +11,7 @@ import { aboutPageJsonLd } from "@/lib/seo/jsonld";
 import { jsonLdString } from "@/lib/url";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/about", title: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-front.webp" }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/about", title: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-portrait-bordeaux.webp" }));
 
 /* The photographs that stand for each shape, fabric, colour and occasion, by index into the dictionary lists.
    The fabric swatches and two of the colour stills under /assets/story were made for this page (sample imagery). */
@@ -20,7 +20,7 @@ const fabricImages = ["/assets/story/silk-satin.webp", "/assets/story/pleated-ch
 const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
 /* Where each card hangs on the season line (0 = October, 1 = end of September), and the wedding months as a solid stretch. */
-const momentTimeline: Array<{ at: number; stretch?: [number, number]; side: "above" | "below" }> = [{ at: 0.16, stretch: [0, 7 / 12], side: "above" }, { at: 0.40, stretch: [4.25 / 12, 5.3 / 12], side: "above" }, { at: 0.215, side: "below" }, { at: 0.8, side: "below" }];
+const momentTimeline: Array<{ at: number; stretch?: [number, number] }> = [{ at: 0.16, stretch: [0, 7 / 12] }, { at: 0.40, stretch: [4.25 / 12, 5.3 / 12] }, { at: 0.215 }, { at: 0.8 }];
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: Props) {
   for (const p of products) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
   const dresses = categories.filter((c) => c.kind === "dresses");
-  const jsonLd = aboutPageJsonLd(locale, { path: `/${locale}/about`, name: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-portrait-profile.webp", home: d.common.home, crumb: d.nav.ourStory });
+  const jsonLd = aboutPageJsonLd(locale, { path: `/${locale}/about`, name: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-portrait-bordeaux.webp", home: d.common.home, crumb: d.nav.ourStory });
 
   return (
     <>
@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: Props) {
       <section className="bg-ivory">
         <div className="grid lg:grid-cols-12">
           <div className="relative order-1 aspect-[4/5] overflow-hidden bg-ivory-deep sm:aspect-[5/4] lg:order-2 lg:col-span-7 lg:aspect-auto lg:h-[min(calc(100svh-72px),960px)] lg:bg-ivory">
-            <Image src="/assets/campaigns/dress-portrait-profile.webp" alt={d.about.title} fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-[center_20%] lg:object-contain lg:object-[100%_50%] rtl:lg:object-[0%_50%]" />
+            <Image src="/assets/campaigns/dress-portrait-bordeaux.webp" alt={d.about.title} fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-[center_30%] lg:object-contain lg:object-[100%_50%] rtl:lg:object-[0%_50%]" />
           </div>
           <div className="order-2 flex flex-col justify-end px-5 pb-12 pt-8 sm:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:px-12 lg:py-16 xl:px-16">
             <Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.ourStory }]} />
@@ -217,7 +217,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── 6c. The calendar, version C: the season as a timeline; kept under A and B for the owner to choose ── */}
+      {/* ── 6c. The calendar, version C: the season as a plate, in one screen; kept under A for the owner to choose ── */}
       <section className="border-t border-ivory/15 bg-green text-ivory">
         <div className={chapter}>
           <div className="md:flex md:items-end md:justify-between md:gap-10">
