@@ -20,7 +20,7 @@ const fabricImages = ["/assets/story/silk-satin.webp", "/assets/story/pleated-ch
 const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
 /* Where each occasion falls in the year (months 1–12); Ramadan and Eid shown for 2027, where they fall in February and March. */
-const momentSpans: Array<{ start: number; end: number; kind: "span" | "day" | "weekly" }> = [{ start: 10, end: 4, kind: "span" }, { start: 2, end: 3, kind: "span" }, { start: 12, end: 12, kind: "day" }, { start: 1, end: 12, kind: "weekly" }];
+const momentSpans: Array<{ start: number; end: number; kind: "span" | "day" | "weekly"; row?: 1 | 2 }> = [{ start: 10, end: 4, kind: "span", row: 1 }, { start: 2, end: 3, kind: "span", row: 2 }, { start: 12, end: 12, kind: "day", row: 2 }, { start: 1, end: 12, kind: "weekly" }];
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -228,7 +228,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="prose-edel mt-3 max-w-md text-ivory/80 md:mt-0">{d.about.calendarBody}</p>
           </div>
           <div className="mt-10 md:mt-14">
-            <CalendarYear months={d.about.months} note={d.about.calendarNote} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, ...momentSpans[i % momentSpans.length] }))} />
+            <CalendarYear locale={locale} months={d.about.months} note={d.about.calendarNote} shopLabel={d.footer.discover} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, ...momentSpans[i % momentSpans.length] }))} />
           </div>
         </div>
       </section>
