@@ -1,0 +1,76 @@
+# The real photography: audit (2 December 2026)
+
+What the owner pushed under `laedel-media/`, what each file is, how the files group into products, what is ambiguous and needs the owner's word, and how the images were prepared for the site. The originals are kept exactly as received; nothing in any photograph has been altered.
+
+## 1. What arrived
+
+| Where | Files | What they are |
+| --- | --- | --- |
+| `laedel-media/dresses/` | 21 photographs named by style code (`SS082` to `SS654`), 18 PNG at 1024 × 1024 and 3 JPG at 1440 × 1440 | Gowns on a dress form against a plain white or pale grey background, one photograph per style and colour, front view only |
+| `laedel-media/dresses/` | 2 WhatsApp JPEGs at 1024 × 1536 | Campaign photographs: a model in a beaded gown on a deep green backdrop with the LA EDEL wordmark at the foot |
+| `laedel-media/` | 1 WhatsApp JPEG | The LA EDEL wordmark on green (a logo image, not a photograph) |
+| `laedel-media/white dresses/` | a zip of 7 WhatsApp JPEGs, 960 to 1080 px | Bridal gowns: two on a dress form in a studio, five on a model in a palazzo interior |
+| `laedel-media/` | `LaEdel_Packaging_System.pdf`, 19 pages | The packaging system: bags, dress box, drawer box, tissue, envelope, card, tag, garment bag, monogram, colour, typography, specifications |
+
+No orientation problems: every file reads upright. No exact duplicates.
+
+## 2. The gowns, grouped
+
+Each style code is one product. A colour suffix on the file name is a colourway of the same product. Read from the photographs:
+
+| Code | Colourways | What the photograph shows |
+| --- | --- | --- |
+| SS082 | one (dusty rose) | Fully beaded column, jewelled neckline, feathered cape sleeves and feather trim |
+| SS236 | cream, pink | Beaded corset column with a ruffled organza overskirt and train |
+| SS239 | blue, pink | Strapless bodice with floral appliqué, tulle skirt, a sheer cape from a high collar |
+| SS246 | one (lilac) | Strapless column with beaded drape and two large organza roses at the shoulders, organza streamers |
+| SS255 | one (pale blue) | Beaded strapless column with a fringed peplum |
+| SS257 | one (champagne) | Ruffled organza ball gown, beaded lattice bodice |
+| SS296 | one (pastel multicolour) | Embroidered ball gown in pink, yellow and blue, square neck, cap sleeves |
+| SS363 | one (silver) | Two pieces: long-sleeve beaded crop top and a tiered feathered skirt |
+| SS367 | one (blush) | Beaded corset bodice with sheer cape sleeves, chiffon skirt |
+| SS480 | green, pink | Strapless floral-embroidered bodice, pleated chiffon skirt, matching stole |
+| SS506 | one (silver) | Beaded lattice column with a pale blue organza stole |
+| SS508 | one (white) | Beaded strapless gown, long sheer cape sleeves, tulle skirt |
+| SS523 | one (ivory) | Beaded column with sheer cape sleeves |
+| SS534 | one (pale blue) | Beaded column with floral embroidery and a pink stole |
+| SS557 | one (silver grey) | Beaded gown with a jewelled high neck, cape sleeves, tulle overlay |
+| SS558 | one (silver grey) | Beaded strapless gown with a high collar, detached sleeves and a square train |
+| SS643 | one (blush) | Mermaid gown with three-dimensional flowers and puffed cap sleeves |
+| SS654 | one (cream) | Tiered lace gown with three-dimensional flowers and sheer cape sleeves |
+
+Eighteen products, twenty-one photographs. Every one is an evening or occasion gown; none is a day dress.
+
+## 3. The bridal set (needs the owner's word before products are made)
+
+From the zip, grouped by what the pictures show:
+
+- **Bridal A**: `11.09.08 (1)` and `11.09.09` are the same blush ball gown with silver embroidery on a dress form, front and back (the back shows the lace-up). One product, two views.
+- **Bridal B**: `11.09.08 (2)`, `11.09.08` and `11.09.09 (1)` are the same white lace long-sleeve ball gown on a model in a palazzo interior, three angles. One product, three views.
+- **Bridal C**: `11.09.08 (3)` is a white lace mermaid with a long train, on a model, side-back view. Likely a separate product.
+- **Bridal D**: `11.09.08 (4)` is a white gown with a cathedral veil and a lace train, back view, on a model. Likely separate from B and C; the front is not shown.
+
+Flagged rather than decided: whether C and D are two gowns or one; whether these are LA EDEL's own gowns for sale, or inspiration; and under which category they sit (the site has no bridal category today).
+
+## 4. The campaign photographs
+
+The two model photographs on the green backdrop carry the LA EDEL wordmark and are the house's own campaign imagery. `10.36.44 AM (1)` shows a taupe beaded long-sleeve gown with a feathered skirt; `10.36.44 AM` shows a mauve beaded gown with a feathered skirt, close to SS082 but not plainly the same dress. They are 1024 × 1536, enough for a phone hero and a half-width campaign panel, not for a full-screen desktop hero. Flagged: are these two gowns in the collection, and may they replace the generated campaign imagery on the home page?
+
+## 5. Quality and consistency
+
+- Resolution is adequate for product cards and the product page (the site serves up to 1200 px wide for a product image) and tight for a full-bleed hero.
+- Backgrounds differ: pure white for most PNGs, pale grey for `SS296`, `SS523`, `SS534`; the three are also JPEGs with a softer tone. Dress forms differ: most are the same linen form on a brass stand; `SS363` stands on a black rolling base; `SS506` is a white mannequin with arms. These differences will show on the shop grid. Flagged for the owner: whether to reshoot those three on the same form, or accept the difference. Nothing was retouched.
+- One view per gown. The product page was built for three views (front, detail, back); with one photograph the gallery shows one, and the "shown in three views" line in the copy must go until more photographs exist.
+
+## 6. How the website versions were made
+
+The site's product frames are 3:4. The photographs are square. Cropping a square to 3:4 would cut the trains and the ruffles, so instead each photograph was placed whole on a 3:4 canvas, the extra canvas filled with that photograph's own background colour (the median of its outer border), and saved at 1200 × 1600 WebP under `public/assets/products/<code>/<colour>/01.webp` (no colour folder for a single colourway). The build then makes every smaller size it needs. The originals under `laedel-media/` are untouched and stay in the repository as the master copies; the bridal set and the campaign photographs are not placed until the owner answers §3 and §4.
+
+## 7. What the owner must decide before the catalogue goes live
+
+1. Names for the eighteen gowns, or confirmation to show them by style code until names exist.
+2. Prices, in QAR, per gown; and whether each is sold from stock (which sizes) or made to order.
+3. Categories: the real collection is evening and occasion gowns, plus bridal if §3 is confirmed. "Day dresses" has no products. Proposal: Evening gowns, Occasion dresses, Bridal; the owner decides.
+4. The bridal groupings in §3 and whether those gowns are for sale.
+5. The campaign photographs in §4.
+6. Reshoots or acceptance for the three gowns on different forms (§5).
