@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
+import { CollectionPicture } from "@/components/editorial/CollectionPicture";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { getDictionary, href, fmt } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -54,18 +55,6 @@ const collectionBands: Record<string, string> = {
   "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 
-/** One photograph per collection, art-directed: the landscape band on phones, the portrait in the arch from md. */
-function CollectionPicture({ portrait, landscape, alt }: { portrait: string; landscape: string; alt: string }) {
-  const p = getImageProps({ alt, fill: true, sizes: "33vw", src: portrait }).props;
-  const l = getImageProps({ alt, fill: true, sizes: "100vw", src: landscape }).props;
-  return (
-    <picture>
-      <source media="(max-width: 767px)" srcSet={l.srcSet} sizes="100vw" />
-      <img src={p.src} srcSet={p.srcSet} sizes="33vw" alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
-    </picture>
-  );
-}
-
 /* ── The three collections on Edel Green. Phones: three full-width landscape banners stacked, the title and
    the count set on the picture, a chevron. From md: three arches side by side, the middle one set higher, the
    title and a line below, then the link and the count on a hairline. ── */
@@ -95,7 +84,7 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
               <li key={c.id} className={cn(i === 1 && "md:-mt-10 lg:-mt-14")}>
                 <Link href={href(locale, `/${c.slug}`)} className="group block">
                   <div className="arch-md sd-clip relative aspect-[16/9] overflow-hidden bg-green-deep md:aspect-[4/5]">
-                    <CollectionPicture portrait={collectionPreviews[c.slug] ?? c.image} landscape={collectionBands[c.slug] ?? c.image} alt={t.title} />
+                    <CollectionPicture portrait={collectionPreviews[c.slug] ?? c.image} landscape={collectionBands[c.slug] ?? c.image} alt={t.title} className="transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/15 to-transparent md:hidden" />
                     <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:hidden">
                       <span className="min-w-0">

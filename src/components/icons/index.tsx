@@ -96,3 +96,21 @@ export const ExchangeIcon = ({ className }: { className?: string }) => (
     <path d="M4 9h13l-3-3" /><path d="M20 15H7l3 3" />
   </svg>
 );
+
+/** Arrows out from a corner: larger sizes. */
+export function ArrowsOutIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
+    </svg>
+  );
+}
+
+/** Tailor's scissors: made to measure. */
+export function ScissorsIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <circle cx="6.5" cy="6.5" r="2.5" /><circle cx="6.5" cy="17.5" r="2.5" /><path d="M8.6 8.3 20 18M8.6 15.7 20 6" />
+    </svg>
+  );
+}

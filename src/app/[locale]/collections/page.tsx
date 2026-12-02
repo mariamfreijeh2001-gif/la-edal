@@ -1,4 +1,5 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
+import { CollectionPicture } from "@/components/editorial/CollectionPicture";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArrowRight } from "@/components/icons";
@@ -12,6 +13,11 @@ const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
   "occasion-dresses": "/assets/campaigns/collection-occasion.webp",
   "everyday-elegance": "/assets/campaigns/collection-day.webp",
+};
+const portraits: Record<string, string> = {
+  "evening-dresses": "/assets/products/victoria/01.webp",
+  "occasion-dresses": "/assets/products/rosalie/01.webp",
+  "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
 /**
@@ -48,13 +54,11 @@ export default async function CollectionsPage({ params }: Props) {
         <div className="container-edel py-10 md:py-16">
           <ul className="grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
             {dresses.map((c, i) => {
-              const img = getImageProps({ alt: c.name[locale], fill: true, sizes: "(max-width: 767px) 100vw, 33vw", src: bands[c.slug] ?? c.image, priority: i === 0 }).props;
               return (
                 <li key={c.id}>
                   <Link href={href(locale, `/${c.slug}`)} className="group block">
                     <div className="sd-clip relative aspect-[16/9] overflow-hidden bg-ivory-deep md:aspect-[4/5]">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- art-directed through getImageProps */}
-                      <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 767px) 100vw, 33vw" alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[70%_50%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
+                      <CollectionPicture portrait={portraits[c.slug] ?? c.image} landscape={bands[c.slug] ?? c.image} alt={c.name[locale]} priority={i === 0} className="transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
                     </div>
                     <div className="mt-4 flex items-baseline justify-between gap-4">
                       <h2 className="display-sm text-green">{c.name[locale]}</h2>

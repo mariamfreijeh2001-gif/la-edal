@@ -92,8 +92,8 @@ export const defaultContent: SiteContent = {
       eyebrow: { en: "Doha, Qatar", ar: "الدوحة، قطر" },
       title: { en: "Evening dresses, from Doha.", ar: "فساتين سهرة، من الدوحة." },
       body: {
-        en: "Silk-satin, pleated chiffon and structured crepe, each dress shown on the form in three views. Sizes S, M and L.",
-        ar: "ساتان حريري، وشيفون مطوّي، وكريب متماسك، وكلّ فستان مصوّر على القالب من ثلاث زوايا. المقاسات S وM وL.",
+        en: "Silk-satin, pleated chiffon and structured crepe, each dress shown on the form in three views. Sizes from S to L, and made to measure.",
+        ar: "ساتان حريري، وشيفون مطوّي، وكريب متماسك، وكلّ فستان مصوّر على القالب من ثلاث زوايا. مقاسات من S إلى L، وتفصيل على المقاس.",
       },
       ctaLabel: { en: "Shop the collection", ar: "تسوّقي المجموعة" },
       ctaHref: "/shop",
