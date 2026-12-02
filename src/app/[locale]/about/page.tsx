@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Wordmark } from "@/components/brand/Logo";
 import { CollectionPicture } from "@/components/editorial/CollectionPicture";
 import { CalendarYear } from "@/components/editorial/CalendarYear";
+import { CalendarTimeline } from "@/components/editorial/CalendarTimeline";
 import { cn } from "@/lib/utils";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
@@ -21,6 +22,8 @@ const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bor
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
 /* Where each occasion falls in the year (months 1–12); Ramadan and Eid shown for 2027, where they fall in February and March. */
 const momentSpans: Array<{ start: number; end: number; kind: "span" | "day" | "weekly"; row?: 1 | 2 }> = [{ start: 10, end: 4, kind: "span", row: 1 }, { start: 2, end: 3, kind: "span", row: 2 }, { start: 12, end: 12, kind: "day", row: 2 }, { start: 1, end: 12, kind: "weekly" }];
+/* Where each card hangs on the season line (0 = October, 1 = end of September), and the wedding months as a solid stretch. */
+const momentTimeline: Array<{ at: number; stretch?: [number, number]; side: "above" | "below" }> = [{ at: 0.16, stretch: [0, 7 / 12], side: "above" }, { at: 0.40, stretch: [4.25 / 12, 5.3 / 12], side: "above" }, { at: 0.215, side: "below" }, { at: 0.8, side: "below" }];
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -229,6 +232,22 @@ export default async function AboutPage({ params }: Props) {
           </div>
           <div className="mt-10 md:mt-14">
             <CalendarYear locale={locale} months={d.about.months} note={d.about.calendarNote} shopLabel={d.footer.discover} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, ...momentSpans[i % momentSpans.length] }))} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6c. The calendar, version C: the season as a timeline; kept under A and B for the owner to choose ── */}
+      <section className="border-t border-ivory/15 bg-green text-ivory">
+        <div className={chapter}>
+          <div className="md:flex md:items-end md:justify-between md:gap-10">
+            <div>
+              <p className="eyebrow text-ivory/60">{d.about.calendarVersionC}</p>
+              <h2 className="display-lg mt-2 text-ivory">{d.about.calendarTitle}</h2>
+            </div>
+            <p className="prose-edel mt-3 max-w-md text-ivory/80 md:mt-0">{d.about.calendarBody}</p>
+          </div>
+          <div className="mt-10 md:mt-14">
+            <CalendarTimeline locale={locale} months={d.about.months} note={d.about.calendarNote} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, ...momentTimeline[i % momentTimeline.length] }))} />
           </div>
         </div>
       </section>

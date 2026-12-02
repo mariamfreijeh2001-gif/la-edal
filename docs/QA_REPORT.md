@@ -141,3 +141,7 @@ The owner judged the five-fact strip a spec sheet and asked for the content that
 ### 4m. Calendar version B, another way (2 December 2026)
 
 The owner asked for version B improved in another way. The bars are gone; the photographs sit on the months themselves. The year runs from October so the season reads as one run; each occasion is a picture card on the months it belongs to (weddings and galas across October to April on the first row; National Day on December and Eid and Ramadan evenings on February to March, where they fall in 2027, on the second), with a solid green caption bar carrying the span and the title, and Fridays as a dotted line under the year. The empty summer months stay as quiet hairline cells. Phones keep the list, in the order of the year with Fridays last. Version A stays above it until the owner chooses.
+
+### 4n. Calendar version C, a timeline (2 December 2026)
+
+A third version under A and B: the season as a timeline. One line across, made of fifty-two ticks, one for each Friday; the wedding months and the Ramadan weeks drawn solid on it; the four occasions hung off it as arch-topped photographs, above and below in turn, each with its span, its title and an arrow, the whole card a link; the line draws itself as the chapter scrolls in (`.sd-draw`, scroll-driven, off under reduced motion). Below lg the same four stand on a vertical line with a dot each, in the order of the season. Arabic mirrors the line and the cards. All three versions stay on the page until the owner chooses.

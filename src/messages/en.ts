@@ -408,6 +408,7 @@ export const en = {
       { title: "It arrives as a gift", body: "Every dress comes in an Edel Green box, closed with a Bordeaux band and a wax seal, delivered across Qatar.", href: "/experience" },
     ],
     calendarVersion: "The year, version B",
+    calendarVersionC: "The season, version C",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     spans: ["October to April", "Moves each year", "18 December", "Every Friday"],
     calendarNote: "Ramadan and Eid follow the lunar calendar and fall about eleven days earlier each year; shown where they fall in 2027.",
