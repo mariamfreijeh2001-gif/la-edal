@@ -45,21 +45,21 @@ The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry foll
 | `campaign-rose.webp` | 1024×1536 | Rose occasion dress | Occasion category hero, Shop by collection card II |
 | `detail-bordeaux.webp` | 1024×1280 | Bordeaux fabric close-up | Homepage chapter 05 campaign split |
 
-## Product imagery — `public/assets/products/<slug>/` (all GEN or DERIVED, sample only)
+## Product imagery — `public/assets/products/<code>/`
 
-Twelve dresses × three frames (`01` full-length front, `02` three-quarter bodice detail, `03` full-length back with skirt), 960×1280 WebP, regenerated 1 Dec 2026 in one consistent world: each dress on a pale linen dress-form mannequin with a slim brass stand, in the same ivory-plaster, stone-arch, marble-floor boutique and the same warm afternoon light as the hero, so catalogue and campaign read as one shoot. Prompts follow the catalogue plan in `docs/CATALOGUE_PLAN.md`. Three products (Élodie, Celeste, Valentina) have additional colourways under `<slug>/<colour>/`; these are **DERIVED** recolours of the base frames made with the HSV mask script kept in the project scratchpad during development (hue shift on the garment mask only, background untouched). Alt text per frame lives on the product record.
+**Real photography (OWNER, 2 December 2026).** The eighteen evening gowns under `ss082` … `ss654` and the four white dresses under `wd01` … `wd04` are the owner's photographs from `laedel-media/` (the master copies, untouched), placed whole on a 3:4 canvas of 1200 × 1600 filled with each photograph's own border colour, or fitted when already 3:4; nothing in any picture was altered (method and groupings in `docs/PHOTOGRAPHY_AUDIT.md`). Gowns with several colourways keep each colourway in its own folder (`ss236/cream`, `ss236/pink`, `ss239/blue`, `ss239/pink`, `ss480/green`, `ss480/pink`). The white-dress codes WD01 to WD04 are provisional, assigned in the audit, not by the house. Alt text per frame lives on the product record.
 
-| Slug | Base colour | Extra colourways |
-|---|---|---|
-| elodie, celeste, valentina | per seed | 2 recoloured each (see `services/data/seed/products.ts`) |
-| amelie, aurora, camille, florence, isabelle, margot, rosalie, sofia, victoria | per seed | — |
+**Generated samples (GEN), kept for now.** `isabelle`, `sofia`, `camille` (three frames each, 960 × 1280) are the day-dress demonstration products kept until real day dresses arrive (owner, 2 December 2026); the site labels them "Sample". The other nine sample dresses and their recolours were deleted on 2 December 2026.
+
+Related real assets: `public/assets/campaigns/hero-white.webp` (a diptych of two white-dress photographs, 1920 × 1080), `hero-white-phone.webp` (960 × 1280), `collection-white.webp` (1600 × 900) and the five fabric swatches `public/assets/story/{beading,organza,chiffon,lace,feathers}.webp` (700 × 700 crops of the originals) are OWNER photography.
 
 ## Usage-rights summary
 
 | Class | Status | Action before launch |
 |---|---|---|
 | PDF-derived vectors and packaging crops | Client-owned artwork supplied for this project | None, keep as is |
-| Generated imagery (campaigns, products, hero) | Created for layout demonstration; no model releases, not real products | Replace with brand photography; delete generated files; remove `sample` labels |
+| Generated imagery (campaigns, day-dress samples, heroes) | Created for layout demonstration; no model releases, not real products | Replace with brand photography; delete generated files; remove `sample` labels |
+| Owner photography (evening gowns, white dresses, swatches, white hero) | Supplied by the owner 29 November and 2 December 2026 | Owner to confirm the white-dress photographs are the house's own before launch |
 | Fonts (Castoro Titling, Jost, Amiri, Cormorant) | SIL Open Font License, self-hosted in `src/styles/fonts/`; Cormorant subset to Latin, Amiri to Arabic + basic Latin with `pyftsubset` (OFL permits subsetting) | None |
 
 ## Adding an asset

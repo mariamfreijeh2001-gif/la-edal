@@ -1,8 +1,10 @@
 import type { Category, Collection } from "@/types/index";
 
 /**
- * Categories. The hair-care category anticipated by the packaging document is
- * defined here but inactive, so it is never shown until products exist.
+ * Categories: evening gowns (the owner's photographed collection), white dresses
+ * (the owner's white-dress photographs) and day dresses (kept with sample products
+ * until real ones arrive; owner, 2 December 2026). The hair-care category anticipated by
+ * the packaging document is defined here but inactive, so it is never shown until products exist.
  */
 export const categories: Category[] = [
   {
@@ -11,32 +13,32 @@ export const categories: Category[] = [
     kind: "dresses",
     name: { en: "Evening dresses", ar: "فساتين السهرة" },
     description: {
-      en: "Floor-length evening dresses in Doha for galas, weddings and dinners, cut in crepe, satin and chiffon. Priced in QAR, with delivery across Qatar.",
-      ar: "فساتين سهرة طويلة في الدوحة لحفلات الغالا والأعراس والعشاء، من الكريب والساتان والشيفون. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
+      en: "Beaded and embroidered evening gowns in Doha for galas, weddings and dinners: columns, ball gowns and a mermaid, with cape sleeves, organza ruffles and feather trim. Priced in QAR, with delivery across Qatar.",
+      ar: "فساتين سهرة مطرّزة بالخرز والتطريز في الدوحة لحفلات الغالا والأعراس والعشاء: قصّات عمودية وقصّة الأميرات وحورية البحر، بأكمام كاب وكشاكش من الأورغانزا وحواف من الريش. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
-    image: "/assets/products/elodie/01.webp",
+    image: "/assets/products/ss082/01.webp",
     heroImage: "/assets/campaigns/hero-evening.webp",
     seo: {
       title: { en: "Evening Dresses & Gowns in Doha | LA EDEL", ar: "فساتين سهرة في الدوحة | لا إيدل" },
-      description: { en: "Floor-length evening dresses and gowns in crepe, satin and chiffon, cut for Doha's galas, weddings and dinners. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة طويلة من الكريب والساتان والشيفون، مصمّمة لأمسيات الدوحة وأعراسها وحفلاتها. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
+      description: { en: "Beaded and embroidered evening gowns for Doha's galas, weddings and dinners: columns, ball gowns and a mermaid with cape sleeves and organza. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة مطرّزة بالخرز لأمسيات الدوحة وأعراسها وحفلاتها: قصّات عمودية وقصّة الأميرات وحورية البحر بأكمام كاب وأورغانزا. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
     },
     sortOrder: 1,
     isActive: true,
   },
   {
-    id: "cat_occasion",
-    slug: "occasion-dresses",
+    id: "cat_white",
+    slug: "white-dresses",
     kind: "dresses",
-    name: { en: "Occasion dresses", ar: "فساتين المناسبات" },
+    name: { en: "White dresses", ar: "الفساتين البيضاء" },
     description: {
-      en: "Occasion dresses in Qatar for engagements, henna nights, graduations and National Day. Midi and floor lengths in satin, chiffon and crepe, priced in QAR with delivery across the country.",
-      ar: "فساتين مناسبات في قطر للخطوبة وليالي الحنّاء وحفلات التخرّج واليوم الوطني. أطوال ميدي وطويلة من الساتان والشيفون والكريب، بالريال القطري ومع التوصيل إلى كلّ أنحاء البلاد.",
+      en: "White and blush dresses in Doha: lace ball gowns with long sleeves and trains, a lace mermaid, and an embroidered ball gown with organza ruffles. Priced in QAR, with delivery across Qatar.",
+      ar: "فساتين بيضاء ووردية فاتحة في الدوحة: فساتين بقصّة الأميرات من الدانتيل بأكمام طويلة وذيول، وفستان حورية البحر من الدانتيل، وفستان مطرّز بكشاكش من الأورغانزا. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
-    image: "/assets/products/rosalie/01.webp",
-    heroImage: "/assets/campaigns/hero-occasion.webp",
+    image: "/assets/products/wd02/01.webp",
+    heroImage: "/assets/campaigns/hero-white.webp",
     seo: {
-      title: { en: "Occasion Dresses for Weddings & Celebrations | LA EDEL", ar: "فساتين مناسبات للأعراس والاحتفالات | لا إيدل" },
-      description: { en: "Occasion dresses for engagements, henna nights, graduations and National Day in Doha. Midi and floor lengths, in satin, chiffon and crepe, priced in QAR.", ar: "فساتين مناسبات للخطوبة وليالي الحنّاء وحفلات التخرّج واليوم الوطني في الدوحة. أطوال ميدي وطويلة، من الساتان والشيفون والكريب، بالريال القطري." },
+      title: { en: "White Dresses & Lace Gowns in Doha | LA EDEL", ar: "فساتين بيضاء وفساتين دانتيل في الدوحة | لا إيدل" },
+      description: { en: "White and blush dresses in Doha: lace ball gowns with long sleeves and trains, a lace mermaid and an embroidered ball gown. Prices in QAR; delivery across Qatar.", ar: "فساتين بيضاء ووردية فاتحة في الدوحة: فساتين دانتيل بقصّة الأميرات بأكمام طويلة وذيول، وفستان حورية البحر، وفستان مطرّز. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
     },
     sortOrder: 2,
     isActive: true,
@@ -50,7 +52,7 @@ export const categories: Category[] = [
       en: "Elegant everyday dresses for Doha's offices, brunches and travel: midi and day dresses in linen-look weaves and soft crepe, with modest lengths and sleeves. Priced in QAR, with delivery across Qatar.",
       ar: "فساتين يومية أنيقة لدوام الدوحة وفطورها المتأخّر وسفرها: فساتين ميدي ونهارية من أنسجة تشبه الكتّان والكريب الناعم، بأطوال وأكمام محتشمة. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
-    image: "/assets/products/sofia/01.webp",
+    image: "/assets/products/sofia/01.webp", // generated sample imagery until the real day dresses arrive
     heroImage: "/assets/campaigns/hero-day.webp",
     seo: {
       title: { en: "Everyday Elegance | Midi & Day Dresses in Qatar | LA EDEL", ar: "أناقة كلّ يوم | فساتين ميدي ونهارية في قطر | لا إيدل" },
@@ -73,19 +75,6 @@ export const categories: Category[] = [
     isActive: false, // proposed second-season category — activate when products exist
   },
   {
-    id: "cat_bridal",
-    slug: "bridal-henna",
-    kind: "dresses",
-    name: { en: "Bridal and henna", ar: "العروس وليلة الحنّاء" },
-    description: {
-      en: "Pearl, ivory and gold for henna nights, engagements and women-only receptions.",
-      ar: "لؤلؤي وعاجي وذهبي لليالي الحنّاء والخطوبة وحفلات الاستقبال النسائية.",
-    },
-    image: "",
-    sortOrder: 5,
-    isActive: false, // proposed third-season category — activate when products exist
-  },
-  {
     id: "cat_hair_care",
     slug: "hair-care",
     kind: "hair-care",
@@ -106,7 +95,7 @@ export const collections: Collection[] = [
       en: "Discover new expressions of femininity, thoughtfully styled for every kind of occasion.",
       ar: "اكتشفي تعبيرات جديدة عن الأنوثة، صُمّمت بعناية لكلّ مناسبة.",
     },
-    image: "/assets/products/aurora/01.webp",
+    image: "/assets/products/ss236/cream/01.webp",
     productIds: [],
     isActive: true,
   },

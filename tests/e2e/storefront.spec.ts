@@ -54,7 +54,7 @@ test.describe("storefront smoke", () => {
 
   test("phone shell: one header, sticky buy bar opens the size sheet, filter sheet, checkout summary and sticky place-order", async ({ page, isMobile }) => {
     test.skip(!isMobile, "phone-only shell");
-    await page.goto("/en/products/elodie-dress");
+    await page.goto("/en/products/ss082");
     // No tab bar: the header is the only chrome.
     await expect(page.getByRole("navigation", { name: "Menu" })).toHaveCount(0);
     await expect(page.getByRole("banner").getByRole("button", { name: "Bag" })).toBeVisible();

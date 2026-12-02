@@ -25,6 +25,9 @@ export interface CollectionPageProps {
   heroImage?: string;
 }
 
+/** A portrait photograph for phones where the wide hero is a diptych that would crop to its seam. */
+const PHONE_HERO: Record<string, string> = { "/assets/campaigns/hero-white.webp": "/assets/campaigns/hero-white-phone.webp" };
+
 export async function CollectionPage(props: CollectionPageProps) {
   const { locale, searchParams } = props;
   const d = getDictionary(locale);
@@ -49,8 +52,8 @@ export async function CollectionPage(props: CollectionPageProps) {
     <>
       {props.heroImage && !filters.q ? (
         <ListingHero
-          image={props.heroImage} eyebrow={props.eyebrow} title={props.title} body={props.body} count={countLabel}
-          focus={/hero-(all|new|evening|occasion|day)\.webp$/.test(props.heroImage) ? "78%" : "50%"}
+          image={props.heroImage} imagePhone={PHONE_HERO[props.heroImage]} eyebrow={props.eyebrow} title={props.title} body={props.body} count={countLabel}
+          focus={/hero-(all|new|evening|day)\.webp$/.test(props.heroImage) ? "78%" : "50%"}
           crumbs={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]}
         />
       ) : (

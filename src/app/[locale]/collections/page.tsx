@@ -11,12 +11,12 @@ export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_
 
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
-  "occasion-dresses": "/assets/campaigns/collection-occasion.webp",
+  "white-dresses": "/assets/campaigns/collection-white.webp",
   "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 const portraits: Record<string, string> = {
-  "evening-dresses": "/assets/products/victoria/01.webp",
-  "occasion-dresses": "/assets/products/rosalie/01.webp",
+  "evening-dresses": "/assets/products/ss557/01.webp",
+  "white-dresses": "/assets/products/wd02/01.webp",
   "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
@@ -33,7 +33,7 @@ export default async function CollectionsPage({ params }: Props) {
   const counts: Record<string, number> = {};
   for (const p of products) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
-  const copy: Record<string, string> = { "evening-dresses": d.home.eveningBody, "occasion-dresses": d.home.occasionBody, "everyday-elegance": d.home.everydayBody };
+  const copy: Record<string, string> = { "evening-dresses": d.home.eveningBody, "white-dresses": d.home.whiteBody, "everyday-elegance": d.home.everydayBody };
   const dresses = categories.filter((c) => c.kind === "dresses");
   const more = [
     { title: d.collectionsPage.newTitle, body: d.collectionsPage.newBody, to: "/new-arrivals", image: "/assets/campaigns/dress-back.webp" },

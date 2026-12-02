@@ -16,7 +16,7 @@ export function ProductForm({ product, categories, saved }: { product: Product |
         <Card title="Identity">
           <div className="grid gap-5 sm:grid-cols-2">
             <Input label="SKU" name="sku" defaultValue={p?.sku ?? "LE-DR-013"} required />
-            <Input label="Slug" name="slug" defaultValue={p?.slug ?? ""} required hint="Used in the URL, e.g. elodie-dress" />
+            <Input label="Slug" name="slug" defaultValue={p?.slug ?? ""} required hint="Used in the URL, e.g. ss082" />
             <Input label="Name (EN)" name="name_en" defaultValue={p?.name.en} required />
             <Input label="Name (AR)" name="name_ar" defaultValue={p?.name.ar} required className="[&_input]:font-arabic [&_input]:text-right" />
             <Textarea label="Description (EN)" name="description_en" defaultValue={p?.description.en} />

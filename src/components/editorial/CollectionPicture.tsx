@@ -14,7 +14,6 @@ export function CollectionPicture({ portrait, landscape, alt, sizes = "33vw", pr
   return (
     <picture>
       <source media="(max-width: 767px)" srcSet={l.srcSet} sizes="100vw" />
-      {/* eslint-disable-next-line @next/next/no-img-element -- art-directed through getImageProps */}
       <img src={p.src} srcSet={p.srcSet} sizes={sizes} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" className={cn("absolute inset-0 h-full w-full object-cover object-top", className)} />
     </picture>
   );

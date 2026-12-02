@@ -22,7 +22,7 @@ describe("catalogue helpers", () => {
   });
 
   it("searches names in both languages, ignoring accents", () => {
-    expect(searchProducts(products, "elodie").some((x) => x.slug === "elodie-dress")).toBe(true);
+    expect(searchProducts(products, "ss082").some((x) => x.slug === "ss082")).toBe(true);
     expect(searchProducts(products, p.name.ar.slice(0, 5)).length).toBeGreaterThan(0);
   });
 

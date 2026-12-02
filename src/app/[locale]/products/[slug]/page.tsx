@@ -12,6 +12,7 @@ import { getDictionary, href, isLocale, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { jsonLdString } from "@/lib/url";
 import { SHOW_SAMPLE_NOTICES } from "@/config/site";
+import { isSampleProduct } from "@/services/data/seed/products";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -40,6 +41,8 @@ export default async function ProductPage({ params }: Props) {
   const related = (await provider.listProducts({ category: product.categorySlug })).filter((p) => p.id !== product.id).slice(0, 4);
   const more = related.length < 4 ? (await provider.listProducts()).filter((p) => p.id !== product.id && !related.some((r) => r.id === p.id)).slice(0, 4 - related.length) : [];
   const jsonLd = productJsonLd(product, locale);
+  // Only the day-dress samples with generated imagery carry the sample badge; the photographed gowns do not.
+  const showSample = SHOW_SAMPLE_NOTICES && isSampleProduct(product.slug);
   const crumbs = [
     { label: d.common.home, href: href(locale, "/") },
     { label: d.product.breadcrumbShop, href: href(locale, "/shop") },
@@ -54,7 +57,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="container-edel pt-6 lg:pt-8">
         <Breadcrumbs items={crumbs} />
       </div>
-      <ProductView product={product} categoryName={category?.name[locale] ?? ""} whatsapp={settings.business.whatsapp} sampleNote={SHOW_SAMPLE_NOTICES ? d.common.sampleBadge : ""}>
+      <ProductView product={product} categoryName={category?.name[locale] ?? ""} whatsapp={settings.business.whatsapp} sampleNote={showSample ? d.common.sampleBadge : ""}>
         <div className="mt-10">
           <Accordion
             items={[
@@ -69,7 +72,7 @@ export default async function ProductPage({ params }: Props) {
               { title: d.product.delivery, content: <p className="text-stone">{d.product.deliveryNote}</p> },
             ]}
           />
-          {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>}
+          {showSample && <p className="mt-6 text-xs text-stone">{d.product.sampleNote}</p>}
           <WhatArrives locale={locale} />
         </div>
       </ProductView>

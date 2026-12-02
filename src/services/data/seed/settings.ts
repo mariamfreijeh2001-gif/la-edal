@@ -77,8 +77,8 @@ export const defaultSettings: SiteSettings = {
   social: { instagram: "", tiktok: "", snapchat: "", pinterest: "" },
   seo: { allowIndexing: false, siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000" },
   announcement: {
-    en: "Evening, occasion and day dresses from Doha. Delivery across Qatar, details to be confirmed.",
-    ar: "فساتين سهرة ومناسبات ونهار من الدوحة. التوصيل إلى كلّ أنحاء قطر، والتفاصيل قيد التأكيد.",
+    en: "Evening gowns, white dresses and day dresses from Doha. Delivery across Qatar, details to be confirmed.",
+    ar: "فساتين سهرة، وفساتين بيضاء، وفساتين نهار من الدوحة. التوصيل إلى كلّ أنحاء قطر، والتفاصيل قيد التأكيد.",
   },
   updatedAt: "2026-11-01T09:00:00.000Z",
 };
@@ -92,8 +92,8 @@ export const defaultContent: SiteContent = {
       eyebrow: { en: "Doha, Qatar", ar: "الدوحة، قطر" },
       title: { en: "Evening dresses, from Doha.", ar: "فساتين سهرة، من الدوحة." },
       body: {
-        en: "Silk-satin, pleated chiffon and structured crepe, each dress shown on the form in three views. Sizes from S to L, and made to measure.",
-        ar: "ساتان حريري، وشيفون مطوّي، وكريب متماسك، وكلّ فستان مصوّر على القالب من ثلاث زوايا. مقاسات من S إلى L، وتفصيل على المقاس.",
+        en: "Beaded columns, organza ball gowns and lace, each shown on the form. Sizes from S to L, larger sizes and made to measure on request.",
+        ar: "قصّات عمودية مطرّزة بالخرز، وفساتين الأميرات من الأورغانزا، ودانتيل، وكلّ فستان مصوّر على القالب. مقاسات من S إلى L، ومقاسات أكبر وتفصيل على المقاس عند الطلب.",
       },
       ctaLabel: { en: "Shop the collection", ar: "تسوّقي المجموعة" },
       ctaHref: "/shop",
@@ -102,7 +102,7 @@ export const defaultContent: SiteContent = {
       active: true,
     },
   ],
-  featuredCollectionSlugs: ["evening-dresses", "occasion-dresses", "everyday-elegance"],
+  featuredCollectionSlugs: ["evening-dresses", "white-dresses", "everyday-elegance"],
   policies: {
     shipping: {
       title: { en: "Shipping and Delivery", ar: "الشحن والتوصيل" },

@@ -11,15 +11,19 @@ import { cn } from "@/lib/utils";
  * on the figure. The words sit over the lower edge on a soft green shade.
  * On phones it takes seven-tenths of the screen.
  */
-export function ListingHero({ image, eyebrow, title, body, crumbs, focus = "50%", count }: {
-  image: string; eyebrow: string; title: string; body?: string; crumbs: { label: string; href?: string }[];
+export function ListingHero({ image, imagePhone, eyebrow, title, body, crumbs, focus = "50%", count }: {
+  image: string;
+  /** A portrait photograph for phones, where the wide image would crop too far; the wide one serves from md. */
+  imagePhone?: string;
+  eyebrow: string; title: string; body?: string; crumbs: { label: string; href?: string }[];
   /** Where the figure stands across the width, so a narrower screen crops toward her: "50%" centred, "78%" to the right. */
   focus?: "50%" | "78%"; count?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-green-deep text-ivory">
       <div className="relative h-[70svh] min-h-[480px] w-full md:h-[calc(100svh-108px)] md:min-h-[560px]">
-        <Image src={image} alt="" fill priority sizes="100vw" className={cn("object-cover", focus === "78%" ? "object-[78%_50%]" : "object-[50%_50%]")} />
+        <Image src={image} alt="" fill priority sizes="100vw" className={cn("object-cover", focus === "78%" ? "object-[78%_50%]" : "object-[50%_50%]", imagePhone && "max-md:hidden")} />
+        {imagePhone && <Image src={imagePhone} alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%] md:hidden" />}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-deep/80 via-green-deep/20 to-transparent sm:via-green-deep/10" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="container-edel pb-8 md:pb-12">

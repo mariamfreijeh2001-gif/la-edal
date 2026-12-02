@@ -66,11 +66,15 @@ The two model photographs on the green backdrop carry the LA EDEL wordmark and a
 
 The site's product frames are 3:4. The photographs are square. Cropping a square to 3:4 would cut the trains and the ruffles, so instead each photograph was placed whole on a 3:4 canvas, the extra canvas filled with that photograph's own background colour (the median of its outer border), and saved at 1200 × 1600 WebP under `public/assets/products/<code>/<colour>/01.webp` (no colour folder for a single colourway). The build then makes every smaller size it needs. The originals under `laedel-media/` are untouched and stay in the repository as the master copies; the bridal set and the campaign photographs are not placed until the owner answers §3 and §4.
 
-## 7. What the owner must decide before the catalogue goes live
+## 7. The owner's decisions (2 December 2026) and what was built from them
 
-1. Names for the eighteen gowns, or confirmation to show them by style code until names exist.
-2. Prices, in QAR, per gown; and whether each is sold from stock (which sizes) or made to order.
-3. Categories: the real collection is evening and occasion gowns, plus bridal if §3 is confirmed. "Day dresses" has no products. Proposal: Evening gowns, Occasion dresses, Bridal; the owner decides.
-4. The bridal groupings in §3 and whether those gowns are for sale.
-5. The campaign photographs in §4.
-6. Reshoots or acceptance for the three gowns on different forms (§5).
+The owner answered: *"use style codes as names for now, all evening gowns"* and *"keep day dress, will add later, keep your images for daily, or replace with white dress section"*. Built accordingly:
+
+1. **Names**: every gown is shown by its style code (SS082 …) as its name and its reference, until names exist.
+2. **Prices and stock**: still placeholders. Every product is QAR 100 with two units per size (S, M, L) in the seed, so the shop and the test checkout work; the owner's prices, stock and made-to-order list replace these in the seed or from the admin.
+3. **Categories**: *Evening dresses* holds the eighteen photographed gowns. *White dresses* replaces *Occasion dresses* (no real occasion dress exists) and holds the four gowns from the white-dress zip (§3), shown by provisional codes WD01 to WD04 that were assigned here, not by the house. *Day dresses* stays, with the three generated sample dresses (Isabelle, Sofia, Camille) kept and labelled "Sample" until the real day dresses arrive. The other nine sample dresses and their imagery were removed.
+4. **The white dresses**: grouped as §3 reads them (A = WD01, two views; B = WD02, three views; C = WD03; D = WD04). Still to confirm by the owner: that these are LA EDEL's own gowns and photographs (two are model shots in a palazzo interior and one a studio shot with a veil; nothing on the site may use another house's photography), whether C and D are two gowns or one, their codes and prices. The white-dresses listing hero is a diptych of the two palazzo photographs; phones get the back view alone. The home, collections and story pages use the same photographs for the white-dresses panel.
+5. **The campaign photographs** (§4): still held; not placed until the owner says the two gowns are in the collection and the imagery may replace the generated campaign.
+6. **Reshoots** (§5): not decided; the five gowns on different forms or backgrounds stay as they are.
+
+Also from the real photographs: the story page's shape photographs are SS082 (column), SS257 (ball gown), SS643 (mermaid) and SS363 (two-piece), and its five fabric swatches are square crops of the originals (beading from SS082, organza from SS236, chiffon from SS480, lace from SS654, feathers from SS363) in place of the generated swatches. The copy that described the sample catalogue (silk-satin, crepe, "three colours", "three views", open backs) was rewritten to describe what the photographs show.

@@ -58,8 +58,8 @@ The owner's brief for Phase 2 asks that the site be taken from a visually finish
 
 ## 5. The plan, in order
 
-1. Sync with the pushed local project; audit the real photographs; organise them (originals kept, website sizes generated, orientation and ratio fixed, alt text); flag any pair of photographs whose product is unclear.
-2. Replace the sample catalogue with the real collection in the seed and the database; remove the sample labels and notices; keep generated imagery for campaigns only, never for a product.
+1. ~~Sync with the pushed local project; audit the real photographs; organise them; flag unclear products.~~ Done 2 December: `docs/PHOTOGRAPHY_AUDIT.md`.
+2. ~~Replace the sample catalogue with the real collection in the seed.~~ Done 2 December per the owner's answers (audit §7): eighteen evening gowns by style code, four white dresses (provisional codes WD01 to WD04), three day-dress samples kept and labelled. Still open: real prices, stock or made-to-order per gown, the white-dress ownership and codes, the two campaign photographs, and the database seed once Supabase is linked. The sample badge now shows only on the three day samples; the footer line says prices and availability are placeholders.
 3. Set up Supabase from the CLI: link the project, apply migrations, seed, promote the admin user, create the storage bucket policies; move product images to storage with the admin able to upload.
 4. Complete the dashboard: image upload, stock per size and colour at a glance, dispatch fields (courier, tracking, date) and refund reference, categories and collections, order export, an audit log, packing slip and invoice views.
 5. Order management: statuses as a real pipeline (new, confirmed, packed, dispatched, delivered, cancelled, refunded) with the timeline, customer-visible tracking, restock rules, durable rate limits.
