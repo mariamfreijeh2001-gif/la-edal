@@ -15,7 +15,7 @@ export const categories: Category[] = [
       ar: "فساتين سهرة طويلة في الدوحة لحفلات الغالا والأعراس والعشاء، من الكريب والساتان والشيفون. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
     image: "/assets/products/elodie/01.webp",
-    heroImage: "/assets/campaigns/campaign-gold.webp",
+    heroImage: "/assets/campaigns/collection-evening.webp",
     seo: {
       title: { en: "Evening Dresses & Gowns in Doha | LA EDEL", ar: "فساتين سهرة في الدوحة | لا إيدل" },
       description: { en: "Floor-length evening dresses and gowns in crepe, satin and chiffon, cut for Doha's galas, weddings and dinners. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة طويلة من الكريب والساتان والشيفون، مصمّمة لأمسيات الدوحة وأعراسها وحفلاتها. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
@@ -33,7 +33,7 @@ export const categories: Category[] = [
       ar: "فساتين مناسبات في قطر للخطوبة وليالي الحنّاء وحفلات التخرّج واليوم الوطني. أطوال ميدي وطويلة من الساتان والشيفون والكريب، بالريال القطري ومع التوصيل إلى كلّ أنحاء البلاد.",
     },
     image: "/assets/products/rosalie/01.webp",
-    heroImage: "/assets/campaigns/campaign-rose.webp",
+    heroImage: "/assets/campaigns/collection-occasion.webp",
     seo: {
       title: { en: "Occasion Dresses for Weddings & Celebrations | LA EDEL", ar: "فساتين مناسبات للأعراس والاحتفالات | لا إيدل" },
       description: { en: "Occasion dresses for engagements, henna nights, graduations and National Day in Doha. Midi and floor lengths, in satin, chiffon and crepe, priced in QAR.", ar: "فساتين مناسبات للخطوبة وليالي الحنّاء وحفلات التخرّج واليوم الوطني في الدوحة. أطوال ميدي وطويلة، من الساتان والشيفون والكريب، بالريال القطري." },
@@ -51,7 +51,7 @@ export const categories: Category[] = [
       ar: "فساتين يومية أنيقة لدوام الدوحة وفطورها المتأخّر وسفرها: فساتين ميدي ونهارية من أنسجة تشبه الكتّان والكريب الناعم، بأطوال وأكمام محتشمة. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
     image: "/assets/products/sofia/01.webp",
-    heroImage: "/assets/products/isabelle/01.webp",
+    heroImage: "/assets/campaigns/collection-day.webp",
     seo: {
       title: { en: "Everyday Elegance | Midi & Day Dresses in Qatar | LA EDEL", ar: "أناقة كلّ يوم | فساتين ميدي ونهارية في قطر | لا إيدل" },
       description: { en: "Midi and day dresses in linen-look weaves and soft crepe for Doha's offices, brunches and travel. Modest lengths and sleeves, priced in QAR.", ar: "فساتين ميدي ونهارية من أنسجة تشبه الكتّان والكريب الناعم، لدوام الدوحة وفطورها المتأخّر وسفرها. أطوال وأكمام محتشمة، بالريال القطري." },

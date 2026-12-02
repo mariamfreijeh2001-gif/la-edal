@@ -6,15 +6,18 @@ import { ArrowRight } from "@/components/icons";
 import { SIZE_CHART } from "@/config/size-chart";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
+import { aboutPageJsonLd } from "@/lib/seo/jsonld";
+import { jsonLdString } from "@/lib/url";
 import { SIZES } from "@/types/index";
 
 type Props = { params: Promise<{ locale: string }> };
 export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/about", title: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-front.webp" }));
 
-/* The photographs that stand for each shape, fabric, colour and occasion, by index into the dictionary lists. */
+/* The photographs that stand for each shape, fabric, colour and occasion, by index into the dictionary lists.
+   The fabric swatches and the colour stills under /assets/story were made for this page (sample imagery). */
 const shapeImages = ["/assets/products/amelie/01.webp", "/assets/products/rosalie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/celeste/01.webp"];
-const fabricImages = ["/assets/products/elodie/01.webp", "/assets/products/aurora/01.webp", "/assets/products/victoria/01.webp", "/assets/products/sofia/01.webp", "/assets/products/camille/01.webp"];
-const colourImages = ["/assets/packaging/garment-bag.webp", "/assets/campaigns/detail-bordeaux.webp", "/assets/packaging/wax-seals.webp"];
+const fabricImages = ["/assets/story/silk-satin.webp", "/assets/story/pleated-chiffon.webp", "/assets/story/structured-crepe.webp", "/assets/story/linen-look.webp", "/assets/story/fine-knit.webp"];
+const colourImages = ["/assets/story/colour-green.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -39,15 +42,18 @@ export default async function AboutPage({ params }: Props) {
   const dresses = categories.filter((c) => c.kind === "dresses");
   const overlay = "absolute inset-0 bg-gradient-to-t from-green-deep/85 via-green-deep/15 to-transparent";
 
+  const jsonLd = aboutPageJsonLd(locale, { path: `/${locale}/about`, name: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-portrait-profile.webp", home: d.common.home, crumb: d.nav.ourStory });
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       {/* ── 1. The hero: the whole gown in a portrait frame beside the title, never cropped to fit ── */}
       <section className="bg-ivory">
         {/* From lg the photograph column is exactly one screen tall and the whole gown is contained in it, whatever the
             screen's proportions; below lg it is a 4:5 (phones) or 5:4 (tablets) frame above the words. */}
         <div className="grid lg:grid-cols-12">
           <div className="relative order-1 aspect-[4/5] overflow-hidden bg-ivory-deep sm:aspect-[5/4] lg:order-2 lg:col-span-7 lg:aspect-auto lg:h-[min(calc(100svh-72px),960px)] lg:bg-ivory">
-            <Image src="/assets/campaigns/dress-portrait-profile.webp" alt="" fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-[center_20%] lg:object-contain lg:object-[100%_50%] rtl:lg:object-[0%_50%]" />
+            <Image src="/assets/campaigns/dress-portrait-profile.webp" alt={d.about.title} fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-[center_20%] lg:object-contain lg:object-[100%_50%] rtl:lg:object-[0%_50%]" />
           </div>
           <div className="order-2 flex flex-col justify-end px-5 pb-12 pt-8 sm:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:px-12 lg:py-16 xl:px-16">
             <Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.ourStory }]} />
@@ -67,6 +73,18 @@ export default async function AboutPage({ params }: Props) {
           <p className="prose-edel mt-6 max-w-2xl text-stone">{d.about.p2}</p>
           <p className="prose-edel mt-4 max-w-2xl text-stone">{d.about.p3}</p>
         </div>
+        {/* The facts, as a list a reader or a search engine can lift in one glance. */}
+        <div className="container-edel pb-16 md:pb-24">
+          <h2 className="eyebrow">{d.about.briefTitle}</h2>
+          <dl className="mt-3 grid border-t border-line md:grid-cols-2 md:gap-x-10">
+            {d.about.brief.map((f) => (
+              <div key={f.label} className="flex gap-6 border-b border-line py-3">
+                <dt className="caps-xs w-28 shrink-0 pt-0.5 text-stone">{f.label}</dt>
+                <dd className="text-sm text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {/* ── 3. What we make: the three collections as wide photographs with the title on the picture ── */}
@@ -77,7 +95,7 @@ export default async function AboutPage({ params }: Props) {
             {dresses.map((c) => (
               <li key={c.id}>
                 <Link href={href(locale, `/${c.slug}`)} className="group relative block aspect-[16/9] overflow-hidden bg-green-deep text-ivory md:aspect-[4/5]">
-                  <Image src={bands[c.slug] ?? c.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="sd-clip object-cover object-[70%_50%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
+                  <Image src={bands[c.slug] ?? c.image} alt={c.name[locale]} fill sizes="(max-width: 768px) 100vw, 33vw" className="sd-clip object-cover object-[70%_50%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
                   <span aria-hidden className={overlay} />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                     <span>
@@ -102,7 +120,7 @@ export default async function AboutPage({ params }: Props) {
             {d.about.shapes.map((name, i) => (
               <li key={name}>
                 <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory">
-                  <Image src={shapeImages[i % shapeImages.length]} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-top" />
+                  <Image src={shapeImages[i % shapeImages.length]} alt={name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-top" />
                 </div>
                 <p className="mt-3 flex items-baseline gap-3"><span className="numeral text-xs text-stone">0{i + 1}</span><span className="font-serif text-[19px] text-green md:text-[21px]">{name}</span></p>
               </li>
@@ -113,7 +131,7 @@ export default async function AboutPage({ params }: Props) {
             {d.about.fabrics.map((name, i) => (
               <li key={name}>
                 <div className="sd-clip relative aspect-square overflow-hidden bg-ivory">
-                  <Image src={fabricImages[i % fabricImages.length]} alt="" fill sizes="(max-width: 768px) 33vw, 20vw" className="scale-[1.6] object-cover object-[50%_32%]" />
+                  <Image src={fabricImages[i % fabricImages.length]} alt={name} fill sizes="(max-width: 768px) 33vw, 20vw" className="object-cover transition-transform duration-[900ms] ease-[var(--ease-luxe)] hover:scale-[1.04]" />
                 </div>
                 <p className="mt-3 flex items-baseline gap-3"><span className="numeral text-xs text-stone">0{i + 1}</span><span className="font-serif text-[17px] text-green md:text-[21px]">{name}</span></p>
               </li>
@@ -130,7 +148,7 @@ export default async function AboutPage({ params }: Props) {
             {d.about.colours.map((c, i) => (
               <li key={c.hex}>
                 <div className="sd-clip relative aspect-[4/5] overflow-hidden bg-ivory-deep">
-                  <Image src={colourImages[i % colourImages.length]} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                  <Image src={colourImages[i % colourImages.length]} alt={`${c.name} — ${c.role}`} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
                 </div>
                 <div className="mt-4 flex items-start gap-4">
                   <span aria-hidden className="mt-1 block h-10 w-10 shrink-0 border border-line" style={{ backgroundColor: c.hex }} />
@@ -152,7 +170,12 @@ export default async function AboutPage({ params }: Props) {
           <div className="md:col-span-4">
             <h2 className="display-md text-green">{d.about.philosophyTitle}</h2>
             <p className="prose-edel mt-4 text-stone">{d.about.philosophyBody}</p>
-            <Link href={href(locale, "/size-guide")} className="link-underline caps-sm mt-6 inline-block text-green">{d.common.findYourSize}</Link>
+            <h3 className="eyebrow mt-8">{d.about.howTitle}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-stone">{d.about.howBody}</p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href={href(locale, "/size-guide")} className="link-underline caps-sm text-green">{d.common.findYourSize}</Link>
+              <Link href={href(locale, "/faq")} className="link-underline caps-sm text-green">{d.about.faqLink}</Link>
+            </div>
           </div>
           <div className="md:col-span-7 md:col-start-6">
             <table className="w-full border-y border-line text-start">
@@ -193,7 +216,7 @@ export default async function AboutPage({ params }: Props) {
             {d.home.moments.map((m, i) => (
               <li key={m.title}>
                 <Link href={href(locale, m.href)} className="group relative block aspect-[16/9] overflow-hidden bg-green-deep">
-                  <Image src={momentImages[i % momentImages.length]} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="sd-clip object-cover object-[50%_30%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
+                  <Image src={momentImages[i % momentImages.length]} alt={m.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="sd-clip object-cover object-[50%_30%] transition-transform duration-[900ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
                   <span aria-hidden className={overlay} />
                   <span className="numeral absolute start-4 top-4 bg-green-deep/70 px-2 py-0.5 text-xs text-ivory">0{i + 1}</span>
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">

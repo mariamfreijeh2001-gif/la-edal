@@ -6,6 +6,7 @@ export function organisationJsonLd(settings: SiteSettings) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: "LA EDEL",
     url: SITE_URL,
     logo: `${SITE_URL}/assets/brand/lockup.svg`,
@@ -48,5 +49,32 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url?: string }>) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, ...(it.url ? { item: `${SITE_URL}${it.url}` } : {}) })),
+  };
+}
+
+/**
+ * The "Our story" page as an AboutPage whose subject is the Organization
+ * declared once in the layout (linked by @id, not repeated). Only facts the
+ * page itself states.
+ */
+export function aboutPageJsonLd(locale: Locale, page: { path: string; name: string; description: string; image: string; home: string; crumb: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${SITE_URL}${page.path}#webpage`,
+    url: `${SITE_URL}${page.path}`,
+    name: page.name,
+    description: page.description,
+    inLanguage: locale,
+    primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${page.image}` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: page.home, item: `${SITE_URL}/${locale}` },
+        { "@type": "ListItem", position: 2, name: page.crumb, item: `${SITE_URL}${page.path}` },
+      ],
+    },
+    about: { "@id": `${SITE_URL}/#organization` },
+    mainEntity: { "@id": `${SITE_URL}/#organization` },
   };
 }

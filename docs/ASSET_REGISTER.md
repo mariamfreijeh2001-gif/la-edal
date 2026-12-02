@@ -67,3 +67,20 @@ Twelve dresses × three frames (`01` full-length front, `02` three-quarter bodic
 1. Put it under `public/assets/<brand|campaigns|packaging|products>/`, WebP for photographs (quality 80–85, longest side ≤ 1536 px for campaigns, 1280 px for products, 3:4 for product frames).
 2. Add a row above with origin and rights.
 3. Reference it with a root path (`/assets/...`); remote hosts must be listed in `NEXT_PUBLIC_IMAGE_HOSTS`.
+
+## Story page imagery (2 December 2026)
+
+Made for the "Our story" page, generated sample imagery (gpt-image-2.5 via Figma), stored under `public/assets/story/` and served through the WebP pipeline:
+
+| File | Shows | Used by |
+| --- | --- | --- |
+| `silk-satin.webp` | Macro of emerald silk-satin folds | The fabrics |
+| `pleated-chiffon.webp` | Macro of soft gold knife pleats | The fabrics |
+| `structured-crepe.webp` | Macro of black crepe, two folds | The fabrics |
+| `linen-look.webp` | Macro of sand linen-look weave | The fabrics |
+| `fine-knit.webp` | Macro of olive fine rib knit | The fabrics |
+| `colour-green.webp` | Green linen-embossed box with gold frame line, olive sprig | The colours |
+| `colour-bordeaux.webp` | Bordeaux velvet band over bordeaux tissue | The colours |
+| `colour-gold.webp` | Gold wax seal (plain double ring, no letters) on a bordeaux band | The colours |
+
+None carries lettering; the wordmark is never retyped.
