@@ -22,7 +22,7 @@ Marketing-blog guidance, read on 2 December 2026 (opinion, not search-engine doc
 
 ## 3. What changed
 
-- **A facts list ("In brief")** after the statement: based in, dresses, sizes, colours, delivery (hedged), languages, packaging. A reader or an engine can lift it in one glance, and it is marked up as a definition list.
+- **"What matters"** after the statement: four short promises a customer cares about (a fit that is yours; made for Doha's calendar; few shapes, done well; it arrives as a gift), each a sentence of plain facts and a link to the page that keeps the promise. This replaced a bare facts list, which the owner judged a spec sheet; the facts (city, sizes, delivery, languages, packaging) still appear in the sentences and in the Organization markup, so an engine can lift them. The pattern follows how houses write their story pages: a statement, then named values with a line each, then the products with links ([Oberlo](https://www.oberlo.com/blog/how-to-write-an-about-us-page), [Shopify](https://www.shopify.com/enterprise/blog/best-fashion-ecommerce-websites)).
 - **"How to shop"** beside the fit chart: three views per dress, fabric and length on each product, measure in centimetres, the size guide, customer care once it is live. Links to the size guide and the FAQ.
 - **Alt text** on every photograph that carries meaning: the collection tiles, each shape, each fabric, each colour, each occasion, the hero.
 - **AboutPage JSON-LD** on the page (name, description, language, primary image, breadcrumb list) whose `about` and `mainEntity` point by `@id` at the Organization declared once in the layout, which now carries that `@id`. Nothing is repeated.

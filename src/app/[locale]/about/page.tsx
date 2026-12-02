@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Wordmark } from "@/components/brand/Logo";
 import { CollectionPicture } from "@/components/editorial/CollectionPicture";
+import { CalendarYear } from "@/components/editorial/CalendarYear";
 import { cn } from "@/lib/utils";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
@@ -18,6 +19,8 @@ const shapeImages = ["/assets/products/amelie/01.webp", "/assets/products/rosali
 const fabricImages = ["/assets/story/silk-satin.webp", "/assets/story/pleated-chiffon.webp", "/assets/story/structured-crepe.webp", "/assets/story/linen-look.webp", "/assets/story/fine-knit.webp"];
 const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
+/* Where each occasion falls in the year (months 1–12); Ramadan and Eid shown for 2027, where they fall in February and March. */
+const momentSpans: Array<{ start: number; end: number; kind: "span" | "day" | "weekly" }> = [{ start: 10, end: 4, kind: "span" }, { start: 2, end: 3, kind: "span" }, { start: 12, end: 12, kind: "day" }, { start: 1, end: 12, kind: "weekly" }];
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -90,21 +93,19 @@ export default async function AboutPage({ params }: Props) {
           <p className="prose-edel mt-8 max-w-2xl text-stone">{d.about.p2}</p>
           <p className="prose-edel mt-4 max-w-2xl text-stone">{d.about.p3}</p>
         </div>
-        {/* The facts: five on desktop under one hairline, label above and value on one line; one centred run on phones. */}
+        {/* What matters: four short promises in the text serif, each a link to the page that keeps it. No grid lines. */}
         <div className="container-edel pb-20 md:pb-32">
-          <ul className="hidden border-t border-line md:grid md:grid-cols-5 md:divide-x md:divide-line rtl:md:divide-x-reverse">
-            {d.about.facts.map((f) => (
-              <li key={f.label} className="py-6 md:px-6 md:first:ps-0 md:last:pe-0">
-                <p className="caps-xs text-stone">{f.label}</p>
-                <p className="mt-2 font-serif text-[20px] leading-snug text-green lg:text-[22px]">{f.value}</p>
+          <h3 className="eyebrow">{d.about.mattersTitle}</h3>
+          <ul className="mt-6 grid gap-8 sm:grid-cols-2 md:mt-8 md:gap-x-12 md:gap-y-10 lg:grid-cols-4">
+            {d.about.matters.map((m) => (
+              <li key={m.title}>
+                <Link href={href(locale, m.href)} className="group block">
+                  <h4 className="font-serif text-[22px] font-normal normal-case leading-snug tracking-normal text-green transition-colors group-hover:text-bordeaux lg:text-[24px]">{m.title}</h4>
+                  <p className="mt-3 text-[15px] leading-[1.6] text-stone">{m.body}</p>
+                </Link>
               </li>
             ))}
           </ul>
-          <p className="border-y border-line py-5 text-center font-display text-[15px] uppercase leading-[2] tracking-display text-green md:hidden">
-            {d.about.facts.map((f, i) => (
-              <span key={f.label} className="inline-block">{i > 0 && <span className="mx-2 text-stone">·</span>}<span className="whitespace-nowrap">{f.value}</span></span>
-            ))}
-          </p>
           <h3 className="eyebrow mt-16 md:mt-24">{d.about.makeTitle}</h3>
           <ul className="mt-4 grid gap-3 md:grid-cols-3 md:gap-8">
             {dresses.map((c) => (
@@ -213,6 +214,22 @@ export default async function AboutPage({ params }: Props) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ── 6b. The calendar, version B: the year itself with the occasions laid on it; kept under version A for the owner to choose ── */}
+      <section className="border-t border-ivory/15 bg-green text-ivory">
+        <div className={chapter}>
+          <div className="md:flex md:items-end md:justify-between md:gap-10">
+            <div>
+              <p className="eyebrow text-ivory/60">{d.about.calendarVersion}</p>
+              <h2 className="display-lg mt-2 text-ivory">{d.about.calendarTitle}</h2>
+            </div>
+            <p className="prose-edel mt-3 max-w-md text-ivory/80 md:mt-0">{d.about.calendarBody}</p>
+          </div>
+          <div className="mt-10 md:mt-14">
+            <CalendarYear months={d.about.months} note={d.about.calendarNote} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, ...momentSpans[i % momentSpans.length] }))} />
+          </div>
         </div>
       </section>
 

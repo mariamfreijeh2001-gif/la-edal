@@ -400,6 +400,17 @@ export const en = {
       { title: "Larger sizes", body: "Available on request; the range will be published before launch." },
       { title: "Made to measure", body: "Any dress cut to your measurements. Timings and pricing to be confirmed." },
     ],
+    mattersTitle: "What matters",
+    matters: [
+      { title: "A fit that is yours", body: "Standard sizes from S to L are in stock, larger sizes are available, and any dress can be cut to your measurements.", href: "/size-guide" },
+      { title: "Made for Doha's calendar", body: "Weddings and galas, Eid and Ramadan evenings, National Day, Friday brunch: a cut for each.", href: "/shop" },
+      { title: "Few shapes, done well", body: "Four shapes, five fabrics and three colours, so each dress is considered rather than one of many.", href: "/collections" },
+      { title: "It arrives as a gift", body: "Every dress comes in an Edel Green box, closed with a Bordeaux band and a wax seal, delivered across Qatar.", href: "/experience" },
+    ],
+    calendarVersion: "The year, version B",
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    spans: ["October to April", "Moves each year", "18 December", "Every Friday"],
+    calendarNote: "Ramadan and Eid follow the lunar calendar and fall about eleven days earlier each year; shown where they fall in 2027.",
     briefTitle: "In brief",
     brief: [
       { label: "Based in", value: "Doha, Qatar" },
