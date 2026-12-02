@@ -9,10 +9,11 @@ import { SnapCarousel } from "@/components/mobile/SnapCarousel";
 import type { ProductImage } from "@/types/index";
 
 /**
- * Phones: a swipe carousel with a "1 / 3" counter. Desktop: every view
- * stacked in a column, the way dress houses show a garment, with the
- * purchase panel staying put beside it. A tap or click opens the view full
- * height; nothing zooms on hover.
+ * Phones: a swipe carousel with a "1 / 3" counter. Desktop: one view in a
+ * frame that fits the screen, thumbnails beside it to switch (owner, 2 Dec
+ * 2026: a stacked column made the second and third views a long scroll away),
+ * the purchase panel staying put beside it. A tap or click opens the view full
+ * height; a lens follows the pointer; nothing zooms on hover.
  */
 export function Gallery({ images, sampleNote }: { images: ProductImage[]; sampleNote: string }) {
   const { locale, dict } = useI18n();
@@ -52,25 +53,40 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
         {note}
       </div>
 
-      <ul className="hidden gap-4 lg:grid lg:grid-cols-2">
-        {images.map((i, idx) => (
-          <li key={i.id} className={cn("relative", idx === 0 && "col-span-2")}>
-            <button
-              type="button" aria-label={dict.product.zoom} onClick={() => { setActive(idx); setZoom(true); }}
-              onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setLens({ i: idx, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, px: e.clientX - r.left, py: e.clientY - r.top }); }}
-              onMouseLeave={() => setLens(null)}
-              className="relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-ivory-deep"
-            >
-              <Image src={i.url} alt={i.alt[locale]} fill priority={idx === 0} sizes={idx === 0 ? "58vw" : "29vw"} className="object-cover" />
-              {/* A magnifying lens follows the pointer: the fabric, closer, without leaving the page. */}
-              {lens && lens.i === idx && (
-                <span aria-hidden className="pointer-events-none absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ivory/80 shadow-drawer" style={{ left: lens.px, top: lens.py, backgroundImage: `url(${i.url})`, backgroundSize: "260%", backgroundPosition: `${lens.x}% ${lens.y}%` }} />
-              )}
-            </button>
-            {idx === 0 && note}
-          </li>
-        ))}
-      </ul>
+      {/* Desktop: one view at a time in a frame that fits the screen beside the purchase panel, the other
+          views as small thumbnails at the start side; a click switches, a click on the view opens it full height. */}
+      <div className="hidden gap-4 lg:flex">
+        {images.length > 1 && (
+          <ul className="flex w-[72px] shrink-0 flex-col gap-3" aria-label={dict.product.zoom}>
+            {images.map((i, idx) => (
+              <li key={i.id}>
+                <button
+                  type="button" aria-label={`${idx + 1} / ${images.length}`} aria-current={idx === active}
+                  onClick={() => setActive(idx)} onMouseEnter={() => setActive(idx)}
+                  className={cn("relative block aspect-[3/4] w-full overflow-hidden bg-ivory-deep transition-opacity", idx === active ? "ring-1 ring-green" : "opacity-60 hover:opacity-100")}
+                >
+                  <Image src={i.url} alt="" fill sizes="72px" className="object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="relative min-w-0 flex-1">
+          <button
+            type="button" aria-label={dict.product.zoom} onClick={() => setZoom(true)}
+            onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setLens({ i: active, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, px: e.clientX - r.left, py: e.clientY - r.top }); }}
+            onMouseLeave={() => setLens(null)}
+            className="relative mx-auto block aspect-[3/4] h-[min(calc(100svh-150px),880px)] max-w-full cursor-zoom-in overflow-hidden bg-ivory-deep"
+          >
+            <Image key={img.id} src={img.url} alt={img.alt[locale]} fill priority sizes="(max-width: 1280px) 50vw, 660px" className="object-cover" />
+            {/* A magnifying lens follows the pointer: the fabric, closer, without leaving the page. */}
+            {lens && lens.i === active && (
+              <span aria-hidden className="pointer-events-none absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ivory/80 shadow-drawer" style={{ left: lens.px, top: lens.py, backgroundImage: `url(${img.url})`, backgroundSize: "260%", backgroundPosition: `${lens.x}% ${lens.y}%` }} />
+            )}
+          </button>
+          {note}
+        </div>
+      </div>
 
       <div className={cn("fade-overlay fixed inset-0 z-lightbox flex items-center justify-center bg-ivory", zoom ? "is-open opacity-100" : "invisible opacity-0")} onClick={() => setZoom(false)} aria-hidden={!zoom}>
         <button type="button" aria-label={dict.nav.close} className="absolute end-5 top-5 p-2 text-green" onClick={() => setZoom(false)} tabIndex={zoom ? 0 : -1}><CloseIcon className="h-6 w-6" /></button>

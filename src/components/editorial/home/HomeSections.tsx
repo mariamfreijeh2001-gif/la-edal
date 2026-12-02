@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { CollectionPicture } from "@/components/editorial/CollectionPicture";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { getDictionary, href, fmt } from "@/lib/i18n";
@@ -150,19 +150,13 @@ export function Occasions({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── Campaign: the house's own photographs on green with two lines, no parallax: the pair side by side from sm,
-   the feathered gown alone in the tall frame on phones ───────── */
+/* ── Campaign: one photograph on green with two lines, no parallax ───────── */
 export function Campaign({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const pair = getImageProps({ alt: "", fill: true, sizes: "(max-width: 1024px) 100vw, 58vw", src: "/assets/campaigns/collection-evening.webp" }).props;
-  const tall = getImageProps({ alt: "", fill: true, sizes: "100vw", src: "/assets/campaigns/campaign-rose.webp" }).props;
   return (
     <section className="grid bg-green text-ivory lg:grid-cols-12">
       <div className="sd-photo relative order-1 aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:order-2 lg:col-span-7 lg:aspect-auto lg:min-h-[640px]">
-        <picture>
-          <source media="(max-width: 639px)" srcSet={tall.srcSet} sizes="100vw" />
-          <img src={pair.src} srcSet={pair.srcSet} sizes={pair.sizes} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        </picture>
+        <Image src="/assets/campaigns/detail-beading.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-[50%_35%]" />
       </div>
       <div className="order-2 flex items-center lg:order-1 lg:col-span-5">
         <div className="px-5 py-12 sm:px-8 lg:px-12 lg:py-24 xl:px-20">
