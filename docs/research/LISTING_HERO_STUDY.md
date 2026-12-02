@@ -23,3 +23,12 @@ Read 2 December 2026, with the sites themselves bot-walled from this session (se
 - Three wide photographs (1792 × 768, sample imagery, generated through Figma as before) were made for the shop, new arrivals and the collections page, registered in `docs/ASSET_REGISTER.md`.
 - `CollectionPage` opens with the full-bleed band and the words under it; the collections page uses the same opening.
 - The story page keeps its split hero (the whole gown contained beside the title), which the owner accepted.
+
+## 4. Second pass (2 December 2026): a proper hero
+
+The owner rejected the slim band too: on a wide laptop it still cut the dresses. The fault was in the photographs, which were composed edge to edge, so any frame that was not exactly 7:3 cut them. The second pass changes the photographs and the frame together:
+
+- **Photographs composed with air.** Six new heroes (shop, new arrivals, collections, evening, occasion, day), each 7:3 with the dresses occupying only the middle band of the height and generous ceiling above and floor below, so the frame can lose up to a fifth at the top and bottom and the dresses stay whole. Compositions with the dresses on the right third give the words a quiet left two-thirds.
+- **The frame.** Full-bleed, 7:3 where the screen allows, capped at 76 % of the screen's height and never under 440 px; the crop sits at 45 % so a shorter frame loses ceiling and floor, not dresses. On phones the same photograph fills a 4:5 frame, focused on the dresses (centre for the symmetrical compositions, right of centre for the others).
+- **The words over the picture**, on a soft green shade at the lower edge: breadcrumbs, eyebrow, title, the number of dresses, one line. This is the language of the home hero the owner approved, so the site opens its pages one way.
+- References that use this shape on listing pages: Zimmermann's and Needle & Thread's collection pages open on a wide campaign photograph with the title over or under it ([Needle & Thread collections](https://me.needleandthread.com/collections/day-dresses.oembed?page=7)); multi-brand listings such as The Outnet and Net-a-Porter open with the title alone ([The Outnet](https://www.theoutnet.com/en-gb/shop/designers/needle-thread/clothing/dresses), [Net-a-Porter](https://www.net-a-porter.com/en-gb/shop/designer/self-portrait/clothing/dresses)). A house with its own photography uses the former.

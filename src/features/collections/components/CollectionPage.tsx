@@ -1,8 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
-import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ListingHero } from "@/features/collections/components/ListingHero";
 import { ProductCard } from "@/features/products/components/ProductCard";
 import { LazyQuickView as QuickView } from "@/features/products/components/LazyQuickView";
 import { Reveal } from "@/components/motion/Reveal";
@@ -49,22 +48,11 @@ export async function CollectionPage(props: CollectionPageProps) {
   return (
     <>
       {props.heroImage && !filters.q ? (
-        /* The header: a slim full-bleed photograph composed for the width, the words under it on ivory. */
-        <section className="bg-ivory">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-ivory-deep md:aspect-auto md:h-[clamp(300px,42vh,480px)]">
-            <Image src={props.heroImage} alt="" fill priority sizes="100vw" className="object-cover object-[50%_12%]" />
-          </div>
-          <div className="container-edel border-b border-line pb-8 pt-6 md:pb-10 md:pt-8">
-            <div className="max-md:hidden"><Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]} /></div>
-            <div className="md:mt-6 md:flex md:items-end md:justify-between md:gap-10">
-              <div>
-                <p className="eyebrow">{props.eyebrow}</p>
-                <h1 className="display-lg mt-2 text-green">{props.title}</h1>
-              </div>
-              {props.body && <p className="prose-edel mt-3 max-w-md text-stone max-md:line-clamp-2 md:mt-0">{props.body}</p>}
-            </div>
-          </div>
-        </section>
+        <ListingHero
+          image={props.heroImage} eyebrow={props.eyebrow} title={props.title} body={props.body} count={countLabel}
+          focus={/hero-(new|evening|occasion|day)\.webp$/.test(props.heroImage) ? "78%" : "50%"}
+          crumbs={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]}
+        />
       ) : (
         <section className="bg-ivory">
           <div className="container-edel pt-4 pb-2 lg:pt-8 lg:pb-4">

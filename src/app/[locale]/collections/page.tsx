@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { CollectionPicture } from "@/components/editorial/CollectionPicture";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ListingHero } from "@/features/collections/components/ListingHero";
 import { ArrowRight } from "@/components/icons";
 import { getProvider } from "@/services/data/provider";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
-export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/collections", title: d.collectionsPage.seoTitle, description: d.collectionsPage.seoDescription, image: "/assets/campaigns/banner-collections.webp" }));
+export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/collections", title: d.collectionsPage.seoTitle, description: d.collectionsPage.seoDescription, image: "/assets/campaigns/hero-collections.webp" }));
 
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -41,21 +41,7 @@ export default async function CollectionsPage({ params }: Props) {
   ];
   return (
     <>
-      <section className="bg-ivory">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-ivory-deep md:aspect-auto md:h-[clamp(300px,42vh,480px)]">
-          <Image src="/assets/campaigns/banner-collections.webp" alt="" fill priority sizes="100vw" className="object-cover object-[50%_12%]" />
-        </div>
-        <div className="container-edel border-b border-line pb-8 pt-6 md:pb-10 md:pt-8">
-          <div className="max-md:hidden"><Breadcrumbs items={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.collections }]} /></div>
-          <div className="md:mt-6 md:flex md:items-end md:justify-between md:gap-10">
-            <div>
-              <p className="eyebrow">{d.collectionsPage.eyebrow}</p>
-              <h1 className="display-lg mt-2 text-green">{d.collectionsPage.title}</h1>
-            </div>
-            <p className="prose-edel mt-3 max-w-md text-stone md:mt-0">{d.collectionsPage.body}</p>
-          </div>
-        </div>
-      </section>
+      <ListingHero image="/assets/campaigns/hero-collections.webp" eyebrow={d.collectionsPage.eyebrow} title={d.collectionsPage.title} body={d.collectionsPage.body} crumbs={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.collections }]} />
 
       <section className="bg-ivory">
         <div className="container-edel py-10 md:py-16">

@@ -19,8 +19,7 @@ const shapeImages = ["/assets/products/amelie/01.webp", "/assets/products/rosali
 const fabricImages = ["/assets/story/silk-satin.webp", "/assets/story/pleated-chiffon.webp", "/assets/story/structured-crepe.webp", "/assets/story/linen-look.webp", "/assets/story/fine-knit.webp"];
 const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
-/* Where each card hangs on the season line (0 = October, 1 = end of September), and the wedding months as a solid stretch. */
-const momentTimeline: Array<{ at: number; stretch?: [number, number] }> = [{ at: 0.16, stretch: [0, 7 / 12] }, { at: 0.40, stretch: [4.25 / 12, 5.3 / 12] }, { at: 0.215 }, { at: 0.8 }];
+const momentOrder = [0.16, 0.40, 0.215, 0.8]; // where each occasion falls in the season, for the phone's order
 const momentImages = ["/assets/products/florence/01.webp", "/assets/products/elodie/01.webp", "/assets/products/valentina/01.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
@@ -190,45 +189,32 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── 6. Doha's calendar: four panels in one screen-high strip, the one under the pointer opens; two-by-two on phones.
-             No shade on the pictures: the date and the title sit below each one, and the whole panel is the link. ── */}
+      {/* ── 6. Doha's calendar. Wide screens: four panels in one screen-high strip, the one under the pointer opens, the date
+             and the title below each picture, the whole panel the link. Phones: the four on a vertical line, a dot each. ── */}
       <section className="bg-green text-ivory">
         <div className={chapter}>
           <div className="md:flex md:items-end md:justify-between md:gap-10">
             <h2 className="display-lg text-ivory">{d.about.calendarTitle}</h2>
             <p className="prose-edel mt-3 max-w-md text-ivory/80 md:mt-0">{d.about.calendarBody}</p>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:flex md:h-[min(60vh,560px)] md:gap-3">
+          <ul className="mt-14 hidden md:flex md:h-[min(60vh,560px)] md:gap-3">
             {d.home.moments.map((m, i) => (
-              <li key={m.title} className="group min-w-0 transition-[flex] duration-700 ease-[var(--ease-luxe)] md:flex-1 md:hover:flex-[2.2] md:focus-within:flex-[2.2]">
+              <li key={m.title} className="group min-w-0 flex-1 transition-[flex] duration-700 ease-[var(--ease-luxe)] hover:flex-[2.2] focus-within:flex-[2.2]">
                 <Link href={href(locale, m.href)} className="flex h-full flex-col">
-                  <span className="relative block aspect-[3/4] overflow-hidden bg-green-deep md:aspect-auto md:min-h-0 md:flex-1">
+                  <span className="relative block min-h-0 flex-1 overflow-hidden bg-green-deep">
                     <Image src={momentImages[i % momentImages.length]} alt={m.title} fill sizes="(max-width: 768px) 50vw, 40vw" className="object-cover object-[50%_18%] transition-transform duration-700 ease-[var(--ease-luxe)] group-hover:scale-[1.03]" />
                   </span>
-                  <span className="block pt-3 md:h-[104px] md:pt-4">
+                  <span className="block h-[104px] pt-4">
                     <span className="caps-xs block text-ivory/60">{m.when}</span>
-                    <span className="font-display mt-1 line-clamp-2 block text-[16px] uppercase leading-tight tracking-display md:text-[18px] lg:text-[20px]">{m.title}</span>
-                    <span className="mt-1 hidden truncate text-sm text-ivory/75 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 md:block">{m.body}</span>
+                    <span className="font-display mt-1 line-clamp-2 block text-[18px] uppercase leading-tight tracking-display lg:text-[20px]">{m.title}</span>
+                    <span className="mt-1 block truncate text-sm text-ivory/75 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">{m.body}</span>
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* ── 6c. The calendar, version C: the season as a plate, in one screen; kept under A for the owner to choose ── */}
-      <section className="border-t border-ivory/15 bg-green text-ivory">
-        <div className={chapter}>
-          <div className="md:flex md:items-end md:justify-between md:gap-10">
-            <div>
-              <p className="eyebrow text-ivory/60">{d.about.calendarVersionC}</p>
-              <h2 className="display-lg mt-2 text-ivory">{d.about.calendarTitle}</h2>
-            </div>
-            <p className="prose-edel mt-3 max-w-md text-ivory/80 md:mt-0">{d.about.calendarBody}</p>
-          </div>
-          <div className="mt-10 md:mt-14">
-            <CalendarTimeline locale={locale} months={d.about.months} note={d.about.calendarNote} today={d.about.today} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, ...momentTimeline[i % momentTimeline.length] }))} />
+          <div className="mt-8 md:hidden">
+            <CalendarTimeline locale={locale} note={d.about.calendarNote} events={d.home.moments.map((m, i) => ({ title: m.title, body: m.body, href: m.href, image: momentImages[i % momentImages.length], span: d.about.spans[i] ?? m.when, at: momentOrder[i % momentOrder.length] }))} />
           </div>
         </div>
       </section>
