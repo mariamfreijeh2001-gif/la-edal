@@ -27,7 +27,7 @@ export function CalendarTimeline({ locale, months, events, note, startMonth = 10
   return (
     <div>
       {/* ── Wide screens ── */}
-      <div className="relative hidden h-[640px] lg:block">
+      <div className="relative hidden h-[800px] lg:block">
         {/* the line: fifty-two Fridays */}
         <div className="sd-draw absolute inset-x-0 top-1/2 flex h-px items-center justify-between" aria-hidden>
           {Array.from({ length: 52 }, (_, i) => <span key={i} className="h-2 w-px bg-ivory/45" />)}
