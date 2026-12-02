@@ -91,13 +91,13 @@ Wide photographs (1792 × 768) made for the listing headers, generated sample im
 
 | File | Shows | Used by |
 | --- | --- | --- |
-| `hero-all.webp` | A woman walking away in the Bordeaux gown down a limestone street of Msheireb, late sun | Shop (all dresses) |
-| `hero-new.webp` | A woman in profile at a rooftop parapet over old Doha in a midnight satin gown, morning haze | New arrivals |
+| `hero-all.webp` | A woman walking away in a long-sleeved, closed-back Bordeaux gown down a limestone street of Msheireb, olive trees, late sun | Shop (all dresses) |
+| `hero-new.webp` | A woman in profile in the arcade of the Museum of Islamic Art in a long-sleeved, high-necked midnight gown, the bay beyond | New arrivals |
 | `hero-collections.webp` | Three women in three arches of the Katara arcade above the Gulf: black column, rose chiffon, sand linen | Collections page |
-| `hero-evening.webp` | A woman from behind at the Corniche railing in an emerald column, West Bay at blue hour | Evening dresses |
+| `hero-evening.webp` | A woman from behind at the Corniche railing in a long-sleeved, closed-back emerald column, West Bay at blue hour | Evening dresses |
 | `hero-occasion.webp` | A woman walking a lantern-hung alley of Souq Waqif in rose chiffon | Occasion dresses |
 | `hero-day.webp` | A woman in profile on a sand ridge at Khor Al Adaid in a linen shirt dress, straw hat | Day dresses |
 
-Sample campaign photographs (generated, 2 December 2026) written as location editorials on film: natural light, real places in and around Doha, imperfections kept, no face shown, each figure whole and standing in the right third so the words have the calm left. A film finish is applied in the pipeline (a faint grain, lifted blacks, a touch less saturation) so they read as prints rather than renders. The earlier `banner-*.webp` files were removed; the `collection-*.webp` bands stay for the home page and the story page.
+Sample campaign photographs (generated, 2 December 2026) written as location editorials on film: natural light, real places in and around Doha, imperfections kept, no face shown, every gown covered (sleeves, closed back) for the Doha market, settings cared-for, each figure whole and standing in the right third so the words have the calm left. A film finish is applied in the pipeline (a faint grain, lifted blacks, a touch less saturation) so they read as prints rather than renders. The earlier `banner-*.webp` files were removed; the `collection-*.webp` bands stay for the home page and the story page.
 
 `campaigns/dress-portrait-bordeaux.webp` (1024 × 1280, 2 December 2026): the Bordeaux silk-satin gown in profile with its train, generated sample imagery, the hero of the story page at the owner's ask.

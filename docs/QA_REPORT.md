@@ -173,3 +173,7 @@ The owner did not like the salon scenes with mannequins and asked that the hero 
 ### 4u. Listing heroes, fourth pass: photographs, not renders (2 December 2026)
 
 The owner asked that the heroes not look like AI. The six were remade as location editorials in real places in and around Doha, on film, in natural light, with imperfections kept, and receive a film finish in the pipeline (`docs/research/LISTING_HERO_STUDY.md` §6). The frame is unchanged: the hero fills the screen under the header, the figure whole, the words over the lower edge.
+
+### 4v. Listing heroes, fifth pass: covered gowns, proper settings (2 December 2026)
+
+The owner rejected the new-arrivals rooftop (peeling walls) and the open back on the shop hero. Three heroes were remade with fully covered gowns (long sleeves, closed backs) in cared-for settings: Msheireb with olive trees for the shop, the Museum of Islamic Art arcade for new arrivals, the Corniche at blue hour for evening. The rule, covered dresses and proper settings for every image, is recorded in `docs/research/LISTING_HERO_STUDY.md` §7.
