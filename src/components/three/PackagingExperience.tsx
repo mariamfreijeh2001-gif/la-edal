@@ -40,15 +40,13 @@ function webglAvailable() {
 export interface PackagingExperienceProps {
   /** Heading level: h1 on the Experience page, h2 as a homepage chapter. */
   as?: "h1" | "h2";
-  /** Hide the "discover the experience" link when already on that page. */
-  showExperienceLink?: boolean;
   /** Chapter marker shown above the eyebrow, e.g. "06 · The signature reveal". */
   chapter?: { number: string; title: string };
   /** Stage title override (the Experience page already uses the default as its H1). */
   title?: string;
 }
 
-export function PackagingExperience({ as: Heading = "h2", showExperienceLink = true, chapter, title }: PackagingExperienceProps = {}) {
+export function PackagingExperience({ as: Heading = "h2", chapter, title }: PackagingExperienceProps = {}) {
   const { locale, dict } = useI18n();
   const stageTitle = title ?? dict.home.packagingTitle;
   const section = useRef<HTMLElement>(null);
@@ -110,7 +108,7 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
               <Heading className="display-lg mt-4 text-ivory">{stageTitle}</Heading>
               <p className="prose-edel mt-7 max-w-lg text-ivory/85">{dict.home.packagingP1}</p>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">{dict.home.packagingP2}</p>
-              <Link href={href(locale, showExperienceLink ? "/experience" : "/shop")} className="btn-outline-light mt-10">{showExperienceLink ? dict.common.discoverExperience : dict.common.discoverCollection}</Link>
+              <Link href={href(locale, "/shop")} className="btn-outline-light mt-10">{dict.common.discoverCollection}</Link>
               {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-ivory/60">{dict.home.packagingNote}</p>}
             </div>
             {mode === "fallback" && <div className="lg:px-6"><PackagingReveal /></div>}
@@ -149,7 +147,6 @@ export function PackagingExperience({ as: Heading = "h2", showExperienceLink = t
             </ol>
             <div className={cn("pointer-events-auto mt-6 transition-opacity duration-700", step >= steps.length - 1 ? "opacity-100" : "opacity-0")}>
               <Link href={href(locale, "/shop")} className="btn-outline-light">{dict.common.discoverCollection}</Link>
-              {showExperienceLink && <Link href={href(locale, "/experience")} className="btn-outline-light ms-3">{dict.common.discoverExperience}</Link>}
             </div>
             {SHOW_SAMPLE_NOTICES && <p className="mt-6 text-xs text-ivory/50">{dict.home.packagingNote}</p>}
           </div>

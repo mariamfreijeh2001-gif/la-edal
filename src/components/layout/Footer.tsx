@@ -18,7 +18,6 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
   ];
   const world: Array<[string, string, boolean]> = [
     [d.footer.story, "/about", true],
-    [d.footer.packaging, "/experience", true],
     [d.footer.instagram, settings.social.instagram, Boolean(settings.social.instagram)],
     [d.footer.tiktok, settings.social.tiktok, Boolean(settings.social.tiktok)],
   ];

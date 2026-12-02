@@ -64,7 +64,6 @@ export function Header({ categories }: { categories: Category[] }) {
   const collectionLinks = [
     { label: dict.nav.newArrivals, to: href(locale, "/new-arrivals") },
     ...categories.map((c) => ({ label: c.name[locale], to: href(locale, `/${c.slug}`) })),
-    { label: dict.nav.experience, to: href(locale, "/experience") },
   ];
 
   const iconBtn = "relative inline-flex h-10 w-10 items-center justify-center text-green transition-colors hover:text-bordeaux";

@@ -37,7 +37,7 @@ export default async function CollectionsPage({ params }: Props) {
   const dresses = categories.filter((c) => c.kind === "dresses");
   const more = [
     { title: d.collectionsPage.newTitle, body: d.collectionsPage.newBody, to: "/new-arrivals", image: "/assets/campaigns/dress-back.webp" },
-    { title: d.collectionsPage.boxTitle, body: d.collectionsPage.boxBody, to: "/experience", image: "/assets/packaging/collection.webp" },
+    { title: d.collectionsPage.boxTitle, body: d.collectionsPage.boxBody, to: "/about#box", image: "/assets/packaging/collection.webp" },
   ];
   return (
     <>

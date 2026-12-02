@@ -245,7 +245,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       {/* ── 8. The box ── */}
-      <section className="border-t border-line bg-ivory-deep">
+      <section id="box" className="scroll-mt-24 border-t border-line bg-ivory-deep">
         <div className={cn(chapter, "grid gap-8 md:grid-cols-12 md:items-center md:gap-6")}>
           <div className="sd-clip relative aspect-[4/3] overflow-hidden bg-ivory md:col-span-6">
             <Image src="/assets/packaging/collection.webp" alt={d.home.packagingTitle} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
@@ -255,7 +255,6 @@ export default async function AboutPage({ params }: Props) {
             <h2 className="display-lg mt-2 text-green">{d.home.packagingTitle}</h2>
             <p className="prose-edel mt-5">{d.home.packagingP1}</p>
             <p className="mt-3 text-xs text-stone">{d.home.packagingNote}</p>
-            <Link href={href(locale, "/experience")} className="link-underline caps-sm mt-6 inline-block text-green">{d.common.discoverExperience}</Link>
           </div>
         </div>
       </section>

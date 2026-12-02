@@ -21,6 +21,10 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  /** The packaging page was folded into the story page (2 December 2026); old links land on its box chapter. */
+  async redirects() {
+    return [{ source: "/:locale(en|ar)/experience", destination: "/:locale/about#box", permanent: true }];
+  },
   poweredByHeader: false,
   images: {
     // Responsive variants are generated at build time (scripts/optimise-images.mjs) and served as static files:

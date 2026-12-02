@@ -20,7 +20,7 @@ export function WhatArrives({ locale }: { locale: Locale }) {
           <p className="eyebrow">{d.product.arrivesEyebrow}</p>
           <h2 id="what-arrives" className="display-sm mt-1 text-green">{d.product.arrivesTitle}</h2>
           <p className="mt-2 text-sm leading-relaxed text-stone">{d.product.arrivesItems.join(" · ")}</p>
-          <Link href={href(locale, "/experience")} className="link-underline caps-xs mt-3 inline-block text-green">{d.product.arrivesLink}</Link>
+          <Link href={href(locale, "/about#box")} className="link-underline caps-xs mt-3 inline-block text-green">{d.product.arrivesLink}</Link>
           {SHOW_SAMPLE_NOTICES && <p className="mt-2 text-[11px] text-stone">{d.home.packagingNote}</p>}
         </div>
       </div>

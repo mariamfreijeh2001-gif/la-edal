@@ -20,7 +20,6 @@ export function MobileNav({ open, onClose, categories, switchHref, onSwitch }: {
   ];
   const secondary = [
     { label: dict.nav.ourStory, to: href(locale, "/about") },
-    { label: dict.nav.experience, to: href(locale, "/experience") },
     { label: dict.nav.wishlist, to: href(locale, "/wishlist") },
     { label: dict.nav.account, to: href(locale, "/account") },
     { label: dict.footer.sizeGuide, to: href(locale, "/size-guide") },

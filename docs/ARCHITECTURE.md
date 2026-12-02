@@ -19,7 +19,7 @@ src/
       page.tsx           homepage (seven editorial chapters)
       shop, new-arrivals, [category], products/[slug]
       bag, checkout, order-confirmation/[number], order-tracking, account, wishlist
-      about, experience, contact, faq, size-guide, (policies)/{shipping,returns,privacy,terms}
+      about, collections, contact, faq, size-guide, (policies)/{shipping,returns,privacy,terms}
       design-system      internal component preview (noindex)
       error.tsx, not-found.tsx, template.tsx
     admin/               login, dashboard, products, orders, customers, enquiries, subscribers, content, settings

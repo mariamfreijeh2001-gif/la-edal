@@ -177,3 +177,7 @@ The owner asked that the heroes not look like AI. The six were remade as locatio
 ### 4v. Listing heroes, fifth pass: covered gowns, proper settings (2 December 2026)
 
 The owner rejected the new-arrivals rooftop (peeling walls) and the open back on the shop hero. Three heroes were remade with fully covered gowns (long sleeves, closed backs) in cared-for settings: Msheireb with olive trees for the shop, the Museum of Islamic Art arcade for new arrivals, the Corniche at blue hour for evening. The rule, covered dresses and proper settings for every image, is recorded in `docs/research/LISTING_HERO_STUDY.md` §7.
+
+### 4w. The packaging page removed (2 December 2026)
+
+At the owner's word the packaging page is gone: the route, its dictionary block and its three labels (the nav item, the footer link, the "see the packaging" button). What it said lives on the home page's green-box chapter and the story page's box chapter, which now carries `id="box"`; the product page's "what arrives" note, the collections page's card and the "it arrives as a gift" promise point there. Old links are redirected (301) to the story page's box chapter in both languages, and the sitemap no longer lists the page.

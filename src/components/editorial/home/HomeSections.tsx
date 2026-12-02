@@ -170,27 +170,6 @@ export function Campaign({ locale }: { locale: Locale }) {
   );
 }
 
-/* ── The green box: one still, one line, a link to the packaging page ────── */
-export function Packaging({ locale }: { locale: Locale }) {
-  const d = getDictionary(locale);
-  return (
-    <section className="bg-ivory">
-      <div className="container-edel grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-32">
-        <div className="relative aspect-[4/3] overflow-hidden bg-ivory-deep lg:col-span-5">
-          <Image src="/assets/packaging/collection.webp" alt={d.home.packagingTitle} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" />
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <p className="eyebrow">{d.home.packagingEyebrow}</p>
-          <h2 className="display-lg mt-3 text-green">{d.home.packagingTitle}</h2>
-          <p className="prose-edel mt-6 max-w-md">{d.home.packagingP1}</p>
-          <p className="mt-3 text-xs text-stone">{d.home.packagingNote}</p>
-          <Link href={href(locale, "/experience")} className="link-underline caps-sm mt-8 inline-block text-green">{d.common.discoverExperience}</Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ── Services: the hairline grid from the first build, centred, a gold-ringed line icon, the title in the text serif;
    on phones the four stack as a compact list, icon beside the words ── */
 const serviceIcons = [TruckIcon, RulerIcon, GiftIcon, ExchangeIcon];

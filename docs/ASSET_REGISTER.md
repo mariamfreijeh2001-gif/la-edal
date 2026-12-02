@@ -23,7 +23,7 @@ Every image and vector shipped under `public/assets/` with its origin, usage rig
 
 | File | Size | Origin | Used by |
 |---|---|---|---|
-| `collection.webp` | 1500×1000 | PDF (packaging family visual, cropped and converted) | Experience page hero, OG image for `/experience` |
+| `collection.webp` | 1500×1000 | PDF (packaging family visual, cropped and converted) | the story page's box chapter (the packaging page was folded into it on 2 December 2026) image for `/experience` |
 | `reveal.webp` | 1500×1000 | PDF (open box with tissue and card) | Experience "pieces" grid, PDP "What arrives" module |
 | `bags.webp` | 1500×1000 | PDF (carrier bags) | Experience pieces |
 | `paper-details.webp` | 1500×1000 | PDF (tissue and card details) | Experience pieces |
