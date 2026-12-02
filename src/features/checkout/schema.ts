@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SIZES } from "@/types/index";
+import { ALL_SIZES } from "@/types/index";
 
 /** Qatar mobile numbers: 8 digits starting 3, 5, 6 or 7, optional +974. */
 export const qatarPhone = z
@@ -15,7 +15,7 @@ export const cartLineSchema = z.object({
   variantId: z.string().min(1),
   slug: z.string().min(1),
   colorSlug: z.string().min(1).max(60),
-  size: z.enum(SIZES),
+  size: z.enum(ALL_SIZES),
   quantity: z.number().int().min(1).max(10),
 });
 
@@ -33,6 +33,7 @@ export const checkoutSchema = z.object({
   shippingMethodId: z.string().min(1, "requiredField"),
   paymentMethod: z.enum(["cod", "card", "wallet"]),
   locale: z.enum(["en", "ar"]),
+  discountCode: z.string().trim().max(32).regex(/^[A-Za-z0-9-]*$/).optional().or(z.literal("")),
   lines: z.array(cartLineSchema).min(1).max(50),
 });
 export type CheckoutInput = z.infer<typeof checkoutSchema>;

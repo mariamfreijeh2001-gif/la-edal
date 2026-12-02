@@ -4,7 +4,7 @@ import { AdminShell } from "@/features/admin/components/AdminShell";
 import { PageTitle, Table, Td, when } from "@/features/admin/components/primitives";
 
 export default async function AdminSubscribers() {
-  const session = await requireAdmin();
+  const session = await requireAdmin("subscribers.view");
   const provider = await getProvider();
   const subs = await provider.listSubscribers();
   // Cells are quoted and formula-leading characters neutralised so the export is safe to open in a spreadsheet.

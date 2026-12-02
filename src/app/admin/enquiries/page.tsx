@@ -5,7 +5,7 @@ import { Badge, PageTitle, when } from "@/features/admin/components/primitives";
 import { setEnquiryStatus } from "@/features/admin/actions";
 
 export default async function AdminEnquiries() {
-  const session = await requireAdmin();
+  const session = await requireAdmin("enquiries.view");
   const provider = await getProvider();
   const enquiries = await provider.listEnquiries();
   return (

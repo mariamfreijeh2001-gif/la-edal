@@ -1,6 +1,7 @@
 /**
- * Development seed — loads the 12 sample dresses, categories, default settings
- * and content into Supabase.
+ * Seed — loads the catalogue (the photographed gowns and the day samples),
+ * categories, collections, default settings and content into Supabase.
+ * Safe to re-run: every write is an upsert and existing stock is kept.
  *
  *   NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run db:seed
  *
@@ -39,9 +40,12 @@ async function main() {
     seo_title: p.seo.title, seo_description: p.seo.description, created_at: p.createdAt, updated_at: p.updatedAt,
   })))).error);
 
+  // Variants: new ones take the seed's opening stock; existing ones keep the stock the ledger says they have.
+  const { data: existingVariants } = await db.from("product_variants").select("id");
+  const known = new Set((existingVariants ?? []).map((v: { id: string }) => v.id));
   fail("variants", (await db.from("product_variants").upsert(products.flatMap((p) => p.variants.map((v) => ({
-    id: v.id, product_id: p.id, sku: v.sku, color_slug: v.colorSlug, size: v.size, stock: v.stock,
-  }))))).error);
+    id: v.id, product_id: p.id, sku: v.sku, color_slug: v.colorSlug, size: v.size, ...(known.has(v.id) ? {} : { stock: v.stock }),
+  }))), { onConflict: "id" })).error);
 
   fail("images", (await db.from("product_images").upsert(products.flatMap((p) => p.images.map((i) => ({
     id: i.id, product_id: p.id, url: i.url, alt: i.alt, kind: i.kind, sort_order: i.sortOrder,
@@ -54,12 +58,15 @@ async function main() {
   fail("settings", (await db.from("site_settings").upsert({ id: 1, data: defaultSettings })).error);
   fail("content", (await db.from("site_content").upsert({ id: 1, data: defaultContent })).error);
 
+  // The first administrator: ADMIN_EMAIL becomes the owner. The user must already exist in Supabase Auth
+  // (Authentication → Users → Add user), or be invited later from Admin → Team by an owner.
   if (process.env.ADMIN_EMAIL) {
-    const { error } = await db.from("profiles").update({ role: "admin" }).eq("email", process.env.ADMIN_EMAIL);
+    const { data, error } = await db.from("profiles").update({ role: "owner" }).eq("email", process.env.ADMIN_EMAIL).select("id");
     fail("admin", error);
-    console.log(`Promoted ${process.env.ADMIN_EMAIL} to admin`);
+    if (!data?.length) console.warn(`No profile for ${process.env.ADMIN_EMAIL}: create the user in Supabase Auth first, then re-run.`);
+    else console.log(`${process.env.ADMIN_EMAIL} is the owner`);
   }
-  console.log(`Seeded ${products.length} sample products, ${categories.length} categories, settings and content.`);
+  console.log(`Seeded ${products.length} products, ${categories.length} categories, ${collections.length} collections, settings and content.`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

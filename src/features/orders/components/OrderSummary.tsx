@@ -2,6 +2,7 @@ import { getDictionary, L } from "@/lib/i18n";
 import type { Locale } from "@/types/index";
 import type { PublicOrder } from "@/features/orders/public";
 import { LineItem, PriceSummary } from "@/components/commerce";
+import { Price } from "@/components/ui/Typography";
 
 const statusOrder = ["pending", "confirmed", "processing", "shipped", "delivered"] as const;
 
@@ -61,6 +62,14 @@ export function OrderSummary({ order, locale }: { order: PublicOrder; locale: Lo
           </address>
           <p className="mt-3 text-xs text-stone">{L(order.shippingMethodName, locale)}</p>
         </div>
+        {(order.fulfilment?.courier || order.fulfilment?.trackingNumber) && (
+          <div className="border border-line bg-white/50 p-6">
+            <p className="eyebrow">{d.tracking.courier}</p>
+            <p className="mt-3 text-sm text-green">{order.fulfilment.courier}</p>
+            {order.fulfilment.trackingNumber && <p className="mt-1 font-latin text-sm text-ink/80">{d.tracking.trackingNumber}: {order.fulfilment.trackingNumber}</p>}
+            {order.fulfilment.trackingUrl && <a href={order.fulfilment.trackingUrl} target="_blank" rel="noopener noreferrer" className="link-underline caps-xs mt-3 inline-block text-green">{d.tracking.trackParcel}</a>}
+          </div>
+        )}
         {order.giftNote && (
           <div className="border border-gold/50 bg-white/50 p-6">
             <p className="eyebrow">{d.checkout.giftNote}</p>
@@ -68,7 +77,9 @@ export function OrderSummary({ order, locale }: { order: PublicOrder; locale: Lo
           </div>
         )}
         <div className="border border-line bg-white/50 p-6">
-          <PriceSummary locale={locale} subtotal={order.subtotal} shipping={order.shippingFee} total={order.total} labels={{ subtotal: d.common.subtotal, shipping: d.common.shipping, total: d.common.total, free: d.common.free }} />
+          <PriceSummary locale={locale} subtotal={order.subtotal} shipping={order.shippingFee} total={order.total} labels={{ subtotal: d.common.subtotal, shipping: d.common.shipping, total: d.common.total, free: d.common.free }}>
+            {order.discountAmount > 0 && <div className="flex justify-between"><dt className="text-stone">{d.common.discount}{order.discount?.code ? ` · ${order.discount.code}` : ""}</dt><dd><Price amount={-order.discountAmount} locale={locale} className="text-green" /></dd></div>}
+          </PriceSummary>
         </div>
       </aside>
     </div>

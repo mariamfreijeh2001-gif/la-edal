@@ -9,7 +9,9 @@
 | `ADMIN_SESSION_SECRET` | yes (prod) | Long random string signing the admin cookie. Rotate to invalidate every session. |
 | `ADMIN_DEMO_PASSWORD` | yes (prod, demo auth) | Admin password while Supabase Auth is not used. Minimum 12 characters. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | for Supabase mode | Without them the site runs in demo mode. The service role key is server-only; never expose it with `NEXT_PUBLIC_`. |
-| `NEXT_PUBLIC_IMAGE_HOSTS` | optional | Comma-separated extra image hosts for `next/image`. |
+| `RESEND_API_KEY` | for email | Server-only. Sender, reply-to and recipients are set in Admin → Settings → Notifications; the sender's domain must be verified in Resend. Without the key every email is logged as skipped. |
+| `ADMIN_EMAIL` | seed only | The Supabase Auth user that `npm run db:seed` makes the first owner. |
+| `NEXT_PUBLIC_IMAGE_HOSTS` | optional | Comma-separated extra image hosts for `next/image`. The Supabase host is allowed automatically. |
 | `PAYMENT_PROVIDER`, `PAYMENT_PUBLIC_KEY`, `PAYMENT_SECRET_KEY` | later | Reserved; payments are not implemented. Orders stay flagged as test. |
 
 ## Vercel (recommended)
@@ -21,10 +23,11 @@
 
 ## Supabase
 
-1. Create a project; run `supabase/migrations/0001` to `0006` in order (SQL editor or CLI).
-2. Create the storage bucket for product photography if images will be hosted there; add its host to `NEXT_PUBLIC_IMAGE_HOSTS` if it differs from the project URL.
-3. Seed sample data (optional): `NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… npm run db:seed`.
-4. Verify RLS: anonymous clients must not read orders, enquiries or subscribers (`0002_rls.sql`).
+1. Create a project; apply `supabase/migrations/0001` to `0010` in order (`supabase link` then `supabase db push`, or the SQL editor). 0009 adds the owner and staff roles; 0010 the order pipeline, inventory ledger, discounts, audit and notification logs and rate limits.
+2. The `products` storage bucket (public) is created by 0002; uploads from the admin go there.
+3. Create the first administrator in Authentication → Users, then seed: `NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… ADMIN_EMAIL=owner@… npm run db:seed` (safe to re-run; stock is kept).
+4. Verify RLS: anonymous clients must not read orders, enquiries, subscribers, discounts or the logs (`0002_rls.sql`, `0010`).
+5. Set `RESEND_API_KEY`, then the sender and recipients in Admin → Settings → Notifications.
 
 ## Self-hosted (Node)
 
@@ -40,7 +43,8 @@ Put it behind a TLS-terminating proxy. In demo mode the `.data/` directory must 
 
 - [ ] Real products, prices, photography, fabrics, care instructions entered (admin or seed) and `sample` labels removed from the dictionaries.
 - [ ] Delivery areas, fees, timings; returns and exchange terms; contact details and socials entered in Admin → Settings. Policy pages reviewed by counsel.
-- [ ] Payment provider integrated (checkout currently creates test orders only); transactional email connected.
+- [ ] Payment provider integrated (checkout currently creates test orders only; cash on delivery works) and Resend connected with a verified domain.
+- [ ] Team invited with the right roles (Admin → Team); the demo password removed from production.
 - [ ] `ADMIN_SESSION_SECRET` and `ADMIN_DEMO_PASSWORD` set; admin URL not linked publicly.
 - [ ] `NEXT_PUBLIC_SITE_URL` set; `NEXT_PUBLIC_ALLOW_INDEXING=true`; submit `/sitemap.xml` to Search Console; verify hreflang.
 - [ ] Run `npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e` on the release commit.

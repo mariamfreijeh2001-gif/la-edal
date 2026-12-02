@@ -102,6 +102,62 @@ export interface Product {
 export const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
+/**
+ * The order pipeline. A status may only move along these edges; the admin form
+ * offers only the allowed next steps and the data layer refuses anything else.
+ *   pending → confirmed → processing → shipped → delivered
+ *   pending | confirmed | processing → cancelled
+ *   confirmed | processing | shipped | delivered | cancelled → refunded
+ */
+export const ORDER_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  pending: ["confirmed", "processing", "cancelled"],
+  confirmed: ["processing", "shipped", "cancelled", "refunded"],
+  processing: ["shipped", "cancelled", "refunded"],
+  shipped: ["delivered", "refunded"],
+  delivered: ["refunded"],
+  cancelled: ["refunded"],
+  refunded: [],
+};
+
+/** What the admin records when an order is dispatched or refunded. */
+export interface Fulfilment {
+  courier?: string;
+  trackingNumber?: string;
+  trackingUrl?: string;
+  shippedAt?: string;
+  deliveredAt?: string;
+}
+export interface Refund {
+  reference?: string;
+  amount?: number;
+  at?: string;
+}
+
+export type DiscountType = "percent" | "fixed" | "free_shipping";
+export interface DiscountCode {
+  id: string;
+  /** Stored upper-case; customers may type it in any case. */
+  code: string;
+  type: DiscountType;
+  /** Percent (0–100) or a QAR amount; ignored for free shipping. */
+  value: number;
+  minSubtotal: number | null;
+  startsAt: string | null;
+  endsAt: string | null;
+  usageLimit: number | null;
+  usedCount: number;
+  active: boolean;
+  note?: string;
+  createdAt: string;
+}
+/** The discount as it was applied to one order (frozen, so later edits to the code never change past orders). */
+export interface AppliedDiscount {
+  code: string;
+  type: DiscountType;
+  value: number;
+  amount: number;
+}
+
 export type PaymentStatus = "unpaid" | "test" | "authorised" | "paid" | "refunded" | "failed";
 export type PaymentMethodType = "cod" | "card" | "wallet";
 
@@ -148,13 +204,19 @@ export interface Order {
   items: OrderItem[];
   subtotal: number;
   shippingFee: number;
+  /** Amount taken off by a discount code, already reflected in `total`. */
+  discountAmount: number;
+  discount?: AppliedDiscount | null;
   total: number;
   currency: "QAR";
   isTest: boolean;
   notes?: string;
   /** Message handwritten on the thank-you card, in the customer's words. */
   giftNote?: string;
-  timeline: Array<{ at: string; status: OrderStatus | "created" | "note"; note?: string }>;
+  fulfilment: Fulfilment;
+  refund?: Refund | null;
+  cancelReason?: string | null;
+  timeline: Array<{ at: string; status: OrderStatus | "created" | "note"; note?: string; by?: string }>;
   createdAt: string;
   updatedAt: string;
 }
@@ -224,6 +286,20 @@ export interface SiteSettings {
     siteUrl: string;
   };
   announcement: Localized;
+  /** Who the house's own emails go to, and whether customers are emailed at all. */
+  notifications: {
+    fromName: string;
+    /** Must be on a domain verified in Resend. */
+    fromEmail: string;
+    replyTo: string;
+    orderRecipients: string[];
+    enquiryRecipients: string[];
+    customerEmails: boolean;
+  };
+  inventory: {
+    /** A size is "low" at or below this many units. */
+    lowStockThreshold: number;
+  };
   updatedAt: string;
 }
 
@@ -243,6 +319,7 @@ export interface HomepageBanner {
 
 export interface SiteContent {
   banners: HomepageBanner[];
+  /** Category slugs shown in the home page's collections section, in this order (empty = every active dress category). */
   featuredCollectionSlugs: string[];
   policies: Record<"shipping" | "returns" | "privacy" | "terms", { title: Localized; body: Localized; approved: boolean; updatedAt: string }>;
 }
@@ -277,6 +354,79 @@ export interface CartLine {
   quantity: number;
 }
 
+export type InventoryReason = "order" | "restock" | "received" | "adjustment" | "damaged" | "returned" | "correction";
+export interface InventoryMovement {
+  id: string;
+  variantId: string;
+  productId: string;
+  productName: Localized;
+  sku: string;
+  colorSlug: string;
+  size: Size;
+  delta: number;
+  balanceAfter: number | null;
+  reason: InventoryReason | string;
+  note?: string | null;
+  orderId?: string | null;
+  orderNumber?: string | null;
+  actor?: string | null;
+  createdAt: string;
+}
+
+export type AdminRole = "owner" | "admin" | "staff";
+export interface TeamMember {
+  id: string;
+  email: string;
+  fullName: string;
+  role: AdminRole;
+  createdAt: string;
+  lastSignInAt?: string | null;
+}
+
+export interface AuditEntry {
+  id: string;
+  actorId: string;
+  actorName: string;
+  action: string;
+  entityType: string;
+  entityId: string;
+  summary: string;
+  data?: Record<string, unknown> | null;
+  createdAt: string;
+}
+
+export interface NotificationLogEntry {
+  id: string;
+  kind: string;
+  to: string;
+  subject: string;
+  status: "sent" | "skipped" | "failed";
+  providerId?: string | null;
+  error?: string | null;
+  orderId?: string | null;
+  createdAt: string;
+}
+
+export interface ReportRange { from: string; to: string }
+export interface SalesReport {
+  range: ReportRange;
+  /** Orders that count as sales: not test, not cancelled, not refunded. */
+  orders: number;
+  revenue: number;
+  averageOrderValue: number;
+  itemsSold: number;
+  discounts: number;
+  byDay: Array<{ day: string; orders: number; revenue: number }>;
+  byStatus: Record<OrderStatus, number>;
+  bestSellers: Array<{ productId: string; slug: string; name: Localized; quantity: number; revenue: number }>;
+  newCustomers: number;
+  returningCustomers: number;
+  inventoryUnits: number;
+  inventoryValue: number;
+  lowStock: Array<{ product: Localized; sku: string; colorSlug: string; size: Size; stock: number }>;
+  testOrders: number;
+}
+
 export interface AdminStats {
   totalOrders: number;
   totalSales: number;
@@ -286,4 +436,14 @@ export interface AdminStats {
   recentOrders: Order[];
   recentEnquiries: ContactEnquiry[];
   subscribers: number;
+  /** What needs a hand today. */
+  toConfirm: number;
+  toDispatch: number;
+  newEnquiries: number;
+  outOfStock: number;
+  /** Net sales in the last 7 and 30 days (not test, not cancelled or refunded). */
+  sales7d: number;
+  sales30d: number;
+  orders7d: number;
+  orders30d: number;
 }

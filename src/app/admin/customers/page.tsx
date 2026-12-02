@@ -5,7 +5,7 @@ import { AdminShell } from "@/features/admin/components/AdminShell";
 import { PageTitle, Table, Td, money, when } from "@/features/admin/components/primitives";
 
 export default async function AdminCustomers({ searchParams }: { searchParams: Promise<{ q?: string; email?: string }> }) {
-  const session = await requireAdmin();
+  const session = await requireAdmin("customers.view");
   const { q, email } = await searchParams;
   const provider = await getProvider();
   const customers = await provider.listCustomers(q);

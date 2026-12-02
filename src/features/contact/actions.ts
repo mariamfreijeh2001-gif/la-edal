@@ -3,6 +3,8 @@ import { getProvider } from "@/services/data/provider";
 import { rateLimit } from "@/lib/rate-limit";
 import { logger } from "@/lib/logger";
 import { contactSchema } from "@/features/checkout/schema";
+import { after } from "next/server";
+import { notifyEnquiry } from "@/services/email/notify";
 
 export type ContactState = { status: "idle" | "success" | "error"; fieldErrors?: Record<string, string>; values?: Record<string, string> };
 
@@ -22,7 +24,8 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
   const { website: _w, ...rest } = parsed.data;
   void _w;
   try {
-    await (await getProvider()).createEnquiry({ ...rest, orderNumber: rest.orderNumber || undefined });
+    const enquiry = await (await getProvider()).createEnquiry({ ...rest, orderNumber: rest.orderNumber || undefined });
+    after(() => notifyEnquiry(enquiry));
     return { status: "success" };
   } catch (err) {
     logger.error("contact.create_failed", { error: String(err) });

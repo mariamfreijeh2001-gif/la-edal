@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useRef, useState } from "react";
-import { placeOrder, type CheckoutState } from "@/features/checkout/actions";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { placeOrder, previewDiscount, type CheckoutState, type DiscountPreview } from "@/features/checkout/actions";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { href } from "@/lib/i18n/config";
 import { useCart, selectSubtotal } from "@/features/cart/store";
@@ -42,6 +42,19 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
   const mobileSubmitRef = useRef<HTMLDivElement>(null);
   const method = shippingMethods.find((m) => m.id === shipping);
   const fee = method ? (settings.freeShippingThreshold !== null && subtotal >= settings.freeShippingThreshold ? 0 : method.fee) : 0;
+  // A discount code is checked against the bag before the order is placed, so the saving shows in the summary.
+  const [discount, checkDiscount, checkingDiscount] = useActionState<DiscountPreview, FormData>(previewDiscount, { status: "idle" });
+  const discountOff = discount.status === "ok" ? (discount.type === "free_shipping" ? fee : Math.min(discount.amount, subtotal)) : 0;
+  const total = Math.max(0, subtotal + fee - discountOff);
+  const appliedCode = discount.status === "ok" ? discount.code : "";
+  const discountRef = useRef<HTMLInputElement>(null);
+  const applyDiscount = () => {
+    const fd = new FormData();
+    fd.set("code", discountRef.current?.value ?? "");
+    fd.set("subtotal", String(subtotal));
+    fd.set("shipping", String(fee));
+    startTransition(() => checkDiscount(fd));
+  };
 
   useEffect(() => {
     if (state.status === "success") { clear(); router.push(href(locale, `/order-confirmation/${state.number}`)); }
@@ -81,7 +94,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
     const code = state.fieldErrors[k] as keyof typeof dict.checkout.fields;
     return dict.checkout.fields[code] ?? dict.checkout.fields.requiredField;
   };
-  const topError = state.status === "error" ? (state.code === "STOCK" ? dict.checkout.errorStock : state.code === "EMPTY" ? dict.checkout.errorEmpty : state.code === "SERVER" || state.code === "RATE" ? dict.errors.somethingWrong : dict.checkout.errorGeneric) : null;
+  const topError = state.status === "error" ? (state.code === "STOCK" ? dict.checkout.errorStock : state.code === "EMPTY" ? dict.checkout.errorEmpty : state.code === "DISCOUNT" ? dict.checkout.discountFailed : state.code === "SERVER" || state.code === "RATE" ? dict.errors.somethingWrong : dict.checkout.errorGeneric) : null;
   const optional = dict.common.optional;
   const v = (state.status === "error" && state.values) || {};
 
@@ -94,6 +107,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
         <input type="hidden" name="lines" value={JSON.stringify(lines.map((l) => ({ productId: l.productId, variantId: l.variantId, slug: l.slug, colorSlug: l.colorSlug, size: l.size, quantity: l.quantity })))} />
         <input type="hidden" name="shippingMethodId" value={shipping} />
         <input type="hidden" name="paymentMethod" value={payment} />
+        <input type="hidden" name="discountCode" value={appliedCode} />
 
         <div className="space-y-10">
           {topError && <p role="alert" className="border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
@@ -138,7 +152,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
           {/* Phones: the order summary is collapsed, so the total and the action also live here, at the end of the form. */}
           <div ref={mobileSubmitRef} className="border-t border-line pt-8 lg:hidden">
             {topError && <p role="alert" className="mb-5 border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
-            <div className="flex items-baseline justify-between"><span className="caps-sm text-green">{dict.common.total}</span><Price amount={subtotal + fee} locale={locale} className="text-2xl text-green" /></div>
+            <div className="flex items-baseline justify-between"><span className="caps-sm text-green">{dict.common.total}</span><Price amount={total} locale={locale} className="text-2xl text-green" /></div>
             <Button type="submit" loading={pending} disabled={!hydrated} full className="mt-5">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
             <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
           </div>
@@ -147,7 +161,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
         {/* Phones: the summary collapses to one line with the total; desktop shows it beside the form. */}
         <button type="button" onClick={() => setSummaryOpen((v) => !v)} aria-expanded={summaryOpen} aria-controls="checkout-summary" className="-order-1 flex items-center justify-between border border-line bg-white/50 px-5 py-4 text-start lg:hidden">
           <span className="font-display text-base text-green">{dict.bag.summary}</span>
-          <span className="flex items-center gap-3"><Price amount={subtotal + fee} locale={locale} className="text-green" /><ChevronDown className={cn("h-4 w-4 text-stone transition-transform", summaryOpen && "rotate-180")} /></span>
+          <span className="flex items-center gap-3"><Price amount={total} locale={locale} className="text-green" /><ChevronDown className={cn("h-4 w-4 text-stone transition-transform", summaryOpen && "rotate-180")} /></span>
         </button>
         <aside id="checkout-summary" className={cn("-order-1 h-fit border border-line bg-white/50 p-7 lg:order-none lg:sticky lg:top-28 lg:block", !summaryOpen && "max-lg:hidden")}>
           <h2 className="font-display text-xl text-green">{dict.bag.summary}</h2>
@@ -156,7 +170,19 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
               <LineItem key={l.variantId} locale={locale} image={l.image} name={l.name} colorName={l.colorName} size={l.size} sizeLabel={dict.common.size} quantity={l.quantity} total={l.price * l.quantity} />
             )) : <li className="py-4"><Skeleton className="h-[4.5rem] w-full" /></li>}
           </ul>
-          <PriceSummary className="mt-4 border-t border-line pt-4" locale={locale} subtotal={subtotal} shipping={fee} total={subtotal + fee} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }} />
+          <PriceSummary className="mt-4 border-t border-line pt-4" locale={locale} subtotal={subtotal} shipping={fee} total={total} labels={{ subtotal: dict.common.subtotal, shipping: dict.common.shipping, total: dict.common.total, free: dict.common.free }}>
+            {discountOff > 0 && <div className="flex justify-between"><dt className="text-stone">{dict.common.discount} · {appliedCode}</dt><dd><Price amount={-discountOff} locale={locale} className="text-green" /></dd></div>}
+          </PriceSummary>
+          {/* The discount code: checked from a plain button (no nested form), so checking a code never submits the order. */}
+          <div className="mt-5 border-t border-line pt-5">
+            <label htmlFor="co-discount" className="caps-xs text-stone">{dict.checkout.discountTitle}</label>
+            <div className="mt-2 flex gap-2">
+              <input id="co-discount" ref={discountRef} defaultValue={appliedCode} maxLength={32} autoComplete="off" className="field min-w-0 flex-1 uppercase" placeholder={dict.checkout.discountCode} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); applyDiscount(); } }} />
+              <button type="button" onClick={applyDiscount} disabled={checkingDiscount} className="btn-outline shrink-0 px-4">{dict.checkout.discountApply}</button>
+            </div>
+            {discount.status === "ok" && <p className="mt-2 text-xs text-green">{dict.checkout.discountApplied.replace("{code}", discount.code)}</p>}
+            {discount.status === "invalid" && <p role="alert" className="mt-2 text-xs text-bordeaux">{dict.checkout.discountErrors[discount.reason as keyof typeof dict.checkout.discountErrors] ?? dict.checkout.discountErrors.not_found}</p>}
+          </div>
           {topError && <p role="alert" className="mt-6 border border-bordeaux/40 bg-bordeaux/5 px-4 py-3 text-sm text-bordeaux">{topError}</p>}
           <Button ref={submitRef} type="submit" loading={pending} disabled={!hydrated} full className="mt-8">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
           <p className="mt-4 text-center text-xs text-stone">{dict.checkout.agree} <Link href={href(locale, "/terms")} className="underline underline-offset-4">{dict.footer.terms}</Link></p>
@@ -166,7 +192,7 @@ export function CheckoutForm({ settings }: { settings: SiteSettings }) {
         <div className="flex items-center gap-4">
           <div className="min-w-0 flex-1">
             <p className="caps-xs text-stone">{dict.common.total}</p>
-            <Price amount={subtotal + fee} locale={locale} className="text-lg text-green" />
+            <Price amount={total} locale={locale} className="text-lg text-green" />
           </div>
           <Button type="submit" form="checkout-form" loading={pending} disabled={!hydrated} className="px-6">{pending ? dict.checkout.placing : dict.checkout.placeOrder}</Button>
         </div>

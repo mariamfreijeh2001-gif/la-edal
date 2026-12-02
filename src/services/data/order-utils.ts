@@ -1,4 +1,5 @@
-import type { CartLine, Order, OrderItem, OrderStatus, Product, SiteSettings } from "@/types/index";
+import type { AppliedDiscount, CartLine, DiscountCode, Order, OrderItem, OrderStatus, Product, SiteSettings } from "@/types/index";
+import { ORDER_TRANSITIONS } from "@/types/index";
 
 /** Customers copy numbers from messages: ignore case, spaces and the hyphen. */
 export function normaliseOrderNumber(n: string) {
@@ -63,6 +64,14 @@ export function buildOrderItems(
   return { ok: true, items };
 }
 
+/** Whether the pipeline allows `next` after `current` (see ORDER_TRANSITIONS). */
+export function canTransition(current: OrderStatus, next: OrderStatus) {
+  return current === next || ORDER_TRANSITIONS[current].includes(next);
+}
+export function nextStatuses(current: OrderStatus): OrderStatus[] {
+  return ORDER_TRANSITIONS[current];
+}
+
 /**
  * Stock goes back on the shelf once, when an order is cancelled or refunded
  * before it shipped; a second cancellation or a refund after a cancellation
@@ -74,11 +83,42 @@ export function shouldReturnStock(order: Pick<Order, "status" | "timeline">, nex
   return !order.timeline.some((t) => t.status === "cancelled" || t.status === "refunded");
 }
 
-export function computeTotals(items: OrderItem[], settings: SiteSettings, shippingMethodId: string) {
+export type DiscountCheck =
+  | { ok: true; discount: DiscountCode }
+  | { ok: false; reason: "not_found" | "inactive" | "not_started" | "expired" | "exhausted" | "min_subtotal" };
+
+/** Whether a code may be applied to a bag of `subtotal`, and why not when it may not. */
+export function checkDiscount(code: DiscountCode | null | undefined, subtotal: number, now = new Date()): DiscountCheck {
+  if (!code) return { ok: false, reason: "not_found" };
+  if (!code.active) return { ok: false, reason: "inactive" };
+  if (code.startsAt && new Date(code.startsAt) > now) return { ok: false, reason: "not_started" };
+  if (code.endsAt && new Date(code.endsAt) < now) return { ok: false, reason: "expired" };
+  if (code.usageLimit !== null && code.usedCount >= code.usageLimit) return { ok: false, reason: "exhausted" };
+  if (code.minSubtotal !== null && subtotal < code.minSubtotal) return { ok: false, reason: "min_subtotal" };
+  return { ok: true, discount: code };
+}
+
+/** The amount a code takes off, given the subtotal and the shipping fee before discount. Never more than what is owed. */
+export function discountAmount(code: Pick<DiscountCode, "type" | "value">, subtotal: number, shippingFee: number) {
+  const round = (n: number) => Math.round(n * 100) / 100;
+  if (code.type === "percent") return round(Math.min(subtotal, (subtotal * Math.min(100, Math.max(0, code.value))) / 100));
+  if (code.type === "fixed") return round(Math.min(subtotal, Math.max(0, code.value)));
+  return round(shippingFee);
+}
+
+export function computeTotals(items: OrderItem[], settings: SiteSettings, shippingMethodId: string, discount?: DiscountCode | null) {
   const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
   const method = settings.shippingMethods.find((m) => m.id === shippingMethodId && m.enabled);
   if (!method) return null;
   const threshold = settings.freeShippingThreshold;
   const shippingFee = threshold !== null && subtotal >= threshold ? 0 : method.fee;
-  return { subtotal, shippingFee, total: subtotal + shippingFee, method };
+  const amount = discount ? discountAmount(discount, subtotal, shippingFee) : 0;
+  const applied: AppliedDiscount | null = discount ? { code: discount.code, type: discount.type, value: discount.value, amount } : null;
+  const total = Math.max(0, Math.round((subtotal + shippingFee - amount) * 100) / 100);
+  return { subtotal, shippingFee, discountAmount: amount, discount: applied, total, method };
+}
+
+/** Orders that count as sales: real, and neither cancelled nor refunded. */
+export function isSale(o: Pick<Order, "isTest" | "status">) {
+  return !o.isTest && o.status !== "cancelled" && o.status !== "refunded";
 }

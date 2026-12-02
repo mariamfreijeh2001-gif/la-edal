@@ -41,6 +41,7 @@ export const en = {
     customerCare: "Customer care",
   },
   common: {
+    discount: "Discount",
     viewAll: "View all dresses",
     discoverCollection: "Shop the collection",
     exploreNew: "New arrivals",
@@ -258,6 +259,12 @@ export const en = {
     update: "Update",
   },
   checkout: {
+    discountTitle: "Discount code",
+    discountCode: "Code",
+    discountApply: "Apply",
+    discountApplied: "Code {code} applied",
+    discountErrors: { not_found: "We do not recognise that code.", inactive: "That code is no longer active.", not_started: "That code is not valid yet.", expired: "That code has expired.", exhausted: "That code has been used up.", min_subtotal: "Your bag does not reach the minimum for that code." },
+    discountFailed: "The discount code could not be applied. Remove it or try another.",
     title: "Checkout",
     guest: "Checkout as a guest. An account is not required.",
     contact: "Contact information",
@@ -310,6 +317,9 @@ export const en = {
     payment: "Payment",
   },
   tracking: {
+    courier: "Courier",
+    trackingNumber: "Tracking number",
+    trackParcel: "Track your parcel",
     title: "Order tracking",
     body: "Enter your order number and the email address used at checkout.",
     orderNumber: "Order number",

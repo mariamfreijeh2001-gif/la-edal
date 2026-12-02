@@ -80,6 +80,15 @@ export const defaultSettings: SiteSettings = {
     en: "Evening gowns, white dresses and day dresses from Doha. Delivery across Qatar, details to be confirmed.",
     ar: "فساتين سهرة، وفساتين بيضاء، وفساتين نهار من الدوحة. التوصيل إلى كلّ أنحاء قطر، والتفاصيل قيد التأكيد.",
   },
+  notifications: {
+    fromName: "LA EDEL",
+    fromEmail: "",
+    replyTo: "",
+    orderRecipients: [],
+    enquiryRecipients: [],
+    customerEmails: true,
+  },
+  inventory: { lowStockThreshold: 2 },
   updatedAt: "2026-11-01T09:00:00.000Z",
 };
 

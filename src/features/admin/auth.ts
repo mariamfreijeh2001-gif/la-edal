@@ -1,4 +1,5 @@
 import { ADMIN_COOKIE } from "@/constants";
+import type { AdminRole } from "@/types/index";
 
 /**
  * Admin session tokens: HMAC-SHA256 signed payloads using Web Crypto so the
@@ -20,7 +21,7 @@ async function key() {
   return crypto.subtle.importKey("raw", enc.encode(secret()), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
-export interface AdminSession { sub: string; name: string; mode: "demo" | "supabase"; exp: number }
+export interface AdminSession { sub: string; name: string; mode: "demo" | "supabase"; role: AdminRole; exp: number }
 
 export async function signAdminToken(session: Omit<AdminSession, "exp">, ttlSeconds = 60 * 60 * 12) {
   const payload = { ...session, exp: Math.floor(Date.now() / 1000) + ttlSeconds };
@@ -38,6 +39,7 @@ export async function verifyAdminToken(token: string | undefined | null): Promis
     if (!ok) return null;
     const session = JSON.parse(new TextDecoder().decode(unb64(body))) as AdminSession;
     if (session.exp < Math.floor(Date.now() / 1000)) return null;
+    if (session.role !== "owner" && session.role !== "admin" && session.role !== "staff") return null; // tokens from before roles existed
     return session;
   } catch {
     return null;

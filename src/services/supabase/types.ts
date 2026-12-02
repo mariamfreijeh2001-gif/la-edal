@@ -1,4 +1,4 @@
-import type { Localized, Order, OrderStatus, PaymentMethodType, PaymentStatus, Product, Size, ContactEnquiry, Address } from "@/types/index";
+import type { AppliedDiscount, DiscountType, Localized, Order, OrderStatus, PaymentMethodType, PaymentStatus, Product, Size, ContactEnquiry, Address } from "@/types/index";
 
 type OrderTimelineEntry = Order["timeline"][number];
 
@@ -34,7 +34,22 @@ export interface OrderRow {
   payment_method: PaymentMethodType; payment_reference: string | null; shipping_address: Address; shipping_method_id: string; shipping_method_name: Localized;
   subtotal: number | string; shipping_fee: number | string; total: number | string; currency: string; is_test: boolean; notes: string | null; gift_note: string | null;
   timeline: OrderTimelineEntry[] | null; created_at: string; updated_at: string; order_items?: OrderItemRow[];
+  courier?: string | null; tracking_number?: string | null; tracking_url?: string | null; shipped_at?: string | null; delivered_at?: string | null;
+  refund_reference?: string | null; refund_amount?: number | string | null; refunded_at?: string | null; cancel_reason?: string | null;
+  discount_code?: string | null; discount_amount?: number | string | null; discount?: AppliedDiscount | null;
 }
+export interface DiscountRow {
+  id: string; code: string; type: DiscountType; value: number | string; min_subtotal: number | string | null; starts_at: string | null; ends_at: string | null;
+  usage_limit: number | null; used_count: number; active: boolean; note: string | null; created_at: string;
+}
+export interface MovementRow {
+  id: string; variant_id: string; delta: number; reason: string; order_id: string | null; note: string | null; actor: string | null; balance_after: number | null; created_at: string;
+  product_variants?: { sku: string; color_slug: string | null; size: Size; product_id: string; products?: { name: Localized } | null } | null;
+  orders?: { number: string } | null;
+}
+export interface AuditRow { id: string; actor_id: string; actor_name: string; action: string; entity_type: string; entity_id: string; summary: string; data: Record<string, unknown> | null; created_at: string }
+export interface NotificationRow { id: string; kind: string; recipient: string; subject: string; status: "sent" | "skipped" | "failed"; provider_id: string | null; error: string | null; order_id: string | null; created_at: string }
+export interface ProfileRow { id: string; email: string; full_name: string | null; phone: string | null; locale: "en" | "ar"; role: "customer" | "owner" | "admin" | "staff"; created_at: string }
 export interface NewsletterRow { id: string; email: string; locale: "en" | "ar"; consent: boolean; created_at: string }
 export interface EnquiryRow {
   id: string; full_name: string; email: string; phone: string; subject: string; order_number: string | null; message: string;

@@ -39,7 +39,8 @@ src/
                          actions.ts (server actions), schema.ts (zod)
   services/
     data/                provider.ts (interface + getProvider), demo-provider.ts, supabase-provider.ts,
-                         order-utils.ts, seed/{products,categories,settings}.ts
+                         order-utils.ts (pipeline, discounts, totals), reporting.ts, seed/{products,categories,settings}.ts
+    email/               resend.ts (REST client), templates.ts (bilingual), notify.ts (what is sent when)
     supabase/            admin.ts (service role), server.ts, client.ts, types.ts (row types)
   lib/                   i18n (dictionaries access, href/fmt/L helpers, route helpers), seo (metadata, jsonld),
                          fonts, logger, url (safeHttpUrl, jsonLdString), utils
@@ -50,7 +51,8 @@ src/
   styles/                tokens.css (@theme), fonts/*.woff2
   types/                 domain types (Product, Colorway, Order, Category, …)
   middleware.ts          locale redirect + cookie, admin session gate
-supabase/migrations/     0001 schema · 0002 RLS · 0003 colourways · 0004 create_order RPC · 0005 category SEO · 0006 gift note
+supabase/migrations/     0001 schema · 0002 RLS · 0003 colourways · 0004 create_order · 0005 category SEO · 0006 gift note ·
+                         0007 RPC privileges · 0008 upsert_product · 0009 roles · 0010 admin platform (pipeline, ledger, discounts, logs, limits)
 scripts/seed.ts          seeds Supabase from the seed files
 tests/unit, tests/e2e    vitest, Playwright
 docs/                    research, strategy, guidelines, reviews

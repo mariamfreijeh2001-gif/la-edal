@@ -2,6 +2,10 @@
 
 The owner's brief for Phase 2 asks that the site be taken from a visually finished demonstration to a market-ready, professionally run shop: the real dress collection, a Supabase backend, a complete administration dashboard, real order management, Resend email, and a launch. This note records what the repository already has, what is half there, and what is missing, so the work can be planned against facts. It was drawn from a read of the code on the working branch (`claude/blissful-archimedes-nuimiz`), not from the deployed site.
 
+## 0. Update of 2 December 2026
+
+The administration platform was built on 2 December: see `docs/ADMIN_PLATFORM_REPORT.md` for the current state, the schema (migrations 0009–0010), the order workflow, email, permissions and the remaining plan. Sections 1–3 below describe the state before that work and are kept for the record.
+
 ## 1. What exists and works
 
 **Data layer** (`src/services/data/`)

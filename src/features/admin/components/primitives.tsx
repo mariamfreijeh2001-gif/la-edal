@@ -42,7 +42,7 @@ export function Table({ head, children }: { head: string[]; children: React.Reac
   );
 }
 
-export const Td = ({ children, className }: { children: React.ReactNode; className?: string }) => <td className={cn("px-4 py-3 align-middle", className)}>{children}</td>;
+export const Td = ({ children, className, colSpan }: { children: React.ReactNode; className?: string; colSpan?: number }) => <td colSpan={colSpan} className={cn("px-4 py-3 align-middle", className)}>{children}</td>;
 
 export function Badge({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "green" | "gold" | "bordeaux" }) {
   const tones = { neutral: "bg-ivory-deep text-stone", green: "bg-green/10 text-green", gold: "bg-gold/20 text-green", bordeaux: "bg-bordeaux/10 text-bordeaux" };
@@ -69,8 +69,8 @@ export function Textarea({ label, name, defaultValue, rows = 4, hint, className,
   );
 }
 
-export function Checkbox({ label, name, defaultChecked }: { label: string; name: string; defaultChecked?: boolean }) {
-  return <label className="flex items-center gap-2 text-sm text-ink/80"><input type="checkbox" name={name} defaultChecked={defaultChecked} className="accent-green" />{label}</label>;
+export function Checkbox({ label, name, defaultChecked, value }: { label: string; name: string; defaultChecked?: boolean; value?: string }) {
+  return <label className="flex items-center gap-2 text-sm text-ink/80"><input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} className="accent-green" />{label}</label>;
 }
 
 export function LinkButton({ href, children, variant = "primary" }: { href: string; children: React.ReactNode; variant?: "primary" | "outline" }) {

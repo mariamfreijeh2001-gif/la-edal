@@ -5,13 +5,13 @@ import { PageTitle } from "@/features/admin/components/primitives";
 import { ProductForm } from "@/features/admin/components/ProductForm";
 
 export default async function NewProduct() {
-  const session = await requireAdmin();
+  const session = await requireAdmin("products.edit");
   const provider = await getProvider();
-  const categories = (await provider.listCategories()).filter((c) => c.kind === "dresses");
+  const categories = (await provider.listCategories(true)).filter((c) => c.kind === "dresses");
   return (
     <AdminShell session={session} providerName={provider.name}>
       <PageTitle eyebrow="Catalogue" title="New product" />
-      <ProductForm product={null} categories={categories} />
+      <ProductForm product={null} categories={categories} canUpload />
     </AdminShell>
   );
 }

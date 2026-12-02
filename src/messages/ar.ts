@@ -43,6 +43,7 @@ export const ar: Dictionary = {
     customerCare: "خدمة العملاء",
   },
   common: {
+    discount: "الخصم",
     viewAll: "عرض كلّ الفساتين",
     discoverCollection: "تسوّقي المجموعة",
     exploreNew: "وصل حديثًا",
@@ -259,6 +260,12 @@ export const ar: Dictionary = {
     update: "تحديث",
   },
   checkout: {
+    discountTitle: "رمز الخصم",
+    discountCode: "الرمز",
+    discountApply: "تطبيق",
+    discountApplied: "تمّ تطبيق الرمز {code}",
+    discountErrors: { not_found: "لا نعرف هذا الرمز.", inactive: "هذا الرمز لم يعد فعّالًا.", not_started: "هذا الرمز غير صالح بعد.", expired: "انتهت صلاحية هذا الرمز.", exhausted: "استُنفد هذا الرمز.", min_subtotal: "حقيبتك لا تبلغ الحدّ الأدنى لهذا الرمز." },
+    discountFailed: "تعذّر تطبيق رمز الخصم. أزيليه أو جرّبي رمزًا آخر.",
     title: "إتمام الطلب",
     guest: "أتمّي طلبكِ كزائرة. لا حاجة لإنشاء حساب.",
     contact: "معلومات التواصل",
@@ -311,6 +318,9 @@ export const ar: Dictionary = {
     payment: "الدفع",
   },
   tracking: {
+    courier: "شركة الشحن",
+    trackingNumber: "رقم التتبّع",
+    trackParcel: "تتبّعي طردك",
     title: "تتبّع الطلب",
     body: "أدخلي رقم الطلب والبريد الإلكتروني المستخدم عند إتمام الطلب.",
     orderNumber: "رقم الطلب",

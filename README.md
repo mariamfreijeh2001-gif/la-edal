@@ -67,7 +67,7 @@ The storefront and admin talk to a single `DataProvider` interface (`src/service
    ```bash
    NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… npm run db:seed
    ```
-4. Create an admin: sign a user up through Supabase Auth, then `ADMIN_EMAIL=you@example.com npm run db:seed` (or set `role = 'admin'` on their row in `profiles`).
+4. Create the first owner: add a user in Supabase Auth, then `ADMIN_EMAIL=you@example.com npm run db:seed` (or set `role = 'owner'` on their row in `profiles`). Invite the rest of the team from Admin → Team.
 
 Orders are only ever created by server code using the service role, so prices and stock cannot be manipulated from the browser.
 
@@ -75,10 +75,10 @@ Orders are only ever created by server code using the service role, so prices an
 
 `/admin` is protected by a signed, HTTP-only session cookie (HMAC-SHA256, 12 h) checked both in the middleware and in every admin page/action.
 
-- **Supabase mode** — sign in with an email/password user whose profile role is `admin`.
+- **Supabase mode** — sign in with an email/password user whose profile role is `owner`, `admin` or `staff` (roles and the permission matrix: `src/features/admin/permissions.ts`; invitations from Admin → Team).
 - **Demo mode** — sign in with `ADMIN_DEMO_PASSWORD`. In development, if that variable is unset, the password `laedel-admin` is used and shown on the login page. In production the variable is required and `ADMIN_SESSION_SECRET` must be set.
 
-Modules: dashboard (orders, sales, pending/completed, inventory alerts, activity), products (create / edit / archive, bilingual fields, images, per-size stock, SEO), orders (search, filter, status and payment updates with timeline notes; cancelling returns stock), customers (derived from orders, with history), website content (hero banner, policy templates with "approved" flags), enquiries, newsletter (CSV export) and settings (shipping methods and fees, payment methods, business and contact details, social links, indexing, announcement bar).
+Modules: dashboard (sales, what needs doing, warnings), orders (pipeline with dispatch and refund records, packing slip and invoice, CSV), products (bilingual, colourways with photograph upload, sizes, prices, SEO), inventory (adjustments with reasons, the movements ledger), categories and collections, customers, enquiries, discount codes, website content (banners, featured collections, policies), reports (period sales, best sellers, stock, exports), newsletter, settings (delivery, payments, business, notifications, low-stock threshold), team (roles and invitations) and the audit log. Emails go through Resend. The full account is in `docs/ADMIN_PLATFORM_REPORT.md`.
 
 ## Environment variables
 

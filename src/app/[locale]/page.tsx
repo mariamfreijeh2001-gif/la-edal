@@ -29,7 +29,10 @@ export default async function HomePage({ params }: Params) {
   const counts: Record<string, number> = {};
   for (const p of allProducts) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const banner = content.banners.find((b) => b.active) ?? content.banners[0];
-  const dressCategories = categories.filter((c) => c.kind === "dresses");
+  // The admin chooses which categories the collections section shows, and in which order; none chosen means all of them.
+  const featured = content.featuredCollectionSlugs ?? [];
+  const chosen = featured.map((slug) => categories.find((c) => c.slug === slug)).filter((c): c is NonNullable<typeof c> => Boolean(c) && c!.kind === "dresses");
+  const dressCategories = chosen.length ? chosen : categories.filter((c) => c.kind === "dresses");
 
   return (
     <>
