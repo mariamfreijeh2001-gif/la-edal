@@ -231,15 +231,9 @@ export default async function AboutPage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <h3 className="eyebrow">{d.about.howTitle}</h3>
-              <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-stone">{d.about.howBody}</p>
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-5 md:justify-end md:self-end">
-              <Link href={href(locale, "/size-guide")} className="link-underline caps-sm text-green">{d.common.findYourSize}</Link>
-              <Link href={href(locale, "/faq")} className="link-underline caps-sm text-green">{d.about.faqLink}</Link>
-            </div>
+          <div className="mt-12 md:mt-16">
+            <h3 className="eyebrow">{d.about.howTitle}</h3>
+            <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-stone">{d.about.howBody}</p>
           </div>
         </div>
       </section>

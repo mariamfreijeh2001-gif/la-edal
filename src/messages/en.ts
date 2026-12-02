@@ -462,6 +462,15 @@ export const en = {
     emailLabel: "Email",
     location: "Location",
     hours: "Hours",
+    careEyebrow: "Customer care",
+    lede: "A question about a size, a cut or an order; a dress made to your measurements; an appointment in Doha. Write, and the house replies.",
+    waysTitle: "Three ways to reach us",
+    ways: [
+      { title: "Write to us", body: "The form below reaches customer care. Replies come by email; timings will be confirmed before launch." },
+      { title: "WhatsApp", body: "For a quick question about a dress or a size. The number will be published once customer care is live." },
+      { title: "By appointment", body: "To see the dresses and be measured, in Doha. Place and hours to be confirmed." },
+    ],
+    photoAlt: "The house's stationery: a card, tissue and a Bordeaux ribbon",
   },
   faq: {
     eyebrow: "Help",

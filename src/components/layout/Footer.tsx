@@ -8,16 +8,15 @@ import type { Category, Locale, SiteSettings } from "@/types/index";
 /** Green footer, hairline-ruled, labels in small caps. Gold stays on the wordmark only. */
 export function Footer({ locale, settings, categories }: { locale: Locale; settings: SiteSettings; categories: Category[] }) {
   const d = getDictionary(locale);
+  // Size guide, delivery, returns and FAQ links are withheld from the footer until those pages are confirmed (owner, 2 December 2026).
   const groups = [
     { title: d.footer.discover, links: [
       [d.nav.newArrivals, "/new-arrivals"], [d.nav.shopAll, "/shop"], ...categories.filter((c) => c.kind === "dresses").map((c): [string, string] => [c.name[locale], `/${c.slug}`]),
     ] },
-    { title: d.footer.care, links: [
-      [d.footer.contact, "/contact"], [d.footer.sizeGuide, "/size-guide"], [d.footer.shipping, "/shipping"], [d.footer.returns, "/returns"], [d.footer.faqs, "/faq"],
-    ] },
   ];
   const world: Array<[string, string, boolean]> = [
     [d.footer.story, "/about", true],
+    [d.footer.contact, "/contact", true],
     [d.footer.instagram, settings.social.instagram, Boolean(settings.social.instagram)],
     [d.footer.tiktok, settings.social.tiktok, Boolean(settings.social.tiktok)],
   ];
@@ -32,7 +31,7 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/75">{d.brand.statement}</p>
           </div>
           {groups.map((g) => (
-            <div key={g.title} className="lg:col-span-2">
+            <div key={g.title} className="lg:col-span-2 lg:col-start-7">
               <FooterGroup title={g.title}>
                 <ul className="space-y-2.5">
                   {g.links.map(([label, to]) => (
