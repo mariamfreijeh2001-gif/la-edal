@@ -169,3 +169,7 @@ The owner rejected the slim bands as well ("not approved, do a proper hero, do r
 ### 4t. Listing heroes, third pass: campaign photographs that fill the screen (2 December 2026)
 
 The owner did not like the salon scenes with mannequins and asked that the hero fit the screen. The six heroes are now campaign photographs (sample, generated): a woman in the dress, seen from behind or in profile so no face is invented, whole from head to hem, in the right third of a calm setting that nods to Doha, with three figures in three arches for the collections page. The hero fills the screen under the header (the viewport less the announcement bar and the header, never under 560 px), which fits a 7:3 photograph by height so the figure is never cut; narrower screens trim the calm sides with the crop held on the figure; phones take seven-tenths of the screen. Checked at 1366 × 768, 1440 × 900, 1536 × 864, 1920 × 1080, 2000 × 900, a portrait tablet and a phone, in both languages. `docs/research/LISTING_HERO_STUDY.md` §5 records the pass.
+
+### 4u. Listing heroes, fourth pass: photographs, not renders (2 December 2026)
+
+The owner asked that the heroes not look like AI. The six were remade as location editorials in real places in and around Doha, on film, in natural light, with imperfections kept, and receive a film finish in the pipeline (`docs/research/LISTING_HERO_STUDY.md` §6). The frame is unchanged: the hero fills the screen under the header, the figure whole, the words over the lower edge.
