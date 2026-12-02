@@ -185,3 +185,7 @@ At the owner's word the packaging page is gone: the route, its dictionary block 
 ### 4x. Contact page rebuilt; customer-care links withheld (2 December 2026)
 
 The contact page is now a customer-care page: a split opening with the house's stationery (the card, the tissue, the Bordeaux ribbon) beside the title and a line; "three ways to reach us" as serif columns under a hairline (write, WhatsApp, by appointment), each saying plainly that details come once confirmed, and each showing the email, number or address as soon as the settings carry them; then the form at a reading width with the care note under it. At the owner's word the links to the size guide, delivery, returns and FAQ pages are withheld for now: gone from the footer, from the contact page's "before you write" list (the list itself removed), and from the fit chapter of the story page. The footer regroups to Shop, The house (our story, contact, and the social accounts once set) and Legal, three accordions on phones. The product page keeps its size-guide link beside the size buttons, since that is part of buying.
+
+### 4y. The footer, smaller (2 December 2026)
+
+At the owner's ask the footer is smaller and the legal links move down: the wordmark and the line, then Shop and The house as two short columns, then one bottom line with the copyright, the privacy and terms links and the sample notice in 11 px. Two accordions on phones.

@@ -20,20 +20,20 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
     [d.footer.instagram, settings.social.instagram, Boolean(settings.social.instagram)],
     [d.footer.tiktok, settings.social.tiktok, Boolean(settings.social.tiktok)],
   ];
-  const linkCls = "text-[13px] text-ivory/80 transition-colors duration-150 hover:text-ivory";
+  const linkCls = "text-[13px] text-ivory/75 transition-colors duration-150 hover:text-ivory";
 
   return (
     <footer className="bg-green text-ivory">
-      <div className="container-edel py-14 lg:py-20">
+      <div className="container-edel pb-6 pt-10 lg:pb-8 lg:pt-14">
         <div className="grid gap-y-0 sm:gap-10 lg:grid-cols-12 lg:gap-6">
-          <div className="pb-10 sm:pb-0 lg:col-span-4">
-            <Wordmark className="h-4 w-auto text-gold" />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/75">{d.brand.statement}</p>
+          <div className="pb-8 sm:pb-0 lg:col-span-5">
+            <Wordmark className="h-3.5 w-auto text-gold" />
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-ivory/70">{d.brand.statement}</p>
           </div>
           {groups.map((g) => (
-            <div key={g.title} className="lg:col-span-2 lg:col-start-7">
+            <div key={g.title} className="lg:col-span-3 lg:col-start-7">
               <FooterGroup title={g.title}>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {g.links.map(([label, to]) => (
                     <li key={to}><Link href={href(locale, to)} className={linkCls}>{label}</Link></li>
                   ))}
@@ -41,9 +41,9 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
               </FooterGroup>
             </div>
           ))}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <FooterGroup title={d.footer.world}>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {world.map(([label, to, show]) =>
                   !show ? null : to.startsWith("http") ? (
                     <li key={label}><a href={to} target="_blank" rel="noreferrer" className={linkCls}>{label}</a></li>
@@ -54,18 +54,15 @@ export function Footer({ locale, settings, categories }: { locale: Locale; setti
               </ul>
             </FooterGroup>
           </div>
-          <div className="lg:col-span-2">
-            <FooterGroup title={d.footer.legal}>
-              <ul className="space-y-2.5">
-                <li><Link href={href(locale, "/privacy")} className={linkCls}>{d.footer.privacy}</Link></li>
-                <li><Link href={href(locale, "/terms")} className={linkCls}>{d.footer.terms}</Link></li>
-              </ul>
-            </FooterGroup>
-          </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/75 sm:flex-row sm:justify-between">
+        {/* The bottom line: the copyright, the legal pages and the sample notice, small */}
+        <div className="mt-8 flex flex-col gap-3 border-t border-ivory/15 pt-5 text-[11px] text-ivory/60 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
           <p>{fmt(d.footer.copyright, { year: new Date().getFullYear() })}</p>
-          {SHOW_SAMPLE_NOTICES && <p>{d.footer.demoNotice}</p>}
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <li><Link href={href(locale, "/privacy")} className="transition-colors hover:text-ivory">{d.footer.privacy}</Link></li>
+            <li><Link href={href(locale, "/terms")} className="transition-colors hover:text-ivory">{d.footer.terms}</Link></li>
+            {SHOW_SAMPLE_NOTICES && <li className="text-ivory/45">{d.footer.demoNotice}</li>}
+          </ul>
         </div>
       </div>
     </footer>
