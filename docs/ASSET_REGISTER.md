@@ -51,7 +51,7 @@ The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry foll
 
 **Generated samples (GEN), kept for now.** `isabelle`, `sofia`, `camille` (three frames each, 960 × 1280) are the day-dress demonstration products kept until real day dresses arrive (owner, 2 December 2026); the site labels them "Sample". The other nine sample dresses and their recolours were deleted on 2 December 2026.
 
-Related real assets: `public/assets/campaigns/hero-white.webp` (a diptych of two white-dress photographs, 1920 × 1080), `hero-white-phone.webp` (960 × 1280), `collection-white.webp` (1600 × 900) and the five fabric swatches `public/assets/story/{beading,organza,chiffon,lace,feathers}.webp` (700 × 700 crops of the originals) are OWNER photography.
+Related real assets: the owner's two campaign photographs `campaign-gold.webp` and `campaign-rose.webp` (1024 × 1536) now make `hero-wide`, `hero-tall`, `hero-all`, `hero-evening`, `hero-new` (the pair), `hero-collections` (gold, WD02, rose), `collection-evening` (the pair), `story-portrait` and `brand/og-default.jpg`: each is the photograph at full height with its own green backdrop extended sideways from the edge pixels, nothing added. The generated dress files (`dress-*`, `detail-bordeaux`, `hero-portrait`, `hero.webp`) were deleted on 2 December 2026; `hero-day` and `collection-day` stay generated for the day-dress category at the owner's request. `public/assets/campaigns/hero-white.webp` (a diptych of two white-dress photographs, 1920 × 1080), `hero-white-phone.webp` (960 × 1280), `collection-white.webp` (1600 × 900) and the five fabric swatches `public/assets/story/{beading,organza,chiffon,lace,feathers}.webp` (700 × 700 crops of the originals) are OWNER photography.
 
 ## Usage-rights summary
 

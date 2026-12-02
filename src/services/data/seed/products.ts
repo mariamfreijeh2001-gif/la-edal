@@ -18,7 +18,7 @@ import { SIZES } from "@/types/index";
 export const SAMPLE_PRICE = 100;
 const CREATED = "2026-12-02T09:00:00.000Z";
 /** Placeholder units per size (S, M, L) until stock is confirmed. */
-const PLACEHOLDER_STOCK = [2, 2, 2];
+const PLACEHOLDER_STOCK = [4, 4, 4]; // above the "only a few left" thresholds, so no scarcity is claimed
 
 type ColourSeed = { slug: string; name: Localized; hex: string; stock?: number[] };
 

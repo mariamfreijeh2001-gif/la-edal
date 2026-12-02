@@ -117,9 +117,9 @@ export const en = {
     newEyebrow: "New arrivals",
     newTitle: "New for 2027.",
     newBody: "The latest dresses as they arrive in Doha, in a limited run of each size.",
-    campaignTitle: "Bordeaux, for the evening.",
+    campaignTitle: "Beading and feathers, for the evening.",
     campaignBody:
-      "Bordeaux is the house colour after dark: silk-satin columns, pleated chiffon, an open back or a cowl neckline. From S to L, or made to your measurements.",
+      "Fully beaded gowns with long sleeves, a feathered hem or a sheer train, photographed on the house's green. From S to L, or made to your measurements.",
     packagingEyebrow: "The packaging",
     packagingTitle: "The green box.",
     packagingP1:
