@@ -145,3 +145,11 @@ The owner asked for version B improved in another way. The bars are gone; the ph
 ### 4n. Calendar version C, a timeline (2 December 2026)
 
 A third version under A and B: the season as a timeline. One line across, made of fifty-two ticks, one for each Friday; the wedding months and the Ramadan weeks drawn solid on it; the four occasions hung off it as arch-topped photographs, above and below in turn, each with its span, its title and an arrow, the whole card a link; the line draws itself as the chapter scrolls in (`.sd-draw`, scroll-driven, off under reduced motion). Below lg the same four stand on a vertical line with a dot each, in the order of the season. Arabic mirrors the line and the cards. All three versions stay on the page until the owner chooses.
+
+### 4o. Calendar: B removed, C improved (2 December 2026)
+
+The owner chose to drop version B (the twelve-month grid) and asked for C to be better. C now has larger arch photographs (180 × 240), the short line of copy under each title, a hover that lifts the card a little and underlines the title, and a Bordeaux "today" mark on the line, placed in the browser from the device's date so a built page never shows a stale day (the one accent colour, used for the one live thing on the page). Version A stays above it until the owner decides between A and C.
+
+### 4p. Listing headers, studied and rebuilt (2 December 2026)
+
+The owner rejected the shop header (a portrait photograph of a model forced into a wide frame) and asked for every page off the main navigation to open in a way that fits, with a study first. The study is `docs/research/LISTING_HERO_STUDY.md`. Three wide photographs were made for the shop, new arrivals and the collections page (sample imagery, 1792 × 768), and every listing page now opens the same way: a full-bleed band composed for the width, about 42 % of the screen on desktop with the crop biased to the top so the dresses keep their heads, 16:9 on phones, and the breadcrumbs, eyebrow, title and one line under it on ivory, no scrim. The evening, occasion and day pages keep their bands. Version B of the calendar on the story page was removed at the owner's word and version C improved (larger arch photographs, a line of copy, a hover, and a Bordeaux "today" mark placed in the browser); A and C remain for the owner to choose.

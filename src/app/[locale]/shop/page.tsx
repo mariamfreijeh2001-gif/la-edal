@@ -8,5 +8,5 @@ export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_
 export default async function ShopPage({ params, searchParams }: Props) {
   const locale = await resolveLocale(params);
   const d = getDictionary(locale);
-  return <CollectionPage locale={locale} heroImage="/assets/campaigns/campaign-gold.webp" eyebrow={d.shop.allEyebrow} title={d.shop.allTitle} body={d.shop.allBody} searchParams={await searchParams} />;
+  return <CollectionPage locale={locale} heroImage="/assets/campaigns/banner-all.webp" eyebrow={d.shop.allEyebrow} title={d.shop.allTitle} body={d.shop.allBody} searchParams={await searchParams} />;
 }

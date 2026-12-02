@@ -84,3 +84,15 @@ Made for the "Our story" page, generated sample imagery (gpt-image-2.5 via Figma
 | `colour-gold.webp` | Gold wax seal (plain double ring, no letters) on a bordeaux band | The colours |
 
 None carries lettering; the wordmark is never retyped.
+
+## Listing banners (2 December 2026)
+
+Wide photographs (1792 × 768) made for the listing headers, generated sample imagery, under `public/assets/campaigns/`:
+
+| File | Shows | Used by |
+| --- | --- | --- |
+| `banner-all.webp` | Five dresses on forms across a marble salon | Shop (all dresses) |
+| `banner-new.webp` | Two dresses by the window, a rail and an olive tree | New arrivals |
+| `banner-collections.webp` | Three dresses in three arches | Collections page |
+
+The evening, occasion and day bands (`collection-*.webp`) remain the category headers.
