@@ -4,21 +4,22 @@ import { cn } from "@/lib/utils";
 
 /**
  * The hero of a listing page, in the language of the home hero: one wide
- * photograph composed with air above and floor below, full-bleed, 7:3 where
- * the screen allows and capped at three-quarters of the screen's height, so
- * the dresses stay whole on a laptop, a wide monitor or a tablet; the words
- * sit over its lower edge on a soft green shade. On phones the same
- * photograph fills a 4:5 frame, focused on the dresses.
+ * campaign photograph, a woman in the dress seen from behind or in profile,
+ * composed with the figure whole and the left two-thirds calm. It fills the
+ * screen under the header: fitted by height, so the figure is never cut and
+ * only the calm sides are trimmed on narrower screens, with the crop kept
+ * on the figure. The words sit over the lower edge on a soft green shade.
+ * On phones it takes seven-tenths of the screen.
  */
 export function ListingHero({ image, eyebrow, title, body, crumbs, focus = "50%", count }: {
   image: string; eyebrow: string; title: string; body?: string; crumbs: { label: string; href?: string }[];
-  /** Where the dresses stand across the width, for the phone's crop: "50%" centred, "78%" to the right. */
+  /** Where the figure stands across the width, so a narrower screen crops toward her: "50%" centred, "78%" to the right. */
   focus?: "50%" | "78%"; count?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-green-deep text-ivory">
-      <div className="relative aspect-[4/5] w-full sm:aspect-[7/3] sm:max-h-[76svh] sm:min-h-[440px]">
-        <Image src={image} alt="" fill priority sizes="100vw" className={cn("object-cover sm:object-[50%_45%]", focus === "78%" ? "object-[78%_50%]" : "object-[50%_50%]")} />
+      <div className="relative h-[70svh] min-h-[480px] w-full md:h-[calc(100svh-108px)] md:min-h-[560px]">
+        <Image src={image} alt="" fill priority sizes="100vw" className={cn("object-cover", focus === "78%" ? "object-[78%_50%]" : "object-[50%_50%]")} />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-deep/80 via-green-deep/20 to-transparent sm:via-green-deep/10" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="container-edel pb-8 md:pb-12">

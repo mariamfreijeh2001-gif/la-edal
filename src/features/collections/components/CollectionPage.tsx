@@ -50,7 +50,7 @@ export async function CollectionPage(props: CollectionPageProps) {
       {props.heroImage && !filters.q ? (
         <ListingHero
           image={props.heroImage} eyebrow={props.eyebrow} title={props.title} body={props.body} count={countLabel}
-          focus={/hero-(new|evening|occasion|day)\.webp$/.test(props.heroImage) ? "78%" : "50%"}
+          focus={/hero-(all|new|evening|occasion|day)\.webp$/.test(props.heroImage) ? "78%" : "50%"}
           crumbs={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]}
         />
       ) : (

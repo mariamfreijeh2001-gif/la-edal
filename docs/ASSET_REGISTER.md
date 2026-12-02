@@ -91,13 +91,13 @@ Wide photographs (1792 × 768) made for the listing headers, generated sample im
 
 | File | Shows | Used by |
 | --- | --- | --- |
-| `hero-all.webp` | Five dresses on forms across a marble salon, air above and floor below | Shop (all dresses) |
-| `hero-new.webp` | Two dresses by the window on the right, a rail and an olive tree on the left | New arrivals |
-| `hero-collections.webp` | Three dresses in three arches | Collections page |
-| `hero-evening.webp` | A marble hall at dusk, a black column and a midnight gown on the right | Evening dresses |
-| `hero-occasion.webp` | A loggia to a garden, a rose and a gold chiffon on the right | Occasion dresses |
-| `hero-day.webp` | A terrace room to the sea, a linen shirt dress and a knit wrap on the right | Day dresses |
+| `hero-all.webp` | A woman from behind in the Bordeaux gown with its train, in a hall of pointed arches and mashrabiya light | Shop (all dresses) |
+| `hero-new.webp` | A woman in profile in a midnight satin gown on a marble stair, morning light | New arrivals |
+| `hero-collections.webp` | Three women, backs and profiles, in three arches above the sea: black column, rose chiffon, sand linen | Collections page |
+| `hero-evening.webp` | A woman from behind in an emerald column at an arched window, a skyline at blue hour | Evening dresses |
+| `hero-occasion.webp` | A woman in three-quarter back view in rose chiffon walking a loggia to a garden | Occasion dresses |
+| `hero-day.webp` | A woman in profile in a sand linen shirt dress in open doorways to the sea | Day dresses |
 
-All six are composed with the dresses in the middle band of the height so the frame can be cropped top and bottom. The earlier `banner-*.webp` files were removed; the `collection-*.webp` bands stay for the home page and the story page.
+Campaign-style sample photographs (generated, 2 December 2026): no face is shown, each figure is whole, and the figure stands in the right third so the words have the calm left. The earlier `banner-*.webp` files were removed; the `collection-*.webp` bands stay for the home page and the story page.
 
 `campaigns/dress-portrait-bordeaux.webp` (1024 × 1280, 2 December 2026): the Bordeaux silk-satin gown in profile with its train, generated sample imagery, the hero of the story page at the owner's ask.
