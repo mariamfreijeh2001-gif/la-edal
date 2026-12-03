@@ -1,23 +1,36 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, defaultLocale, isLocale } from "@/lib/i18n/config";
 import { ADMIN_COOKIE, verifyAdminToken } from "@/features/admin/auth";
+import { routeForHost } from "@/lib/admin-host";
 
 const PUBLIC_FILE = /\.(.*)$/;
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  let { pathname } = request.nextUrl;
+
+  // A dedicated dashboard host (ADMIN_HOST): clean paths there, nothing on the shop's domain.
+  const route = routeForHost(request.headers.get("host"), pathname, process.env.ADMIN_HOST);
+  if (route.action === "block") return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex" } });
+  if (route.action === "robots") return new NextResponse("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain" } });
+  if (route.action === "redirect") {
+    const url = request.nextUrl.clone();
+    url.pathname = route.path;
+    return NextResponse.redirect(url, 308);
+  }
+  if (route.action === "rewrite") pathname = route.path;
 
   // Protect the administration area.
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     const session = await verifyAdminToken(request.cookies.get(ADMIN_COOKIE)?.value);
     if (!session) {
       const url = request.nextUrl.clone();
-      url.pathname = "/admin/login";
+      url.pathname = route.action === "rewrite" ? "/login" : "/admin/login";
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);
     }
-    return NextResponse.next();
+    return route.action === "rewrite" ? NextResponse.rewrite(new URL(pathname + request.nextUrl.search, request.url)) : NextResponse.next();
   }
+  if (route.action === "rewrite") return NextResponse.rewrite(new URL(pathname + request.nextUrl.search, request.url));
 
   // Leave API routes, admin, Next internals and static files alone.
   if (

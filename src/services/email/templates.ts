@@ -1,5 +1,7 @@
 import type { ContactEnquiry, Locale, Order, OrderStatus } from "@/types/index";
 import { BRAND } from "@/constants/index";
+import { ADMIN_HOST } from "@/config/site";
+import { adminUrl } from "@/lib/admin-host";
 
 /**
  * Bilingual HTML emails in the house style: ivory paper, Edel Green type, a
@@ -144,8 +146,8 @@ export function orderStatusCustomer(o: Order, status: OrderStatus, siteUrl: stri
 
 export function orderPlacedHouse(o: Order, siteUrl: string): Rendered {
   const s = t.en;
-  const body = `<p>${esc(s.houseNewOrderTitle)} ${o.isTest ? "<strong>(test order)</strong>" : ""}</p>${orderTable(o, "en")}<p style="margin-top:20px;"><a href="${siteUrl}/admin/orders/${esc(o.id)}" style="color:${BRAND.green};">${esc(s.openAdmin)} →</a></p>`;
-  return { subject: `${s.houseNewOrder(o.number)} · ${money(o.total, "en")}${o.isTest ? " (test)" : ""}`, html: layout("en", s.houseNewOrder(o.number), body, siteUrl), text: `${s.houseNewOrderTitle}\n\n${textSummary(o)}\n\n${siteUrl}/admin/orders/${o.id}` };
+  const body = `<p>${esc(s.houseNewOrderTitle)} ${o.isTest ? "<strong>(test order)</strong>" : ""}</p>${orderTable(o, "en")}<p style="margin-top:20px;"><a href="${adminUrl(`/orders/${o.id}`, siteUrl, ADMIN_HOST)}" style="color:${BRAND.green};">${esc(s.openAdmin)} →</a></p>`;
+  return { subject: `${s.houseNewOrder(o.number)} · ${money(o.total, "en")}${o.isTest ? " (test)" : ""}`, html: layout("en", s.houseNewOrder(o.number), body, siteUrl), text: `${s.houseNewOrderTitle}\n\n${textSummary(o)}\n\n${adminUrl(`/orders/${o.id}`, siteUrl, ADMIN_HOST)}` };
 }
 
 export function enquiryHouse(e: ContactEnquiry, siteUrl: string): Rendered {
@@ -154,7 +156,7 @@ export function enquiryHouse(e: ContactEnquiry, siteUrl: string): Rendered {
 <tr><td style="color:#7a7368;padding:2px 16px 2px 0;">${esc(s.from)}</td><td>${esc(e.fullName)} · <a href="mailto:${esc(e.email)}">${esc(e.email)}</a></td></tr>
 <tr><td style="color:#7a7368;padding:2px 16px 2px 0;">${esc(s.phone)}</td><td>${esc(e.phone)}</td></tr>
 ${e.orderNumber ? `<tr><td style="color:#7a7368;padding:2px 16px 2px 0;">${esc(s.orderRef)}</td><td>${esc(e.orderNumber)}</td></tr>` : ""}
-</table><p style="margin-top:16px;color:#7a7368;font-size:13px;">${esc(s.message)}</p><p style="white-space:pre-wrap;">${esc(e.message)}</p><p><a href="${siteUrl}/admin/enquiries" style="color:${BRAND.green};">${esc(s.openAdmin)} →</a></p>`;
+</table><p style="margin-top:16px;color:#7a7368;font-size:13px;">${esc(s.message)}</p><p style="white-space:pre-wrap;">${esc(e.message)}</p><p><a href="${adminUrl("/enquiries", siteUrl, ADMIN_HOST)}" style="color:${BRAND.green};">${esc(s.openAdmin)} →</a></p>`;
   return { subject: s.houseEnquiry(e.subject), html: layout("en", s.houseEnquiry(e.subject), body, siteUrl), text: `${e.fullName} <${e.email}> ${e.phone}\n\n${e.message}` };
 }
 

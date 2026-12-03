@@ -11,6 +11,7 @@ import { buildAdminStats, buildSalesReport } from "@/services/data/reporting";
 import type { CreateOrderInput, CreateOrderResult, DataProvider, ListProductsOptions, OrderFilters, OrderPatch, OrderUpdateResult } from "@/services/data/provider";
 import { generateId } from "@/lib/utils";
 import { logger } from "@/lib/logger";
+import { adminUrl } from "@/lib/admin-host";
 import type { AuditRow, CategoryRow, CollectionRow, DiscountRow, EnquiryRow, MovementRow, NewsletterRow, NotificationRow, OrderRow, ProductRow, ProfileRow } from "@/services/supabase/types";
 
 function toProduct(row: ProductRow): Product {
@@ -395,7 +396,7 @@ export function createSupabaseProvider(): DataProvider {
     },
     async inviteTeamMember({ email, fullName, role }) {
       const site = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
-      const { data, error } = await db().auth.admin.inviteUserByEmail(email, { data: { full_name: fullName }, redirectTo: site ? `${site}/admin/login` : undefined });
+      const { data, error } = await db().auth.admin.inviteUserByEmail(email, { data: { full_name: fullName }, redirectTo: site ? adminUrl("/login", site, process.env.ADMIN_HOST) : undefined });
       if (error || !data.user) {
         logger.warn("supabase.inviteTeamMember", { message: error?.message });
         return { ok: false, message: error?.message ?? "The invitation could not be sent." };

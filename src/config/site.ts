@@ -14,3 +14,6 @@ export const SHOW_SAMPLE_NOTICES = process.env.NEXT_PUBLIC_SAMPLE_CONTENT !== "f
 
 /** Last editorial content change; used as lastmod for static sitemap entries. Update on content releases. */
 export const CONTENT_UPDATED = "2026-11-30";
+
+/** The dashboard's host when it lives on its own subdomain (e.g. admin.laedel.qa); empty keeps it at /admin on the site. */
+export const ADMIN_HOST = process.env.ADMIN_HOST || "";

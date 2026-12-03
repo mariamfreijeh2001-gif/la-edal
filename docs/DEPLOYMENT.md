@@ -9,6 +9,7 @@
 | `ADMIN_SESSION_SECRET` | yes (prod) | Long random string signing the admin cookie. Rotate to invalidate every session. |
 | `ADMIN_DEMO_PASSWORD` | yes (prod, demo auth) | Admin password while Supabase Auth is not used. Minimum 12 characters. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | for Supabase mode | Without them the site runs in demo mode. The service role key is server-only; never expose it with `NEXT_PUBLIC_`. |
+| `ADMIN_HOST` | recommended (prod) | The dashboard's own host, e.g. `admin.laedel.qa`. With it set, the dashboard answers only on that host at clean paths (`/orders`) and `/admin` on the shop's domain returns 404. Leave unset locally and for previews. |
 | `RESEND_API_KEY` | for email | Server-only. Sender, reply-to and recipients are set in Admin → Settings → Notifications; the sender's domain must be verified in Resend. Without the key every email is logged as skipped. |
 | `ADMIN_EMAIL` | seed only | The Supabase Auth user that `npm run db:seed` makes the first owner. |
 | `NEXT_PUBLIC_IMAGE_HOSTS` | optional | Comma-separated extra image hosts for `next/image`. The Supabase host is allowed automatically. |
@@ -28,6 +29,17 @@
 3. Create the first administrator in Authentication → Users, then seed: `NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… ADMIN_EMAIL=owner@… npm run db:seed` (safe to re-run; stock is kept).
 4. Verify RLS: anonymous clients must not read orders, enquiries, subscribers, discounts or the logs (`0002_rls.sql`, `0010`).
 5. Set `RESEND_API_KEY`, then the sender and recipients in Admin → Settings → Notifications.
+
+## The dashboard on its own subdomain
+
+The storefront and the dashboard are one Next.js application; the subdomain is a routing rule in `src/middleware.ts` (`src/lib/admin-host.ts`), not a second deployment.
+
+1. In Vercel → Settings → Domains, add `admin.<your-domain>` to the same project. Vercel shows the DNS record to add at the registrar: a CNAME for `admin` pointing at `cname.vercel-dns.com` (or the value shown).
+2. Set `ADMIN_HOST=admin.<your-domain>` for Production only (not Preview) and redeploy.
+3. Open `https://admin.<your-domain>`: the sign-in page. Dashboard pages are `https://admin.<your-domain>/orders`, `/products`, `/inventory`, and so on; old `/admin/...` links on that host redirect to the clean path. `https://<your-domain>/admin` answers 404, and the admin host serves a robots file that disallows everything.
+4. Emails and team invitations link to the admin host automatically.
+
+The session cookie is scoped to the admin host, so a signed-in administrator carries nothing to the shop's domain. Next steps for a hardened dashboard: two-factor sign-in through Supabase Auth, and, if the team works from fixed offices, an allow-list of IP addresses in the same middleware.
 
 ## Self-hosted (Node)
 
