@@ -17,6 +17,10 @@ export const logger = {
   debug: (event: string, data?: Record<string, unknown>) => emit("debug", event, data),
   info: (event: string, data?: Record<string, unknown>) => emit("info", event, data),
   warn: (event: string, data?: Record<string, unknown>) => emit("warn", event, data),
-  error: (event: string, err?: unknown, data?: Record<string, unknown>) =>
-    emit("error", event, { ...(data ?? {}), message: err instanceof Error ? err.message : String(err ?? ""), stack: err instanceof Error ? err.stack : undefined }),
+  error: (event: string, err?: unknown, data?: Record<string, unknown>) => {
+    const e = err as { message?: unknown; code?: unknown; details?: unknown; hint?: unknown } | null;
+    const message = err instanceof Error ? err.message : e && typeof e === "object" && "message" in e ? String(e.message) : String(err ?? "");
+    const extra = e && typeof e === "object" && !(err instanceof Error) ? { code: e.code, details: e.details, hint: e.hint } : {};
+    emit("error", event, { ...(data ?? {}), ...extra, message, stack: err instanceof Error ? err.stack : undefined });
+  },
 };

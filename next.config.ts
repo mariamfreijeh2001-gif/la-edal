@@ -21,6 +21,8 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  /** Product photographs are uploaded through a server action; the default 1 MB body limit is far below a camera file. */
+  experimental: { serverActions: { bodySizeLimit: "20mb" } },
   /** The packaging page was folded into the story page (2 December 2026); old links land on its box chapter. */
   async redirects() {
     return [{ source: "/:locale(en|ar)/experience", destination: "/:locale/about#box", permanent: true }];

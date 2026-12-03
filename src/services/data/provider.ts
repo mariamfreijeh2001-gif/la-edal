@@ -134,6 +134,8 @@ export interface DataProvider {
   listNotifications(filters?: { orderId?: string; limit?: number }): Promise<NotificationLogEntry[]>;
   /** Returns true while `key` is under `max` hits per window. Durable in Supabase mode. */
   hitRateLimit(key: string, max: number, windowSeconds: number): Promise<boolean>;
+  /** Forgets a key's window (after a successful sign-in, so only failures count towards the lockout). */
+  resetRateLimit(key: string): Promise<void>;
 
   // ── Reporting ──
   getAdminStats(): Promise<AdminStats>;

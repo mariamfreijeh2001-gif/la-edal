@@ -66,6 +66,7 @@ export async function adminLogin(_prev: ActionState, formData: FormData): Promis
     if (!safeEqual(password, demo)) return fail("Invalid password.");
     session = { sub: DEMO_OWNER.id, name: email || DEMO_OWNER.fullName, mode: "demo", role: "owner" };
   }
+  await provider.resetRateLimit(limitKey);
   logger.info("admin.login", { mode: session.mode, role: session.role });
   const token = await signAdminToken(session);
   (await cookies()).set(ADMIN_COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 12 });
@@ -133,10 +134,11 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
   if (colorways.length === 0) return fail("Add at least one colourway.");
   if (new Set(colorways.map((c) => c.slug)).size !== colorways.length) return fail("Two colourways have the same name.");
 
+  // An existing colour and size keeps its variant id, SKU and stock (orders and the ledger point at them); only new combinations are minted.
   const variants = colorways.flatMap((c) => sizes.map((size) => {
-    const vid = `${id}-${c.slug}-${size.toLowerCase()}`;
-    const old = existing?.variants.find((v) => v.id === vid);
-    return { id: vid, sku: `${d.sku}-${c.slug.toUpperCase()}-${size}`, colorSlug: c.slug, size, stock: old ? old.stock : c.stock[size] ?? 0 };
+    const old = existing?.variants.find((v) => v.colorSlug === c.slug && v.size === size);
+    if (old) return { id: old.id, sku: old.sku, colorSlug: c.slug, size, stock: old.stock };
+    return { id: `${id}-${c.slug}-${size.toLowerCase()}`, sku: `${d.sku}-${c.slug.toUpperCase()}-${size}`, colorSlug: c.slug, size, stock: c.stock[size] ?? 0 };
   }));
 
   const product: Product = {
@@ -267,7 +269,8 @@ export async function updateOrderStatus(_prev: ActionState, formData: FormData):
   revalidatePath(`/admin/orders/${d.id}`);
   revalidatePath("/admin/orders");
   revalidatePath("/admin");
-  return { status: "success", message: changed ? `Order marked as ${patch.status}.` : "Order updated." };
+  const label: Record<OrderStatus, string> = { pending: "received", confirmed: "confirmed", processing: "being prepared", shipped: "dispatched", delivered: "delivered", cancelled: "cancelled", refunded: "refunded" };
+  return { status: "success", message: changed ? `Order marked as ${label[patch.status!]}.` : "Order updated." };
 }
 
 /* ───────────── Enquiries ───────────── */

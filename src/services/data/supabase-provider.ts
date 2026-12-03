@@ -437,6 +437,11 @@ export function createSupabaseProvider(): DataProvider {
       return Boolean(data);
     },
 
+    async resetRateLimit(key) {
+      const { error } = await db().from("rate_limits").delete().eq("key", key);
+      if (error) logger.warn("supabase.resetRateLimit", { message: error.message });
+    },
+
     async getAdminStats(): Promise<AdminStats> {
       const [orders, products, enquiries, settings] = await Promise.all([fetchOrders(), fetchProducts({ includeInactive: false }), this.listEnquiries(), getSettings()]);
       const { count, error } = await db().from("newsletter_subscribers").select("*", { count: "exact", head: true });

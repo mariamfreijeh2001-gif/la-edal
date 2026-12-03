@@ -481,6 +481,10 @@ export function createDemoProvider(): DataProvider {
       return b.count <= max;
     },
 
+    async resetRateLimit(key) {
+      rateBuckets.delete(key);
+    },
+
     async getAdminStats(): Promise<AdminStats> {
       const store = load();
       const settings = await this.getSettings();

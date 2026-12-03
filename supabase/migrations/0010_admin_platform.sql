@@ -123,8 +123,9 @@ begin
   return v_balance;
 end; $$;
 
--- reserve_stock stays for compatibility and now records the balance too.
-create or replace function public.reserve_stock(p_variant_id text, p_quantity int, p_order_id text)
+-- reserve_stock stays for compatibility and now records the balance too (its return type changes, so it is dropped first).
+drop function if exists public.reserve_stock(text, int, text);
+create function public.reserve_stock(p_variant_id text, p_quantity int, p_order_id text)
 returns void language plpgsql security definer set search_path = public as $$
 begin
   perform public.adjust_stock(p_variant_id, -p_quantity, case when p_quantity < 0 then 'restock' else 'order' end, null, null, p_order_id);

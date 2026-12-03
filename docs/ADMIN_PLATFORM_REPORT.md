@@ -4,7 +4,7 @@ The owner asked for a clear account of the e-commerce administration: what exist
 
 **Where the dashboard is.** `/admin` on every deployment: `https://<your-domain>/admin`, and `http://localhost:3000/admin` when the project runs locally. Section 11 gives the access and test instructions.
 
-**One honest caveat first.** The Supabase project is not reachable from this session: no `SUPABASE_ACCESS_TOKEN`, project URL or keys were present in the cloud environment (only the demo admin password and the session secret are set), so the "review of the actual database" below is a review of the migrations and the provider code, not of live rows. Everything was built so that the same code runs against Supabase the moment the keys are set; the live checks are listed in section 10 as the first step after linking.
+**Live verification (3 December 2026).** With the keys on the cloud environment, the project `arragmypdogjhozkteej` (renamed **LA EDEL**, region ap-southeast-1, Postgres 17, status ACTIVE_HEALTHY) was migrated (0001–0011), seeded (25 products, 84 variants, 3 active categories) and exercised end to end. Section 12 lists the 34 checks and the four defects found and fixed on the way. The database and the admin now run the real business flow; what remains is the owner's data and the launch decisions in section 9.
 
 ---
 
@@ -174,5 +174,33 @@ Unused by the app and kept for later: `carts`, `cart_items`, `wishlists`, `wishl
 2. Demo mode (no Supabase variables): the password is `ADMIN_DEMO_PASSWORD` from `.env.local`; in development without it, `laedel-admin` is shown on the login page. You sign in as the owner. Orders, stock and settings are kept in `.data/store.json`.
 3. Supabase mode: sign in with the email and password of a user whose profile role is owner, admin or staff. The first owner is created by the seed (`ADMIN_EMAIL`), or by setting `role = 'owner'` on the profile row; later members are invited from Team.
 4. Walk through: place a test order on the storefront → Dashboard shows it under "orders to confirm" → Orders → open it → "Move the order to: Confirmed" → the timeline and the Emails card update → Inventory shows the size one unit lower and Movements shows the line → Reports (today) shows the sale only if the payment method is live, since test orders are excluded from sales.
+
+## 12. Live verification on the Supabase project (3 December 2026)
+
+Run against the real project through the site's own server, with a database check after every step; the test data was removed afterwards and the placeholder stock restored.
+
+| Step | Result |
+| --- | --- |
+| Storefront reads the live catalogue (25 dresses) | Pass |
+| Checkout writes the order, its items and the payment row in one transaction; stock falls by one with a ledger entry carrying the balance | Pass |
+| Order emails attempted for the customer and the house, logged as skipped (no Resend key yet) | Pass |
+| Dashboard counts the order under "to confirm" | Pass |
+| Received → confirmed → being prepared, each with an email logged | Pass |
+| Dispatch refused without a courier; accepted with courier, tracking number and link | Pass |
+| Delivered: dispatch and delivery dates stamped; the customer's order page shows courier and tracking | Pass |
+| Refund after delivery: amount and reference stored, stock not returned | Pass |
+| A refunded order offers no further step | Pass |
+| Second order cancelled before dispatch (reason required): stock returned exactly once, and not again on a later refund | Pass |
+| Discount code created in the admin, applied at checkout with a preview, frozen on the order, usage counted | Pass |
+| Stock adjustment with reason and note: balance, actor and note in the ledger | Pass |
+| Photograph upload to the `products` bucket, publicly served; price, "was" price and a new size saved without touching stock; storefront shows the new price | Pass |
+| Category (hidden) and collection with two dresses created | Pass |
+| Settings and content saved to the database | Pass |
+| Customers derived from live orders and searchable; reports render; orders CSV exported; audit log records every change | Pass |
+| Durable rate limit refuses the third hit in a window | Pass |
+| Staff role: no Settings or Team in the menu, the settings page redirects; a member removed from the team is locked out on the next request | Pass |
+| Anon key: only active products readable; private tables return nothing; direct inserts and the stock and order functions refused | Pass |
+
+Defects found by the live run and fixed the same day: `create_order` wrote the stock movement before the order it references (every live checkout failed; migration 0011); successful sign-ins counted towards the lockout; the image uploader was a form nested in the product form (uploads blocked saves); uploads over 1 MB exceeded the framework's default server-action body limit (raised to 20 MB); saving a seeded product minted new variant ids and collided with the existing colour and size (the form now keeps existing variants).
 
 **Code and structure.** TypeScript strict passes; ESLint passes; the production build passes. New modules: `src/features/admin/{permissions,session,uploads}.ts`, `components/{AdminForm,OrderStatusForm,StockAdjustForm,ImageUploader}.tsx`, `src/services/data/reporting.ts`, `src/services/email/*`, admin routes under `src/app/admin/{inventory,catalogue,discounts,reports,team,audit,export,orders/[id]/print}`.

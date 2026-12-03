@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * The administration, end to end in demo mode: sign in, a customer order moves
+ * The administration, end to end (demo mode, or the live project with E2E_ADMIN_EMAIL/PASSWORD): sign in, a customer order moves
  * along the pipeline, stock is adjusted with a reason, a discount code is created
  * and applied at checkout. Runs after the storefront checkout test placed an order.
  */
-const PASSWORD = process.env.ADMIN_DEMO_PASSWORD || "laedel-admin";
+const PASSWORD = process.env.E2E_ADMIN_PASSWORD || process.env.ADMIN_DEMO_PASSWORD || "laedel-admin";
+/** With Supabase configured the login asks for an email too (E2E_ADMIN_EMAIL, an owner in the live project). */
+const EMAIL = process.env.E2E_ADMIN_EMAIL || "";
 
 /** Places one test order through the storefront, so the admin tests do not depend on the order of the spec files. */
 async function placeOrder(page: Page) {
@@ -27,9 +29,10 @@ async function placeOrder(page: Page) {
 
 async function signIn(page: Page) {
   await page.goto("/admin/login");
+  if (EMAIL) await page.locator("input[name=email]").fill(EMAIL);
   await page.locator("input[name=password]").fill(PASSWORD);
   await page.getByRole("button", { name: /sign in/i }).click();
-  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page).toHaveURL(/\/admin$/, { timeout: 30_000 });
 }
 
 test.describe("administration", () => {
