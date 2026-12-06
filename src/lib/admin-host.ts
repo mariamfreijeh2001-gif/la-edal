@@ -18,7 +18,7 @@ export type HostRoute =
 
 const PASS_THROUGH = /^\/(_next\/|favicon\.ico$|icon|apple-icon|manifest|assets\/)/;
 
-export function normaliseHost(host: string | null | undefined) {
+function normaliseHost(host: string | null | undefined) {
   return (host ?? "").split(":")[0].trim().toLowerCase();
 }
 

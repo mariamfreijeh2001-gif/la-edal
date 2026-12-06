@@ -28,7 +28,7 @@ export function safeImageSrc(value: string | undefined | null): string {
   }
 }
 
-export function allowedImageHosts(): string[] {
+function allowedImageHosts(): string[] {
   const hosts = new Set<string>();
   const extra = process.env.NEXT_PUBLIC_IMAGE_HOSTS;
   if (extra) extra.split(",").map((h) => h.trim()).filter(Boolean).forEach((h) => hosts.add(h));

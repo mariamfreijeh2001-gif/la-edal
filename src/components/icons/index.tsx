@@ -53,9 +53,6 @@ export const MinusIcon = (p: SVGProps<SVGSVGElement>) => (
 export const CheckIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="m5 12 4.5 4.5L19 7" /></svg>
 );
-export const ZoomIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M11 8v6M8 11h6" /></svg>
-);
 export const FilterIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M4 6h16M7 12h10M10 18h4" /></svg>
 );
@@ -68,19 +65,9 @@ export const RulerIcon = (p: SVGProps<SVGSVGElement>) => (
 export const InstagramIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>
 );
-export const TikTokIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5M14 4c0 2.5 2 4.5 4.5 4.5" /></svg>
-);
 export const WhatsAppIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M4 20l1.3-3.8A8 8 0 1 1 8.2 19L4 20Z" /><path d="M9.5 9.5c.3 2 2.3 4 4.5 4.5l1-1 1.5.8-.5 1.5c-3.5.5-7.5-3.5-7.5-7l1.5-.5.8 1.5-1.3.7Z" /></svg>
 );
-
-export function HomeIcon({ className }: { className?: string }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={className} aria-hidden><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v10h13V10" /><path d="M10 20v-6h4v6" /></svg>;
-}
-export function ShopIcon({ className }: { className?: string }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={className} aria-hidden><path d="M4 9.5 5.2 4h13.6L20 9.5" /><path d="M4 9.5h16v10H4z" /><path d="M9 13.5h6" /></svg>;
-}
 
 /** A gift box: lid, ribbon, base. One stroke weight, no fill. */
 export const GiftIcon = ({ className }: { className?: string }) => (
@@ -98,19 +85,5 @@ export const ExchangeIcon = ({ className }: { className?: string }) => (
 );
 
 /** Arrows out from a corner: larger sizes. */
-export function ArrowsOutIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
-    </svg>
-  );
-}
 
 /** Tailor's scissors: made to measure. */
-export function ScissorsIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <circle cx="6.5" cy="6.5" r="2.5" /><circle cx="6.5" cy="17.5" r="2.5" /><path d="M8.6 8.3 20 18M8.6 15.7 20 6" />
-    </svg>
-  );
-}

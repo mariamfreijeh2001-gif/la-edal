@@ -6,8 +6,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { ADMIN_COOKIE, demoAdminPassword, signAdminToken, type AdminSession } from "@/features/admin/auth";
-import { requireAdmin, requirePermission } from "@/features/admin/session";
-import { isAdminRole, type Permission } from "@/features/admin/permissions";
+import { requirePermission } from "@/features/admin/session";
+import { isAdminRole } from "@/features/admin/permissions";
 import { getProvider, isSupabaseConfigured, type OrderPatch } from "@/services/data/provider";
 import { DEMO_OWNER } from "@/services/data/demo-provider";
 import { notifyOrderStatus } from "@/services/email/notify";
@@ -512,11 +512,4 @@ export async function saveContent(_prev: ActionState, formData: FormData): Promi
   await audit(session, "content.update", "content", "1", `Content saved: ${banners.length} banners, active ${banners.find((b) => b.active)?.title.en ?? ""}`);
   revalidatePath("/", "layout");
   return { status: "success", message: "Content saved." };
-}
-
-/** Lets a page check a permission without importing the session module into a client component. */
-export async function hasPermission(permission: Permission) {
-  const session = await requireAdmin();
-  const { can } = await import("@/features/admin/permissions");
-  return can(session.role, permission);
 }
