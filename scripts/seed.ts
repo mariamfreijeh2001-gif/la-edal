@@ -25,7 +25,7 @@ async function main() {
 
   fail("categories", (await db.from("categories").upsert(categories.map((c) => ({
     id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image, hero_image: c.heroImage ?? null,
-    seo_title: c.seo?.title ?? {}, seo_description: c.seo?.description ?? {}, sort_order: c.sortOrder, is_active: c.isActive,
+    seo_title: c.seo?.title ?? {}, seo_description: c.seo?.description ?? {}, sort_order: c.sortOrder, is_active: c.isActive, parent_slug: c.parentSlug ?? null,
   })))).error);
 
   fail("collections", (await db.from("collections").upsert(collections.map((c) => ({

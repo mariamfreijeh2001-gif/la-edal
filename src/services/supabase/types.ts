@@ -10,7 +10,7 @@ type OrderTimelineEntry = Order["timeline"][number];
  */
 export interface CategoryRow {
   id: string; slug: string; kind: "dresses" | "hair-care"; name: Localized; description: Localized; image: string | null;
-  hero_image: string | null; seo_title: Partial<Localized>; seo_description: Partial<Localized>; sort_order: number; is_active: boolean;
+  hero_image: string | null; seo_title: Partial<Localized>; seo_description: Partial<Localized>; sort_order: number; is_active: boolean; parent_slug?: string | null;
 }
 export interface CollectionRow {
   id: string; slug: string; name: Localized; description: Localized; image: string | null; is_active: boolean;

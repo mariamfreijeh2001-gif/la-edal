@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ListingHero } from "@/features/collections/components/ListingHero";
 import { ArrowRight } from "@/components/icons";
 import { getProvider } from "@/services/data/provider";
+import { leafCategories } from "@/features/products/catalogue";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -11,13 +12,15 @@ export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_
 
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
+  "capes-and-sleeves": "/assets/campaigns/collection-evening.webp",
+  "strapless-gowns": "/assets/campaigns/hero-wide.webp",
   "white-dresses": "/assets/campaigns/collection-white.webp",
-  "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 const portraits: Record<string, string> = {
   "evening-dresses": "/assets/products/ss557/worn-front.webp",
+  "capes-and-sleeves": "/assets/products/ss557/worn-front.webp",
+  "strapless-gowns": "/assets/products/ss236/cream/worn-front.webp",
   "white-dresses": "/assets/products/wd02/worn-front.webp",
-  "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
 /**
@@ -33,8 +36,8 @@ export default async function CollectionsPage({ params }: Props) {
   const counts: Record<string, number> = {};
   for (const p of products) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
-  const copy: Record<string, string> = { "evening-dresses": d.home.eveningBody, "white-dresses": d.home.whiteBody, "everyday-elegance": d.home.everydayBody };
-  const dresses = categories.filter((c) => c.kind === "dresses");
+  const copy: Record<string, string> = { "evening-dresses": d.home.eveningBody, "capes-and-sleeves": d.home.capesBody, "strapless-gowns": d.home.straplessBody, "white-dresses": d.home.whiteBody };
+  const dresses = leafCategories(categories.filter((c) => c.kind === "dresses"));
   const more = [
     { title: d.collectionsPage.newTitle, body: d.collectionsPage.newBody, to: "/new-arrivals", image: "/assets/campaigns/campaign-gold.webp" },
     { title: d.collectionsPage.boxTitle, body: d.collectionsPage.boxBody, to: "/about#box", image: "/assets/packaging/collection.webp" },

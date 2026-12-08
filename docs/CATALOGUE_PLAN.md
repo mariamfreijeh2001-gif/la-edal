@@ -12,7 +12,7 @@ A spreadsheet version of the item list is in `docs/catalogue-plan.csv` for prici
 | --- | --- | --- | --- | --- |
 | 1 | Evening Dresses | `evening-dresses` | Active | Floor-length gowns for weddings, galas and formal dinners |
 | 2 | Occasion Dresses | `occasion-dresses` | Active | Celebrations, engagements, Eid, graduations, special lunches |
-| 3 | Everyday Elegance | `everyday-elegance` | Active | Midi and tailored day dresses for work, brunch and travel |
+| 3 | Everyday Elegance | `everyday-elegance` | Inactive since 8 Dec 2026 (no day dresses; evening gowns are grouped as `capes-and-sleeves` and `strapless-gowns` inside `evening-dresses`) | Midi and tailored day dresses for work, brunch and travel |
 | 4 | Kaftans & Jalabiyas | `kaftans-jalabiyas` | Defined, inactive | Ramadan and Eid dressing, home gatherings, covered silhouettes |
 | 5 | Bridal & Henna | `bridal-henna` | Defined, inactive | Henna night, engagement, women-only receptions, second-day looks |
 | 6 | Hair Care | `hair-care` | Defined, inactive | Anticipated by the packaging document (drawer box) |

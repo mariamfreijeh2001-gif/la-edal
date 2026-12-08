@@ -77,8 +77,8 @@ export const defaultSettings: SiteSettings = {
   social: { instagram: "", tiktok: "", snapchat: "", pinterest: "" },
   seo: { allowIndexing: false, siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000" },
   announcement: {
-    en: "Evening gowns, white dresses and day dresses from Doha. Delivery across Qatar, details to be confirmed.",
-    ar: "فساتين سهرة، وفساتين بيضاء، وفساتين نهار من الدوحة. التوصيل إلى كلّ أنحاء قطر، والتفاصيل قيد التأكيد.",
+    en: "Evening gowns and white dresses from Doha. Delivery across Qatar, details to be confirmed.",
+    ar: "فساتين سهرة وفساتين بيضاء من الدوحة. التوصيل إلى كلّ أنحاء قطر، والتفاصيل قيد التأكيد.",
   },
   notifications: {
     fromName: "LA EDEL",
@@ -111,7 +111,7 @@ export const defaultContent: SiteContent = {
       active: true,
     },
   ],
-  featuredCollectionSlugs: ["evening-dresses", "white-dresses", "everyday-elegance"],
+  featuredCollectionSlugs: ["capes-and-sleeves", "strapless-gowns", "white-dresses"],
   policies: {
     shipping: {
       title: { en: "Shipping and Delivery", ar: "الشحن والتوصيل" },

@@ -46,13 +46,15 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
 
 const collectionPreviews: Record<string, string> = {
   "evening-dresses": "/assets/products/ss557/worn-front.webp",
+  "capes-and-sleeves": "/assets/products/ss557/worn-front.webp",
+  "strapless-gowns": "/assets/products/ss236/cream/worn-front.webp",
   "white-dresses": "/assets/products/wd02/worn-front.webp",
-  "everyday-elegance": "/assets/products/sofia/01.webp", // sample imagery until the real day dresses arrive
 };
 const collectionBands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
+  "capes-and-sleeves": "/assets/campaigns/collection-evening.webp",
+  "strapless-gowns": "/assets/campaigns/hero-wide.webp",
   "white-dresses": "/assets/campaigns/collection-white.webp",
-  "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 
 /* ── The three collections on Edel Green. Phones: three full-width landscape banners stacked, the title and
@@ -62,8 +64,9 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
   const d = getDictionary(locale);
   const copy: Record<string, { title: string; body: string }> = {
     "evening-dresses": { title: d.home.eveningTitle, body: d.home.eveningBody },
+    "capes-and-sleeves": { title: d.home.capesTitle, body: d.home.capesBody },
+    "strapless-gowns": { title: d.home.straplessTitle, body: d.home.straplessBody },
     "white-dresses": { title: d.home.whiteTitle, body: d.home.whiteBody },
-    "everyday-elegance": { title: d.home.everydayTitle, body: d.home.everydayBody },
   };
   const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
   return (
@@ -118,7 +121,8 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
 /* ── Occasions: four cards, each a photograph with the title and the line set on its lower edge over
    a green shade, the number in the corner and "Shop" with an arrow. Four across on desktop, two on
    tablets, a rail on phones; the photographs are kept at 3:4 so the row stays a row. ── */
-const momentImages = ["/assets/products/ss236/cream/worn-front.webp", "/assets/products/ss523/worn-front.webp", "/assets/products/ss654/worn-front.webp", "/assets/products/camille/01.webp"];
+// Covered gowns only on the occasion cards (owner, 8 December 2026): capelet, cape sleeves, long sheer sleeves, cap sleeves.
+const momentImages = ["/assets/products/ss557/worn-front.webp", "/assets/products/ss523/worn-front.webp", "/assets/products/ss508/worn-front.webp", "/assets/products/ss296/worn-front.webp"];
 export function Occasions({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (

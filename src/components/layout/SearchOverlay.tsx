@@ -78,7 +78,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           <div className="mt-8">
             <p className="eyebrow">{dict.nav.shopByCollection}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {[[dict.nav.newArrivals, "/new-arrivals"], [dict.nav.evening, "/evening-dresses"], [dict.nav.white, "/white-dresses"], [dict.nav.everyday, "/everyday-elegance"], [dict.nav.shopAll, "/shop"]].map(([label, to]) => (
+              {[[dict.nav.newArrivals, "/new-arrivals"], [dict.nav.evening, "/evening-dresses"], [dict.nav.white, "/white-dresses"], [dict.nav.shopAll, "/shop"]].map(([label, to]) => (
                 <li key={to}><Link href={href(locale, to)} onClick={onClose} tabIndex={open ? 0 : -1} className="inline-flex min-h-10 items-center border border-line px-4 text-xs text-green hover:border-green">{label}</Link></li>
               ))}
             </ul>

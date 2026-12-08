@@ -1,4 +1,4 @@
-import { ALL_SIZES, type Colorway, type Product, type ProductVariant, type Size } from "@/types/index";
+import { ALL_SIZES, type Category, type Colorway, type Product, type ProductVariant, type Size } from "@/types/index";
 
 export type SortKey = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -25,6 +25,11 @@ const SYNONYMS: Record<string, string[]> = {
   emrald: ["emerald"], burgundy: ["bordeaux"], maroon: ["bordeaux"], wine: ["bordeaux"], navy: ["midnight"], cream: ["ivory", "champagne"],
   "فستان": ["فساتين"], "عرس": ["سهره"], "اعراس": ["سهره"], "عيد": ["مناسبات"], "حفله": ["سهره"],
 };
+
+/** The categories that hold products themselves: those with nothing inside them. A parent such as evening dresses is a listing of its children. */
+export const leafCategories = (categories: Category[]) => categories.filter((c) => !categories.some((o) => o.parentSlug === c.slug));
+/** The categories inside a parent, in order. */
+export const childCategories = (categories: Category[], parentSlug: string) => categories.filter((c) => c.parentSlug === parentSlug);
 
 export interface SearchContext { categoryNames?: Record<string, string[]> }
 

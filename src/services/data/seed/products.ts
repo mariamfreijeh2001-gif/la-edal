@@ -6,9 +6,10 @@ import { SIZES } from "@/types/index";
  *  THE CATALOGUE
  *  Eighteen evening gowns and four white dresses from the owner's photography
  *  (`laedel-media/`, prepared under /public/assets/products/<code>/), shown by
- *  style code until names exist (owner, 2 December 2026), plus three day-dress
- *  samples kept with generated imagery until real day dresses arrive (owner,
- *  2 December 2026). Every price is a placeholder (QAR 100) and every stock
+ *  style code until names exist (owner, 2 December 2026). The three day-dress
+ *  samples were retired on 8 December 2026: there are no day dresses, so the
+ *  evening gowns are grouped by coverage (capes and sleeves, strapless) instead.
+ *  Every price is a placeholder (QAR 100) and every stock
  *  figure is a placeholder until the owner confirms prices, stock and which
  *  gowns are made to order. Descriptions state only what the photographs show.
  *  This file is also the source for `scripts/seed.ts`.
@@ -29,7 +30,7 @@ type Seed = {
   /** The style code (the product's reference and, for now, its name) or a sample slug. */
   code: string;
   name?: Localized;
-  category: "evening-dresses" | "white-dresses" | "everyday-elegance";
+  category: "capes-and-sleeves" | "strapless-gowns" | "white-dresses" | "everyday-elegance";
   color: ColourSeed;
   description: Localized;
   details: Localized[];
@@ -46,7 +47,8 @@ type Seed = {
 };
 
 const categoryIds: Record<Seed["category"], string> = {
-  "evening-dresses": "cat_evening",
+  "capes-and-sleeves": "cat_capes",
+  "strapless-gowns": "cat_strapless",
   "white-dresses": "cat_white",
   "everyday-elegance": "cat_everyday",
 };
@@ -70,7 +72,7 @@ const silverGrey = { slug: "silver-grey", name: { en: "Silver grey", ar: "رما
 const seeds: Seed[] = [
   // ── Evening gowns: the owner's photographs, one front view each, by style code ──
   {
-    n: 1, code: "SS082", category: "evening-dresses", color: { ...dustyRose, hex: "#9A7979", worn: ["front", "back"] },
+    n: 1, code: "SS082", category: "capes-and-sleeves", color: { ...dustyRose, hex: "#9A7979", worn: ["front", "back"] },
     description: { en: "A fully beaded column with a jewelled neckline, feathered cape sleeves and feather trim at the hem.", ar: "قصّة عمودية مطرّزة بالخرز بالكامل، بفتحة عنق مرصّعة، وأكمام كاب من الريش، وحافة من الريش." },
     details: [
       { en: "Fully beaded", ar: "مطرّز بالخرز بالكامل" },
@@ -81,7 +83,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 2, code: "SS236", category: "evening-dresses", color: { ...cream, hex: "#DBD7CD", worn: ["front", "back"] },
+    n: 2, code: "SS236", category: "strapless-gowns", color: { ...cream, hex: "#DBD7CD", worn: ["front", "back"] },
     description: { en: "A beaded corset bodice over a column, with a ruffled organza overskirt and train.", ar: "صدّارة كورسيه مطرّزة بالخرز فوق قصّة عمودية، مع تنّورة علوية من الأورغانزا بالكشاكش وذيل." },
     details: [
       { en: "Beaded corset bodice", ar: "صدّارة كورسيه مطرّزة بالخرز" },
@@ -93,7 +95,7 @@ const seeds: Seed[] = [
     extraColorways: [{ ...pink, hex: "#DFBBB6", worn: ["front"] }],
   },
   {
-    n: 3, code: "SS239", category: "evening-dresses", color: { ...blue, hex: "#8DAAD7", worn: ["front"] },
+    n: 3, code: "SS239", category: "capes-and-sleeves", color: { ...blue, hex: "#8DAAD7", worn: ["front"] },
     description: { en: "A strapless bodice with floral appliqué, a tulle skirt and a sheer cape from a high collar.", ar: "صدّارة بلا حمّالات بزخارف زهرية، وتنّورة من التول، وكاب شفاف من ياقة عالية." },
     details: [
       { en: "Floral appliqué bodice", ar: "صدّارة بزخارف زهرية" },
@@ -105,7 +107,7 @@ const seeds: Seed[] = [
     extraColorways: [{ ...pink, hex: "#BEABC0", worn: ["front"] }],
   },
   {
-    n: 4, code: "SS246", category: "evening-dresses", color: { ...lilac, hex: "#A081A4", worn: ["front"] },
+    n: 4, code: "SS246", category: "strapless-gowns", color: { ...lilac, hex: "#A081A4", worn: ["front"] },
     description: { en: "A strapless column with a beaded drape, two organza roses at the shoulders and organza streamers.", ar: "قصّة عمودية بلا حمّالات مع ثنيات مطرّزة بالخرز، ووردتان من الأورغانزا عند الكتفين، وشرائط من الأورغانزا." },
     details: [
       { en: "Beaded drape", ar: "ثنيات مطرّزة بالخرز" },
@@ -116,7 +118,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 5, code: "SS255", category: "evening-dresses", color: { ...paleBlue, hex: "#B9BFC8", worn: ["front"] },
+    n: 5, code: "SS255", category: "strapless-gowns", color: { ...paleBlue, hex: "#B9BFC8", worn: ["front"] },
     description: { en: "A beaded strapless column with a fringed peplum at the waist.", ar: "قصّة عمودية بلا حمّالات مطرّزة بالخرز، مع بيبلوم بشراشيب عند الخصر." },
     details: [
       { en: "Beaded throughout", ar: "مطرّز بالخرز بالكامل" },
@@ -127,7 +129,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 6, code: "SS257", category: "evening-dresses", color: { ...champagne, hex: "#C7BAAF", worn: ["front"] },
+    n: 6, code: "SS257", category: "strapless-gowns", color: { ...champagne, hex: "#C7BAAF", worn: ["front"] },
     description: { en: "A ball gown of ruffled organza with a beaded lattice bodice.", ar: "فستان بقصّة الأميرات من الأورغانزا بالكشاكش، بصدّارة بتطريز شبكي بالخرز." },
     details: [
       { en: "Ruffled organza skirt", ar: "تنّورة من الأورغانزا بالكشاكش" },
@@ -138,7 +140,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 7, code: "SS296", category: "evening-dresses", color: { ...pastel, hex: "#D2C5BC", worn: ["front"] },
+    n: 7, code: "SS296", category: "capes-and-sleeves", color: { ...pastel, hex: "#D2C5BC", worn: ["front"] },
     description: { en: "An embroidered ball gown in pink, yellow and blue, with a square neckline and cap sleeves.", ar: "فستان بقصّة الأميرات مطرّز بالوردي والأصفر والأزرق، بفتحة عنق مربّعة وأكمام قصيرة." },
     details: [
       { en: "Embroidered in pink, yellow and blue", ar: "تطريز بالوردي والأصفر والأزرق" },
@@ -149,7 +151,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 8, code: "SS363", category: "evening-dresses", color: { ...silver, hex: "#BFBBB5", worn: ["front"] },
+    n: 8, code: "SS363", category: "capes-and-sleeves", color: { ...silver, hex: "#BFBBB5", worn: ["front"] },
     description: { en: "Two pieces: a long-sleeve beaded crop top and a tiered feathered skirt.", ar: "قطعتان: توب قصير مطرّز بالخرز بأكمام طويلة، وتنّورة من طبقات الريش." },
     details: [
       { en: "Two pieces", ar: "قطعتان" },
@@ -160,7 +162,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 9, code: "SS367", category: "evening-dresses", color: { ...blush, hex: "#EADBD7", worn: ["front"] },
+    n: 9, code: "SS367", category: "capes-and-sleeves", color: { ...blush, hex: "#EADBD7", worn: ["front"] },
     description: { en: "A beaded corset bodice with sheer cape sleeves and a chiffon skirt.", ar: "صدّارة كورسيه مطرّزة بالخرز بأكمام كاب شفافة وتنّورة من الشيفون." },
     details: [
       { en: "Beaded corset bodice", ar: "صدّارة كورسيه مطرّزة بالخرز" },
@@ -171,7 +173,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 10, code: "SS480", category: "evening-dresses", color: { ...green, hex: "#6A9393", worn: ["front"] },
+    n: 10, code: "SS480", category: "strapless-gowns", color: { ...green, hex: "#6A9393", worn: ["front"] },
     description: { en: "A strapless bodice with floral embroidery, a pleated chiffon skirt and a matching stole.", ar: "صدّارة بلا حمّالات بتطريز زهري، وتنّورة من الشيفون المطوّي، وشال مطابق." },
     details: [
       { en: "Floral-embroidered bodice", ar: "صدّارة بتطريز زهري" },
@@ -183,7 +185,7 @@ const seeds: Seed[] = [
     extraColorways: [{ ...pink, hex: "#E4BDCB", worn: ["front"] }],
   },
   {
-    n: 11, code: "SS506", category: "evening-dresses", color: { ...silver, hex: "#9AA4B1", worn: ["front"] },
+    n: 11, code: "SS506", category: "strapless-gowns", color: { ...silver, hex: "#9AA4B1", worn: ["front"] },
     description: { en: "A beaded lattice column with a pale blue organza stole.", ar: "قصّة عمودية بتطريز شبكي بالخرز مع شال من الأورغانزا بأزرق فاتح." },
     details: [
       { en: "Beaded lattice", ar: "تطريز شبكي بالخرز" },
@@ -194,7 +196,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 12, code: "SS508", category: "evening-dresses", color: { ...white, hex: "#DCDCDC", worn: ["front"] },
+    n: 12, code: "SS508", category: "capes-and-sleeves", color: { ...white, hex: "#DCDCDC", worn: ["front"] },
     description: { en: "A beaded strapless gown with long sheer cape sleeves and a tulle skirt.", ar: "فستان بلا حمّالات مطرّز بالخرز بأكمام كاب شفافة طويلة وتنّورة من التول." },
     details: [
       { en: "Beaded bodice", ar: "صدّارة مطرّزة بالخرز" },
@@ -205,7 +207,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 13, code: "SS523", category: "evening-dresses", color: { ...ivory, hex: "#DFDCDC", worn: ["front"] },
+    n: 13, code: "SS523", category: "capes-and-sleeves", color: { ...ivory, hex: "#DFDCDC", worn: ["front"] },
     description: { en: "A beaded column with sheer cape sleeves.", ar: "قصّة عمودية مطرّزة بالخرز بأكمام كاب شفافة." },
     details: [
       { en: "Beaded throughout", ar: "مطرّز بالخرز بالكامل" },
@@ -216,7 +218,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 14, code: "SS534", category: "evening-dresses", color: { ...paleBlue, hex: "#C0C1C9", worn: ["front", "back"] },
+    n: 14, code: "SS534", category: "strapless-gowns", color: { ...paleBlue, hex: "#C0C1C9", worn: ["front", "back"] },
     description: { en: "A beaded column with floral embroidery and a pink stole.", ar: "قصّة عمودية مطرّزة بالخرز بتطريز زهري وشال وردي." },
     details: [
       { en: "Beaded with floral embroidery", ar: "خرز وتطريز زهري" },
@@ -227,7 +229,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 15, code: "SS557", category: "evening-dresses", color: { ...silverGrey, hex: "#868688", worn: ["front", "back"] },
+    n: 15, code: "SS557", category: "capes-and-sleeves", color: { ...silverGrey, hex: "#868688", worn: ["front", "back"] },
     description: { en: "A beaded gown with a jewelled high neck, cape sleeves and a tulle overlay.", ar: "فستان مطرّز بالخرز بياقة عالية مرصّعة، وأكمام كاب، وطبقة من التول." },
     details: [
       { en: "Jewelled high neck", ar: "ياقة عالية مرصّعة" },
@@ -238,7 +240,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 16, code: "SS558", category: "evening-dresses", color: { ...silverGrey, hex: "#9C989A", worn: ["front", "back"] },
+    n: 16, code: "SS558", category: "capes-and-sleeves", color: { ...silverGrey, hex: "#9C989A", worn: ["front", "back"] },
     description: { en: "A beaded strapless gown with a high collar, detached sleeves and a square train.", ar: "فستان بلا حمّالات مطرّز بالخرز بياقة عالية، وأكمام منفصلة، وذيل مربّع." },
     details: [
       { en: "High collar", ar: "ياقة عالية" },
@@ -249,7 +251,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 17, code: "SS643", category: "evening-dresses", color: { ...blush, hex: "#C6B1AF", worn: ["front", "back"] },
+    n: 17, code: "SS643", category: "capes-and-sleeves", color: { ...blush, hex: "#C6B1AF", worn: ["front", "back"] },
     description: { en: "A mermaid gown with three-dimensional flowers and puffed cap sleeves.", ar: "فستان بقصّة حورية البحر بزهور مجسّمة وأكمام كاب منفوخة." },
     details: [
       { en: "Mermaid silhouette", ar: "قصّة حورية البحر" },
@@ -260,7 +262,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 18, code: "SS654", category: "evening-dresses", color: { ...cream, hex: "#CCC2A6", worn: ["front"] },
+    n: 18, code: "SS654", category: "capes-and-sleeves", color: { ...cream, hex: "#CCC2A6", worn: ["front"] },
     description: { en: "A tiered lace gown with three-dimensional flowers and sheer cape sleeves.", ar: "فستان من الدانتيل بطبقات، بزهور مجسّمة وأكمام كاب شفافة." },
     details: [
       { en: "Tiered lace", ar: "دانتيل بطبقات" },
@@ -318,47 +320,6 @@ const seeds: Seed[] = [
     newArrival: true,
   },
 
-  // ── Day dresses: three demonstration samples with generated imagery, kept until the real day
-  //    dresses arrive (owner, 2 December 2026). Labelled "Sample" on the site. ──
-  {
-    n: 23, code: "isabelle-dress", name: { en: "The Isabelle Dress", ar: "فستان إيزابيل" }, category: "everyday-elegance", sample: true, views: 3,
-    color: { slug: "ivory", name: { en: "Ivory", ar: "عاجي" }, hex: "#F1EBE0", stock: [6, 8, 6] },
-    description: {
-      en: "Clean lines and understated femininity create an effortlessly sophisticated look that transitions beautifully between occasions.",
-      ar: "خطوط نقية وأنوثة هادئة تصنعان إطلالة راقية بلا تكلّف، تنتقل بجمال بين المناسبات.",
-    },
-    details: [
-      { en: "Tailored midi length", ar: "طول ميدي مفصّل" },
-      { en: "Short sleeves", ar: "أكمام قصيرة" },
-      { en: "Structured crepe", ar: "كريب منظّم" },
-    ],
-  },
-  {
-    n: 24, code: "sofia-dress", name: { en: "The Sofia Dress", ar: "فستان صوفيا" }, category: "everyday-elegance", sample: true, views: 3,
-    color: { slug: "sand-beige", name: { en: "Sand Beige", ar: "بيج رملي" }, hex: "#D7C8B0", stock: [6, 8, 6] },
-    description: {
-      en: "A versatile neutral silhouette that celebrates simplicity, elegance and effortless everyday dressing.",
-      ar: "قصّة محايدة متعدّدة الاستخدام تحتفي بالبساطة والأناقة وسهولة الارتداء اليومي.",
-    },
-    details: [
-      { en: "Relaxed midi silhouette", ar: "قصّة ميدي مريحة" },
-      { en: "Self-tie belt", ar: "حزام من القماش نفسه" },
-      { en: "Linen-look texture", ar: "ملمس يشبه الكتّان" },
-    ],
-  },
-  {
-    n: 25, code: "camille-dress", name: { en: "The Camille Dress", ar: "فستان كاميل" }, category: "everyday-elegance", sample: true, views: 3,
-    color: { slug: "olive-green", name: { en: "Olive Green", ar: "أخضر زيتوني" }, hex: "#6B6D3F", stock: [6, 8, 6] },
-    description: {
-      en: "Modern refinement in a beautiful earthy tone. A sophisticated piece for understated, confident styling.",
-      ar: "رقيّ معاصر بدرجة ترابية بديعة. قطعة راقية لإطلالة هادئة وواثقة.",
-    },
-    details: [
-      { en: "Wrap midi dress", ar: "فستان ميدي ملفوف" },
-      { en: "Long sleeves", ar: "أكمام طويلة" },
-      { en: "Fine knit", ar: "تريكو ناعم" },
-    ],
-  },
 ];
 
 const slugOf = (seed: Seed) => seed.code.toLowerCase();

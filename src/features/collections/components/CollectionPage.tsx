@@ -8,6 +8,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getDictionary, href, fmt } from "@/lib/i18n";
 import { applyFilters, parseFilters } from "@/features/products/catalogue";
 import { getProvider } from "@/services/data/provider";
+import { childCategories, leafCategories } from "@/features/products/catalogue";
 import type { Locale, Product } from "@/types/index";
 import { ActiveFilterChips, FilterDrawerButton, FilterSidebar, SortSelect } from "@/features/collections/components/FilterPanel";
 
@@ -21,6 +22,8 @@ export interface CollectionPageProps {
   newArrivals?: boolean;
   searchParams: Record<string, string | string[] | undefined>;
   breadcrumb?: { label: string; href?: string };
+  /** The category this one sits inside, shown before it in the trail. */
+  parentCrumb?: { label: string; href: string };
   /** Full-bleed photograph behind the title; omit for the quiet ivory header. */
   heroImage?: string;
 }
@@ -42,11 +45,14 @@ export async function CollectionPage(props: CollectionPageProps) {
   const prices = all.map((p) => p.price);
   const priceBounds: [number, number] = prices.length ? [Math.min(...prices), Math.max(...prices)] : [0, 0];
   const colors = colorOptions.filter((c) => all.some((p) => p.color.slug === c.slug));
-  const dressCategories = categories.filter((c) => c.kind === "dresses");
+  // The filter lists the categories that hold gowns; on a parent category's page it lists the ones inside it.
+  const leaves = leafCategories(categories.filter((c) => c.kind === "dresses"));
+  const children = props.category ? childCategories(leaves, props.category) : [];
+  const dressCategories = children.length ? children : leaves;
   // Arabic counts agree with the noun: 1 singular, 2 dual, 3–10 plural, 11+ singular accusative.
   const n = products.length;
   const countLabel = n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n >= 3 && n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n });
-  const filterProps = { categories: dressCategories, colors, showCategories: !props.category, priceBounds, resultCount: products.length };
+  const filterProps = { categories: dressCategories, colors, showCategories: !props.category || children.length > 0, priceBounds, resultCount: products.length };
 
   return (
     <>
@@ -54,7 +60,7 @@ export async function CollectionPage(props: CollectionPageProps) {
         <ListingHero
           image={props.heroImage} imagePhone={PHONE_HERO[props.heroImage]} eyebrow={props.eyebrow} title={props.title} body={props.body} count={countLabel}
           focus={/hero-(all|new|evening|day)\.webp$/.test(props.heroImage) ? "78%" : "50%"}
-          crumbs={[{ label: d.common.home, href: href(locale, "/") }, props.breadcrumb ?? { label: props.title }]}
+          crumbs={[{ label: d.common.home, href: href(locale, "/") }, ...(props.parentCrumb ? [props.parentCrumb] : []), props.breadcrumb ?? { label: props.title }]}
         />
       ) : (
         <section className="bg-ivory">

@@ -180,7 +180,10 @@ export function createDemoProvider(): DataProvider {
       const store = load();
       let list = allProducts(store);
       if (!opts.includeInactive) list = list.filter((p) => p.status === "active");
-      if (opts.category) list = list.filter((p) => p.categorySlug === opts.category);
+      if (opts.category) {
+        const slugs = new Set([opts.category, ...allCategories(store).filter((c) => c.isActive && c.parentSlug === opts.category).map((c) => c.slug)]);
+        list = list.filter((p) => slugs.has(p.categorySlug));
+      }
       if (opts.newArrivals) list = list.filter((p) => p.newArrival);
       if (opts.featured) list = list.filter((p) => p.featured);
       return sortProducts(list);

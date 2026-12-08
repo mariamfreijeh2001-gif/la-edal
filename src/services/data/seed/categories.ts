@@ -1,10 +1,11 @@
 import type { Category, Collection } from "@/types/index";
 
 /**
- * Categories: evening gowns (the owner's photographed collection), white dresses
- * (the owner's white-dress photographs) and day dresses (kept with sample products
- * until real ones arrive; owner, 2 December 2026). The hair-care category anticipated by
- * the packaging document is defined here but inactive, so it is never shown until products exist.
+ * Categories: evening dresses (the owner's photographed collection), split by coverage into
+ * capes and sleeves and strapless gowns, which sit inside it (owner, 8 December 2026: there are no
+ * day dresses, so the catalogue is grouped by what exists), and white dresses. The day-dress
+ * category is kept but inactive. The hair-care category anticipated by the packaging document is
+ * defined here but inactive, so it is never shown until products exist.
  */
 export const categories: Category[] = [
   {
@@ -26,6 +27,44 @@ export const categories: Category[] = [
     isActive: true,
   },
   {
+    id: "cat_capes",
+    slug: "capes-and-sleeves",
+    kind: "dresses",
+    parentSlug: "evening-dresses",
+    name: { en: "Capes and sleeves", ar: "كاب وأكمام" },
+    description: {
+      en: "Covered evening gowns in Doha: beaded columns and ball gowns with cape sleeves, long sheer sleeves, high collars and feathered capes, for Eid, Ramadan evenings and weddings. Priced in QAR, with delivery across Qatar.",
+      ar: "فساتين سهرة محتشمة في الدوحة: قصّات عمودية وفساتين أميرات مطرّزة بالخرز، بأكمام كاب وأكمام طويلة شفافة وياقات عالية وكابات من الريش، للعيد وأمسيات رمضان والأعراس. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
+    },
+    image: "/assets/products/ss557/worn-front.webp",
+    heroImage: "/assets/campaigns/hero-evening.webp",
+    seo: {
+      title: { en: "Evening Gowns with Sleeves & Capes in Doha | LA EDEL", ar: "فساتين سهرة بأكمام وكاب في الدوحة | لا إيدل" },
+      description: { en: "Covered evening gowns for Doha: beaded columns and ball gowns with cape sleeves, sheer long sleeves, high collars and feathers. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة محتشمة للدوحة: قصّات عمودية وفساتين أميرات مطرّزة بالخرز بأكمام كاب وأكمام طويلة شفافة وياقات عالية وريش. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
+    },
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    id: "cat_strapless",
+    slug: "strapless-gowns",
+    kind: "dresses",
+    parentSlug: "evening-dresses",
+    name: { en: "Strapless gowns", ar: "فساتين بلا حمّالات" },
+    description: {
+      en: "Strapless evening gowns in Doha: beaded corsets and columns with organza ruffles, pleated chiffon, fringed peplums and matching stoles, for galas, engagements and henna nights. Priced in QAR, with delivery across Qatar.",
+      ar: "فساتين سهرة بلا حمّالات في الدوحة: كورسيهات وقصّات عمودية مطرّزة بالخرز، بكشاكش من الأورغانزا وشيفون مطوّي وبيبلوم بشراشيب وشالات مطابقة، للحفلات والخطوبة وليالي الحنّاء. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
+    },
+    image: "/assets/products/ss236/cream/worn-front.webp",
+    heroImage: "/assets/campaigns/hero-wide.webp",
+    seo: {
+      title: { en: "Strapless Evening Gowns in Doha | LA EDEL", ar: "فساتين سهرة بلا حمّالات في الدوحة | لا إيدل" },
+      description: { en: "Strapless evening gowns for Doha: beaded corsets and columns with organza ruffles, pleated chiffon and matching stoles, for galas, engagements and henna nights. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة بلا حمّالات للدوحة: كورسيهات وقصّات عمودية مطرّزة بالخرز بكشاكش من الأورغانزا وشيفون مطوّي وشالات مطابقة، للحفلات والخطوبة وليالي الحنّاء. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
+    },
+    sortOrder: 3,
+    isActive: true,
+  },
+  {
     id: "cat_white",
     slug: "white-dresses",
     kind: "dresses",
@@ -40,7 +79,7 @@ export const categories: Category[] = [
       title: { en: "White Dresses & Lace Gowns in Doha | LA EDEL", ar: "فساتين بيضاء وفساتين دانتيل في الدوحة | لا إيدل" },
       description: { en: "White and blush dresses in Doha: lace ball gowns with long sleeves and trains, a lace mermaid and an embroidered ball gown. Prices in QAR; delivery across Qatar.", ar: "فساتين بيضاء ووردية فاتحة في الدوحة: فساتين دانتيل بقصّة الأميرات بأكمام طويلة وذيول، وفستان حورية البحر، وفستان مطرّز. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
     },
-    sortOrder: 2,
+    sortOrder: 4,
     isActive: true,
   },
   {
@@ -52,14 +91,13 @@ export const categories: Category[] = [
       en: "Elegant everyday dresses for Doha's offices, brunches and travel: midi and day dresses in linen-look weaves and soft crepe, with modest lengths and sleeves. Priced in QAR, with delivery across Qatar.",
       ar: "فساتين يومية أنيقة لدوام الدوحة وفطورها المتأخّر وسفرها: فساتين ميدي ونهارية من أنسجة تشبه الكتّان والكريب الناعم، بأطوال وأكمام محتشمة. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
-    image: "/assets/products/sofia/01.webp", // generated sample imagery until the real day dresses arrive
-    heroImage: "/assets/campaigns/hero-day.webp",
+    image: "",
     seo: {
       title: { en: "Everyday Elegance | Midi & Day Dresses in Qatar | LA EDEL", ar: "أناقة كلّ يوم | فساتين ميدي ونهارية في قطر | لا إيدل" },
       description: { en: "Midi and day dresses in linen-look weaves and soft crepe for Doha's offices, brunches and travel. Modest lengths and sleeves, priced in QAR.", ar: "فساتين ميدي ونهارية من أنسجة تشبه الكتّان والكريب الناعم، لدوام الدوحة وفطورها المتأخّر وسفرها. أطوال وأكمام محتشمة، بالريال القطري." },
     },
-    sortOrder: 3,
-    isActive: true,
+    sortOrder: 5,
+    isActive: false, // no day dresses exist (owner, 8 December 2026); activate when they do
   },
   {
     id: "cat_kaftans",
@@ -71,7 +109,7 @@ export const categories: Category[] = [
       ar: "قصّات محتشمة رشيقة لأمسيات رمضان وصباحات العيد واللقاءات في البيت.",
     },
     image: "",
-    sortOrder: 4,
+    sortOrder: 6,
     isActive: false, // proposed second-season category — activate when products exist
   },
   {

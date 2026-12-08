@@ -19,6 +19,7 @@ function CategoryFields({ c }: { c?: Category }) {
       <Textarea label="Description (AR)" name="description_ar" rows={2} defaultValue={c?.description.ar} className="[&_textarea]:font-arabic [&_textarea]:text-right" />
       <Input label="Card image path" name="image" defaultValue={c?.image} hint="3:4, e.g. /assets/products/ss082/worn-front.webp" />
       <Input label="Hero image path" name="heroImage" defaultValue={c?.heroImage ?? ""} hint="7:3 campaign photograph" />
+      <Input label="Inside category (slug)" name="parentSlug" defaultValue={c?.parentSlug ?? ""} hint="e.g. evening-dresses; the parent's page lists this category's dresses too" />
       <Input label="SEO title (EN)" name="seoTitle_en" defaultValue={c?.seo?.title.en} />
       <Input label="SEO title (AR)" name="seoTitle_ar" defaultValue={c?.seo?.title.ar} className="[&_input]:font-arabic [&_input]:text-right" />
       <Textarea label="SEO description (EN)" name="seoDescription_en" rows={2} defaultValue={c?.seo?.description.en} />

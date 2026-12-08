@@ -16,11 +16,11 @@ import dynamic from "next/dynamic";
 const MobileNav = dynamic(() => import("@/components/layout/MobileNav").then((m) => m.MobileNav), { ssr: false });
 const SearchOverlay = dynamic(() => import("@/components/layout/SearchOverlay").then((m) => m.SearchOverlay), { ssr: false });
 
-function Dropdown({ open, items }: { open: boolean; items: { label: string; to: string }[] }) {
+function Dropdown({ open, items }: { open: boolean; items: { label: string; to: string; sub?: boolean }[] }) {
   return (
     <div aria-hidden={!open} className={cn("absolute start-0 top-full min-w-[220px] border border-line bg-ivory p-5 transition-all duration-300 ease-[var(--ease-luxe)]", open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1.5 opacity-0")}>
       <ul className="space-y-3">
-        {items.map((i) => <li key={i.to}><Link href={i.to} tabIndex={open ? 0 : -1} className="nav-link link-underline">{i.label}</Link></li>)}
+        {items.map((i) => <li key={i.to} className={cn(i.sub && "ps-4")}><Link href={i.to} tabIndex={open ? 0 : -1} className="nav-link link-underline">{i.label}</Link></li>)}
       </ul>
     </div>
   );
@@ -57,14 +57,10 @@ export function Header({ categories }: { categories: Category[] }) {
   /** Keeps filters and search terms when switching language (the href stays clean for crawlers and no-JS). */
   const keepQuery = (e: React.MouseEvent<HTMLAnchorElement>) => { if (window.location.search) { e.preventDefault(); window.location.assign(switchHref + window.location.search); } };
 
-  const dressLinks = [
-    { label: dict.nav.shopAll, to: href(locale, "/shop") },
-    ...categories.map((c) => ({ label: c.name[locale], to: href(locale, `/${c.slug}`) })),
-  ];
-  const collectionLinks = [
-    { label: dict.nav.newArrivals, to: href(locale, "/new-arrivals") },
-    ...categories.map((c) => ({ label: c.name[locale], to: href(locale, `/${c.slug}`) })),
-  ];
+  // The categories inside another (capes and sleeves, strapless gowns inside evening dresses) are indented under it.
+  const categoryLinks = categories.map((c) => ({ label: c.name[locale], to: href(locale, `/${c.slug}`), sub: Boolean(c.parentSlug) }));
+  const dressLinks = [{ label: dict.nav.shopAll, to: href(locale, "/shop") }, ...categoryLinks];
+  const collectionLinks = [{ label: dict.nav.newArrivals, to: href(locale, "/new-arrivals") }, ...categoryLinks];
 
   const iconBtn = "relative inline-flex h-10 w-10 items-center justify-center text-green transition-colors hover:text-bordeaux";
   const badge = "absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bordeaux px-1 font-body text-[10px] leading-none text-ivory";

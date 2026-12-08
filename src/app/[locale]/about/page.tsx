@@ -6,6 +6,7 @@ import { CollectionPicture } from "@/components/editorial/CollectionPicture";
 import { CalendarTimeline } from "@/components/editorial/CalendarTimeline";
 import { cn } from "@/lib/utils";
 import { getProvider } from "@/services/data/provider";
+import { leafCategories } from "@/features/products/catalogue";
 import { getDictionary, href, fmt, localeMetadata, resolveLocale } from "@/lib/i18n";
 import { aboutPageJsonLd } from "@/lib/seo/jsonld";
 import { jsonLdString } from "@/lib/url";
@@ -21,16 +22,19 @@ const fabricImages = ["/assets/story/beading.webp", "/assets/story/organza.webp"
 const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
 const momentOrder = [0.16, 0.40, 0.215, 0.8]; // where each occasion falls in the season, for the phone's order
-const momentImages = ["/assets/products/ss236/cream/worn-front.webp", "/assets/products/ss523/worn-front.webp", "/assets/products/ss654/worn-front.webp", "/assets/products/camille/01.webp"];
+// Covered gowns only on the occasion cards (owner, 8 December 2026): capelet, cape sleeves, long sheer sleeves, cap sleeves.
+const momentImages = ["/assets/products/ss557/worn-front.webp", "/assets/products/ss523/worn-front.webp", "/assets/products/ss508/worn-front.webp", "/assets/products/ss296/worn-front.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
+  "capes-and-sleeves": "/assets/campaigns/collection-evening.webp",
+  "strapless-gowns": "/assets/campaigns/hero-wide.webp",
   "white-dresses": "/assets/campaigns/collection-white.webp",
-  "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 const portraits: Record<string, string> = {
   "evening-dresses": "/assets/products/ss557/worn-front.webp",
+  "capes-and-sleeves": "/assets/products/ss557/worn-front.webp",
+  "strapless-gowns": "/assets/products/ss236/cream/worn-front.webp",
   "white-dresses": "/assets/products/wd02/worn-front.webp",
-  "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 
 /* One heading system for every chapter: an eyebrow, a left-aligned title, generous air above. The house statement is the one centred moment. */
@@ -62,7 +66,7 @@ export default async function AboutPage({ params }: Props) {
   const counts: Record<string, number> = {};
   for (const p of products) counts[p.categorySlug] = (counts[p.categorySlug] ?? 0) + 1;
   const countLabel = (n: number) => (n === 1 ? d.shop.result : n === 2 ? d.shop.resultsTwo : n <= 10 ? fmt(d.shop.resultsFew, { count: n }) : fmt(d.shop.results, { count: n }));
-  const dresses = categories.filter((c) => c.kind === "dresses");
+  const dresses = leafCategories(categories.filter((c) => c.kind === "dresses"));
   const jsonLd = aboutPageJsonLd(locale, { path: `/${locale}/about`, name: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-portrait-bordeaux.webp", home: d.common.home, crumb: d.nav.ourStory });
 
   return (

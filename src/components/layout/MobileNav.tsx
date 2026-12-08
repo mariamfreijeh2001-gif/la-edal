@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { Drawer } from "@/components/ui/Drawer";
 import { Wordmark } from "@/components/brand/Logo";
 import { useI18n } from "@/components/providers/I18nProvider";
@@ -16,7 +17,7 @@ export function MobileNav({ open, onClose, categories, switchHref, onSwitch }: {
   const primary = [
     { label: dict.nav.newArrivals, to: href(locale, "/new-arrivals") },
     { label: dict.nav.shopAll, to: href(locale, "/shop") },
-    ...categories.map((c) => ({ label: c.name[locale], to: href(locale, `/${c.slug}`) })),
+    ...categories.map((c) => ({ label: c.name[locale], to: href(locale, `/${c.slug}`), sub: Boolean(c.parentSlug) })),
   ];
   const secondary = [
     { label: dict.nav.ourStory, to: href(locale, "/about") },
@@ -35,7 +36,7 @@ export function MobileNav({ open, onClose, categories, switchHref, onSwitch }: {
         <ul className="divide-y divide-line border-b border-line">
           {primary.map((l) => (
             <li key={l.to}>
-              <Link href={l.to} onClick={onClose} className="flex min-h-14 items-center font-display text-[20px] text-green">{l.label}</Link>
+              <Link href={l.to} onClick={onClose} className={cn("flex items-center font-display text-green", "sub" in l && l.sub ? "min-h-12 ps-5 text-[17px]" : "min-h-14 text-[20px]")}>{l.label}</Link>
             </li>
           ))}
         </ul>

@@ -21,6 +21,8 @@ export interface Category {
   seo?: { title: Localized; description: Localized };
   sortOrder: number;
   isActive: boolean;
+  /** Slug of the category this one sits inside (its listing is shown under the parent's, and the parent's page lists both). */
+  parentSlug?: string;
 }
 
 /** A colour available somewhere in the catalogue, used by filters. */

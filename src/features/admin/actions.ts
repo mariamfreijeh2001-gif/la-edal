@@ -349,13 +349,15 @@ export async function saveCategory(_prev: ActionState, formData: FormData): Prom
   const existing = d.id ? all.find((c) => c.id === d.id) : undefined;
   const slug = slugify(d.slug);
   if (all.some((c) => c.slug === slug && c.id !== existing?.id)) return fail(`Another category uses the slug ${slug}.`);
+  const parentSlug = slugify(str(formData, "parentSlug")) || undefined;
+  if (parentSlug && (parentSlug === slug || !all.some((c) => c.slug === parentSlug && !c.parentSlug))) return fail(`The parent must be an existing top-level category; ${parentSlug} is not.`);
   const seoTitle = localized(formData, "seoTitle"), seoDescription = localized(formData, "seoDescription");
   const category: Category = {
     id: existing?.id ?? `cat_${slug.replace(/-/g, "_")}`, slug, kind: "dresses",
     name: localized(formData, "name"), description: localized(formData, "description"),
     image: safeImageSrc(str(formData, "image")) || existing?.image || "", heroImage: safeImageSrc(str(formData, "heroImage")) || existing?.heroImage,
     seo: seoTitle.en || seoTitle.ar ? { title: seoTitle, description: seoDescription } : existing?.seo,
-    sortOrder: d.sortOrder, isActive: on(formData, "isActive"),
+    sortOrder: d.sortOrder, isActive: on(formData, "isActive"), parentSlug,
   };
   await provider.upsertCategory(category);
   await audit(session, existing ? "category.update" : "category.create", "category", category.id, `${category.name.en} (${category.slug})`);

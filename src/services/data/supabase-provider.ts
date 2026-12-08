@@ -40,7 +40,7 @@ function toCategory(c: CategoryRow): Category {
   const seo = c.seo_title?.en || c.seo_title?.ar
     ? { title: { en: c.seo_title.en ?? "", ar: c.seo_title.ar ?? "" }, description: { en: c.seo_description?.en ?? "", ar: c.seo_description?.ar ?? "" } }
     : undefined;
-  return { id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image ?? "", heroImage: c.hero_image ?? undefined, seo, sortOrder: c.sort_order, isActive: c.is_active };
+  return { id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image ?? "", heroImage: c.hero_image ?? undefined, seo, sortOrder: c.sort_order, isActive: c.is_active, parentSlug: c.parent_slug ?? undefined };
 }
 
 function toOrder(row: OrderRow): Order {
@@ -100,7 +100,12 @@ export function createSupabaseProvider(): DataProvider {
     if (opts.featured) q = q.eq("featured", true);
     const data = must(await q, "listProducts");
     let list = (data ?? []).map(toProduct);
-    if (opts.category) list = list.filter((p) => p.categorySlug === opts.category);
+    if (opts.category) {
+      // A parent category (evening dresses) lists the gowns of the categories inside it as well as its own.
+      const children = must(await db().from("categories").select("slug").eq("parent_slug", opts.category).eq("is_active", true), "listProducts.children") as Array<{ slug: string }> | null;
+      const slugs = new Set([opts.category, ...(children ?? []).map((c) => c.slug)]);
+      list = list.filter((p) => slugs.has(p.categorySlug));
+    }
     return list.sort((a, b) => Number(b.featured) - Number(a.featured) || a.createdAt.localeCompare(b.createdAt));
   }
 
@@ -177,7 +182,7 @@ export function createSupabaseProvider(): DataProvider {
     async upsertCategory(c) {
       must(await db().from("categories").upsert({
         id: c.id, slug: c.slug, kind: c.kind, name: c.name, description: c.description, image: c.image, hero_image: c.heroImage ?? null,
-        seo_title: c.seo?.title ?? {}, seo_description: c.seo?.description ?? {}, sort_order: c.sortOrder, is_active: c.isActive,
+        seo_title: c.seo?.title ?? {}, seo_description: c.seo?.description ?? {}, sort_order: c.sortOrder, is_active: c.isActive, parent_slug: c.parentSlug ?? null,
       }), "upsertCategory");
       return c;
     },
