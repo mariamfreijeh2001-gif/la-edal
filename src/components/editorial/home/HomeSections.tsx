@@ -45,8 +45,8 @@ export function NewArrivals({ locale, products }: { locale: Locale; products: Pr
 }
 
 const collectionPreviews: Record<string, string> = {
-  "evening-dresses": "/assets/products/ss557/01.webp",
-  "white-dresses": "/assets/products/wd02/01.webp",
+  "evening-dresses": "/assets/products/ss557/worn-front.webp",
+  "white-dresses": "/assets/products/wd02/worn-front.webp",
   "everyday-elegance": "/assets/products/sofia/01.webp", // sample imagery until the real day dresses arrive
 };
 const collectionBands: Record<string, string> = {
@@ -118,7 +118,7 @@ export function Collections({ locale, categories, counts }: { locale: Locale; ca
 /* ── Occasions: four cards, each a photograph with the title and the line set on its lower edge over
    a green shade, the number in the corner and "Shop" with an arrow. Four across on desktop, two on
    tablets, a rail on phones; the photographs are kept at 3:4 so the row stays a row. ── */
-const momentImages = ["/assets/products/ss236/cream/01.webp", "/assets/products/ss523/01.webp", "/assets/products/ss654/01.webp", "/assets/products/camille/01.webp"];
+const momentImages = ["/assets/products/ss236/cream/worn-front.webp", "/assets/products/ss523/worn-front.webp", "/assets/products/ss654/worn-front.webp", "/assets/products/camille/01.webp"];
 export function Occasions({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   return (

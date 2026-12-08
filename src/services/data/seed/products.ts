@@ -81,7 +81,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 2, code: "SS236", category: "evening-dresses", color: { ...cream, hex: "#DBD7CD", worn: ["back"] },
+    n: 2, code: "SS236", category: "evening-dresses", color: { ...cream, hex: "#DBD7CD", worn: ["front", "back"] },
     description: { en: "A beaded corset bodice over a column, with a ruffled organza overskirt and train.", ar: "صدّارة كورسيه مطرّزة بالخرز فوق قصّة عمودية، مع تنّورة علوية من الأورغانزا بالكشاكش وذيل." },
     details: [
       { en: "Beaded corset bodice", ar: "صدّارة كورسيه مطرّزة بالخرز" },
@@ -90,10 +90,10 @@ const seeds: Seed[] = [
     ],
     alt: { en: "SS236, a beaded corset gown with a ruffled organza overskirt, {view} on a dress form", ar: "SS236، فستان بصدّارة كورسيه مطرّزة وتنّورة علوية من الأورغانزا بالكشاكش، {view} على قالب العرض" },
     featured: true, newArrival: true,
-    extraColorways: [{ ...pink, hex: "#DFBBB6" }],
+    extraColorways: [{ ...pink, hex: "#DFBBB6", worn: ["front"] }],
   },
   {
-    n: 3, code: "SS239", category: "evening-dresses", color: { ...blue, hex: "#8DAAD7" },
+    n: 3, code: "SS239", category: "evening-dresses", color: { ...blue, hex: "#8DAAD7", worn: ["front"] },
     description: { en: "A strapless bodice with floral appliqué, a tulle skirt and a sheer cape from a high collar.", ar: "صدّارة بلا حمّالات بزخارف زهرية، وتنّورة من التول، وكاب شفاف من ياقة عالية." },
     details: [
       { en: "Floral appliqué bodice", ar: "صدّارة بزخارف زهرية" },
@@ -102,7 +102,7 @@ const seeds: Seed[] = [
     ],
     alt: { en: "SS239, a strapless gown with floral appliqué, a tulle skirt and a sheer cape, {view} on a dress form", ar: "SS239، فستان بلا حمّالات بزخارف زهرية وتنّورة من التول وكاب شفاف، {view} على قالب العرض" },
     newArrival: true,
-    extraColorways: [{ ...pink, hex: "#BEABC0" }],
+    extraColorways: [{ ...pink, hex: "#BEABC0", worn: ["front"] }],
   },
   {
     n: 4, code: "SS246", category: "evening-dresses", color: { ...lilac, hex: "#A081A4", worn: ["front"] },

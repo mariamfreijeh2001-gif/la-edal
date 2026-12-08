@@ -17,7 +17,7 @@ function CategoryFields({ c }: { c?: Category }) {
       <Input label="Order" name="sortOrder" type="number" defaultValue={c?.sortOrder ?? 10} />
       <Textarea label="Description (EN)" name="description_en" rows={2} defaultValue={c?.description.en} />
       <Textarea label="Description (AR)" name="description_ar" rows={2} defaultValue={c?.description.ar} className="[&_textarea]:font-arabic [&_textarea]:text-right" />
-      <Input label="Card image path" name="image" defaultValue={c?.image} hint="3:4, e.g. /assets/products/ss082/01.webp" />
+      <Input label="Card image path" name="image" defaultValue={c?.image} hint="3:4, e.g. /assets/products/ss082/worn-front.webp" />
       <Input label="Hero image path" name="heroImage" defaultValue={c?.heroImage ?? ""} hint="7:3 campaign photograph" />
       <Input label="SEO title (EN)" name="seoTitle_en" defaultValue={c?.seo?.title.en} />
       <Input label="SEO title (AR)" name="seoTitle_ar" defaultValue={c?.seo?.title.ar} className="[&_input]:font-arabic [&_input]:text-right" />

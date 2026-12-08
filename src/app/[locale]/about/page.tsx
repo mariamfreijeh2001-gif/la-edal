@@ -14,22 +14,22 @@ type Props = { params: Promise<{ locale: string }> };
 export const generateMetadata = ({ params }: Props) => localeMetadata(params, (_, d) => ({ path: "/about", title: d.about.seoTitle, description: d.about.seoDescription, image: "/assets/campaigns/dress-portrait-bordeaux.webp" }));
 
 /* The photographs that stand for each shape, fabric, colour and occasion, by index into the dictionary lists.
-   The shapes and the fabric swatches are the owner's gowns (the swatches are crops of the originals);
+   The shapes and the fabric swatches are the owner's gowns on the body (AI visualisations from the photographs; the swatches are crops of the originals);
    two of the colour stills under /assets/story were made for this page (sample imagery). */
-const shapeImages = ["/assets/products/ss082/01.webp", "/assets/products/ss257/01.webp", "/assets/products/ss643/01.webp", "/assets/products/ss363/01.webp"];
+const shapeImages = ["/assets/products/ss082/worn-front.webp", "/assets/products/ss257/worn-front.webp", "/assets/products/ss643/worn-front.webp", "/assets/products/ss363/worn-front.webp"];
 const fabricImages = ["/assets/story/beading.webp", "/assets/story/organza.webp", "/assets/story/chiffon.webp", "/assets/story/lace.webp", "/assets/story/feathers.webp"];
 const colourImages = ["/assets/packaging/reveal.webp", "/assets/story/colour-bordeaux.webp", "/assets/story/colour-gold.webp"];
 const colourFocus = ["object-[28%_45%]", "object-center", "object-center"];
 const momentOrder = [0.16, 0.40, 0.215, 0.8]; // where each occasion falls in the season, for the phone's order
-const momentImages = ["/assets/products/ss236/cream/01.webp", "/assets/products/ss523/01.webp", "/assets/products/ss654/01.webp", "/assets/products/camille/01.webp"];
+const momentImages = ["/assets/products/ss236/cream/worn-front.webp", "/assets/products/ss523/worn-front.webp", "/assets/products/ss654/worn-front.webp", "/assets/products/camille/01.webp"];
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
   "white-dresses": "/assets/campaigns/collection-white.webp",
   "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 const portraits: Record<string, string> = {
-  "evening-dresses": "/assets/products/ss557/01.webp",
-  "white-dresses": "/assets/products/wd02/01.webp",
+  "evening-dresses": "/assets/products/ss557/worn-front.webp",
+  "white-dresses": "/assets/products/wd02/worn-front.webp",
   "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 

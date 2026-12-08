@@ -15,8 +15,8 @@ const bands: Record<string, string> = {
   "everyday-elegance": "/assets/campaigns/collection-day.webp",
 };
 const portraits: Record<string, string> = {
-  "evening-dresses": "/assets/products/ss557/01.webp",
-  "white-dresses": "/assets/products/wd02/01.webp",
+  "evening-dresses": "/assets/products/ss557/worn-front.webp",
+  "white-dresses": "/assets/products/wd02/worn-front.webp",
   "everyday-elegance": "/assets/products/sofia/01.webp",
 };
 

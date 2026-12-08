@@ -16,7 +16,7 @@ export const categories: Category[] = [
       en: "Beaded and embroidered evening gowns in Doha for galas, weddings and dinners: columns, ball gowns and a mermaid, with cape sleeves, organza ruffles and feather trim. Priced in QAR, with delivery across Qatar.",
       ar: "فساتين سهرة مطرّزة بالخرز والتطريز في الدوحة لحفلات الغالا والأعراس والعشاء: قصّات عمودية وقصّة الأميرات وحورية البحر، بأكمام كاب وكشاكش من الأورغانزا وحواف من الريش. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
-    image: "/assets/products/ss082/01.webp",
+    image: "/assets/products/ss082/worn-front.webp",
     heroImage: "/assets/campaigns/hero-evening.webp",
     seo: {
       title: { en: "Evening Dresses & Gowns in Doha | LA EDEL", ar: "فساتين سهرة في الدوحة | لا إيدل" },
@@ -34,7 +34,7 @@ export const categories: Category[] = [
       en: "White and blush dresses in Doha: lace ball gowns with long sleeves and trains, a lace mermaid, and an embroidered ball gown with organza ruffles. Priced in QAR, with delivery across Qatar.",
       ar: "فساتين بيضاء ووردية فاتحة في الدوحة: فساتين بقصّة الأميرات من الدانتيل بأكمام طويلة وذيول، وفستان حورية البحر من الدانتيل، وفستان مطرّز بكشاكش من الأورغانزا. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
-    image: "/assets/products/wd02/01.webp",
+    image: "/assets/products/wd02/worn-front.webp",
     heroImage: "/assets/campaigns/hero-white.webp",
     seo: {
       title: { en: "White Dresses & Lace Gowns in Doha | LA EDEL", ar: "فساتين بيضاء وفساتين دانتيل في الدوحة | لا إيدل" },
@@ -95,7 +95,7 @@ export const collections: Collection[] = [
       en: "Discover new expressions of femininity, thoughtfully styled for every kind of occasion.",
       ar: "اكتشفي تعبيرات جديدة عن الأنوثة، صُمّمت بعناية لكلّ مناسبة.",
     },
-    image: "/assets/products/ss236/cream/01.webp",
+    image: "/assets/products/ss236/cream/worn-front.webp",
     productIds: [],
     isActive: true,
   },
