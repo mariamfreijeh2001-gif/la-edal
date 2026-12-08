@@ -216,7 +216,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 14, code: "SS534", category: "evening-dresses", color: { ...paleBlue, hex: "#C0C1C9", worn: ["front"] },
+    n: 14, code: "SS534", category: "evening-dresses", color: { ...paleBlue, hex: "#C0C1C9", worn: ["front", "back"] },
     description: { en: "A beaded column with floral embroidery and a pink stole.", ar: "قصّة عمودية مطرّزة بالخرز بتطريز زهري وشال وردي." },
     details: [
       { en: "Beaded with floral embroidery", ar: "خرز وتطريز زهري" },
@@ -238,7 +238,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 16, code: "SS558", category: "evening-dresses", color: { ...silverGrey, hex: "#9C989A", worn: ["front"] },
+    n: 16, code: "SS558", category: "evening-dresses", color: { ...silverGrey, hex: "#9C989A", worn: ["front", "back"] },
     description: { en: "A beaded strapless gown with a high collar, detached sleeves and a square train.", ar: "فستان بلا حمّالات مطرّز بالخرز بياقة عالية، وأكمام منفصلة، وذيل مربّع." },
     details: [
       { en: "High collar", ar: "ياقة عالية" },
@@ -249,7 +249,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 17, code: "SS643", category: "evening-dresses", color: { ...blush, hex: "#C6B1AF", worn: ["front"] },
+    n: 17, code: "SS643", category: "evening-dresses", color: { ...blush, hex: "#C6B1AF", worn: ["front", "back"] },
     description: { en: "A mermaid gown with three-dimensional flowers and puffed cap sleeves.", ar: "فستان بقصّة حورية البحر بزهور مجسّمة وأكمام كاب منفوخة." },
     details: [
       { en: "Mermaid silhouette", ar: "قصّة حورية البحر" },
@@ -274,7 +274,7 @@ const seeds: Seed[] = [
   // ── White dresses: the owner's photographs from `laedel-media/white dresses/`. The codes WD01 to WD04
   //    are provisional (assigned here, not by the house) until the owner supplies style codes. ──
   {
-    n: 19, code: "WD01", category: "white-dresses", color: { ...blush, hex: "#E8D3D2" },
+    n: 19, code: "WD01", category: "white-dresses", color: { ...blush, hex: "#E8D3D2", worn: ["front"] },
     description: { en: "A blush ball gown with silver embroidery, off-the-shoulder sleeves, tiered organza ruffles and a lace-up back.", ar: "فستان بقصّة الأميرات بلون وردي فاتح وتطريز فضّي، بأكمام مكشوفة الكتفين، وكشاكش من الأورغانزا بطبقات، وظهر برباط." },
     details: [
       { en: "Silver embroidery", ar: "تطريز فضّي" },
@@ -285,7 +285,7 @@ const seeds: Seed[] = [
     views: 2, featured: true, newArrival: true,
   },
   {
-    n: 20, code: "WD02", category: "white-dresses", color: { ...white, hex: "#F1EDE6" },
+    n: 20, code: "WD02", category: "white-dresses", color: { ...white, hex: "#F1EDE6", worn: ["front", "back"] },
     description: { en: "A white lace ball gown with long sleeves, a high neckline and a long train.", ar: "فستان بقصّة الأميرات من الدانتيل الأبيض بأكمام طويلة وفتحة عنق عالية وذيل طويل." },
     details: [
       { en: "Lace throughout", ar: "دانتيل بالكامل" },
@@ -296,7 +296,7 @@ const seeds: Seed[] = [
     views: 3, newArrival: true,
   },
   {
-    n: 21, code: "WD03", category: "white-dresses", color: { ...white, hex: "#F3F0EA" },
+    n: 21, code: "WD03", category: "white-dresses", color: { ...white, hex: "#F3F0EA", worn: ["front", "back"] },
     description: { en: "A white lace mermaid gown with short sleeves and a long train.", ar: "فستان بقصّة حورية البحر من الدانتيل الأبيض بأكمام قصيرة وذيل طويل." },
     details: [
       { en: "Mermaid silhouette", ar: "قصّة حورية البحر" },
@@ -307,7 +307,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 22, code: "WD04", category: "white-dresses", color: { ...white, hex: "#EFECE7" },
+    n: 22, code: "WD04", category: "white-dresses", color: { ...white, hex: "#EFECE7", worn: ["front"] },
     description: { en: "A white gown with long sleeves, lace appliqué, a long train and a cathedral veil.", ar: "فستان أبيض بأكمام طويلة وزخارف من الدانتيل وذيل طويل وطرحة كاتدرائية." },
     details: [
       { en: "Long sleeves", ar: "أكمام طويلة" },
