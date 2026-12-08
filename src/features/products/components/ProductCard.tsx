@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useI18n } from "@/components/providers/I18nProvider";
@@ -14,17 +15,21 @@ import type { Product } from "@/types/index";
 
 /**
  * A product card is a photograph, a name and a price. "New" and "Sold out"
- * are 10 px labels above the name, the colour count is a line of text and
- * the second view appears on hover. No pills, no circular buttons, no
- * swatches: the colour choice belongs to the product page.
+ * are 10 px labels above the name and the second view appears on hover.
+ * A dress made in more than one colour shows its swatches beside the
+ * price: choosing one swaps the photograph to that colour and the link
+ * opens the product page on it, so the second colour is obvious from the
+ * listing and not only on the product page.
  */
 export function ProductCard({ product, index = 0, priority = false }: { product: Product; index?: number; priority?: boolean }) {
   const { locale, dict } = useI18n();
   const openQuickView = useQuickView((s) => s.open);
   const addToBag = useAddToBag();
   const toast = useToast((s) => s.push);
-  const [front, second] = product.images;
-  const colorSlug = product.colorways[0]?.slug ?? product.color.slug;
+  const [active, setActive] = useState(0);
+  const colorway = product.colorways[active] ?? product.colorways[0];
+  const [front, second] = colorway?.images ?? product.images;
+  const colorSlug = colorway?.slug ?? product.color.slug;
   const sizes = SIZES.filter((z) => product.variants.some((v) => v.size === z));
   const quickAdd = (e: React.MouseEvent, size: (typeof SIZES)[number]) => {
     e.preventDefault(); e.stopPropagation();
@@ -34,8 +39,8 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
   };
   const inStock = isInStock(product);
   const low = isLowStock(product);
-  const to = href(locale, `/products/${product.slug}`);
   const colours = product.colorways.length;
+  const to = href(locale, `/products/${product.slug}`) + (colours > 1 && active > 0 ? `?colour=${colorSlug}` : "");
 
   return (
     <article className="group relative" data-index={index}>
@@ -43,6 +48,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
         <div className="sd-clip relative aspect-[3/4] overflow-hidden bg-ivory-deep">
           {front && (
             <Image
+              key={front.url}
               src={front.url} alt={front.alt[locale]} fill priority={priority} decoding={priority ? "sync" : "async"}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 44vw, 25vw"
               className={cn("object-cover transition-opacity duration-500", second && "group-hover:opacity-0")}
@@ -51,7 +57,7 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           {/* The second view exists only where hover exists: hidden wrappers are never fetched, so phones download one image per card. */}
           {second && (
             <div className="absolute inset-0 hidden [@media(hover:hover)]:block">
-              <Image src={second.url} alt="" fill loading="lazy" sizes="(max-width: 1024px) 44vw, 25vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <Image key={second.url} src={second.url} alt="" fill loading="lazy" sizes="(max-width: 1024px) 44vw, 25vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             </div>
           )}
           {/* Quick add, on hover: the sizes in stock add the default colour straight to the bag; the quick view opens for anything else. */}
@@ -76,7 +82,25 @@ export function ProductCard({ product, index = 0, priority = false }: { product:
           <h3 className="font-body text-[13px] font-normal normal-case leading-snug tracking-normal text-green">{product.name[locale]}</h3>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-stone">
             <span className="font-latin text-[13px] text-ink sm:text-sm">{formatPrice(product.price, locale)}</span>
-            <span>{colours > 1 ? `${colours} ${dict.product.colours}` : product.color.name[locale]}</span>
+            {colours > 1 ? (
+              <span className="flex items-center gap-1.5">
+                {/* The swatches: one per colour, the chosen one ringed in green. A tap swaps the photograph without leaving the listing. */}
+                <span className="flex items-center gap-1" role="group" aria-label={dict.common.colour}>
+                  {product.colorways.map((c, i) => (
+                    <button
+                      key={c.slug} type="button" aria-label={c.name[locale]} title={c.name[locale]} aria-pressed={i === active}
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setActive(i); }}
+                      className="-my-2 flex h-8 w-7 items-center justify-center"
+                    >
+                      <span className={cn("block h-3.5 w-3.5 rounded-full transition-shadow", i === active ? "shadow-[0_0_0_2px_var(--color-ivory),0_0_0_3px_var(--color-green)]" : "shadow-[0_0_0_1px_var(--color-line)] hover:shadow-[0_0_0_2px_var(--color-ivory),0_0_0_3px_var(--color-line)]")} style={{ backgroundColor: c.hex }} />
+                    </button>
+                  ))}
+                </span>
+                <span>{colours} {dict.product.colours}</span>
+              </span>
+            ) : (
+              <span>{product.color.name[locale]}</span>
+            )}
             {low && inStock && <span className="text-bordeaux">{dict.common.lowStock}</span>}
           </p>
           {/* Touch screens have no hover: a plain link opens the quick view with its size picker. */}
