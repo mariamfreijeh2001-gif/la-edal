@@ -70,7 +70,7 @@ const silverGrey = { slug: "silver-grey", name: { en: "Silver grey", ar: "رما
 const seeds: Seed[] = [
   // ── Evening gowns: the owner's photographs, one front view each, by style code ──
   {
-    n: 1, code: "SS082", category: "evening-dresses", color: { ...dustyRose, hex: "#9A7979", worn: ["back"] },
+    n: 1, code: "SS082", category: "evening-dresses", color: { ...dustyRose, hex: "#9A7979", worn: ["front", "back"] },
     description: { en: "A fully beaded column with a jewelled neckline, feathered cape sleeves and feather trim at the hem.", ar: "قصّة عمودية مطرّزة بالخرز بالكامل، بفتحة عنق مرصّعة، وأكمام كاب من الريش، وحافة من الريش." },
     details: [
       { en: "Fully beaded", ar: "مطرّز بالخرز بالكامل" },
@@ -205,7 +205,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 13, code: "SS523", category: "evening-dresses", color: { ...ivory, hex: "#DFDCDC" },
+    n: 13, code: "SS523", category: "evening-dresses", color: { ...ivory, hex: "#DFDCDC", worn: ["front"] },
     description: { en: "A beaded column with sheer cape sleeves.", ar: "قصّة عمودية مطرّزة بالخرز بأكمام كاب شفافة." },
     details: [
       { en: "Beaded throughout", ar: "مطرّز بالخرز بالكامل" },
@@ -227,7 +227,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 15, code: "SS557", category: "evening-dresses", color: { ...silverGrey, hex: "#868688", worn: ["back"] },
+    n: 15, code: "SS557", category: "evening-dresses", color: { ...silverGrey, hex: "#868688", worn: ["front", "back"] },
     description: { en: "A beaded gown with a jewelled high neck, cape sleeves and a tulle overlay.", ar: "فستان مطرّز بالخرز بياقة عالية مرصّعة، وأكمام كاب، وطبقة من التول." },
     details: [
       { en: "Jewelled high neck", ar: "ياقة عالية مرصّعة" },
@@ -238,7 +238,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 16, code: "SS558", category: "evening-dresses", color: { ...silverGrey, hex: "#9C989A" },
+    n: 16, code: "SS558", category: "evening-dresses", color: { ...silverGrey, hex: "#9C989A", worn: ["front"] },
     description: { en: "A beaded strapless gown with a high collar, detached sleeves and a square train.", ar: "فستان بلا حمّالات مطرّز بالخرز بياقة عالية، وأكمام منفصلة، وذيل مربّع." },
     details: [
       { en: "High collar", ar: "ياقة عالية" },
@@ -249,7 +249,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 17, code: "SS643", category: "evening-dresses", color: { ...blush, hex: "#C6B1AF" },
+    n: 17, code: "SS643", category: "evening-dresses", color: { ...blush, hex: "#C6B1AF", worn: ["front"] },
     description: { en: "A mermaid gown with three-dimensional flowers and puffed cap sleeves.", ar: "فستان بقصّة حورية البحر بزهور مجسّمة وأكمام كاب منفوخة." },
     details: [
       { en: "Mermaid silhouette", ar: "قصّة حورية البحر" },
@@ -260,7 +260,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 18, code: "SS654", category: "evening-dresses", color: { ...cream, hex: "#CCC2A6" },
+    n: 18, code: "SS654", category: "evening-dresses", color: { ...cream, hex: "#CCC2A6", worn: ["front"] },
     description: { en: "A tiered lace gown with three-dimensional flowers and sheer cape sleeves.", ar: "فستان من الدانتيل بطبقات، بزهور مجسّمة وأكمام كاب شفافة." },
     details: [
       { en: "Tiered lace", ar: "دانتيل بطبقات" },
