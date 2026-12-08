@@ -11,7 +11,7 @@ import { isAdminRole } from "@/features/admin/permissions";
 import { getProvider, isSupabaseConfigured, type OrderPatch } from "@/services/data/provider";
 import { DEMO_OWNER } from "@/services/data/demo-provider";
 import { notifyOrderStatus } from "@/services/email/notify";
-import { ALL_SIZES, ORDER_STATUSES, type Category, type Collection, type DiscountCode, type HomepageBanner, type InventoryReason, type OrderStatus, type PaymentStatus, type Product, type SiteSettings, type Size } from "@/types/index";
+import { ALL_SIZES, ORDER_STATUSES, type Category, type Collection, type DiscountCode, type HomepageBanner, type InventoryReason, type OrderStatus, type PaymentStatus, type Product, type ProductImage, type SiteSettings, type Size } from "@/types/index";
 import { generateId, slugify } from "@/lib/utils";
 import { safeHttpUrl, safeImageSrc } from "@/lib/url";
 import { logger } from "@/lib/logger";
@@ -118,6 +118,8 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
   const details = [0, 1, 2, 3].map((i) => ({ en: str(formData, `detail_${i}_en`), ar: str(formData, `detail_${i}_ar`) })).filter((x) => x.en || x.ar);
 
   // Up to four colourways, each with its own photography; opening stock per size applies to new variants only.
+  // An image already on the product keeps its kind and alt text (the on-body visualisations carry a "worn" kind).
+  const prior = new Map((existing?.colorways ?? []).flatMap((c) => c.images).map((i) => [i.url, i]));
   const colorways = [0, 1, 2, 3]
     .map((i) => {
       const nameEn = str(formData, `cw_${i}_name_en`);
@@ -126,7 +128,11 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
       const hex = /^#[0-9a-fA-F]{6}$/.test(str(formData, `cw_${i}_hex`)) ? str(formData, `cw_${i}_hex`) : BRAND.green;
       const nameAr = str(formData, `cw_${i}_name_ar`) || nameEn;
       const images = str(formData, `cw_${i}_images`).split("\n").map((l) => safeImageSrc(l)).filter(Boolean)
-        .map((url, k) => ({ id: `${id}-${cwSlug}-img-${k + 1}`, url, kind: (k === 0 ? "front" : "detail") as "front" | "detail", sortOrder: k + 1, alt: { en: `${d.name_en} in ${nameEn}, view ${k + 1}`, ar: `${d.name_ar} بلون ${nameAr}، صورة ${k + 1}` } }));
+        .map((url, k) => {
+          const kept = prior.get(url);
+          const kind: ProductImage["kind"] = kept?.kind ?? (/\/worn-(front|back)\.webp$/.test(url) ? "worn" : k === 0 ? "front" : "detail");
+          return { id: kept?.id ?? `${id}-${cwSlug}-img-${k + 1}`, url, kind, sortOrder: k + 1, alt: kept?.alt ?? { en: `${d.name_en} in ${nameEn}, view ${k + 1}`, ar: `${d.name_ar} بلون ${nameAr}، صورة ${k + 1}` } };
+        });
       const stock = Object.fromEntries(sizes.map((size) => { const n = Math.floor(Number(formData.get(`cw_${i}_stock_${size}`) ?? 0)); return [size, Number.isFinite(n) ? Math.min(100_000, Math.max(0, n)) : 0]; })) as Record<Size, number>;
       return { slug: cwSlug, name: { en: nameEn, ar: nameAr }, hex, images, stock };
     })

@@ -53,6 +53,8 @@ The 3D box in `components/three/PackagingScene.tsx` is procedural: geometry foll
 
 Related assets: the owner's two campaign photographs `campaign-gold.webp` and `campaign-rose.webp` (1024 × 1536) are used at native size only (`brand/og-default.jpg`, the collections-page card); the heroes `hero-wide`, `hero-tall`, `hero-all`, `hero-evening`, `hero-new`, `hero-collections`, `hero-day`, the bands `collection-evening` and `collection-day`, the story hero `dress-portrait-bordeaux` and the campaign detail `detail-beading` (GEN, 2 December 2026) are generated. The story swatches `story/{beading,organza,chiffon,lace,feathers}.webp` are GEN macro photographs (2 December 2026). `public/assets/campaigns/hero-white.webp` (a diptych of two white-dress photographs, 1920 × 1080), `hero-white-phone.webp` (960 × 1280), `collection-white.webp` (1600 × 900) and the five fabric swatches `public/assets/story/{beading,organza,chiffon,lace,feathers}.webp` (700 × 700 crops of the originals) are OWNER photography.
 
+On-body visualisations (8 December 2026): `products/ss082/worn-back.webp`, `products/ss236/cream/worn-back.webp` and `products/ss557/worn-back.webp` (1600 × 2143) are GEN images of a model wearing the photographed gown, made from the owner's product photograph with Nano Banana 2.1 via Figma Weave. They carry the image kind `worn`, an alt text that calls them AI visualisations and a "Visualised on the body" caption; see `docs/PHOTOGRAPHY_AUDIT.md` §8 for the order of the gallery and what is still to be generated.
+
 ## Usage-rights summary
 
 | Class | Status | Action before launch |

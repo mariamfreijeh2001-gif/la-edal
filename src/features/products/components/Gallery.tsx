@@ -36,7 +36,11 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
     return () => window.removeEventListener("keydown", onKey);
   }, [images.length, zoom]);
 
-  const note = sampleNote && <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.12em] text-stone rtl:tracking-normal">{sampleNote}</span>;
+  // A small honest caption: sample imagery on every view, or "visualised on the body" on an AI render of the gown worn.
+  const caption = (i: ProductImage) => {
+    const text = sampleNote || (i.kind === "worn" ? dict.product.wornNote : "");
+    return text ? <span aria-hidden className="pointer-events-none absolute bottom-3 start-3 bg-ivory/85 px-2 py-1 text-[10px] uppercase tracking-[0.12em] text-stone rtl:tracking-normal">{text}</span> : null;
+  };
 
   return (
     <>
@@ -47,10 +51,10 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
           items={images.map((i, idx) => (
             <div key={i.id} className="relative aspect-[3/4] w-full overflow-hidden bg-ivory-deep" onClick={() => { setActive(idx); setZoom(true); }} role="button" tabIndex={0} aria-label={dict.product.zoom} onKeyDown={(e) => e.key === "Enter" && (setActive(idx), setZoom(true))}>
               <Image src={i.url} alt={i.alt[locale]} fill priority={idx === 0} loading={idx === 0 ? undefined : "lazy"} sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+              {caption(i)}
             </div>
           ))}
         />
-        {note}
       </div>
 
       {/* Desktop: one view at a time in a frame that fits the screen beside the purchase panel, the other
@@ -84,7 +88,7 @@ export function Gallery({ images, sampleNote }: { images: ProductImage[]; sample
               <span aria-hidden className="pointer-events-none absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ivory/80 shadow-drawer" style={{ left: lens.px, top: lens.py, backgroundImage: `url(${img.url})`, backgroundSize: "260%", backgroundPosition: `${lens.x}% ${lens.y}%` }} />
             )}
           </button>
-          {note}
+          {caption(img)}
         </div>
       </div>
 

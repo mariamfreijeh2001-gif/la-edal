@@ -20,7 +20,9 @@ const CREATED = "2026-12-02T09:00:00.000Z";
 /** Placeholder units per size (S, M, L) until stock is confirmed. */
 const PLACEHOLDER_STOCK = [4, 4, 4]; // above the "only a few left" thresholds, so no scarcity is claimed
 
-type ColourSeed = { slug: string; name: Localized; hex: string; stock?: number[] };
+/** AI visualisations of the gown on a model, generated from its photograph (worn-front.webp / worn-back.webp beside it). */
+type WornView = "front" | "back";
+type ColourSeed = { slug: string; name: Localized; hex: string; stock?: number[]; worn?: WornView[] };
 
 type Seed = {
   n: number;
@@ -68,7 +70,7 @@ const silverGrey = { slug: "silver-grey", name: { en: "Silver grey", ar: "رما
 const seeds: Seed[] = [
   // ── Evening gowns: the owner's photographs, one front view each, by style code ──
   {
-    n: 1, code: "SS082", category: "evening-dresses", color: { ...dustyRose, hex: "#9A7979" },
+    n: 1, code: "SS082", category: "evening-dresses", color: { ...dustyRose, hex: "#9A7979", worn: ["back"] },
     description: { en: "A fully beaded column with a jewelled neckline, feathered cape sleeves and feather trim at the hem.", ar: "قصّة عمودية مطرّزة بالخرز بالكامل، بفتحة عنق مرصّعة، وأكمام كاب من الريش، وحافة من الريش." },
     details: [
       { en: "Fully beaded", ar: "مطرّز بالخرز بالكامل" },
@@ -79,7 +81,7 @@ const seeds: Seed[] = [
     featured: true, newArrival: true,
   },
   {
-    n: 2, code: "SS236", category: "evening-dresses", color: { ...cream, hex: "#DBD7CD" },
+    n: 2, code: "SS236", category: "evening-dresses", color: { ...cream, hex: "#DBD7CD", worn: ["back"] },
     description: { en: "A beaded corset bodice over a column, with a ruffled organza overskirt and train.", ar: "صدّارة كورسيه مطرّزة بالخرز فوق قصّة عمودية، مع تنّورة علوية من الأورغانزا بالكشاكش وذيل." },
     details: [
       { en: "Beaded corset bodice", ar: "صدّارة كورسيه مطرّزة بالخرز" },
@@ -225,7 +227,7 @@ const seeds: Seed[] = [
     newArrival: true,
   },
   {
-    n: 15, code: "SS557", category: "evening-dresses", color: { ...silverGrey, hex: "#868688" },
+    n: 15, code: "SS557", category: "evening-dresses", color: { ...silverGrey, hex: "#868688", worn: ["back"] },
     description: { en: "A beaded gown with a jewelled high neck, cape sleeves and a tulle overlay.", ar: "فستان مطرّز بالخرز بياقة عالية مرصّعة، وأكمام كاب، وطبقة من التول." },
     details: [
       { en: "Jewelled high neck", ar: "ياقة عالية مرصّعة" },
@@ -384,7 +386,7 @@ function imagesFor(seed: Seed, colour: ColourSeed, sub = ""): ProductImage[] {
   }
   const views = sub ? 1 : seed.views ?? 1;
   const alt = seed.alt ?? { en: `${name.en} in ${colour.name.en}, {view}`, ar: `${name.ar} بلون ${colour.name.ar}، {view}` };
-  return Array.from({ length: views }, (_, i) => {
+  const photos = Array.from({ length: views }, (_, i) => {
     const v = VIEW_WORDS[Math.min(i, VIEW_WORDS.length - 1)];
     return {
       id: `${key}-img-${i + 1}`,
@@ -394,6 +396,24 @@ function imagesFor(seed: Seed, colour: ColourSeed, sub = ""): ProductImage[] {
       alt: { en: alt.en.replace("{view}", v.en), ar: alt.ar.replace("{view}", v.ar) },
     };
   });
+  // The on-body visualisations (owner, 8 Dec 2026): the front view leads, the rear view follows, the
+  // photograph of the gown on its form comes last. Until a front view exists the photograph stays first.
+  const subject = alt.en.replace(/, \{view\}.*$/, "");
+  const subjectAr = alt.ar.replace(/، \{view\}.*$/, "");
+  const worn = (colour.worn ?? []).map((view) => ({
+    id: `${key}-worn-${view}`,
+    url: `${base}/worn-${view}.webp`,
+    kind: "worn" as const,
+    sortOrder: 0,
+    alt: {
+      en: `${subject}, worn by a model, ${view === "front" ? "seen from the front" : "seen from behind"} (AI visualisation of the gown on the body)`,
+      ar: `${subjectAr}، على عارضة، ${view === "front" ? "من الأمام" : "من الخلف"} (تصوّر بالذكاء الاصطناعي للفستان على الجسم)`,
+    },
+  }));
+  const fronts = worn.filter((w) => w.id.endsWith("-front"));
+  const backs = worn.filter((w) => w.id.endsWith("-back"));
+  const ordered = fronts.length ? [...fronts, ...backs, ...photos] : [...photos, ...backs];
+  return ordered.map((img, i) => ({ ...img, sortOrder: i + 1 }));
 }
 
 function buildColorways(seed: Seed): Colorway[] {

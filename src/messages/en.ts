@@ -235,6 +235,7 @@ export const en = {
     notInSize: "not available in {size}",
     notInSizeHint: "This colour is not available in size {size}. Please choose another size.",
     zoom: "Zoom",
+    wornNote: "Visualised on the body",
     sampleNote: "Sample product — demonstration catalogue. Photography, price and availability are placeholders.",
     breadcrumbShop: "Shop",
     shareTitle: "Share",

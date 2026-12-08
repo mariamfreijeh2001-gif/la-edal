@@ -1,0 +1,152 @@
+[
+ {
+  "name": "ss082",
+  "file": "public/assets/products/ss082/01.webp",
+  "code": "SS082",
+  "desc": "a fully beaded dusty-rose gown with feathered cape sleeves"
+ },
+ {
+  "name": "ss236-cream",
+  "file": "public/assets/products/ss236/cream/01.webp",
+  "code": "SS236",
+  "desc": "a beaded corset gown with a ruffled organza overskirt"
+ },
+ {
+  "name": "ss236-pink",
+  "file": "public/assets/products/ss236/pink/01.webp",
+  "code": "SS236",
+  "desc": "a beaded corset gown with a ruffled organza overskirt"
+ },
+ {
+  "name": "ss239-blue",
+  "file": "public/assets/products/ss239/blue/01.webp",
+  "code": "SS239",
+  "desc": "a strapless gown with floral appliqué, a tulle skirt and a sheer cape"
+ },
+ {
+  "name": "ss239-pink",
+  "file": "public/assets/products/ss239/pink/01.webp",
+  "code": "SS239",
+  "desc": "a strapless gown with floral appliqué, a tulle skirt and a sheer cape"
+ },
+ {
+  "name": "ss246",
+  "file": "public/assets/products/ss246/01.webp",
+  "code": "SS246",
+  "desc": "a lilac strapless column with organza roses at the shoulders"
+ },
+ {
+  "name": "ss255",
+  "file": "public/assets/products/ss255/01.webp",
+  "code": "SS255",
+  "desc": "a beaded pale-blue strapless column with a fringed peplum"
+ },
+ {
+  "name": "ss257",
+  "file": "public/assets/products/ss257/01.webp",
+  "code": "SS257",
+  "desc": "a champagne ball gown of ruffled organza with a beaded lattice bodice"
+ },
+ {
+  "name": "ss296",
+  "file": "public/assets/products/ss296/01.webp",
+  "code": "SS296",
+  "desc": "an embroidered pastel ball gown with a square neckline and cap sleeves"
+ },
+ {
+  "name": "ss363",
+  "file": "public/assets/products/ss363/01.webp",
+  "code": "SS363",
+  "desc": "a silver two-piece of a beaded long-sleeve top and a tiered feathered skirt"
+ },
+ {
+  "name": "ss367",
+  "file": "public/assets/products/ss367/01.webp",
+  "code": "SS367",
+  "desc": "a blush gown with a beaded corset bodice, sheer cape sleeves and a chiffon skirt"
+ },
+ {
+  "name": "ss480-green",
+  "file": "public/assets/products/ss480/green/01.webp",
+  "code": "SS480",
+  "desc": "a strapless gown with a floral-embroidered bodice, a pleated chiffon skirt and a stole"
+ },
+ {
+  "name": "ss480-pink",
+  "file": "public/assets/products/ss480/pink/01.webp",
+  "code": "SS480",
+  "desc": "a strapless gown with a floral-embroidered bodice, a pleated chiffon skirt and a stole"
+ },
+ {
+  "name": "ss506",
+  "file": "public/assets/products/ss506/01.webp",
+  "code": "SS506",
+  "desc": "a silver beaded lattice column with a pale blue organza stole,"
+ },
+ {
+  "name": "ss508",
+  "file": "public/assets/products/ss508/01.webp",
+  "code": "SS508",
+  "desc": "a white beaded strapless gown with long sheer cape sleeves and a tulle skirt"
+ },
+ {
+  "name": "ss523",
+  "file": "public/assets/products/ss523/01.webp",
+  "code": "SS523",
+  "desc": "an ivory beaded column with sheer cape sleeves"
+ },
+ {
+  "name": "ss534",
+  "file": "public/assets/products/ss534/01.webp",
+  "code": "SS534",
+  "desc": "a pale-blue beaded column with floral embroidery and a pink stole"
+ },
+ {
+  "name": "ss557",
+  "file": "public/assets/products/ss557/01.webp",
+  "code": "SS557",
+  "desc": "a silver-grey beaded gown with a jewelled high neck, cape sleeves and a tulle overlay"
+ },
+ {
+  "name": "ss558",
+  "file": "public/assets/products/ss558/01.webp",
+  "code": "SS558",
+  "desc": "a silver-grey beaded strapless gown with a high collar, detached sleeves and a square train"
+ },
+ {
+  "name": "ss643",
+  "file": "public/assets/products/ss643/01.webp",
+  "code": "SS643",
+  "desc": "a blush mermaid gown with three-dimensional flowers and puffed cap sleeves"
+ },
+ {
+  "name": "ss654",
+  "file": "public/assets/products/ss654/01.webp",
+  "code": "SS654",
+  "desc": "a cream tiered lace gown with three-dimensional flowers and sheer cape sleeves"
+ },
+ {
+  "name": "wd01",
+  "file": "public/assets/products/wd01/01.webp",
+  "code": "WD01",
+  "desc": "a blush ball gown with silver embroidery and tiered organza ruffles"
+ },
+ {
+  "name": "wd02",
+  "file": "public/assets/products/wd02/01.webp",
+  "code": "WD02",
+  "desc": "a white lace ball gown with long sleeves and a long train"
+ },
+ {
+  "name": "wd03",
+  "file": "public/assets/products/wd03/01.webp",
+  "code": "WD03",
+  "desc": "a white lace mermaid gown with a long train"
+ },
+ {
+  "name": "wd04",
+  "file": "public/assets/products/wd04/01.webp",
+  "code": "WD04",
+  "desc": "a white gown with lace appliqué, a long train and a cathedral veil"
+ }
+]

@@ -40,7 +40,8 @@ export interface ProductImage {
   id: string;
   url: string;
   alt: Localized;
-  kind: "front" | "back" | "detail";
+  /** "worn" is an AI visualisation of the gown on a model, generated from its photograph. */
+  kind: "front" | "back" | "detail" | "worn";
   sortOrder: number;
 }
 

@@ -236,6 +236,7 @@ export const ar: Dictionary = {
     notInSize: "غير متوفّر بمقاس {size}",
     notInSizeHint: "هذا اللون غير متوفّر بمقاس {size}. يرجى اختيار مقاس آخر.",
     zoom: "تكبير",
+    wornNote: "تصوّر على الجسم",
     sampleNote: "منتج نموذجي — كتالوج تجريبي. الصور والسعر والتوفّر مؤقّتة.",
     breadcrumbShop: "المتجر",
     shareTitle: "مشاركة",
