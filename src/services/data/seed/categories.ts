@@ -18,7 +18,7 @@ export const categories: Category[] = [
       ar: "فساتين سهرة مطرّزة بالخرز والتطريز في الدوحة لحفلات الغالا والأعراس والعشاء: قصّات عمودية وقصّة الأميرات وحورية البحر، بأكمام كاب وكشاكش من الأورغانزا وحواف من الريش. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
     image: "/assets/products/ss082/worn-front.webp",
-    heroImage: "/assets/campaigns/hero-evening.webp",
+    heroImage: "/assets/campaigns/owner/hero-evening.webp",
     seo: {
       title: { en: "Evening Dresses & Gowns in Doha | LA EDEL", ar: "فساتين سهرة في الدوحة | لا إيدل" },
       description: { en: "Beaded and embroidered evening gowns for Doha's galas, weddings and dinners: columns, ball gowns and a mermaid with cape sleeves and organza. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة مطرّزة بالخرز لأمسيات الدوحة وأعراسها وحفلاتها: قصّات عمودية وقصّة الأميرات وحورية البحر بأكمام كاب وأورغانزا. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
@@ -37,7 +37,7 @@ export const categories: Category[] = [
       ar: "فساتين سهرة محتشمة في الدوحة: قصّات عمودية وفساتين أميرات مطرّزة بالخرز، بأكمام كاب وأكمام طويلة شفافة وياقات عالية وكابات من الريش، للعيد وأمسيات رمضان والأعراس. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
     image: "/assets/products/ss557/worn-front.webp",
-    heroImage: "/assets/campaigns/hero-evening.webp",
+    heroImage: "/assets/campaigns/owner/hero-capes.webp",
     seo: {
       title: { en: "Evening Gowns with Sleeves & Capes in Doha | LA EDEL", ar: "فساتين سهرة بأكمام وكاب في الدوحة | لا إيدل" },
       description: { en: "Covered evening gowns for Doha: beaded columns and ball gowns with cape sleeves, sheer long sleeves, high collars and feathers. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة محتشمة للدوحة: قصّات عمودية وفساتين أميرات مطرّزة بالخرز بأكمام كاب وأكمام طويلة شفافة وياقات عالية وريش. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },
@@ -56,7 +56,7 @@ export const categories: Category[] = [
       ar: "فساتين سهرة بلا حمّالات في الدوحة: كورسيهات وقصّات عمودية مطرّزة بالخرز، بكشاكش من الأورغانزا وشيفون مطوّي وبيبلوم بشراشيب وشالات مطابقة، للحفلات والخطوبة وليالي الحنّاء. الأسعار بالريال القطري، مع التوصيل إلى كلّ أنحاء قطر.",
     },
     image: "/assets/products/ss236/cream/worn-front.webp",
-    heroImage: "/assets/campaigns/hero-wide.webp",
+    heroImage: "/assets/campaigns/owner/hero-strapless.webp",
     seo: {
       title: { en: "Strapless Evening Gowns in Doha | LA EDEL", ar: "فساتين سهرة بلا حمّالات في الدوحة | لا إيدل" },
       description: { en: "Strapless evening gowns for Doha: beaded corsets and columns with organza ruffles, pleated chiffon and matching stoles, for galas, engagements and henna nights. Prices in QAR; delivery across Qatar.", ar: "فساتين سهرة بلا حمّالات للدوحة: كورسيهات وقصّات عمودية مطرّزة بالخرز بكشاكش من الأورغانزا وشيفون مطوّي وشالات مطابقة، للحفلات والخطوبة وليالي الحنّاء. الأسعار بالريال القطري والتوصيل إلى كلّ قطر." },

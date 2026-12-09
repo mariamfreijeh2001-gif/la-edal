@@ -53,7 +53,7 @@ const collectionPreviews: Record<string, string> = {
 const collectionBands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
   "capes-and-sleeves": "/assets/campaigns/collection-evening.webp",
-  "strapless-gowns": "/assets/campaigns/hero-wide.webp",
+  "strapless-gowns": "/assets/campaigns/owner/hero-strapless.webp",
   "white-dresses": "/assets/campaigns/collection-white.webp",
 };
 

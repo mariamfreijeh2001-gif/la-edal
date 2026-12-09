@@ -27,7 +27,7 @@ const momentImages = ["/assets/products/ss557/worn-front.webp", "/assets/product
 const bands: Record<string, string> = {
   "evening-dresses": "/assets/campaigns/collection-evening.webp",
   "capes-and-sleeves": "/assets/campaigns/collection-evening.webp",
-  "strapless-gowns": "/assets/campaigns/hero-wide.webp",
+  "strapless-gowns": "/assets/campaigns/owner/hero-strapless.webp",
   "white-dresses": "/assets/campaigns/collection-white.webp",
 };
 const portraits: Record<string, string> = {
