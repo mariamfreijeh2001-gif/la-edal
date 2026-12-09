@@ -44,7 +44,7 @@ export function HeroStory({ copy, children }: {
     <section ref={stage} className="hero-stage relative overflow-hidden bg-green-deep text-ivory" aria-labelledby="hero-title">
       <div className="hero-scene">{children}</div>
       <div className="hero-shade pointer-events-none absolute inset-0" aria-hidden />
-      <div className="hero-copy container-edel relative flex min-h-[82svh] items-end pb-14 pt-24 md:min-h-[88svh] md:items-center md:pb-24 lg:min-h-[92vh]">
+      <div className="hero-copy container-edel relative flex min-h-[90svh] items-end pb-14 pt-24 md:min-h-[88svh] md:items-center md:pb-24 lg:min-h-[92vh]">
         {/* The gown stands in the right third of the photograph, so in Arabic the copy crosses to the left to keep clear of it. */}
         <div className="max-w-md lg:max-w-lg rtl:md:ms-auto">
           <p className="caps-sm text-ivory/70">{copy.eyebrow}</p>

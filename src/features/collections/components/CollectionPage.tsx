@@ -30,8 +30,8 @@ export interface CollectionPageProps {
 
 /** A portrait photograph for phones where the wide hero is a diptych that would crop to its seam. */
 const PHONE_HERO: Record<string, string> = {
-  "/assets/campaigns/hero-white.webp": "/assets/campaigns/hero-white-phone.webp",
-  // The owner's wide pictures of the gowns on models (9 December 2026) each have a portrait cut around the figures for phones.
+  // The owner's portrait pictures of the gowns on models (9 December 2026), one per page, stand in on phones.
+  "/assets/campaigns/hero-white.webp": "/assets/campaigns/owner/hero-white-phone.webp",
   ...Object.fromEntries(["hero-evening", "hero-capes", "hero-strapless", "hero-all", "hero-new"].map((n) => [`/assets/campaigns/owner/${n}.webp`, `/assets/campaigns/owner/${n}-phone.webp`])),
 };
 

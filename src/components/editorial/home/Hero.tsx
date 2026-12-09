@@ -29,7 +29,7 @@ export function Hero({ banner, locale }: { banner: HomepageBanner; locale: Local
       <HeroStory copy={copy}>
         <picture>
           {tall && <source media="(max-width: 767px)" srcSet={tall} sizes="100vw" />}
-          <img src={wide.src as string} srcSet={wide.srcSet as string} sizes="100vw" alt="" decoding="sync" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_50%] max-md:object-[50%_20%]" />
+          <img src={wide.src as string} srcSet={wide.srcSet as string} sizes="100vw" alt="" decoding="sync" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_50%] max-md:object-[50%_0%]" />
         </picture>
       </HeroStory>
     </>

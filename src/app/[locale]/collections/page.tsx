@@ -44,7 +44,7 @@ export default async function CollectionsPage({ params }: Props) {
   ];
   return (
     <>
-      <ListingHero image="/assets/campaigns/hero-collections.webp" eyebrow={d.collectionsPage.eyebrow} title={d.collectionsPage.title} body={d.collectionsPage.body} crumbs={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.collections }]} />
+      <ListingHero image="/assets/campaigns/hero-collections.webp" imagePhone="/assets/campaigns/owner/hero-collections-phone.webp" eyebrow={d.collectionsPage.eyebrow} title={d.collectionsPage.title} body={d.collectionsPage.body} crumbs={[{ label: d.common.home, href: href(locale, "/") }, { label: d.nav.collections }]} />
 
       <section className="bg-ivory">
         <div className="container-edel py-10 md:py-16">
